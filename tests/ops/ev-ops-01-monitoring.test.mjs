@@ -56,12 +56,15 @@ describe("EV-OPS-01 classify + incident reconcile", () => {
     const config = loadConfig({ criticalFailureThreshold: 2 })
     const first = classifyCycle(baseCycle(false), config, {})
     assert.equal(first.incidents.length, 0)
+    assert.equal(first.overallPass, false)
+    assert.equal(first.severity, "warning")
     const second = classifyCycle(baseCycle(false), config, {
       failureStreaks: first.failureStreaks,
     })
     const codes = second.incidents.map((i) => i.code)
     assert.ok(codes.includes("production_unavailable"))
     assert.ok(codes.includes("unexpected_production_deployment"))
+    assert.equal(second.severity, "critical")
   })
 
   it("suppresses duplicate opens and emits recovery on clear", () => {
@@ -92,12 +95,13 @@ describe("EV-OPS-01 classify + incident reconcile", () => {
     rmSync(root, { recursive: true, force: true })
   })
 
-  it("pins certified Production deployment and hourly interval", () => {
+  it("pins authorised Production deployment and hourly interval", () => {
     const config = loadConfig()
-    assert.equal(config.expectedDeploymentId, "dpl_CMPj7w7zqJw2L8bXD1W7E6fPEHfa")
-    assert.equal(config.expectedShaPrefix, "918b8447")
+    assert.equal(config.expectedDeploymentId, "dpl_FT2fvYxo7ByE1TwmRsagLGiNbBcy")
+    assert.equal(config.expectedShaPrefix, "73b1cf43")
     assert.equal(config.expectedBuildTime, null)
     assert.equal(config.intervalMinutes, 60)
     assert.match(calendarDayKey("Australia/Adelaide"), /^\d{4}-\d{2}-\d{2}$/)
   })
 })
+
