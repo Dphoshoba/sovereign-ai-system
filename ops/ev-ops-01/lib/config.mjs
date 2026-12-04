@@ -9,14 +9,23 @@ export const MONITORING_PROGRAM = "EV-OPS-01"
 
 export const DEFAULT_CONFIG = {
   baseUrl: "https://www.echoesandvisions.com",
-  expectedDeploymentId: "dpl_EnwRCcCgUuH2Jb4SC48MMdc5vdMo",
-  expectedBuildTime: "2026-11-18T09:45:18.361Z",
-  expectedShaPrefix: "6258cada",
-  intervalMinutes: 5,
+  // LIVE authorised Production pin (Director EV-OPS-02 publication recovery).
+  // Confirmed live Production: dpl_3vpBam6AeYFSRfzC1MXxpAsMrxNE
+  // @ f971d620c4cd8cbec33d7da30b70015eb0c77953.
+  // Immediate Ready rollback: dpl_FT2fvYxo7ByE1TwmRsagLGiNbBcy @ 73b1cf43.
+  expectedDeploymentId: "dpl_3vpBam6AeYFSRfzC1MXxpAsMrxNE",
+  // /api/health no longer exposes buildTime; deployment id alone pins identity.
+  // When non-null, observed buildTime must match exactly (missing observed fails).
+  // Keep null so missing buildTime does not weaken or fail identity verification.
+  expectedBuildTime: null,
+  expectedShaPrefix: "f971d620",
+  intervalMinutes: 60,
   criticalFailureThreshold: 2,
   slowResponseThreshold: 3,
   slowResponseMs: 5000,
   retentionDays: 30,
+  // Adelaide calendar day key for once-daily operational summary.
+  dailySummaryTimezone: "Australia/Adelaide",
   userAgent: "EchoesVisions-EV-OPS-01-Monitor/1.0",
   checks: {
     homepage: { path: "/", method: "GET", expectStatus: [200] },

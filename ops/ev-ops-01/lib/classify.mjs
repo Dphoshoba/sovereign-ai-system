@@ -99,13 +99,18 @@ export function classifyCycle(cycle, config, priorState = {}) {
 
   const overallPass = incidents.filter((i) => i.severity === "critical").length === 0 && failures.length === 0
 
+  // Severity must not report "ok" when any check failed. Critical incidents still
+  // require consecutive failures (threshold); pre-threshold failures are "warning"
+  // so operators are not told the cycle is healthy while exit code is non-zero.
+  const severity = incidents.some((i) => i.severity === "critical")
+    ? "critical"
+    : incidents.some((i) => i.severity === "warning") || failures.length > 0
+      ? "warning"
+      : "ok"
+
   return {
     overallPass,
-    severity: incidents.some((i) => i.severity === "critical")
-      ? "critical"
-      : incidents.length
-        ? "warning"
-        : "ok",
+    severity,
     incidents,
     failureStreaks: streak,
     slowStreaks: slowStreak,
