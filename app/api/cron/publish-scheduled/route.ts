@@ -17,6 +17,8 @@ async function handle(request: NextRequest) {
       source: resolveInvocationSource(request),
     })
 
+    const zeroDue = result.eligible === 0 && result.published === 0
+
     return NextResponse.json({
       ok: true,
       invocationId: result.invocationId,
@@ -30,6 +32,10 @@ async function handle(request: NextRequest) {
       publishedIds: result.publishedIds,
       skippedItems: result.skippedItems,
       failedItems: result.failedItems,
+      xOutcomes: result.xOutcomes,
+      linkedinOutcomes: result.linkedinOutcomes,
+      newsletterOutcomes: result.newsletterOutcomes,
+      execution: zeroDue ? "success_zero_due" : "success_with_work",
     })
   } catch (error) {
     console.error("Scheduled publish failed", {
@@ -40,6 +46,7 @@ async function handle(request: NextRequest) {
       {
         ok: false,
         error: "Scheduled publish failed",
+        execution: "failed",
       },
       { status: 500 }
     )

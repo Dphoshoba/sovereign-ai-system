@@ -7,6 +7,7 @@ import {
   trustedInternalUrl,
   trustedOriginUnavailableResponse,
 } from "../../../../lib/publishing/trusted-internal-origin"
+import { publishDueArticles } from "../../../../lib/publishing/publish-due-articles"
 
 type StageResult = {
   stage: string
@@ -15,6 +16,12 @@ type StageResult = {
   data?: unknown
 }
 
+/**
+ * Daily pipeline: discovery (unchanged cadence) + in-process publish.
+ * Publish no longer HTTP self-fetches /api/cron/publish-scheduled — that path
+ * failed auth on the deployment host while the outer cron still returned 200.
+ * Overall ok reflects the publish stage, not discovery.
+ */
 export async function GET(request: NextRequest) {
   const auth = authorizeCronRequest(request)
   if (!auth.ok) {
@@ -22,8 +29,7 @@ export async function GET(request: NextRequest) {
   }
 
   const discoveryUrl = trustedInternalUrl("/api/discovery/scheduled-run")
-  const publishUrl = trustedInternalUrl("/api/cron/publish-scheduled")
-  if (!discoveryUrl || !publishUrl) return trustedOriginUnavailableResponse()
+  if (!discoveryUrl) return trustedOriginUnavailableResponse()
 
   const startedAt = new Date()
   const authorization = request.headers.get("authorization") || ""
@@ -46,7 +52,7 @@ export async function GET(request: NextRequest) {
 
     results.push({
       stage: "discovery",
-      ok: discoveryRes.ok && discoveryData?.ok,
+      ok: Boolean(discoveryRes.ok && discoveryData?.ok),
       message: discoveryData?.ok
         ? `Generated ${
             discoveryData?.result?.generatedCount ??
@@ -54,7 +60,11 @@ export async function GET(request: NextRequest) {
             0
           } article(s)`
         : discoveryData?.error || "Discovery failed",
-      data: discoveryData,
+      data: {
+        status: discoveryRes.status,
+        ok: discoveryData?.ok ?? false,
+        note: "Discovery remains HTTP self-fetch; failure is non-blocking for publish.",
+      },
     })
   } catch (error) {
     results.push({
@@ -62,46 +72,79 @@ export async function GET(request: NextRequest) {
       ok: false,
       message:
         error instanceof Error ? error.message : "Discovery stage failed",
+      data: {
+        note: "Discovery remains HTTP self-fetch; failure is non-blocking for publish.",
+      },
     })
   }
 
+  let publishOk = false
   try {
-    const publishRes = await fetch(publishUrl, {
-      headers: {
-        Authorization: authorization,
-        "x-invocation-source": "vercel-pipeline",
-      },
+    const publishData = await publishDueArticles({
+      source: "vercel-pipeline",
     })
 
-    const publishData = await publishRes.json().catch(() => ({}))
-
+    publishOk = publishData.ok === true
+    const zeroDue = publishData.eligible === 0 && publishData.published === 0
     results.push({
       stage: "publish",
-      ok: publishRes.ok && publishData?.ok,
-      message: publishData?.ok
-        ? `Published ${publishData.published || 0} article(s)`
-        : publishData?.error || "Publish failed",
+      ok: publishOk,
+      message: publishOk
+        ? zeroDue
+          ? "Publish executed; no due articles"
+          : `Published ${publishData.published} article(s)`
+        : "Publish execution reported failure",
       data: {
         invocationId: publishData.invocationId,
         eligible: publishData.eligible,
         published: publishData.published,
         skipped: publishData.skipped,
         failed: publishData.failed,
+        publishedIds: publishData.publishedIds,
+        skippedItems: publishData.skippedItems,
+        failedItems: publishData.failedItems,
+        xOutcomes: publishData.xOutcomes,
+        linkedinOutcomes: publishData.linkedinOutcomes,
+        newsletterOutcomes: publishData.newsletterOutcomes,
+        execution: zeroDue ? "success_zero_due" : "success_with_work",
       },
     })
   } catch (error) {
+    publishOk = false
     results.push({
       stage: "publish",
       ok: false,
       message:
         error instanceof Error ? error.message : "Publish stage failed",
+      data: { execution: "failed" },
     })
   }
 
-  return NextResponse.json({
-    ok: true,
-    startedAt,
-    finishedAt: new Date(),
-    results,
-  })
+  const finishedAt = new Date()
+  const discovery = results.find((r) => r.stage === "discovery")
+  const publish = results.find((r) => r.stage === "publish")
+
+  console.info(
+    JSON.stringify({
+      event: "run-pipeline",
+      ok: publishOk,
+      publishOk,
+      discoveryOk: discovery?.ok ?? false,
+      startedAt: startedAt.toISOString(),
+      finishedAt: finishedAt.toISOString(),
+    }),
+  )
+
+  return NextResponse.json(
+    {
+      ok: publishOk,
+      publishOk,
+      discoveryOk: discovery?.ok ?? false,
+      startedAt,
+      finishedAt,
+      results,
+      publish: publish?.data ?? null,
+    },
+    { status: publishOk ? 200 : 500 },
+  )
 }
