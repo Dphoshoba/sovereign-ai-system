@@ -87,6 +87,7 @@ const harness = vi.hoisted(() => {
             twitter: "Tweet copy",
             linkedin: "LinkedIn copy",
             threads: "Threads copy",
+            facebook: "Facebook copy",
           }),
         },
       },
@@ -437,14 +438,23 @@ describe("authorised social mutations still follow existing rules", () => {
 
     expect(response.status).toBe(200);
     expect(body.ok).toBe(true);
-    expect(body.posts).toHaveLength(3);
+    expect(body.posts).toHaveLength(4);
     expect(harness.chatCreate).toHaveBeenCalledTimes(1);
-    expect(harness.socialCreate).toHaveBeenCalledTimes(3);
+    expect(harness.socialCreate).toHaveBeenCalledTimes(4);
     expect(harness.socialCreate).toHaveBeenNthCalledWith(1, {
       data: {
         articleId: "article-1",
         platform: "twitter",
         content: "Tweet copy",
+        status: "review-required",
+      },
+    });
+    expect(harness.socialCreate).toHaveBeenNthCalledWith(4, {
+      data: {
+        articleId: "article-1",
+        platform: "facebook",
+        content: "Facebook copy",
+        status: "review-required",
       },
     });
     expect(harness.mockGetUser.mock.invocationCallOrder[0]).toBeLessThan(
@@ -486,7 +496,7 @@ describe("authorised social mutations still follow existing rules", () => {
     ["threads", "threads", "../../app/api/social/publish/threads/route", "http://localhost/api/social/publish/threads"],
     ["facebook", "facebook", "../../app/api/social/publish/facebook/route", "http://localhost/api/social/publish/facebook"],
   ])(
-    "keeps the approval gate for an editor on %s and does not call the network",
+    "keeps the I2 distribution-scope gate for an editor on %s before approval/network",
     async (_name, platform, modulePath, url) => {
       harness.state.post = draftPost({ platform });
 
@@ -494,7 +504,8 @@ describe("authorised social mutations still follow existing rules", () => {
       const body = await response.json();
 
       expect(response.status).toBe(403);
-      expect(body.error).toBe("Social post must be approved before publishing.");
+      expect(body.code).toBe("channel_not_authorised");
+      expect(body.error).toContain("distribution scope");
       expect(body.code).not.toBe("FORBIDDEN");
       expect(harness.socialFindUnique).toHaveBeenCalledTimes(1);
       expect(harness.mockGetUser.mock.invocationCallOrder[0]).toBeLessThan(
