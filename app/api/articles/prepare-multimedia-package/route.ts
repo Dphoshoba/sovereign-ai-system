@@ -9,6 +9,7 @@ import {
 } from "../../../../lib/publishing/distribution-scope"
 import { prepareMultimediaPackageForI2 } from "../../../../lib/publishing/prepare-multimedia-package"
 import { computeArticleAuditFingerprint } from "../../../../lib/research/article-audit-fingerprint"
+import { parseYouTubeAssetBinding } from "../../../../lib/youtube/recovery/asset-binding"
 
 /**
  * Pre-I2 autonomous package preparation entrypoint.
@@ -77,6 +78,11 @@ export async function POST(req: NextRequest) {
       orderBy: { updatedAt: "desc" },
     })
 
+    const youtubeBinding = article.reviewNotes
+      .map((note) => parseYouTubeAssetBinding(note.note))
+      .filter((row): row is NonNullable<typeof row> => Boolean(row))
+      .sort((a, b) => Date.parse(b.boundAt) - Date.parse(a.boundAt))[0]
+
     const byPlatform = (platform: string) => {
       const posts = article.socialPosts.filter((p) => p.platform === platform)
       return posts.find((p) => p.status === "approved") ?? posts[0] ?? null
@@ -124,10 +130,19 @@ export async function POST(req: NextRequest) {
               youtubePostId: youtubePost.id,
               title: youtubePost.title,
               description: youtubePost.description,
-              longFormReady: Boolean(youtubePost.renderedVideoUrl),
-              shortsReady: Boolean(youtubePost.shortsVideoUrl),
-              longFormVideoSha256: null,
-              shortsVideoSha256: null,
+              longFormReady: Boolean(
+                youtubePost.renderedVideoUrl &&
+                  (youtubeBinding?.longForm.videoSha256 ||
+                    youtubePost.renderedVideoUrl),
+              ),
+              shortsReady: Boolean(
+                youtubePost.shortsVideoUrl &&
+                  (youtubeBinding?.shorts?.videoSha256 ||
+                    youtubePost.shortsVideoUrl),
+              ),
+              longFormVideoSha256:
+                youtubeBinding?.longForm.videoSha256 ?? null,
+              shortsVideoSha256: youtubeBinding?.shorts?.videoSha256 ?? null,
             }
           : null,
       },
