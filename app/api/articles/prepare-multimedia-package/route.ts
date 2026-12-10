@@ -146,8 +146,8 @@ export async function POST(req: NextRequest) {
     })
 
     return NextResponse.json({
-      ok: true,
       ...result,
+      ok: true as const,
       guidance: {
         next: "Director I2 review of exact assets, then bind distribution-scope",
         youtubePrep:
