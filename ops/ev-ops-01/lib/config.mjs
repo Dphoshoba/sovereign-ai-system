@@ -9,16 +9,16 @@ export const MONITORING_PROGRAM = "EV-OPS-01"
 
 export const DEFAULT_CONFIG = {
   baseUrl: "https://www.echoesandvisions.com",
-  // LIVE authorised Production pin (Director EV-OPS-03 governed published revision).
-  // Confirmed live Production: dpl_7JYVC7yEU4waK57GfCSURHA3Qti9
-  // @ 76d92b8de2d54db5d350352cb4d403c62d06bf7f.
-  // Immediate Ready rollback: dpl_3vpBam6AeYFSRfzC1MXxpAsMrxNE @ f971d620 (EV-OPS-02 recovery).
-  expectedDeploymentId: "dpl_7JYVC7yEU4waK57GfCSURHA3Qti9",
+  // LIVE authorised Production pin (Director EV-OPS-04 R4-B activation RC).
+  // Confirmed live Production: dpl_CidHfyyzsKc4Csqy5RjhGV3Ui4PH
+  // @ 05d43762b0cc9484bd8ae91ffa64ead23b34c9c2.
+  // Immediate Ready rollback: dpl_7JYVC7yEU4waK57GfCSURHA3Qti9 @ 76d92b8d (EV-OPS-03 revision).
+  expectedDeploymentId: "dpl_CidHfyyzsKc4Csqy5RjhGV3Ui4PH",
   // /api/health no longer exposes buildTime; deployment id alone pins identity.
   // When non-null, observed buildTime must match exactly (missing observed fails).
   // Keep null so missing buildTime does not weaken or fail identity verification.
   expectedBuildTime: null,
-  expectedShaPrefix: "76d92b8d",
+  expectedShaPrefix: "05d43762",
   intervalMinutes: 60,
   criticalFailureThreshold: 2,
   slowResponseThreshold: 3,
