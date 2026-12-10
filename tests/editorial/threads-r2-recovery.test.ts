@@ -103,9 +103,14 @@ describe("EV-OPS-04 R2 — Threads recovery readiness", () => {
         "app/api/social/oauth/threads/authorize/route.ts",
         "app/api/social/oauth/threads/callback/route.ts",
         "app/api/social/oauth/threads/status/route.ts",
+        "app/api/social/oauth/threads/deauthorize/route.ts",
+        "app/api/social/oauth/threads/data-deletion/route.ts",
+        "app/api/social/oauth/threads/data-deletion/status/route.ts",
         "app/api/social/publish/threads/route.ts",
         "lib/social/threads-oauth.ts",
         "lib/social/threads-publish.ts",
+        "lib/social/threads-meta-signed-request.ts",
+        "lib/social/threads-lifecycle.ts",
       ]) {
         expect(fs.existsSync(path.join(cwd, rel))).toBe(true)
       }
