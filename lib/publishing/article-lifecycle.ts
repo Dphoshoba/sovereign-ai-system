@@ -13,6 +13,13 @@ import {
   type CorrectableAuditedChanges,
   type CorrectAndWithdrawResult,
 } from "./correct-and-withdraw";
+import {
+  PUBLISHED_CONTENT_REVISED_ACTION,
+  buildPreservedPublicationSnapshot,
+  serializePublishedContentRevisionNote,
+  type DirectorRevisionApproval,
+  type PublishedContentRevisionResult,
+} from "./published-content-revision";
 
 export type ArticleLifecycleTransition =
   | "approve"
@@ -683,6 +690,250 @@ export async function correctAndWithdrawPublishedArticle(
       article: updated,
       articleUnchanged: false,
       changedFields,
+      previousFingerprint,
+      newFingerprint,
+      note,
+    };
+  });
+}
+
+/**
+ * Explicit Director-authorised in-place content revision for a published
+ * article. Preserves publication metadata and must never redistribute.
+ * Ordinary audited edits remain blocked by published_immutable.
+ */
+export async function revisePublishedArticleContent(
+  input: {
+    articleId: string;
+    reason: string;
+    content: string;
+    expectedCurrentContentFingerprint: string;
+    approvedRevisionContentFingerprint: string;
+    directorRevisionApproval: DirectorRevisionApproval;
+    actor: string;
+    now?: Date;
+  },
+  deps?: { prisma?: unknown },
+): Promise<PublishedContentRevisionResult<LifecycleArticle>> {
+  const store = (deps?.prisma ??
+    (await import("@/lib/prisma")).prisma) as ArticleLifecycleStore;
+  const now = input.now ?? new Date();
+  const actor = input.actor?.trim();
+  const reason = input.reason.trim();
+  const approval = input.directorRevisionApproval;
+
+  if (!actor) {
+    return {
+      ok: false,
+      code: "invalid_request",
+      error: "Authenticated actor is required.",
+      articleUnchanged: true,
+    };
+  }
+  if (!reason) {
+    return {
+      ok: false,
+      code: "invalid_request",
+      error: "reason is required.",
+      articleUnchanged: true,
+    };
+  }
+  if (typeof input.content !== "string" || input.content.trim() === "") {
+    return {
+      ok: false,
+      code: "invalid_request",
+      error: "content must be a non-empty string.",
+      articleUnchanged: true,
+    };
+  }
+  if (
+    approval.boundExpectedCurrentFingerprint !==
+      input.expectedCurrentContentFingerprint ||
+    approval.boundApprovedRevisionFingerprint !==
+      input.approvedRevisionContentFingerprint
+  ) {
+    return {
+      ok: false,
+      code: "revision_approval_invalid",
+      error:
+        "Director revision approval fingerprints do not match the requested revision binding.",
+      articleUnchanged: true,
+    };
+  }
+
+  return store.$transaction(async (tx) => {
+    await lockArticleForGovernance(tx, input.articleId);
+    const article = await tx.article.findUnique({
+      where: { id: input.articleId },
+      include: {
+        researchSources: true,
+        researchAudits: true,
+        reviewNotes: true,
+      },
+    });
+    if (!article) {
+      return {
+        ok: false,
+        code: "article_not_found",
+        error: "Article not found.",
+        articleUnchanged: true,
+      };
+    }
+    if (article.status !== "published") {
+      return {
+        ok: false,
+        code: "invalid_article_status",
+        error:
+          "Only a published article can receive a governed in-place content revision.",
+        articleUnchanged: true,
+      };
+    }
+
+    const { sourceUrls } = resolveArticleAuditState(article);
+    const previousFingerprint = computeArticleAuditFingerprint(
+      article,
+      sourceUrls,
+    );
+
+    // Idempotent replay: content already matches the approved revision FP.
+    if (
+      previousFingerprint === input.approvedRevisionContentFingerprint &&
+      article.content === input.content
+    ) {
+      const alreadyNote = serializePublishedContentRevisionNote({
+        version: 1,
+        kind: "published-content-revision",
+        articleId: article.id,
+        reason,
+        previousFingerprint,
+        newFingerprint: previousFingerprint,
+        expectedCurrentContentFingerprint:
+          input.expectedCurrentContentFingerprint,
+        approvedRevisionContentFingerprint:
+          input.approvedRevisionContentFingerprint,
+        revisedAt: now.toISOString(),
+        revisedBy: actor,
+        authorisingApprover: approval.approverIdentity,
+        approvalApprovedAt: approval.approvedAt,
+        approvalStatement: approval.statement,
+        previousContent: article.content ?? "",
+        preservedPublication: buildPreservedPublicationSnapshot(article),
+        notANewPublication: true,
+        redistributionBlocked: true,
+      });
+      return {
+        ok: true,
+        article,
+        alreadyApplied: true,
+        articleUnchanged: true,
+        previousFingerprint,
+        newFingerprint: previousFingerprint,
+        note: alreadyNote,
+      };
+    }
+
+    if (previousFingerprint !== input.expectedCurrentContentFingerprint) {
+      return {
+        ok: false,
+        code: "fingerprint_mismatch",
+        error:
+          "Live content fingerprint does not match expectedCurrentContentFingerprint. Refusing stale or conflicting revision.",
+        articleUnchanged: true,
+      };
+    }
+
+    const nextArticleState = { ...article, content: input.content };
+    const newFingerprint = computeArticleAuditFingerprint(
+      nextArticleState,
+      sourceUrls,
+    );
+    if (newFingerprint !== input.approvedRevisionContentFingerprint) {
+      return {
+        ok: false,
+        code: "fingerprint_mismatch",
+        error:
+          "Proposed content fingerprint does not match approvedRevisionContentFingerprint.",
+        articleUnchanged: true,
+      };
+    }
+
+    const bodyLeak = publicBodyPublicationBlockReason(input.content);
+    if (bodyLeak) {
+      return {
+        ok: false,
+        code: "public_body_leak",
+        error: bodyLeak,
+        articleUnchanged: true,
+      };
+    }
+
+    if (article.content === input.content) {
+      return {
+        ok: false,
+        code: "no_effective_change",
+        error: "The submitted revision does not change article content.",
+        articleUnchanged: true,
+      };
+    }
+
+    const preservedPublication = buildPreservedPublicationSnapshot(article);
+    const note = serializePublishedContentRevisionNote({
+      version: 1,
+      kind: "published-content-revision",
+      articleId: article.id,
+      reason,
+      previousFingerprint,
+      newFingerprint,
+      expectedCurrentContentFingerprint:
+        input.expectedCurrentContentFingerprint,
+      approvedRevisionContentFingerprint:
+        input.approvedRevisionContentFingerprint,
+      revisedAt: now.toISOString(),
+      revisedBy: actor,
+      authorisingApprover: approval.approverIdentity,
+      approvalApprovedAt: approval.approvedAt,
+      approvalStatement: approval.statement,
+      previousContent: article.content ?? "",
+      preservedPublication,
+      notANewPublication: true,
+      redistributionBlocked: true,
+    });
+
+    const updated = await tx.article.update({
+      where: { id: article.id },
+      data: {
+        content: input.content,
+        ...INVALIDATED_ARTICLE_SCORES,
+        // Explicitly do NOT touch status, publishedAt, approvedAt/By,
+        // scheduledFor, slug, title, featuredImage, SEO, or distribution.
+      },
+    });
+
+    if (
+      updated.status !== "published" ||
+      updated.publishedAt?.valueOf() !== article.publishedAt?.valueOf() ||
+      updated.approvedAt?.valueOf() !== article.approvedAt?.valueOf() ||
+      updated.approvedBy !== article.approvedBy
+    ) {
+      throw new Error(
+        "published content revision violated publication preservation invariants",
+      );
+    }
+
+    await tx.articleReviewNote.create({
+      data: {
+        articleId: article.id,
+        action: PUBLISHED_CONTENT_REVISED_ACTION,
+        reviewer: actor,
+        note,
+      },
+    });
+
+    return {
+      ok: true,
+      article: updated,
+      alreadyApplied: false,
+      articleUnchanged: false,
       previousFingerprint,
       newFingerprint,
       note,
