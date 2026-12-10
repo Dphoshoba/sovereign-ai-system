@@ -200,7 +200,14 @@ if (process.argv.includes("--verify")) {
     )
 
     if (!process.argv.includes("--no-open")) {
-      exec(`start "" "${authUrl.replace(/&/g, "^&")}"`, () => {})
+      // Open via PowerShell Start-Process so & query separators are NOT
+      // caret-escaped. The old `start "" "url-with-^&"` path left literal `^`
+      // in the browser URL (Google 400: Invalid response_type: code^).
+      const psUrl = authUrl.replace(/'/g, "''")
+      exec(
+        `powershell.exe -NoProfile -Command Start-Process '${psUrl}'`,
+        () => {},
+      )
     }
   })
 
