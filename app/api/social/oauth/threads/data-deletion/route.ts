@@ -10,6 +10,7 @@ import {
   publicOriginFromThreadsRedirect,
   recordThreadsDataDeletionRequest,
   revokeThreadsConnectionForUserId,
+  type ThreadsLifecycleStore,
 } from "../../../../../../lib/social/threads-lifecycle"
 import { getAppUrl } from "@/lib/site-config"
 
@@ -58,13 +59,14 @@ export async function POST(req: NextRequest) {
     )
     const statusUrl = `${origin}/api/social/oauth/threads/data-deletion/status?code=${encodeURIComponent(confirmationCode)}`
 
+    const store = prisma as unknown as ThreadsLifecycleStore
     const revoke = await revokeThreadsConnectionForUserId(
-      prisma,
+      store,
       parsed.userId,
       "data_deletion",
     )
 
-    await recordThreadsDataDeletionRequest(prisma, {
+    await recordThreadsDataDeletionRequest(store, {
       userId: parsed.userId,
       confirmationCode,
       statusUrl,

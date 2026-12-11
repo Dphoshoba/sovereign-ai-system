@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
-import { lookupThreadsDataDeletionByCode } from "../../../../../../../lib/social/threads-lifecycle"
+import {
+  lookupThreadsDataDeletionByCode,
+  type ThreadsLifecycleStore,
+} from "../../../../../../../lib/social/threads-lifecycle"
 
 function htmlPage(title: string, body: string) {
   return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>${title}</title></head><body style="font-family:Georgia,serif;max-width:40rem;margin:3rem auto;padding:0 1rem;line-height:1.6;color:#111"><h1>${title}</h1>${body}<p style="color:#6b7280;font-size:0.95rem">Echoes &amp; Visions · Threads data deletion status</p></body></html>`
@@ -23,7 +26,8 @@ export async function GET(req: NextRequest) {
   }
 
   try {
-    const result = await lookupThreadsDataDeletionByCode(prisma, code)
+    const store = prisma as unknown as ThreadsLifecycleStore
+    const result = await lookupThreadsDataDeletionByCode(store, code)
     if (!result || !result.found) {
       return new NextResponse(
         htmlPage(

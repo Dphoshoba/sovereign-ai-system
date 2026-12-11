@@ -2,7 +2,10 @@ import { NextRequest, NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
 import { readThreadsEnv } from "../../../../../../lib/social/threads-oauth"
 import { parseMetaSignedRequest } from "../../../../../../lib/social/threads-meta-signed-request"
-import { revokeThreadsConnectionForUserId } from "../../../../../../lib/social/threads-lifecycle"
+import {
+  revokeThreadsConnectionForUserId,
+  type ThreadsLifecycleStore,
+} from "../../../../../../lib/social/threads-lifecycle"
 
 /**
  * Meta Threads Deauthorize / Uninstall callback.
@@ -42,8 +45,9 @@ export async function POST(req: NextRequest) {
   }
 
   try {
+    const store = prisma as unknown as ThreadsLifecycleStore
     const result = await revokeThreadsConnectionForUserId(
-      prisma,
+      store,
       parsed.userId,
       "deauthorize",
     )
