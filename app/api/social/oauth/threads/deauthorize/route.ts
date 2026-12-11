@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
-import { readThreadsEnv } from "../../../../../../../lib/social/threads-oauth"
-import { parseMetaSignedRequest } from "../../../../../../../lib/social/threads-meta-signed-request"
-import { revokeThreadsConnectionForUserId } from "../../../../../../../lib/social/threads-lifecycle"
+import { readThreadsEnv } from "../../../../../../lib/social/threads-oauth"
+import { parseMetaSignedRequest } from "../../../../../../lib/social/threads-meta-signed-request"
+import { revokeThreadsConnectionForUserId } from "../../../../../../lib/social/threads-lifecycle"
 
 /**
  * Meta Threads Deauthorize / Uninstall callback.

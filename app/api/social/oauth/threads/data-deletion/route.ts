@@ -1,17 +1,17 @@
 import { NextRequest, NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
-import { readThreadsEnv } from "../../../../../../../lib/social/threads-oauth"
+import { readThreadsEnv } from "../../../../../../lib/social/threads-oauth"
 import {
   buildDataDeletionAck,
   parseMetaSignedRequest,
-} from "../../../../../../../lib/social/threads-meta-signed-request"
+} from "../../../../../../lib/social/threads-meta-signed-request"
 import {
   newDeletionConfirmationCode,
   publicOriginFromThreadsRedirect,
   recordThreadsDataDeletionRequest,
   revokeThreadsConnectionForUserId,
-} from "../../../../../../../lib/social/threads-lifecycle"
-import { getAppUrl } from "../../../../../../../src/lib/site-config"
+} from "../../../../../../lib/social/threads-lifecycle"
+import { getAppUrl } from "@/lib/site-config"
 
 /**
  * Meta Threads Data Deletion Request callback.

@@ -4,7 +4,7 @@ import LegalDoc, {
   LegalP,
   LegalSection,
   LegalUl,
-} from "../../../components/public/LegalDoc"
+} from "../../components/public/LegalDoc"
 
 export const metadata: Metadata = {
   title: "User Data Deletion Instructions | Echoes & Visions",
