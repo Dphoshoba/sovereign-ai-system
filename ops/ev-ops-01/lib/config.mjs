@@ -9,17 +9,17 @@ export const MONITORING_PROGRAM = "EV-OPS-01"
 
 export const DEFAULT_CONFIG = {
   baseUrl: "https://www.echoesandvisions.com",
-  // LIVE authorised Production pin (Director EV-OPS-04 R4-B THREADS env redeploy).
-  // Confirmed live Production: dpl_2o2SGGePhPe6TjDdQqfkqGj9JvAp
-  // @ 2dff6403696c7608b0cd6ebdb3d9bfe8ce299fec (monitor pin + legal/Meta callbacks tip).
-  // Immediate Ready rollback: dpl_7obeLmhBh6r5pWbKFPrQrdzV2smf @ 13f2fe5c.
-  // Prior Ready: dpl_BNVE12G2AFXtZgUhgGpxLrtWxskd @ efcc1b53.
-  expectedDeploymentId: "dpl_2o2SGGePhPe6TjDdQqfkqGj9JvAp",
+  // LIVE authorised Production pin (Director EV-OPS-04 R4-B THREADS on executive).
+  // Confirmed live Production: dpl_AVVNoPbf6NB63UAT5XjPLUALu4Vw
+  // @ 66c47247386c5ac11f181dd9e97b6ff660a3fc21 (THREADS_* on prj_ogfO2yCJ… executive).
+  // Immediate Ready rollback: dpl_2o2SGGePhPe6TjDdQqfkqGj9JvAp @ 2dff6403.
+  // Prior Ready: dpl_7obeLmhBh6r5pWbKFPrQrdzV2smf @ 13f2fe5c.
+  expectedDeploymentId: "dpl_AVVNoPbf6NB63UAT5XjPLUALu4Vw",
   // /api/health no longer exposes buildTime; deployment id alone pins identity.
   // When non-null, observed buildTime must match exactly (missing observed fails).
   // Keep null so missing buildTime does not weaken or fail identity verification.
   expectedBuildTime: null,
-  expectedShaPrefix: "2dff6403",
+  expectedShaPrefix: "66c47247",
   intervalMinutes: 60,
   criticalFailureThreshold: 2,
   slowResponseThreshold: 3,

@@ -99,9 +99,9 @@ describe("EV-OPS-01 classify + incident reconcile", () => {
     const config = loadConfig()
     assert.equal(
       config.expectedDeploymentId,
-      "dpl_2o2SGGePhPe6TjDdQqfkqGj9JvAp",
+      "dpl_AVVNoPbf6NB63UAT5XjPLUALu4Vw",
     )
-    assert.equal(config.expectedShaPrefix, "2dff6403")
+    assert.equal(config.expectedShaPrefix, "66c47247")
     assert.equal(config.expectedBuildTime, null)
     assert.equal(config.intervalMinutes, 60)
     assert.match(calendarDayKey("Australia/Adelaide"), /^\d{4}-\d{2}-\d{2}$/)
