@@ -46,6 +46,18 @@ describe("EV-OPS-04 Threads Meta deauthorize / data-deletion callbacks", () => {
     }
   })
 
+  it("ships Meta Basic Settings public legal pages and app icon", () => {
+    for (const rel of [
+      "app/privacy/page.tsx",
+      "app/terms/page.tsx",
+      "app/data-deletion/page.tsx",
+      "components/public/LegalDoc.tsx",
+      "public/brand/echoes-visions-app-icon-1024.png",
+    ]) {
+      expect(fs.existsSync(path.join(cwd, rel))).toBe(true)
+    }
+  })
+
   it("verifies signed_request HMAC and extracts user_id", () => {
     const signed = makeSignedRequest({
       algorithm: "HMAC-SHA256",
