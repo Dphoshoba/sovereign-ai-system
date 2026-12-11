@@ -87,11 +87,6 @@ export default function DataDeletionPage() {
             </code>
           </li>
         </LegalUl>
-        <LegalP>
-          Until an authorised Production redeploy includes these routes, Meta
-          callbacks may not yet be reachable on the live host even though this
-          instructions page documents the intended behaviour.
-        </LegalP>
       </LegalSection>
 
       <LegalSection title="What the Meta deletion flow does not delete">
@@ -133,11 +128,11 @@ export default function DataDeletionPage() {
 
       <LegalSection title="Manual / follow-up requests">
         <LegalP>
-          If automated Meta deletion is unavailable, or you need confirmation for
-          newsletter record removal, contact us by replying to an Echoes &amp;
-          Visions newsletter or through the operator contact channel for the site.
-          Include the email address or Meta confirmation code relevant to your
-          request.
+          If you need confirmation for newsletter record removal beyond
+          unsubscribe, reply to an Echoes &amp; Visions newsletter email and
+          include the email address to delete. For Threads outcomes, keep the Meta
+          confirmation code and open the status URL returned by the data-deletion
+          callback.
         </LegalP>
       </LegalSection>
 

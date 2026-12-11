@@ -154,10 +154,24 @@ export default function PrivacyPage() {
       <LegalSection title="Contact">
         <LegalP>
           For privacy questions or deletion requests that are not completed by the
-          automated flows above, reply to an Echoes &amp; Visions newsletter you
-          have received, or contact the site operator through the channels
-          published for Echoes &amp; Visions.
+          automated flows above:
         </LegalP>
+        <LegalUl>
+          <li>
+            Newsletter: use the unsubscribe link in any Echoes &amp; Visions
+            newsletter email, or reply to that email and request deletion of your
+            subscriber record.
+          </li>
+          <li>
+            Threads / Meta: use Meta&apos;s in-app remove-app / data-deletion
+            controls for this application (triggers our signed callbacks), or
+            follow{" "}
+            <Link href="/data-deletion" style={{ color: "#e7c27d" }}>
+              /data-deletion
+            </Link>
+            .
+          </li>
+        </LegalUl>
       </LegalSection>
 
       <LegalSection title="Related">
