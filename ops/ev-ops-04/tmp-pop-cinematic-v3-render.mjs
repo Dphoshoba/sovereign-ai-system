@@ -125,6 +125,13 @@ function cleanNarration(raw) {
     .trim()
 }
 
+/**
+ * Provisional duration estimate for draft/preview cues only.
+ * FINAL creative packages must align captions to retained spoken audio
+ * (local whisper / forced-align / VO word timings) — not char/word weights alone.
+ * See ops/ev-ops-04/tmp-pop-cinematic-v5-caption-sync.mjs and store
+ * docs/governance/EV-TTS-AUDIENCE-NARRATION-ONLY.md § speech-aligned captions.
+ */
 function wordWeight(w) {
   const clean = w.replace(/[^\p{L}\p{N}']+/gu, "")
   return Math.max(1, clean.length)

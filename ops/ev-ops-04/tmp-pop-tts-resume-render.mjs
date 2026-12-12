@@ -1,6 +1,12 @@
-/**
+﻿/**
  * Resume: concat existing long TTS chunks, generate short TTS once,
- * render narrated videos + host + bind + refresh fingerprints.
+ * render lavfi PREVIEW videos only.
+ *
+ * PERMANENT GUARDS (EV multimedia):
+ * 1. Lavfi solid navy is preview/incomplete only — never final creative.
+ * 2. Preview-mode rejection runs BEFORE any paid TTS call.
+ * 3. Preview mode NEVER uploads, hosts, or binds media as final.
+ * Prefer cinematic-v3/v5 compose scripts for creative packages.
  */
 import {
   readFileSync,
@@ -9,32 +15,11 @@ import {
   existsSync,
 } from "node:fs"
 import { spawnSync } from "node:child_process"
-import { createHash, randomBytes } from "node:crypto"
-import { createClient } from "@supabase/supabase-js"
-import { createRequire } from "node:module"
+import { createHash } from "node:crypto"
 import path from "node:path"
 import OpenAI from "openai"
 
-const require = createRequire(import.meta.url)
-let stringToBase64URL, createChunks
-try {
-  ;({ stringToBase64URL } = await import(
-    "@supabase/ssr/dist/module/utils/base64url.js"
-  ))
-  ;({ createChunks } = await import(
-    "@supabase/ssr/dist/module/utils/chunker.js"
-  ))
-} catch {
-  ;({ stringToBase64URL } = require(
-    "@supabase/ssr/dist/module/utils/base64url.js",
-  ))
-  ;({ createChunks } = require("@supabase/ssr/dist/module/utils/chunker.js"))
-}
-
 const ARTICLE_ID = "cmxhcire7000008l729wh2syr"
-const YT_ID = "cmmxhcry9rf0fc17dbc57fea5"
-const BASE = "https://www.echoesandvisions.com"
-const ACTOR_EMAIL = "davidoshoba@gmail.com"
 const STORE =
   "C:/Users/David/AppData/Local/Cursor/AgentStores/cursor_agent_stores/bc-981b874d-c1e8-4d64-b551-e458f746e420/files"
 const OUT = "public/youtube-worker-media/price-of-purpose"
@@ -59,12 +44,6 @@ function loadEnv(p) {
   } catch {}
   return out
 }
-function cuid() {
-  return `cm${Date.now().toString(36)}${randomBytes(8).toString("hex")}`.slice(
-    0,
-    25,
-  )
-}
 function shaFile(p) {
   return createHash("sha256").update(readFileSync(p)).digest("hex")
 }
@@ -79,24 +58,41 @@ function ffprobe(bin, file) {
 }
 
 const env = { ...loadEnv(".env"), ...loadEnv(".env.local") }
-const openai = new OpenAI({ apiKey: env.OPENAI_API_KEY })
-const admin = createClient(
-  env.NEXT_PUBLIC_SUPABASE_URL,
-  env.SUPABASE_SERVICE_ROLE_KEY,
-  { auth: { persistSession: false, autoRefreshToken: false } },
-)
-const anon = createClient(
-  env.NEXT_PUBLIC_SUPABASE_URL,
-  env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
-  { auth: { persistSession: false, autoRefreshToken: false } },
-)
 const ffmpeg = path.join(process.cwd(), "node_modules/ffmpeg-static/ffmpeg.exe")
 const ffprobeBin = path.join(
   process.cwd(),
   "node_modules/ffprobe-static/bin/win32/x64/ffprobe.exe",
 )
 
-const evidence = { articleId: ARTICLE_ID, at: new Date().toISOString() }
+/**
+ * PERMANENT GUARD (EV-OPS multimedia) — runs BEFORE paid TTS:
+ * lavfi solid color (navy 0x0b1f33) is PREVIEW / INCOMPLETE only — never a final
+ * creative package. Production-ready media must use stock, teaching cards, or
+ * authorised illustration stills (see cinematic-v3/v5). Set
+ * POP_ALLOW_LAVFI_SOLID_PREVIEW=1 only for intentional incomplete preview renders;
+ * outputs are forced to *-lavfi-preview.* names so they cannot be mistaken for final.
+ * Preview mode never uploads or binds.
+ */
+const ALLOW_LAVFI_PREVIEW = process.env.POP_ALLOW_LAVFI_SOLID_PREVIEW === "1"
+if (!ALLOW_LAVFI_PREVIEW) {
+  throw new Error(
+    "BLOCKED before paid TTS: lavfi solid navy render is preview/incomplete only — never final. " +
+      "Use ops/ev-ops-04/tmp-pop-cinematic-v3-render.mjs (or v5 speech-aligned captions) for creative packages. " +
+      "To force an incomplete preview only, set POP_ALLOW_LAVFI_SOLID_PREVIEW=1 " +
+      "(outputs will be named *-lavfi-preview.*; upload/bind remain blocked).",
+  )
+}
+
+const openai = new OpenAI({ apiKey: env.OPENAI_API_KEY })
+
+const evidence = {
+  articleId: ARTICLE_ID,
+  at: new Date().toISOString(),
+  lavfiSolidPreviewOnly: true,
+  creativeFinal: false,
+  uploadBlocked: true,
+  bindBlocked: true,
+}
 const longAudio = path.join(WORK, "voiceover-long.mp3")
 const shortAudio = path.join(WORK, "voiceover-short.mp3")
 const shortNarration = readFileSync(path.join(WORK, "narration-short.txt"), "utf8")
@@ -137,8 +133,8 @@ writeFileSync(
 }
 evidence.longConcat = { ok: true, sha: shaFile(longAudio) }
 
-// short TTS
-console.log("TTS short…")
+// short TTS (only after preview-mode gate above)
+console.log("TTS short (preview mode only; upload/bind blocked)…")
 {
   const speech = await openai.audio.speech.create({
     model: "gpt-4o-mini-tts",
@@ -162,6 +158,8 @@ evidence.ttsProvider = {
 }
 
 function buildCues(text, totalDur) {
+  // Preview-only estimate. Final creative packages must use speech alignment
+  // (see ops/ev-ops-04/tmp-pop-cinematic-v5-caption-sync.mjs + EV-TTS governance).
   const sentences = text
     .replace(/\n+/g, " ")
     .split(/(?<=[.!?])\s+/)
@@ -223,24 +221,6 @@ writeAss(
   140,
 )
 
-/**
- * PERMANENT GUARD (EV-OPS multimedia):
- * lavfi solid color (navy 0x0b1f33) is PREVIEW / INCOMPLETE only — never a final
- * creative package. Production-ready media must use stock, teaching cards, or
- * authorised illustration stills (see cinematic-v2/v3). Set
- * POP_ALLOW_LAVFI_SOLID_PREVIEW=1 only for intentional incomplete preview renders;
- * outputs are forced to *-lavfi-preview.* names so they cannot be mistaken for final.
- */
-const ALLOW_LAVFI_PREVIEW = process.env.POP_ALLOW_LAVFI_SOLID_PREVIEW === "1"
-if (!ALLOW_LAVFI_PREVIEW) {
-  throw new Error(
-    "BLOCKED: lavfi solid navy render is preview/incomplete only — never final. " +
-      "Use ops/ev-ops-04/tmp-pop-cinematic-v3-render.mjs (or v2 stock) for creative packages. " +
-      "To force an incomplete preview only, set POP_ALLOW_LAVFI_SOLID_PREVIEW=1 " +
-      "(outputs will be named *-lavfi-preview.*).",
-  )
-}
-
 const longOut = path.resolve(OUT, "price-of-purpose-longform-lavfi-preview.mp4")
 const shortOut = path.resolve(OUT, "price-of-purpose-short-lavfi-preview.mp4")
 const thumbOut = path.resolve(OUT, "price-of-purpose-thumbnail-lavfi-preview.jpg")
@@ -275,10 +255,8 @@ function render(videoSize, duration, audio, ass, out) {
   if (r.status !== 0) throw new Error(r.stderr || `render failed ${out}`)
 }
 
-evidence.lavfiSolidPreviewOnly = true
-evidence.creativeFinal = false
 evidence.note =
-  "lavfi solid navy = preview/incomplete — NOT production-ready; do not treat as final multimedia"
+  "lavfi solid navy = preview/incomplete — NOT production-ready; do not treat as final multimedia; upload/bind blocked"
 
 console.log("Render long PREVIEW (lavfi solid — incomplete)…", longDur)
 render("1920x1080", longDur, longAudio, longAss, longOut)
@@ -314,277 +292,49 @@ evidence.renders = {
   thumb: { sha256: thumbSha },
 }
 
-const bucket = "article-images"
-const prefix =
-  "the-price-of-purpose-sacrifice-for-your-vision/youtube-review-narrated"
+// HARD STOP: preview/incomplete media must never upload, host, or bind as final.
 evidence.hosted = []
-for (const [kind, file, ctype, name, sha] of [
-  ["longform", longOut, "video/mp4", "price-of-purpose-longform-narrated.mp4", longSha],
-  ["short", shortOut, "video/mp4", "price-of-purpose-short-narrated.mp4", shortSha],
-  ["thumb", thumbOut, "image/jpeg", "price-of-purpose-thumbnail-narrated.jpg", thumbSha],
-]) {
-  const objectPath = `${prefix}/${name}`
-  const { error } = await admin.storage
-    .from(bucket)
-    .upload(objectPath, readFileSync(file), { contentType: ctype, upsert: true })
-  const { data: pub } = admin.storage.from(bucket).getPublicUrl(objectPath)
-  evidence.hosted.push({
-    kind,
-    url: pub.publicUrl,
-    error: error?.message || null,
-    sha256: sha,
-  })
-}
-const longUrl = evidence.hosted.find((h) => h.kind === "longform").url
-const shortUrl = evidence.hosted.find((h) => h.kind === "short").url
-const thumbUrl = evidence.hosted.find((h) => h.kind === "thumb").url
-const now = new Date().toISOString()
-
-await admin
-  .from("YouTubePost")
-  .update({
-    renderedVideoUrl: longUrl,
-    shortsVideoUrl: shortUrl,
-    thumbnailImage: thumbUrl,
-    voiceoverUrl:
-      "/youtube-worker-media/price-of-purpose/_narrated_work/voiceover-long.mp3",
-    status: "review-required",
-    updatedAt: now,
-  })
-  .eq("id", YT_ID)
-
-const { data: art } = await admin
-  .from("Article")
-  .select("content")
-  .eq("id", ARTICLE_ID)
-  .single()
-const bindNote = {
-  v: 1,
-  articleId: ARTICLE_ID,
-  youtubePostId: YT_ID,
-  packageFingerprint: "pending-i2-narrated",
-  contentFingerprint: createHash("sha256")
-    .update(art.content || "", "utf8")
-    .digest("hex"),
-  longForm: {
-    videoPath: longOut,
-    videoSha256: longSha,
-    thumbnailPath: thumbOut,
-    thumbnailSha256: thumbSha,
-    title:
-      "The Price of Purpose: Treasure, Cost, and the Surpassing Worth of Christ",
-    description:
-      "Narrated teaching with synchronised captions (OpenAI gpt-4o-mini-tts).",
-  },
-  shorts: {
-    videoPath: shortOut,
-    videoSha256: shortSha,
-    caption: shortNarration.slice(0, 200),
-  },
-  voiceoverPath: longAudio,
-  voiceoverSha256: shaFile(longAudio),
-  boundAt: now,
-  boundBy: ACTOR_EMAIL,
-  mediaClass: "narrated-production-review",
-}
-const bindId = cuid()
-await admin.from("ArticleReviewNote").insert({
-  id: bindId,
-  articleId: ARTICLE_ID,
-  action: "youtube-asset-bind",
-  note: JSON.stringify(bindNote),
-  reviewer: ACTOR_EMAIL,
-  createdAt: now,
-})
-evidence.bindId = bindId
-
-const { data: linkData } = await admin.auth.admin.generateLink({
-  type: "magiclink",
-  email: ACTOR_EMAIL,
-})
-const { data: verified } = await anon.auth.verifyOtp({
-  token_hash: linkData.properties.hashed_token,
-  type: "email",
-})
-const projectRef = new URL(env.NEXT_PUBLIC_SUPABASE_URL).hostname.split(".")[0]
-const storageKey = `sb-${projectRef}-auth-token`
-const encoded = `base64-${stringToBase64URL(JSON.stringify(verified.session))}`
-const chunks = createChunks(storageKey, encoded)
-const cookie = chunks.map((c) => `${c.name}=${c.value}`).join("; ")
-
-const mm = await fetch(`${BASE}/api/articles/prepare-multimedia-package`, {
-  method: "POST",
-  headers: { "content-type": "application/json", cookie },
-  body: JSON.stringify({
-    articleId: ARTICLE_ID,
-    channels: [
-      "x",
-      "newsletter",
-      "linkedin",
-      "threads",
-      "facebook",
-      "youtube",
-      "youtube-shorts",
-    ],
-    youtubeAssets: {
-      youtubePostId: YT_ID,
-      longFormReady: true,
-      longFormVideoSha256: longSha,
-      shortsReady: true,
-      shortsVideoSha256: shortSha,
-      thumbnailSha256: thumbSha,
-    },
-  }),
-})
-evidence.multimedia = {
-  status: mm.status,
-  json: await mm.json().catch((e) => ({ parseError: String(e) })),
-}
-
-const { data: after } = await admin
-  .from("Article")
-  .select(
-    "id,title,slug,status,excerpt,seoTitle,seoDescription,seoKeywords,featuredImage,content,updatedAt,scheduledFor,publishedAt,approvedAt",
-  )
-  .eq("id", ARTICLE_ID)
-  .single()
-const { data: social } = await admin
-  .from("SocialPost")
-  .select("id,platform,content,status,updatedAt")
-  .eq("articleId", ARTICLE_ID)
-const { data: nl } = await admin
-  .from("Newsletter")
-  .select("id,subject,previewText,content,status,updatedAt")
-  .eq("articleId", ARTICLE_ID)
-  .maybeSingle()
-const { data: yt } = await admin
-  .from("YouTubePost")
-  .select(
-    "id,title,description,renderedVideoUrl,shortsVideoUrl,thumbnailImage,voiceoverUrl,status,updatedAt",
-  )
-  .eq("id", YT_ID)
-  .single()
-const { data: audit } = await admin
-  .from("ArticleResearchAudit")
-  .select(
-    "id,createdAt,consensusScore,sourceQualityScore,publicationRecommendation,verifiedCount,partiallyVerifiedCount,unverifiedCount,factCount,facts",
-  )
-  .eq("articleId", ARTICLE_ID)
-  .order("createdAt", { ascending: false })
-  .limit(1)
-  .maybeSingle()
-
+evidence.bindId = null
+evidence.uploadSkipped =
+  "BLOCKED: lavfi preview outputs cannot upload/bind as final multimedia"
+evidence.publicationGovernancePreserved = true
 mkdirSync(path.join(STORE, "docs/ev-ops-05/price-of-purpose"), {
   recursive: true,
 })
 mkdirSync(path.join(STORE, "docs/ev-ops-04"), { recursive: true })
 writeFileSync(
-  path.join(
-    STORE,
-    "docs/ev-ops-05/price-of-purpose/i2-production-article-body.md",
+  path.join(STORE, "docs/ev-ops-04/pop-lavfi-preview-local-evidence.json"),
+  JSON.stringify(
+    {
+      at: new Date().toISOString(),
+      articleId: ARTICLE_ID,
+      source: "lavfi-preview-local-only",
+      lavfiSolidPreviewOnly: true,
+      creativeFinal: false,
+      upload: false,
+      bind: false,
+      renders: evidence.renders,
+      note: evidence.note,
+    },
+    null,
+    2,
   ),
-  after.content || "",
 )
-
-const snap = {
-  at: new Date().toISOString(),
-  articleId: ARTICLE_ID,
-  source: "production-after-narrated-media",
-  fingerprints: {
-    content: evidence.multimedia.json?.package?.contentFingerprint || null,
-    package: evidence.multimedia.json?.package?.packageFingerprint || null,
-    longVideo: longSha,
-    shortVideo: shortSha,
-    thumbnail: thumbSha,
-    voiceoverLong: shaFile(longAudio),
-  },
-  article: {
-    id: after.id,
-    title: after.title,
-    slug: after.slug,
-    status: after.status,
-    excerpt: after.excerpt,
-    seoTitle: after.seoTitle,
-    seoDescription: after.seoDescription,
-    seoKeywords: after.seoKeywords,
-    featuredImage: after.featuredImage,
-    contentLength: (after.content || "").length,
-    updatedAt: after.updatedAt,
-    scheduledFor: after.scheduledFor,
-    publishedAt: after.publishedAt,
-    approvedAt: after.approvedAt,
-  },
-  audit: {
-    id: audit?.id,
-    consensusScore: audit?.consensusScore,
-    sourceQualityScore: audit?.sourceQualityScore,
-    publicationRecommendation: audit?.publicationRecommendation,
-    verifiedCount: audit?.verifiedCount,
-    partiallyVerifiedCount: audit?.partiallyVerifiedCount,
-    unverifiedCount: audit?.unverifiedCount,
-    factCount: audit?.factCount,
-    facts: Array.isArray(audit?.facts)
-      ? audit.facts.map((f) => ({
-          claim: String(f.claim || "").slice(0, 220),
-          status: f.verificationStatus || f.status,
-          confidence: f.confidence,
-          score: f.verificationScore || f.score,
-        }))
-      : [],
-  },
-  social,
-  newsletter: nl,
-  youtubePost: yt,
-  media: {
-    class: "narrated-production-review",
-    spokenNarration: true,
-    captionsBurnedIn: true,
-    tts: evidence.ttsProvider,
-    ttsCostEstimateUsd: evidence.ttsCostEstimateUsd,
-    long: { ...evidence.renders.long, url: longUrl },
-    short: { ...evidence.renders.short, url: shortUrl },
-    thumb: { ...evidence.renders.thumb, url: thumbUrl },
-  },
-  missingForI2: evidence.multimedia.json?.missingForI2,
-  packageComplete: evidence.multimedia.json?.package?.complete,
-  provisionalSchedule: {
-    adelaide: "2026-12-17T07:00:00+10:30",
-    utc: "2026-12-16T20:30:00.000Z",
-    bound: false,
-  },
-}
 writeFileSync(
-  path.join(STORE, "docs/ev-ops-04/pop-i2-present-snapshot.json"),
-  JSON.stringify(snap, null, 2),
+  path.join(OUT, "tts-resume-lavfi-preview-evidence.json"),
+  JSON.stringify(evidence, null, 2),
 )
-
-const storeMedia = path.join(STORE, "media/ev-ops-04/price-of-purpose")
-mkdirSync(storeMedia, { recursive: true })
-for (const f of [longOut, shortOut, thumbOut, longAudio, shortAudio]) {
-  writeFileSync(path.join(storeMedia, path.basename(f)), readFileSync(f))
-}
-
-writeFileSync(
-  "ops/ev-ops-04/var/pop-tts-resume-render.json",
-  JSON.stringify({ ...evidence, snapFingerprints: snap.fingerprints }, null, 2),
-)
-
 console.log(
   JSON.stringify(
     {
-      durations: evidence.audioDuration,
-      ttsCostEstimateUsd: evidence.ttsCostEstimateUsd,
-      renders: evidence.renders,
-      hosted: evidence.hosted.map((h) => ({
-        kind: h.kind,
-        url: h.url,
-        err: h.error,
-      })),
-      contentFp: snap.fingerprints.content,
-      packageFp: snap.fingerprints.package,
-      missingForI2: snap.missingForI2,
-      spokenNarration: true,
-      shortUnder60: evidence.renders.short.duration < 60,
+      ok: true,
+      previewOnly: true,
+      upload: false,
+      bind: false,
+      long: longOut,
+      short: shortOut,
+      thumb: thumbOut,
+      sha: { long: longSha, short: shortSha, thumb: thumbSha },
     },
     null,
     2,
