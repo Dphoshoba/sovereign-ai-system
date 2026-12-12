@@ -16,7 +16,9 @@ const ALLOW_PREFIXES = [
   ".github/workflows/ev-ops-01-",
   ".github/workflows/ev-ops-02-",
   "ops/ev-ops-01/",
+  "ops/ev-ops-04/",
   "docs/operations/EV_OPS_",
+  "docs/governance/",
   "tests/ops/ev-ops-",
   "scripts/vercel-ignore-build.mjs",
 ]
@@ -58,8 +60,29 @@ if (ref === "cursor/autonomous-pipeline-lockdown-1605") {
   process.exit(0)
 }
 
-const files = changedFiles()
+function tipCommitFiles() {
+  try {
+    const out = execSync("git diff-tree --no-commit-id --name-only -r HEAD", {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    })
+    return out.split(/\r?\n/).map((s) => s.trim()).filter(Boolean)
+  } catch {
+    return null
+  }
+}
+
+let files = changedFiles()
 if (!files) {
+  // Failed/first Preview deploys often omit PREVIOUS_SHA. If this tip commit is
+  // ops/governance-only, skip instead of forcing an app rebuild loop.
+  const tip = tipCommitFiles()
+  if (tip && tip.length > 0 && tip.every(isAllowed)) {
+    console.log(
+      `[vercel-ignore-build] tip commit ops/docs-only, no previous SHA (${tip.length} files) — skip build`,
+    )
+    process.exit(0)
+  }
   console.log("[vercel-ignore-build] no previous SHA — build")
   process.exit(1)
 }
