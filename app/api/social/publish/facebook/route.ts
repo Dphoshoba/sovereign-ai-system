@@ -1,6 +1,19 @@
 import { NextRequest, NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
 import { requirePublishingEditor } from "../../../../../lib/publishing/require-editor-auth"
+import { requireAuthorisedChannel } from "../../../../../lib/publishing/require-channel-scope"
+import {
+  loadChannelExecutionState,
+  recordChannelClaim,
+  recordChannelOutcome,
+  type ChannelLedgerStore,
+} from "../../../../../lib/publishing/channel-execution-ledger"
+import { shouldBlockRetry } from "../../../../../lib/publishing/channel-execution-guard"
+import {
+  publishApprovedFacebookPost,
+  type FacebookPublishStore,
+} from "../../../../../lib/social/facebook-publish"
+import { DEFAULT_FACEBOOK_GRAPH_VERSION } from "../../../../../lib/social/facebook-oauth"
 
 export async function POST(req: NextRequest) {
   const auth = await requirePublishingEditor()
@@ -9,131 +22,121 @@ export async function POST(req: NextRequest) {
   try {
     const { postId } = await req.json()
 
-    if (!postId) {
-      return NextResponse.json({ ok: false, error: "Missing postId" }, { status: 400 })
+    if (!postId || typeof postId !== "string") {
+      return NextResponse.json(
+        { ok: false, error: "Missing postId" },
+        { status: 400 },
+      )
     }
 
     const post = await prisma.socialPost.findUnique({
       where: { id: postId },
-      include: { article: { select: { status: true, slug: true, title: true } } },
+      include: {
+        article: {
+          include: { reviewNotes: true },
+        },
+      },
     })
 
     if (!post) {
-      return NextResponse.json({ ok: false, error: "Post not found" }, { status: 404 })
+      return NextResponse.json(
+        { ok: false, error: "Post not found" },
+        { status: 404 },
+      )
     }
 
     if (post.platform !== "facebook") {
-      return NextResponse.json({ ok: false, error: "Not a Facebook post" }, { status: 400 })
-    }
-
-    if (post.status === "published") {
-      return NextResponse.json({ ok: true, alreadyPublished: true, externalId: post.externalId, post })
-    }
-
-    if (post.status !== "approved") {
       return NextResponse.json(
-        { ok: false, error: "Social post must be approved before publishing." },
-        { status: 403 }
+        { ok: false, error: "Not a Facebook post" },
+        { status: 400 },
       )
     }
 
-    if (post.article && post.article.status !== "published") {
-      return NextResponse.json(
-        { ok: false, error: "Linked article must be published before posting to Facebook." },
-        { status: 403 }
-      )
-    }
-
-    const integration = await prisma.externalIntegration.findUnique({
-      where: { name: "Facebook" },
+    const scope = requireAuthorisedChannel({
+      articleId: post.articleId,
+      reviewNotes: post.article?.reviewNotes ?? [],
+      channel: "facebook",
+      channelLabel: "Facebook",
     })
-
-    if (!integration || !integration.enabled) {
-      return NextResponse.json(
-        { ok: false, error: "Facebook is not connected. Authorize via /api/social/oauth/facebook/authorize." },
-        { status: 503 }
-      )
+    if (!scope.ok) {
+      return NextResponse.json(scope.body, { status: scope.status })
     }
 
-    const config = integration.config as Record<string, unknown> | null
-    const pageToken = config?.pageAccessToken as string | undefined
-    const pageId = config?.pageId as string | undefined
-    const graphVersion = process.env.FACEBOOK_GRAPH_API_VERSION || "v21.0"
-
-    if (!pageToken || !pageId) {
-      return NextResponse.json(
-        { ok: false, error: "Facebook Page not selected. Complete Page selection." },
-        { status: 503 }
-      )
-    }
-
-    if (config?.expiresAt && new Date(config.expiresAt as string) < new Date()) {
-      return NextResponse.json(
-        { ok: false, error: "Facebook access token has expired. Re-authorize." },
-        { status: 503 }
-      )
-    }
-
-    const articleUrl = post.article?.slug && process.env.NEXT_PUBLIC_APP_URL
-      ? `${(process.env.NEXT_PUBLIC_APP_URL).replace(/\/+$/, "")}/blog/ai-tools/${post.article.slug}`
-      : null
-
-    const body = new URLSearchParams({
-      message: post.content,
-      access_token: pageToken,
+    const ledger = prisma as unknown as ChannelLedgerStore
+    const state = await loadChannelExecutionState({
+      store: ledger,
+      channel: "facebook",
+      articleId: post.articleId!,
+      payloadId: post.id,
     })
-    if (articleUrl) body.append("link", articleUrl)
-
-    const fbResponse = await fetch(
-      `https://graph.facebook.com/${graphVersion}/${pageId}/feed`,
-      { method: "POST", body }
-    )
-    const fbData = await fbResponse.json()
-
-    if (!fbResponse.ok || !fbData.id) {
-      await prisma.operationalEvent.create({
-        data: {
-          type: "social_publish_failed", source: "facebook",
-          title: "Facebook publish failed",
-          message: JSON.stringify(fbData).slice(0, 500),
-          severity: "high", status: "new",
-          entityType: "SocialPost", entityId: post.id,
-          payload: { articleId: post.articleId },
+    const blocked = shouldBlockRetry({
+      existingExternalId: post.externalId,
+      openClaim: state.openClaim,
+      priorOutcome: state.priorOutcome,
+    })
+    if (blocked.block) {
+      return NextResponse.json(
+        {
+          ok: false,
+          code: blocked.code,
+          error: blocked.reason,
         },
-      })
-      return NextResponse.json(
-        { ok: false, error: `Facebook API error: ${fbData.error?.message || JSON.stringify(fbData).slice(0, 200)}` },
-        { status: 502 }
+        { status: 409 },
       )
     }
 
-    const fbPostId = fbData.id
+    await recordChannelClaim({
+      store: ledger,
+      channel: "facebook",
+      articleId: post.articleId!,
+      payloadId: post.id,
+      actor: auth.actor,
+    })
 
-    const updated = await prisma.socialPost.update({
-      where: { id: post.id },
-      data: {
-        status: "published",
-        externalId: fbPostId,
-        publishedAt: new Date(),
+    const result = await publishApprovedFacebookPost({
+      postId,
+      store: prisma as unknown as FacebookPublishStore,
+      requireCanonicalUrl: true,
+      graphVersion:
+        process.env.FACEBOOK_GRAPH_API_VERSION?.trim() ||
+        DEFAULT_FACEBOOK_GRAPH_VERSION,
+    })
+
+    await recordChannelOutcome({
+      store: ledger,
+      outcome: {
+        v: 1,
+        channel: "facebook",
+        articleId: post.articleId!,
+        payloadId: post.id,
+        claimId: `facebook:${post.articleId}:${post.id}`,
+        status:
+          result.body.ok && (result.body.externalId || result.body.alreadyPublished)
+            ? result.body.alreadyPublished
+              ? "skipped_already_published"
+              : "provider_accepted"
+            : result.body.code === "ambiguous_provider_outcome"
+              ? "ambiguous"
+              : "provider_rejected",
+        externalId:
+          typeof result.body.externalId === "string"
+            ? result.body.externalId
+            : null,
+        recordedAt: new Date().toISOString(),
+        detail:
+          typeof result.body.error === "string" ? result.body.error : undefined,
       },
     })
 
-    await prisma.operationalEvent.create({
-      data: {
-        type: "social_publish", source: "facebook",
-        title: "Facebook post published",
-        message: `Post ID ${fbPostId} on page ${pageId}`,
-        severity: "info", status: "new",
-        entityType: "SocialPost", entityId: post.id,
-        payload: { fbPostId, pageId, articleId: post.articleId },
-      },
-    })
-
-    return NextResponse.json({ ok: true, post: updated, externalId: fbPostId })
+    return NextResponse.json(result.body, { status: result.status })
   } catch (error) {
     return NextResponse.json(
-      { ok: false, error: error instanceof Error ? error.message : "Facebook publish failed" },
-      { status: 500 }
+      {
+        ok: false,
+        error:
+          error instanceof Error ? error.message : "Facebook publish failed",
+      },
+      { status: 500 },
     )
   }
 }
