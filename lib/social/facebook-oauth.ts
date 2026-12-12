@@ -177,6 +177,39 @@ export function buildFacebookAccountsUrl(input: {
   return `${facebookGraphBase(version)}/${input.userId}/accounts?${params.toString()}`
 }
 
+/**
+ * Meta may emit Facebook `id` / `user_id` as JSON numbers. Values above
+ * `Number.MAX_SAFE_INTEGER` are corrupted by `JSON.parse` (IEEE float64).
+ *
+ * Same defect class as Threads R4-B (`parseThreadsApiJsonText`): quote those
+ * fields as strings before parse so user and Page digits survive unchanged.
+ */
+const FACEBOOK_META_ID_JSON_NUMBER = /"(user_id|id)"\s*:\s*(-?\d+)\b/g
+
+export function parseFacebookApiJsonText(raw: string): Record<string, unknown> {
+  const safe = raw.replace(
+    FACEBOOK_META_ID_JSON_NUMBER,
+    (_match, key: string, digits: string) => `"${key}":"${digits}"`,
+  )
+  return JSON.parse(safe) as Record<string, unknown>
+}
+
+/**
+ * Normalize a Meta id from already-parsed JSON.
+ * Accepts strings, and only numbers that are already safe integers.
+ * Unsafe numeric ids must arrive via {@link parseFacebookApiJsonText}.
+ */
+export function normalizeFacebookMetaId(value: unknown): string | null {
+  if (typeof value === "string") {
+    const trimmed = value.trim()
+    return trimmed ? trimmed : null
+  }
+  if (typeof value === "number" && Number.isSafeInteger(value)) {
+    return String(value)
+  }
+  return null
+}
+
 export function parseFacebookTokenResponse(
   data: Record<string, unknown>,
 ): { accessToken: string; expiresIn?: number; tokenType?: string } | null {
@@ -190,6 +223,36 @@ export function parseFacebookTokenResponse(
   }
 }
 
+/** Parse token body text without float64-corrupting nested Meta ids. */
+export function parseFacebookTokenResponseText(
+  raw: string,
+): { accessToken: string; expiresIn?: number; tokenType?: string } | null {
+  let data: Record<string, unknown>
+  try {
+    data = parseFacebookApiJsonText(raw)
+  } catch {
+    return null
+  }
+  return parseFacebookTokenResponse(data)
+}
+
+export function parseFacebookMeId(
+  data: Record<string, unknown>,
+): string | null {
+  return normalizeFacebookMetaId(data.id)
+}
+
+/** Parse `/me` body text without float64-corrupting `id`. */
+export function parseFacebookMeIdFromText(raw: string): string | null {
+  let data: Record<string, unknown>
+  try {
+    data = parseFacebookApiJsonText(raw)
+  } catch {
+    return null
+  }
+  return parseFacebookMeId(data)
+}
+
 export function parseFacebookPagesResponse(
   data: Record<string, unknown>,
 ): FacebookPageCandidate[] {
@@ -198,7 +261,7 @@ export function parseFacebookPagesResponse(
   for (const row of rows) {
     if (!row || typeof row !== "object") continue
     const item = row as Record<string, unknown>
-    const id = typeof item.id === "string" ? item.id : null
+    const id = normalizeFacebookMetaId(item.id)
     const name = typeof item.name === "string" ? item.name : null
     const accessToken =
       typeof item.access_token === "string" ? item.access_token : null
@@ -215,6 +278,19 @@ export function parseFacebookPagesResponse(
     })
   }
   return pages
+}
+
+/** Parse `/{user-id}/accounts` body text without float64-corrupting Page ids. */
+export function parseFacebookPagesResponseText(
+  raw: string,
+): FacebookPageCandidate[] {
+  let data: Record<string, unknown>
+  try {
+    data = parseFacebookApiJsonText(raw)
+  } catch {
+    return []
+  }
+  return parseFacebookPagesResponse(data)
 }
 
 export function pageAllowsContentCreation(page: FacebookPageCandidate): boolean {

@@ -10,8 +10,13 @@ import {
   buildFacebookLongLivedUserTokenUrl,
   buildFacebookTokenExchangeUrl,
   inspectFacebookConnectionReadiness,
+  normalizeFacebookMetaId,
+  parseFacebookApiJsonText,
+  parseFacebookMeIdFromText,
   parseFacebookPagesResponse,
+  parseFacebookPagesResponseText,
   parseFacebookTokenResponse,
+  parseFacebookTokenResponseText,
   readFacebookEnv,
   selectAuthorisedFacebookPage,
   summariseFacebookPages,
@@ -213,6 +218,62 @@ describe("EV-OPS-04 R3 — Facebook recovery readiness", () => {
       expect(pages).toHaveLength(1)
       expect(pages[0]?.id).toBe("p1")
       expect(summariseFacebookPages(pages)[0]).not.toHaveProperty("accessToken")
+    })
+
+    it("preserves Facebook user and Page ids above Number.MAX_SAFE_INTEGER (float64)", () => {
+      // Same defect class as Threads R4-B user_id corruption.
+      const LIVE_USER_ID = "40433011463012836"
+      const LIVE_PAGE_ID = "81976004112769801"
+      const CORRUPT_USER_ID = "40433011463012830"
+
+      expect(LIVE_USER_ID).not.toBe(CORRUPT_USER_ID)
+      expect(String(Number(LIVE_USER_ID))).toBe(CORRUPT_USER_ID)
+      expect(
+        String(
+          (JSON.parse(`{"id":${LIVE_USER_ID}}`) as { id: number }).id,
+        ),
+      ).toBe(CORRUPT_USER_ID)
+
+      expect(
+        parseFacebookTokenResponseText(
+          `{"access_token":"tok","expires_in":3600}`,
+        )?.accessToken,
+      ).toBe("tok")
+
+      expect(parseFacebookMeIdFromText(`{"id":${LIVE_USER_ID},"name":"DG"}`)).toBe(
+        LIVE_USER_ID,
+      )
+      expect(
+        parseFacebookMeIdFromText(`{"id":"${LIVE_USER_ID}","name":"DG"}`),
+      ).toBe(LIVE_USER_ID)
+
+      const pages = parseFacebookPagesResponseText(
+        `{"data":[{"id":${LIVE_PAGE_ID},"name":"Echoes","tasks":["CREATE_CONTENT"],"access_token":"page-tok"}]}`,
+      )
+      expect(pages).toHaveLength(1)
+      expect(pages[0]?.id).toBe(LIVE_PAGE_ID)
+
+      expect(
+        normalizeFacebookMetaId(
+          (parseFacebookApiJsonText(`{"id":${LIVE_USER_ID}}`) as { id: string })
+            .id,
+        ),
+      ).toBe(LIVE_USER_ID)
+
+      // Already-corrupted float64 number must not be String()'d into storage.
+      expect(normalizeFacebookMetaId(Number(LIVE_USER_ID))).toBeNull()
+      expect(
+        parseFacebookPagesResponse({
+          data: [
+            {
+              id: Number(LIVE_PAGE_ID),
+              name: "Echoes",
+              tasks: ["CREATE_CONTENT"],
+              access_token: "page-tok",
+            },
+          ],
+        }),
+      ).toHaveLength(0)
     })
 
     it("detects missing env names only", () => {

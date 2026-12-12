@@ -8,6 +8,8 @@ import {
   buildFacebookLongLivedUserTokenUrl,
   buildFacebookMeUrl,
   buildFacebookTokenExchangeUrl,
+  parseFacebookApiJsonText,
+  parseFacebookMeId,
   parseFacebookPagesResponse,
   parseFacebookTokenResponse,
   readFacebookEnv,
@@ -66,7 +68,15 @@ export async function GET(req: NextRequest) {
       }),
       { method: "GET" },
     )
-    const tokenData = (await tokenResponse.json()) as Record<string, unknown>
+    // Use text + string-safe parse: Meta may return numeric ids above
+    // Number.MAX_SAFE_INTEGER; response.json()/JSON.parse corrupts those ids.
+    const tokenRaw = await tokenResponse.text()
+    let tokenData: Record<string, unknown> = {}
+    try {
+      tokenData = parseFacebookApiJsonText(tokenRaw)
+    } catch {
+      tokenData = {}
+    }
     const shortLived = parseFacebookTokenResponse(tokenData)
 
     if (!tokenResponse.ok || !shortLived) {
@@ -96,10 +106,13 @@ export async function GET(req: NextRequest) {
         }),
         { method: "GET" },
       )
-      const longLivedData = (await longLivedResponse.json()) as Record<
-        string,
-        unknown
-      >
+      const longLivedRaw = await longLivedResponse.text()
+      let longLivedData: Record<string, unknown> = {}
+      try {
+        longLivedData = parseFacebookApiJsonText(longLivedRaw)
+      } catch {
+        longLivedData = {}
+      }
       const longLived = parseFacebookTokenResponse(longLivedData)
       if (longLivedResponse.ok && longLived) {
         userAccessToken = longLived.accessToken
@@ -116,8 +129,14 @@ export async function GET(req: NextRequest) {
       }),
       { method: "GET" },
     )
-    const meData = (await meResponse.json()) as Record<string, unknown>
-    const userId = typeof meData.id === "string" ? meData.id : null
+    const meRaw = await meResponse.text()
+    let meData: Record<string, unknown> = {}
+    try {
+      meData = parseFacebookApiJsonText(meRaw)
+    } catch {
+      meData = {}
+    }
+    const userId = parseFacebookMeId(meData)
     if (!meResponse.ok || !userId) {
       return NextResponse.json(
         { ok: false, error: "Unable to resolve Facebook user identity." },
@@ -133,10 +152,13 @@ export async function GET(req: NextRequest) {
       }),
       { method: "GET" },
     )
-    const accountsData = (await accountsResponse.json()) as Record<
-      string,
-      unknown
-    >
+    const accountsRaw = await accountsResponse.text()
+    let accountsData: Record<string, unknown> = {}
+    try {
+      accountsData = parseFacebookApiJsonText(accountsRaw)
+    } catch {
+      accountsData = {}
+    }
     const availablePages = accountsResponse.ok
       ? parseFacebookPagesResponse(accountsData)
       : []
