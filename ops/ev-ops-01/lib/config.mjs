@@ -9,17 +9,17 @@ export const MONITORING_PROGRAM = "EV-OPS-01"
 
 export const DEFAULT_CONFIG = {
   baseUrl: "https://www.echoesandvisions.com",
-  // LIVE authorised Production pin (Director EV-OPS-04 R4-B Threads userId cutover).
-  // Confirmed live Production: dpl_HRYS2tdhc6tXirksgDjrco31iXYF
-  // @ d0814d2652343b5ebbfdf7d718c1c7bffdcaf22f (string-safe user_id parse on executive).
-  // Immediate Ready rollback: dpl_AVVNoPbf6NB63UAT5XjPLUALu4Vw @ 66c47247.
-  // Prior Ready: dpl_2o2SGGePhPe6TjDdQqfkqGj9JvAp @ 2dff6403.
-  expectedDeploymentId: "dpl_HRYS2tdhc6tXirksgDjrco31iXYF",
+  // LIVE authorised Production pin (Director EV-OPS-04 R4-B Facebook activation).
+  // Confirmed live Production: dpl_4BCZQTQxMPdH2WyzAhtpdLTvhuwj
+  // @ bd42b8b893a494605e727a74a9e54321b8d4d085 (string-safe Facebook ids + FACEBOOK_* env).
+  // Immediate Ready rollback: dpl_HRYS2tdhc6tXirksgDjrco31iXYF @ d0814d26.
+  // Prior Ready: dpl_AVVNoPbf6NB63UAT5XjPLUALu4Vw @ 66c47247.
+  expectedDeploymentId: "dpl_4BCZQTQxMPdH2WyzAhtpdLTvhuwj",
   // /api/health no longer exposes buildTime; deployment id alone pins identity.
   // When non-null, observed buildTime must match exactly (missing observed fails).
   // Keep null so missing buildTime does not weaken or fail identity verification.
   expectedBuildTime: null,
-  expectedShaPrefix: "d0814d26",
+  expectedShaPrefix: "bd42b8b8",
   intervalMinutes: 60,
   criticalFailureThreshold: 2,
   slowResponseThreshold: 3,
