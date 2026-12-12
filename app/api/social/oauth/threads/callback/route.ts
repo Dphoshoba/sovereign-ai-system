@@ -9,6 +9,7 @@ import {
   buildThreadsProfileUrl,
   buildThreadsTokenExchangeBody,
   normalizeThreadsAuthCode,
+  parseThreadsApiJsonText,
   parseThreadsLongLivedTokenResponse,
   parseThreadsTokenExchangeResponse,
   readThreadsEnv,
@@ -66,7 +67,15 @@ export async function GET(req: NextRequest) {
       }),
     })
 
-    const tokenData = (await tokenResponse.json()) as Record<string, unknown>
+    // Use text + string-safe parse: Meta may return numeric user_id above
+    // Number.MAX_SAFE_INTEGER; response.json()/JSON.parse corrupts those ids.
+    const tokenRaw = await tokenResponse.text()
+    let tokenData: Record<string, unknown> = {}
+    try {
+      tokenData = parseThreadsApiJsonText(tokenRaw)
+    } catch {
+      tokenData = {}
+    }
     const shortLived = parseThreadsTokenExchangeResponse(tokenData)
 
     if (!tokenResponse.ok || !shortLived) {
@@ -94,10 +103,13 @@ export async function GET(req: NextRequest) {
         shortLivedAccessToken: shortLived.accessToken,
       })
       const longLivedResponse = await fetch(longLivedUrl, { method: "GET" })
-      const longLivedData = (await longLivedResponse.json()) as Record<
-        string,
-        unknown
-      >
+      const longLivedRaw = await longLivedResponse.text()
+      let longLivedData: Record<string, unknown> = {}
+      try {
+        longLivedData = parseThreadsApiJsonText(longLivedRaw)
+      } catch {
+        longLivedData = {}
+      }
       const longLived = parseThreadsLongLivedTokenResponse(longLivedData)
       if (longLivedResponse.ok && longLived) {
         accessToken = longLived.accessToken
@@ -116,7 +128,13 @@ export async function GET(req: NextRequest) {
         { method: "GET" },
       )
       if (profileResponse.ok) {
-        const profile = (await profileResponse.json()) as Record<string, unknown>
+        const profileRaw = await profileResponse.text()
+        let profile: Record<string, unknown> = {}
+        try {
+          profile = parseThreadsApiJsonText(profileRaw)
+        } catch {
+          profile = {}
+        }
         if (typeof profile.username === "string") {
           username = profile.username
         }

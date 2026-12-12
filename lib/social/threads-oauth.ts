@@ -153,17 +153,62 @@ export function buildThreadsProfileUrl(accessToken: string): string {
   return `${THREADS_GRAPH_BASE}/me?${params.toString()}`
 }
 
+/**
+ * Meta may emit `user_id` / `id` as JSON numbers. Values above
+ * `Number.MAX_SAFE_INTEGER` are corrupted by `JSON.parse` (IEEE float64).
+ *
+ * Live R4-B defect: token exchange `user_id` 40433011463012836 became
+ * 40433011463012830 after `JSON.parse` + `String(...)`.
+ *
+ * Quote those fields as strings before parse so digits survive unchanged.
+ */
+const THREADS_META_ID_JSON_NUMBER = /"(user_id|id)"\s*:\s*(-?\d+)\b/g
+
+export function parseThreadsApiJsonText(raw: string): Record<string, unknown> {
+  const safe = raw.replace(
+    THREADS_META_ID_JSON_NUMBER,
+    (_match, key: string, digits: string) => `"${key}":"${digits}"`,
+  )
+  return JSON.parse(safe) as Record<string, unknown>
+}
+
+/**
+ * Normalize a Meta id from already-parsed JSON.
+ * Accepts strings, and only numbers that are already safe integers.
+ * Unsafe numeric ids must arrive via {@link parseThreadsApiJsonText}.
+ */
+export function normalizeThreadsMetaId(value: unknown): string | null {
+  if (typeof value === "string") {
+    const trimmed = value.trim()
+    return trimmed ? trimmed : null
+  }
+  if (typeof value === "number" && Number.isSafeInteger(value)) {
+    return String(value)
+  }
+  return null
+}
+
 export function parseThreadsTokenExchangeResponse(
   data: Record<string, unknown>,
 ): ThreadsTokenExchangeResult | null {
   const accessToken =
     typeof data.access_token === "string" ? data.access_token : null
-  const userId =
-    typeof data.user_id === "string" || typeof data.user_id === "number"
-      ? String(data.user_id)
-      : null
+  const userId = normalizeThreadsMetaId(data.user_id)
   if (!accessToken || !userId) return null
   return { accessToken, userId }
+}
+
+/** Parse token-exchange body text without float64-corrupting `user_id`. */
+export function parseThreadsTokenExchangeResponseText(
+  raw: string,
+): ThreadsTokenExchangeResult | null {
+  let data: Record<string, unknown>
+  try {
+    data = parseThreadsApiJsonText(raw)
+  } catch {
+    return null
+  }
+  return parseThreadsTokenExchangeResponse(data)
 }
 
 export function parseThreadsLongLivedTokenResponse(

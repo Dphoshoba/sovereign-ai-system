@@ -14,8 +14,11 @@ import {
   inspectThreadsConnectionReadiness,
   isThreadsTokenExpired,
   normalizeThreadsAuthCode,
+  normalizeThreadsMetaId,
+  parseThreadsApiJsonText,
   parseThreadsLongLivedTokenResponse,
   parseThreadsTokenExchangeResponse,
+  parseThreadsTokenExchangeResponseText,
   readThreadsEnv,
   validateThreadsOAuthState,
 } from "../../lib/social/threads-oauth"
@@ -208,6 +211,52 @@ describe("EV-OPS-04 R2 — Threads recovery readiness", () => {
       expect(buildThreadsPublicUrl({ username: "u", mediaId: "m" })).toBe(
         "https://www.threads.net/@u/post/m",
       )
+    })
+
+    it("preserves Threads user_id above Number.MAX_SAFE_INTEGER (float64)", () => {
+      // Live Graph /me id for @oshodave (R4-B post-consent).
+      const LIVE_USER_ID = "40433011463012836"
+      // Documented corrupt value from JSON.parse number coercion:
+      // String(40433011463012836) === "40433011463012830"
+      const CORRUPT_USER_ID = "40433011463012830"
+
+      expect(LIVE_USER_ID).not.toBe(CORRUPT_USER_ID)
+      expect(String(Number(LIVE_USER_ID))).toBe(CORRUPT_USER_ID)
+      expect(
+        String(
+          (JSON.parse(`{"user_id":${LIVE_USER_ID}}`) as { user_id: number })
+            .user_id,
+        ),
+      ).toBe(CORRUPT_USER_ID)
+
+      const rawNumeric = `{"access_token":"tok","user_id":${LIVE_USER_ID}}`
+      expect(parseThreadsTokenExchangeResponseText(rawNumeric)).toEqual({
+        accessToken: "tok",
+        userId: LIVE_USER_ID,
+      })
+
+      const rawQuoted = `{"access_token":"tok","user_id":"${LIVE_USER_ID}"}`
+      expect(parseThreadsTokenExchangeResponseText(rawQuoted)).toEqual({
+        accessToken: "tok",
+        userId: LIVE_USER_ID,
+      })
+
+      expect(
+        normalizeThreadsMetaId(
+          (parseThreadsApiJsonText(
+            `{"id":${LIVE_USER_ID}}`,
+          ) as { id: string }).id,
+        ),
+      ).toBe(LIVE_USER_ID)
+
+      // Already-corrupted float64 number must not be String()'d into storage.
+      expect(normalizeThreadsMetaId(Number(LIVE_USER_ID))).toBeNull()
+      expect(
+        parseThreadsTokenExchangeResponse({
+          access_token: "tok",
+          user_id: Number(LIVE_USER_ID),
+        }),
+      ).toBeNull()
     })
 
     it("reports connection readiness without token values", () => {
