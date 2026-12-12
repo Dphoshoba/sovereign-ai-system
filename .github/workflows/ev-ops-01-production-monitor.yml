@@ -4,6 +4,10 @@
 # This workflow intentionally checks out the monitor engine branch so
 # main can host ONLY the workflow file (+ ignore-build helpers) after Director
 # approval — without merging application changes.
+# Engine ref (2026-12-13): cursor/ev-ops-01-pin-facebook-live-c836 carries LIVE
+# pin dpl_4BCZQTQx… @ bd42b8b8 matching PR #21 tip 146980e4, while retaining
+# run-check.mjs. Do NOT point at PR #21 app branch (missing engine entrypoints)
+# or FF diverged cursor/ev-ops-01-monitoring-repair-c170 (neither ancestor).
 #
 # Live alerts: require repository secrets + MONITORING_ALERT_EMITTER=cloud.
 # Windows host task EV-OPS-01-Production-Monitor must remain Disabled so only
@@ -41,7 +45,7 @@ jobs:
       - name: Checkout monitor engine
         uses: actions/checkout@v4
         with:
-          ref: cursor/ev-ops-01-monitoring-repair-c170
+          ref: cursor/ev-ops-01-pin-facebook-live-c836
 
       - name: Setup Node
         uses: actions/setup-node@v4
