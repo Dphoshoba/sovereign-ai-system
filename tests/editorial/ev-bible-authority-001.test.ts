@@ -252,14 +252,21 @@ describe("EV-BIBLE-AUTHORITY-001 permanent scripture profile (ESV FINAL)", () =>
     expect(isExclusivePrimaryEligibleScriptureClaim(claim)).toBe(false)
   })
 
-  it("classifies stewardship pastoral applications as Category B, not external facts", () => {
+  it("classifies stewardship pastoral applications as Category D, not external facts", () => {
     const claim =
       "A customary 10% contribution should therefore not be regarded as the full extent of our responsibility to God."
     expect(isStewardshipPastoralApplication(claim)).toBe(true)
-    expect(classifyBiblicalClaimCategory(claim)).toBe("B")
+    expect(classifyBiblicalClaimCategory(claim)).toBe("D")
     expect(isCategoryADirectScriptureClaim(claim)).toBe(false)
     expect(isExternallyVerifiableClaim(claim)).toBe(false)
     expect(isScriptureTextualClaim(claim)).toBe(false)
+  })
+
+  it("classifies scripture-grounded practice imperatives as Category D pastoral application", () => {
+    const claim =
+      "Refuse one shortcut that would advance you while dishonouring God, as Joseph refused (Genesis 39:9)."
+    expect(classifyBiblicalClaimCategory(claim)).toBe("D")
+    expect(isCategoryADirectScriptureClaim(claim)).toBe(false)
   })
 
   it("still treats factual assertions disguised as applications as Category C", () => {

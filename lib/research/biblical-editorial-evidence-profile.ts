@@ -63,7 +63,11 @@ export const BIBLICAL_TEACHING_CATEGORIES = [
   "biblical-teaching",
 ] as const
 
-export type BiblicalClaimCategory = "A" | "B" | "C"
+/**
+ * A — direct Scripture · B — biblical interpretation / narrative paraphrase ·
+ * C — external factual · D — pastoral application (practice / L2-bound).
+ */
+export type BiblicalClaimCategory = "A" | "B" | "C" | "D"
 
 export type ScripturePassageHint = {
   url: string
@@ -93,6 +97,17 @@ const INTERPRETATION_OUTSIDE_QUOTES_RE =
 /** Stewardship teaching shapes — not empirical survey / population statistics. */
 const STEWARDSHIP_APPLICATION_RE =
   /\b(?:customary\s+\d+\s*%\s+contribution|full\s+extent\s+of\s+(?:our|the)\s+responsibility|responsibility\s+to\s+(?:god|christ)|should\s+(?:therefore\s+)?not\s+be\s+regarded|in\s+light\s+of\s+this\s+teaching|our\s+lives\s+themselves\s+become\s+the\s+offering)\b/i
+
+/**
+ * Pastoral practice / application shapes (Category D) — imperatives and
+ * scripture-grounded application, not exclusive-primary quotation and not
+ * external empirical claims.
+ */
+const PASTORAL_PRACTICE_IMPERATIVE_RE =
+  /\b(?:refuse|choose|write|ask|name|count|present|stay(?:\s+on)?|train|look\s+to|take|practice|identify|decline)\b/i
+
+const PASTORAL_FIGURE_GROUNDING_RE =
+  /\bas\s+[A-Z][a-z]+(?:\s+[A-Z][a-z]+)?\s+(?:refused|fled|left|endured|stayed|counted|released|went|obeyed|prayed|waited)\b/
 
 const EXTERNAL_FACT_RE =
   /\b(?:archaeolog|carbon[- ]dat|radiocarbon|peer[- ]reviewed|statistic|survey\s+found|percent|percentage|excavation|inscription\s+discovered|scientific\s+study|according\s+to\s+(?:historians?|scientists?|researchers?))\b/i
@@ -296,9 +311,26 @@ export function isStewardshipPastoralApplication(claim: string): boolean {
   return true
 }
 
-/** @deprecated Prefer isStewardshipPastoralApplication for verification gates. */
+/**
+ * Category D pastoral application — practical/practice claims under L2.
+ * Includes stewardship shapes plus scripture-grounded practice imperatives
+ * (e.g. “Refuse one shortcut… as Joseph refused (Genesis 39:9)”).
+ * Does not reclassify Category A quotations or Category C external facts.
+ */
 export function isPastoralApplicationClaim(claim: string): boolean {
-  return isStewardshipPastoralApplication(claim)
+  if (isCategoryCExternalFactClaim(claim)) return false
+  if (isStewardshipPastoralApplication(claim)) return true
+  if (isCategoryADirectScriptureClaim(claim)) return false
+  const commentary = claimCommentaryOutsideQuotes(claim)
+  if (!commentary) return false
+  if (PASTORAL_FIGURE_GROUNDING_RE.test(claim)) return true
+  if (
+    hasScriptureCitation(claim) &&
+    PASTORAL_PRACTICE_IMPERATIVE_RE.test(commentary)
+  ) {
+    return true
+  }
+  return false
 }
 
 /**
@@ -392,11 +424,11 @@ export function isCategoryADirectScriptureClaim(claim: string): boolean {
 }
 
 export function classifyBiblicalClaimCategory(claim: string): BiblicalClaimCategory {
-  // Stewardship applications are Category B even when they mention a customary
-  // contribution figure; true Category C markers (survey/archaeology/science)
-  // still win via isCategoryCExternalFactClaim.
+  // Category C external facts win first. Pastoral applications are Category D
+  // (L2-bound). Direct Scripture remains A. Remaining interpretive paraphrase
+  // with citation is Category B narrative/interpretation.
   if (isCategoryCExternalFactClaim(claim)) return "C"
-  if (isStewardshipPastoralApplication(claim)) return "B"
+  if (isPastoralApplicationClaim(claim)) return "D"
   if (isCategoryADirectScriptureClaim(claim)) return "A"
   if (hasScriptureCitation(claim) || isCategoryBInterpretationClaim(claim)) return "B"
   return "C"

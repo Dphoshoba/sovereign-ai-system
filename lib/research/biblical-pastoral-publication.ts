@@ -1,10 +1,15 @@
 /**
- * EV-BIBLE-AUTHORITY-001 Category B / L2 pastoral publication eligibility.
+ * EV-BIBLE-AUTHORITY-001 Category B / D · L2 pastoral publication eligibility.
  *
- * Category B (biblical interpretation / pastoral teaching) is evaluated under
- * Director pastoral authority (L2). Documented article approval satisfies that
- * human gate without inventing primary-source status, fabricating scores, or
- * requiring a quote rewrite of pastoral paraphrase.
+ * Category B (biblical interpretation / narrative paraphrase) and Category D
+ * (pastoral application) are evaluated under Director pastoral authority (L2).
+ * Documented article approval satisfies that human gate without inventing
+ * primary-source status, fabricating scores, or requiring a quote rewrite of
+ * pastoral paraphrase / practice lines.
+ *
+ * `unverifiedCount` must not independently block when every unresolved row is
+ * an L2-satisfiable Category B or D claim. Category A exclusive-primary still
+ * requires §9. Category C / empirical claims retain ordinary evidence rules.
  *
  * Callers: lib/publishing/publication-guard.ts
  * Scores and audit.publicationRecommendation are never mutated here.
@@ -57,12 +62,18 @@ function hasDocumentedPastoralApproval(
   return true
 }
 
+function isL2PastoralCategory(
+  category: ReturnType<typeof classifyBiblicalClaimCategory>,
+): boolean {
+  return category === "B" || category === "D"
+}
+
 /**
  * A scored fact may pass under L2 pastoral approval when it is Category B
- * pastoral/interpretive (or a partially-supported biblical paraphrase that is
- * not Category C / non-primary outcome), with human review still required by
- * the verifier — satisfied by documented Director approve, not by inventing
- * primary-source confirmation.
+ * interpretive/narrative paraphrase or Category D pastoral application —
+ * including engine `unsupported` / unverified rows that remain claim-bound
+ * biblical teaching (not Category C empirical, not Category A exclusive-primary).
+ * Documented Director approve satisfies the human gate; scores are not invented.
  */
 export function pastoralL2FactSatisfied(
   fact: PrimarySourceEligibleFact,
@@ -72,24 +83,20 @@ export function pastoralL2FactSatisfied(
   if (claimAssertsNonPrimaryOutcomes(claim)) return false
 
   const category = classifyBiblicalClaimCategory(claim)
-  if (category === "C") return false
+  if (category === "C" || category === "A") return false
+  if (!isL2PastoralCategory(category)) return false
 
   const state = resolveEvidenceState(fact)
-  if (state === "unsupported" || state === "disputed" || state === "unknown") {
-    return false
-  }
+  if (state === "disputed" || state === "unknown") return false
   if (state === "independently corroborated") {
     return independentPathwaySatisfied(fact)
   }
   if (state === "primary-source supported") {
-    // Category A exclusive-primary still needs §9 confirm — not L2 alone.
+    // Exclusive-primary pathway still needs §9 — not L2 alone.
     return false
   }
-  // partially supported: Category A must not sneak through without §9;
-  // Category B pastoral paraphrase is the L2 pathway.
-  if (state !== "partially supported") return false
-  if (category === "A") return false
-  return category === "B"
+  // partially supported OR unsupported (engine unverified): L2 covers B/D.
+  return state === "partially supported" || state === "unsupported"
 }
 
 export function evaluateBiblicalPastoralPublicationEligibility(input: {
@@ -141,17 +148,6 @@ export function evaluateBiblicalPastoralPublicationEligibility(input: {
       usesPastoralL2Pathway: true,
     }
   }
-  if (
-    typeof input.audit.unverifiedCount === "number" &&
-    input.audit.unverifiedCount > 0
-  ) {
-    return {
-      ready: false,
-      reason:
-        "Unverified claims remain. Human review is required before publication.",
-      usesPastoralL2Pathway: true,
-    }
-  }
 
   const facts = asFacts(input.audit.facts)
   if (facts.length === 0) {
@@ -162,8 +158,10 @@ export function evaluateBiblicalPastoralPublicationEligibility(input: {
     }
   }
 
+  // Claim-bound evaluation: unverifiedCount must not independently block when
+  // every unresolved row is an L2-satisfiable Category B or D claim.
   const auditId = typeof input.audit.id === "string" ? input.audit.id : ""
-  let sawPastoralPartial = false
+  let sawPastoralL2Claim = false
 
   for (const fact of facts) {
     const state = resolveEvidenceState(fact)
@@ -190,23 +188,23 @@ export function evaluateBiblicalPastoralPublicationEligibility(input: {
       continue
     }
     if (pastoralL2FactSatisfied(fact)) {
-      sawPastoralPartial = true
+      sawPastoralL2Claim = true
       continue
     }
     return {
       ready: false,
       reason:
-        "Claim is not eligible under Category B pastoral L2 approval or a confirmed scripture pathway.",
+        "Claim is not eligible under Category B/D pastoral L2 approval or a confirmed scripture pathway.",
       usesPastoralL2Pathway: true,
     }
   }
 
-  if (!sawPastoralPartial) {
+  if (!sawPastoralL2Claim) {
     // Pure Category A / independent mixes use existing pathways, not this one.
     return {
       ready: false,
       reason:
-        "No Category B pastoral claims present for the L2 pastoral pathway.",
+        "No Category B/D pastoral claims present for the L2 pastoral pathway.",
       usesPastoralL2Pathway: false,
     }
   }

@@ -1,7 +1,7 @@
 # EV-BIBLE-AUTHORITY-001 — Biblical Editorial Evidence Profile
 
 **Status:** Permanent editorial governance policy (Director EV-BIBLE-AUTHORITY-FINAL)  
-**Contract version:** `1.1.1`  
+**Contract version:** `1.1.2`  
 **Classification:** Explicit policy extension under EV-REG-SPEC-1.1.0  
 **Directive ID:** `EV-BIBLE-AUTHORITY-001`  
 **Parent contracts:** `docs/governance/EV-REG-SPEC-1.1.0.md`, `docs/governance/EV-REG-SPEC-1.0.0.md`  
@@ -73,19 +73,25 @@ Direct quotations, explicit narrative events, statements attributed to biblical 
 
 Requirements: identifiable book, chapter, verse (or verse range), and translation (named in the claim **or** on the substantiating authorised scripture edition source).
 
-### Category B — Biblical interpretation and pastoral teaching
+### Category B — Biblical interpretation / narrative paraphrase
 
-Analogies, typological applications, “Christians today” lessons, pastoral paraphrases, and theological assertions not expressly stated as quotation or narrative fact.
+Analogies, typological applications, “Christians today” lessons, interpretive paraphrases, and theological assertions not expressly stated as quotation or exclusive narrative fact.
 
 **Evidence rule:** Evaluated for faithfulness and clarity under L2 Director pastoral authority. Must **not** automatically inherit primary-source status or be presented as explicit statements of Scripture. Must **not** be force-rewritten into Category A quotes solely to unlock publish.
-
-**Publication eligibility (L2 pathway):** When a biblical teaching article has a current EV-REG-SPEC-1.1.0 audit with source quality ≥ 70, zero unverified claims, and scored facts that are Category B `partially supported` pastoral/interpretive claims, **documented Director/editor article approval (L2)** satisfies human publication eligibility for those claims. This does **not** fabricate scores, invent `publish-ready` recommendations, invent primary-source confirmation, or waive Category A §9 confirmation / Category C corroboration.
 
 ### Category C — External factual claims
 
 Archaeology, non-passage historical dates, science, modern statistics, contemporary events.
 
 **Evidence rule:** Ordinary EV-REG independence and source-quality rules. This profile is not a loophole for unsupported nonbiblical claims.
+
+### Category D — Pastoral application
+
+Practical / practice applications responsibly drawn from Scripture (including stewardship teaching and scripture-grounded practice imperatives). Distinct from Category B interpretive paraphrase and from Category A exclusive-primary quotation.
+
+**Evidence rule:** Evaluated under L2 Director pastoral authority. Must **not** invent primary-source confirmation or fabricate verification scores. Must **not** be used to waive Category C empirical evidence requirements.
+
+**Publication eligibility (L2 pathway — Categories B and D):** When a biblical teaching article has a current EV-REG-SPEC-1.1.0 audit with source quality ≥ 70, and every scored fact is either (i) a confirmed Category A primary-source pathway claim, (ii) an independently corroborated claim meeting ordinary rules, or (iii) a Category B/D claim that is L2-satisfiable (`partially supported` or engine-`unsupported` / unverified pastoral/interpretive rows — not disputed, not Category C, not non-primary empirical outcomes), **documented Director/editor article approval (L2)** satisfies human publication eligibility for those B/D claims. Aggregate `unverifiedCount` must **not** independently disqualify when unresolved rows are only such L2-satisfiable B/D claims. Zero L3 supplementary must **not** independently disqualify. This does **not** fabricate scores, invent `publish-ready` recommendations, invent primary-source confirmation, auto-approve all B/D without article approval, or waive Category A §9 confirmation / Category C corroboration.
 
 ---
 
@@ -110,7 +116,7 @@ The platform (L4) may identify references, retrieve authorised text, check quota
 1. Identify biblical teaching classification  
 2. Extract quoted/referenced passages  
 3. Verify against authorised ESV edition  
-4. Classify Category A / B / C  
+4. Classify Category A / B / C / D  
 5. Assess with the correct evidence-quality rules (single authentic Scripture sufficient)  
 6. Prepare transparent editorial audit  
 7. Human review / confirmation / approval (L2)  
