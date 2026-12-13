@@ -9,18 +9,18 @@ export const MONITORING_PROGRAM = "EV-OPS-01"
 
 export const DEFAULT_CONFIG = {
   baseUrl: "https://www.echoesandvisions.com",
-  // LIVE authorised Production pin (Director EV-OPS-04 R4-B Facebook activation).
-  // Confirmed live Production: dpl_4BCZQTQxMPdH2WyzAhtpdLTvhuwj
-  // @ bd42b8b893a494605e727a74a9e54321b8d4d085 (string-safe Facebook ids + FACEBOOK_* env).
-  // Immediate Ready rollback: dpl_HRYS2tdhc6tXirksgDjrco31iXYF @ d0814d26.
-  // Prior Ready: dpl_AVVNoPbf6NB63UAT5XjPLUALu4Vw @ 66c47247.
-  // Pin values match PR #21 tip 146980e4; engine entrypoints retained (run-check.mjs).
-  expectedDeploymentId: "dpl_4BCZQTQxMPdH2WyzAhtpdLTvhuwj",
+  // LIVE authorised Production pin (Director EV-BIBLE-AUTHORITY-FINAL Option A).
+  // Confirmed live Production: dpl_EX2wGq7rEt5Rtv6iB8i6izMDhppD
+  // @ 19ff97b7022c3176fa336ce132d375543752a68b (BA L2 Cat B/D pastoral eligibility).
+  // Immediate Ready rollback: dpl_4BCZQTQxMPdH2WyzAhtpdLTvhuwj @ bd42b8b8.
+  // Prior Ready: dpl_HRYS2tdhc6tXirksgDjrco31iXYF @ d0814d26.
+  // Engine entrypoints retained (run-check.mjs) from facebook-live pin branch.
+  expectedDeploymentId: "dpl_EX2wGq7rEt5Rtv6iB8i6izMDhppD",
   // /api/health no longer exposes buildTime; deployment id alone pins identity.
   // When non-null, observed buildTime must match exactly (missing observed fails).
   // Keep null so missing buildTime does not weaken or fail identity verification.
   expectedBuildTime: null,
-  expectedShaPrefix: "bd42b8b8",
+  expectedShaPrefix: "19ff97b7",
   intervalMinutes: 60,
   criticalFailureThreshold: 2,
   slowResponseThreshold: 3,
