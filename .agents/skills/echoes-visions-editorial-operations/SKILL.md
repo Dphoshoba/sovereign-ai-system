@@ -30,6 +30,45 @@ Engineering implementation of the adopted research-governance specification uses
 4. Identify the current milestone and last completed action from the repository and user-provided execution evidence. Avoid duplicate publication, promotion, retries, cron runs and audits.
 5. State GO/NO-GO for the *specific next action*, not for all subsequent actions.
 
+## Every article • preparation through delivery
+
+Apply to every new article and authorised revision, including imported, AI-generated and manually written drafts. For an already approved, bound, scheduled or published article, inspect only. Record any missing invitation for a separately authorised revision. Never silently change a frozen package.
+
+### Reader invitation before draft acceptance
+
+End the reader-facing text after the reflection, prayer and any visible notes with one natural next step. Default final paragraph:
+
+> For more Bible teachings and reflections, visit [Echoes & Visions](https://www.echoesandvisions.com/).
+
+Use topic-appropriate wording for other subjects. Keep an equivalent existing closing once. Replace a stale or duplicate closing in the working draft. Use the full public HTTPS address in plain text. A navigation link, site footer or link buried in the body does not count. Never use an admin, preview, localhost or deployment URL. Keep the invitation outside quotations and Scripture. Do not count it as research evidence.
+
+Check the rendered draft, including mobile view, for one visible closing, a working link to the intended public page and no raw Markdown. Verify the final destination after redirects. If missing, broken, duplicated or stripped, correct the draft and check again before requesting acceptance. If the renderer or source collector interferes, report the specific failure. Never remove the invitation just to pass an audit.
+
+### Resume from evidence
+
+1. **Identify scope.** Read the article ID, slug, revision, audit, approvals, accepted assets, delivery manifest, existing jobs and receipts. Compare with the last checkpoint. Reuse verified work. Gather missing decisions together at the relevant gate. Continue routine checks within existing authority without asking for repeated confirmations. Keep separate approvals for consequential actions.
+2. **Save and audit.** Follow sections A–E. Include the invitation in the accepted text and content fingerprint. After authorised save, read back the exact revision and run the authorised fresh audit. Document Director L2 approval against that revision for eligible Category B biblical paraphrase and D pastoral application. Category A exclusive-primary claims retain §9 confirmation and C empirical claims require evidence. Review each finding. AI cannot certify theology. On a text change, repeat affected review gates.
+3. **Preserve media.** Reuse exact accepted files. Verify SHA-256, usage rights and association. Host the accepted image once in authorised article-images storage and attach via featuredImage without changing the text. For video, check narration against final copy, spoken Scripture references, caption timing against speech, music balance, thumbnail and final playback. Verify a spoken or visible website direction and the description link where applicable. Never regenerate or spend again without authority.
+4. **Prepare distribution.** Use https://www.echoesandvisions.com/blog/{slug} with the actual slug and no category segment for off-site article links. Use a clear website direction when links are unavailable. Check platform length, truncation, media, account identity, permissions and existing post IDs. Include YouTube readiness and Threads client configuration when selected. Use the approved destination list for this article. Never copy a previous article's bindings.
+5. **Report A • scheduled and bound.** Confirm explicit scheduling and distribution authority, Australia/Adelaide time and UTC conversion. Verify eligibility and record content and package fingerprints before binding. Reconcile existing jobs first. Bind once, read back schedule, destination states and fingerprints, and verify no early publication or delivery. For a new unpublished slug expect public 404. Record any mismatch as blocked. Never manually fire cron to prove natural execution.
+6. **Report B • publication and delivery.** After the due time, obtain natural scheduler evidence and publication timestamp. Verify public HTTP 200, canonical URL, matching title, final invitation and clickable target, image and applicable media. Reconcile every authorised destination with a provider receipt or public URL and check for duplicates. Distinguish queued, failed, blocked and unknown from delivered. Check deployment identity and incidents separately. An hourly monitor pass alone cannot prove publication. Escalate only unresolved items with evidence and the smallest next decision. Check provider state before any authorised retry.
+
+### Reusable handover
+
+Record both reports under the article's own operations folder. Include evidence links and times, never credentials. Mark unavailable evidence pending. Leave unrelated articles untouched.
+
+| Check | Report A | Report B |
+| --- | --- | --- |
+| Identity | ID, slug, revision, audit, L2 record, fingerprints | Published revision, timestamp, canonical URL |
+| Reader experience | Exact closing, target, rendered check, accepted asset hashes | Live closing, link result, image and playback |
+| Execution | Local and UTC time, job ID, pre-publication result | Natural run ID, actual time, duplicate check |
+| Distribution | One row per destination with binding and readiness | One result per destination with receipt or exception |
+| Decision | PASS or HOLD, missing evidence, owner | PASS, PARTIAL or HOLD, next decision |
+
+### Historical example • 13 December 2026
+
+[PR #24](https://github.com/Dphoshoba/sovereign-ai-system/pull/24) recorded the B/D alignment and Report A for The Price of Purpose, scheduled for 17 December at 07:00 Adelaide (16 December 20:30 UTC), eight destinations. [PR #25](https://github.com/Dphoshoba/sovereign-ai-system/pull/25) updated the monitor checkout. [Scheduled run](https://github.com/Dphoshoba/sovereign-ai-system/actions/runs/49075747148) succeeded. Report B pending at this checkpoint. Preserve the hold on #24 and existing bindings unless explicitly released. Reverify current state before use. No routine article needs a deployment or monitor change.
+
 ## Research-backed editorial workflow (OR-5B)
 
 ### A. Read-only backlog selection
