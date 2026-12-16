@@ -9,6 +9,14 @@ import type { AtlasChapter, AtlasResource } from "./types"
 
 const SLUG_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/
 const SEMVER_PATTERN = /^\d+\.\d+\.\d+$/
+const ARTWORK_STATES = new Set([
+  "unavailable",
+  "imported",
+  "pending-review",
+  "corrections-required",
+  "verified",
+  "approved",
+])
 
 export const EXPECTED_CHAPTER_COUNT = 10
 
@@ -55,6 +63,14 @@ export function validateAtlasChapter(chapter: AtlasChapter): string[] {
   for (const illustration of chapter.illustrations) {
     if (!illustration.alt.trim()) {
       problems.push(`${label}: illustration "${illustration.src}" is missing alt text.`)
+    }
+    if (!ARTWORK_STATES.has(illustration.artworkState)) {
+      problems.push(
+        `${label}: illustration "${illustration.src}" has unknown artwork state "${illustration.artworkState}".`,
+      )
+    }
+    if (!illustration.src.trim()) {
+      problems.push(`${label}: illustration is missing a source path.`)
     }
   }
   for (const resource of chapter.resources) {

@@ -11,7 +11,7 @@
 | Phase | Scope | Status |
 |---|---|---|
 | EV-ATLAS-01 | Foundation and content architecture | **Complete** (see `acceptance-report.md`) |
-| EV-ATLAS-02 | Import the ten teaching chapters from the master manuscript | Not started — requires manuscript supply |
+| EV-ATLAS-02 | Import the ten teaching chapters from the master manuscript | **Complete, awaiting review** (see `EV-ATLAS-02-acceptance-report.md`, `import-reconciliation.md`) |
 | EV-ATLAS-03+ | Timeline / genealogies / covenants / resources content routes | Not started |
 
 ## Repository facts (Phase 01)
@@ -48,5 +48,43 @@ docs/biblical-atlas/       README.md · EV-ATLAS-01.md · editorial-standards.md
 3. Human editorial approval flow: who approves, where the approval is recorded (registry edit + git history is the Phase-01 mechanism; a database-backed flow is only needed if approvals must change without deploys).
 4. When the first chapter is approved, switch the layout gate from whole-atlas editor-only to per-chapter `isAtlasChapterPubliclyAvailable()` for public rendering, keeping the editor preview for drafts.
 5. Only then create `/timeline`, `/genealogies`, `/covenants`, `/resources` routes with real content.
+
+---
+
+## Phase 02 record (EV-ATLAS-02)
+
+**Branch:** `hermes/ev-atlas-02-teaching-chapters` from accepted baseline `3f0915d6`.
+**Source:** `From_Creation_to_Eternity_Revised_Master.docx`, sha256 `aa2a5eda…12c6b2`, extracted 2026-12-16 — full detail in `import-reconciliation.md`.
+
+### Decisions
+
+1. **Reproducible importer over hand-transcription.** `scripts/atlas/import_manuscript.py` parses the docx and generates typed content modules under `content/biblical-atlas/` (marked generated, provenance header with source checksum). Manuscript revisions re-run the importer; the git diff *is* the reconciliation.
+2. **Artwork is never public until verified.** Plates live in `content/biblical-atlas/artwork/` (outside `public/` — no public asset URL exists) and are served only through `/api/biblical-atlas/artwork/[file]`, which is editor-gated, allowlisted by exact filename (traversal impossible) and returns a uniform 404 to everyone else. Every plate carries an explicit lifecycle state; import sets `pending-review` (plate 02 `corrections-required` — chromosome claims). The publication guard blocks any chapter with a plate short of `verified`/`approved`.
+3. **Typeset teaching, not image lettering.** Arrow progressions render as accessible ordered lists; captions (which carry editorial qualifications and take precedence over artwork) render as text beside the plate.
+4. **No invented structure.** The manuscript has no dated chronology, no tables, no discrete key-truths or summary fields — those stay empty/null and render honest "awaiting" states; components exist and activate when editorial supplies data.
+5. **Client components kept to one.** Only `ReadingProgress` is `"use client"`; everything else is server-rendered.
+6. **WSL native-dependency workaround (documented per §11).** `node_modules` was installed on Windows; running tooling under WSL needed Linux native bindings added *into the gitignored node_modules* via `npm pack` + extract, matching each package version: `@rolldown/binding-linux-x64-gnu` (vitest), `lightningcss-linux-x64-gnu` + copy into `lightningcss/` (Next CSS), `@tailwindcss/oxide-linux-x64-gnu` (Tailwind), `@esbuild/linux-x64` (tsx scripts). Next fetches `@next/swc-linux-x64-gnu` into `~/.cache/next-swc` by itself. No package.json dependency changes; Windows-side tooling unaffected.
+7. **Approval workflow stays git-based** (review block edit + commit = audited human approval). DB-backed proposal documented in `import-reconciliation.md` §"Editorial approval architecture" — no schema change made.
+
+### Module map additions (Phase 02)
+
+```text
+scripts/atlas/import_manuscript.py          — reproducible manuscript importer
+content/biblical-atlas/                     — GENERATED chapters/*.ts · front-matter.ts · sources.ts · artwork/ (non-public)
+lib/biblical-atlas/types.ts                 — extended: artwork states, progressions, external resources, content/front-matter/sources types
+lib/biblical-atlas/registry.ts              — merges imported content; v0.2.0; provenance per chapter
+components/biblical-atlas/                  — + ReadingProgress (client) · ChapterContents · TeachingSection · ProgressionDiagram · ComparisonTable · IllustrationViewer · KeyTruths · ChapterPractice
+app/api/biblical-atlas/artwork/[file]/      — authenticated plate route (uniform 404)
+app/biblical-atlas/[slug]/page.tsx          — full chapter experience
+tests/biblical-atlas/atlas-import.test.ts   — 22 Phase 02 tests (41 total, all passing)
+docs/biblical-atlas/                        — + EV-ATLAS-02.md · import-reconciliation.md · EV-ATLAS-02-acceptance-report.md
+```
+
+### Requirements for EV-ATLAS-03
+
+1. Editorial review of the ten plates (corrections list in `import-reconciliation.md` Flags) and scripture verification pass — record identity + timestamp per chapter.
+2. Director login walkthrough of the protected preview (mobile/tablet/desktop, light/dark).
+3. Timeline/genealogy/covenant explorer routes — must not invent dates the manuscript disclaims; genealogy explorer must carry the Matthew-Solomon/Luke-Nathan distinction and the traditional-interpretation label.
+4. When the first chapter reaches approved+verified, relax the layout gate to per-chapter `isAtlasChapterPubliclyAvailable()` (README Phase-01 decision 4).
 
 **Soli Deo Gloria — To God Alone Be the Glory.**

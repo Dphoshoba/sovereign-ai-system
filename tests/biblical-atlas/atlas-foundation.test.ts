@@ -42,6 +42,16 @@ function approvedFixture(): AtlasChapter {
     verifiedBy: "editor@echoesandvisions.test",
     verifiedAt: "2026-12-16T00:00:00.000Z",
   }
+  // Chapters now carry an imported plate; a fully approved fixture must also
+  // carry completed artwork review and verified plate state.
+  chapter.review.artwork = {
+    status: "verified",
+    verifiedBy: "editor@echoesandvisions.test",
+    verifiedAt: "2026-12-16T00:00:00.000Z",
+  }
+  for (const illustration of chapter.illustrations) {
+    illustration.artworkState = "verified"
+  }
   chapter.teachingSections = [{ heading: "Fixture section", body: "Test content." }]
   return chapter
 }
@@ -109,7 +119,7 @@ describe("registry validation rejects invalid entries", () => {
 
   it("rejects illustrations without alt text", () => {
     const chapter = approvedFixture()
-    chapter.illustrations = [{ src: "/atlas/test.png", alt: "" }]
+    chapter.illustrations = [{ src: "/atlas/test.png", alt: "", artworkState: "pending-review" }]
     expect(validateAtlasChapter(chapter).some((p) => p.includes("alt text"))).toBe(true)
   })
 
@@ -153,9 +163,19 @@ describe("fail-closed publication guard", () => {
 
   it("blocks illustrated chapters without artwork verification", () => {
     const chapter = approvedFixture()
-    chapter.illustrations = [{ src: "/atlas/tabernacle.png", alt: "The tabernacle in the wilderness." }]
+    chapter.review.artwork = { status: "unverified", verifiedBy: null, verifiedAt: null }
+    chapter.illustrations = [{ src: "/atlas/tabernacle.png", alt: "The tabernacle in the wilderness.", artworkState: "verified" }]
     expect(atlasChapterBlockReason(chapter)).toMatch(/Artwork verification/)
     chapter.review.artwork = { status: "verified", verifiedBy: "e@e.test", verifiedAt: "2026-12-16T00:00:00.000Z" }
+    expect(atlasChapterBlockReason(chapter)).toBeNull()
+  })
+
+  it("blocks plates whose artwork state is short of verified, even with artwork review verified", () => {
+    const chapter = approvedFixture()
+    chapter.review.artwork = { status: "verified", verifiedBy: "e@e.test", verifiedAt: "2026-12-16T00:00:00.000Z" }
+    chapter.illustrations = [{ src: "/api/biblical-atlas/artwork/image12.jpg", alt: "Atlas plate.", plate: "Atlas plate 02", artworkState: "corrections-required" }]
+    expect(atlasChapterBlockReason(chapter)).toMatch(/corrections-required/)
+    chapter.illustrations[0].artworkState = "approved"
     expect(atlasChapterBlockReason(chapter)).toBeNull()
   })
 

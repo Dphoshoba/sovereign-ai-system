@@ -25,6 +25,8 @@ export type ScriptureReferenceData = {
 export type AtlasTeachingSection = {
   heading: string
   body: string
+  /** "Further reading" references attached to extended-study sections. */
+  furtherReading?: ScriptureReferenceData[]
 }
 
 export type AtlasTimelineEntry = {
@@ -41,9 +43,39 @@ export type AtlasComparisonTable = {
 }
 
 export type AtlasIllustration = {
+  /** For unverified plates this is the authenticated route, never a public URL. */
   src: string
   /** Mandatory alternative text for meaningful illustrations (WCAG). */
   alt: string
+  /** Plate identifier from the manuscript, e.g. "Atlas plate 05". */
+  plate?: string
+  /** Full manuscript caption, including editorial qualifications. */
+  caption?: string
+  /**
+   * EV-ATLAS-02 §6: importing artwork never implies verification.
+   * Public exposure requires "verified" or "approved".
+   */
+  artworkState: AtlasArtworkState
+}
+
+/** Explicit artwork lifecycle states (EV-ATLAS-02 §6). */
+export type AtlasArtworkState =
+  | "unavailable"
+  | "imported"
+  | "pending-review"
+  | "corrections-required"
+  | "verified"
+  | "approved"
+
+export type AtlasProgression = {
+  title: string
+  /** Ordered milestones, e.g. ["Creation", "Fall", "Promise", …]. */
+  steps: string[]
+}
+
+export type AtlasExternalResource = {
+  title: string
+  href: string
 }
 
 export type AtlasResourceStatus = "available" | "unavailable"
@@ -92,17 +124,76 @@ export type AtlasChapter = {
   teachingSummary: string | null
   foundationalScriptures: ScriptureReferenceData[]
   teachingSections: AtlasTeachingSection[]
+  /** Arrow progressions from the manuscript (milestone sequences, not dated chronology). */
+  progressions: AtlasProgression[]
   timeline: AtlasTimelineEntry[]
   comparisonTables: AtlasComparisonTable[]
   illustrations: AtlasIllustration[]
   discussionQuestions: string[]
   practicalApplications: string[]
+  /**
+   * Discrete key-theological-truths lists, when editorial supplies them.
+   * The master manuscript contains none; never derived automatically.
+   */
+  keyTruths?: string[]
   /** Must reference ids of chapters present in the registry. */
   relatedChapterIds: string[]
   resources: AtlasResource[]
+  /** Real external links from the manuscript (e.g. BibleGateway). Always available. */
+  externalResources: AtlasExternalResource[]
   review: AtlasChapterReview
   /** Semver of this chapter record, e.g. "0.1.0". */
   contentVersion: string
   /** Where the content came from / who owns it. */
   provenance: string
+}
+
+/**
+ * Content imported from the master manuscript for one chapter
+ * (content/biblical-atlas/chapters/<slug>.ts). Review state, versioning and
+ * provenance stay in the registry; content files carry manuscript text only.
+ */
+export type AtlasChapterContent = {
+  slug: string
+  subtitle: string | null
+  teachingSummary: string | null
+  foundationalScriptures: ScriptureReferenceData[]
+  teachingSections: AtlasTeachingSection[]
+  progressions: AtlasProgression[]
+  illustrations: AtlasIllustration[]
+  discussionQuestions: string[]
+  practicalApplications: string[]
+  externalResources: AtlasExternalResource[]
+}
+
+export type AtlasArtworkAsset = {
+  file: string
+  sha256: string
+  bytes: number
+}
+
+/** Front matter, epilogue and back matter of the master manuscript. */
+export type AtlasFrontMatter = {
+  titleLine: string
+  subtitleLine: string
+  seriesLine: string
+  dedication: string[]
+  editorialNote: string
+  frontArtwork: { file: string; caption: string; artworkState: AtlasArtworkState }[]
+  epilogue: string[]
+  scriptureIndex: string[]
+  acceptanceChecklist: string[]
+}
+
+/** Source provenance recorded at import time (EV-ATLAS-02 §3). */
+export type AtlasSources = {
+  primary: {
+    file: string
+    sha256: string
+    bytes: number
+    extractedAt: string
+  }
+  chapterWordCounts: Record<string, number>
+  artwork: AtlasArtworkAsset[]
+  supportingSourcesPresent: { file: string; sha256: string; bytes: number }[]
 }

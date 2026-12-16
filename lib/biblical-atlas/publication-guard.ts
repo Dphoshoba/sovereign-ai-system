@@ -52,6 +52,13 @@ export function atlasChapterBlockReason(chapter: AtlasChapter): string | null {
     if (artwork.status !== "verified") {
       return "Artwork verification is not complete."
     }
+    // EV-ATLAS-02 §6: every plate carries its own lifecycle state; import alone
+    // never verifies. Any plate short of verified/approved blocks publication.
+    for (const illustration of chapter.illustrations) {
+      if (illustration.artworkState !== "verified" && illustration.artworkState !== "approved") {
+        return `Illustration "${illustration.plate ?? illustration.src}" is "${illustration.artworkState}"; unverified artwork must not be exposed publicly.`
+      }
+    }
   }
 
   if (chapter.teachingSections.length === 0) {

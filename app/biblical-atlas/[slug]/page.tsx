@@ -1,10 +1,19 @@
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import AtlasNav from "../../../components/biblical-atlas/AtlasNav"
+import ChapterContents from "../../../components/biblical-atlas/ChapterContents"
+import ChapterPractice from "../../../components/biblical-atlas/ChapterPractice"
+import ComparisonTable from "../../../components/biblical-atlas/ComparisonTable"
+import IllustrationViewer from "../../../components/biblical-atlas/IllustrationViewer"
+import KeyTruths from "../../../components/biblical-atlas/KeyTruths"
+import ProgressionDiagram from "../../../components/biblical-atlas/ProgressionDiagram"
+import ReadingProgress from "../../../components/biblical-atlas/ReadingProgress"
 import ScriptureReference from "../../../components/biblical-atlas/ScriptureReference"
+import TeachingSection from "../../../components/biblical-atlas/TeachingSection"
 import { atlasChapterBlockReason } from "../../../lib/biblical-atlas/publication-guard"
 import {
   getAdjacentChapters,
+  getChapterById,
   getChapterBySlug,
 } from "../../../lib/biblical-atlas/registry"
 
@@ -20,13 +29,18 @@ export default async function AtlasChapterPage({
   }
 
   // Fail-closed: the guard alone decides whether teaching content renders as
-  // available. Blocked chapters show metadata + the blocking reason only.
-  // (Phase 01: the layout additionally restricts everything to editorial preview.)
+  // publicly available. Blocked chapters render inside the editor-only layout
+  // with an explicit draft banner; if the layout gate is ever relaxed, blocked
+  // chapters must switch to notFound() here.
   const blockReason = atlasChapterBlockReason(chapter)
   const { previous, next } = getAdjacentChapters(chapter.slug)
+  const related = chapter.relatedChapterIds
+    .map((id) => getChapterById(id))
+    .filter((c): c is NonNullable<typeof c> => c !== undefined)
 
   return (
     <>
+      <ReadingProgress />
       <AtlasNav />
       <header className="atlas-chapter-header">
         <p className="atlas-chapter-sequence">
@@ -35,6 +49,17 @@ export default async function AtlasChapterPage({
         <h1>{chapter.title}</h1>
         {chapter.subtitle ? (
           <p className="atlas-chapter-subtitle">{chapter.subtitle}</p>
+        ) : null}
+        {chapter.foundationalScriptures.length > 0 ? (
+          <p className="atlas-chapter-foundational">
+            Foundational reading:{" "}
+            {chapter.foundationalScriptures.map((ref, i) => (
+              <span key={`${ref.reference}-${i}`}>
+                {i > 0 ? "; " : ""}
+                <ScriptureReference reference={ref.reference} translation={ref.translation} />
+              </span>
+            ))}
+          </p>
         ) : null}
       </header>
 
@@ -45,61 +70,71 @@ export default async function AtlasChapterPage({
           </div>
         ) : null}
 
-        <section className="atlas-section" aria-labelledby="atlas-scriptures-heading">
-          <h2 id="atlas-scriptures-heading">Foundational Scriptures</h2>
-          {chapter.foundationalScriptures.length > 0 ? (
-            <ul>
-              {chapter.foundationalScriptures.map((scripture) => (
-                <li key={`${scripture.reference}-${scripture.translation}`}>
-                  <ScriptureReference
-                    reference={scripture.reference}
-                    translation={scripture.translation}
-                  />
+        <ChapterContents
+          headings={[
+            ...chapter.teachingSections.map((section) => section.heading),
+            ...(chapter.discussionQuestions.length > 0 ? ["Group discussion"] : []),
+            ...(chapter.practicalApplications.length > 0 ? ["Study and application"] : []),
+          ]}
+        />
+
+        {chapter.teachingSections.map((section, index) => (
+          <TeachingSection key={section.heading} section={section} index={index} />
+        ))}
+
+        {chapter.progressions.map((progression) => (
+          <ProgressionDiagram key={progression.title} progression={progression} />
+        ))}
+
+        {chapter.comparisonTables.map((table) => (
+          <ComparisonTable key={table.title} table={table} />
+        ))}
+
+        <KeyTruths truths={chapter.keyTruths ?? []} />
+
+        {chapter.illustrations.map((illustration) => (
+          <IllustrationViewer
+            key={illustration.plate ?? illustration.src}
+            illustration={illustration}
+          />
+        ))}
+
+        <ChapterPractice
+          discussionQuestions={chapter.discussionQuestions}
+          applications={chapter.practicalApplications}
+        />
+
+        {chapter.externalResources.length > 0 ? (
+          <section className="atlas-section" aria-labelledby="atlas-resources-ch-heading">
+            <h2 id="atlas-resources-ch-heading">Related teaching resources</h2>
+            <ul className="atlas-external-resources">
+              {chapter.externalResources.map((resource) => (
+                <li key={resource.href}>
+                  <a
+                    className="atlas-focus"
+                    href={resource.href}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    {resource.title}
+                  </a>{" "}
+                  <span className="atlas-external-hint">(external, opens in a new tab)</span>
                 </li>
               ))}
             </ul>
-          ) : (
-            <p className="atlas-pending">
-              Awaiting master manuscript import (EV-ATLAS-02). Scripture is
-              never invented.
-            </p>
-          )}
-        </section>
-
-        <section className="atlas-section" aria-labelledby="atlas-teaching-heading">
-          <h2 id="atlas-teaching-heading">Teaching</h2>
-          {chapter.teachingSections.length > 0 ? (
-            chapter.teachingSections.map((section) => (
-              <article key={section.heading}>
-                <h3>{section.heading}</h3>
-                <p>{section.body}</p>
-              </article>
-            ))
-          ) : (
-            <p className="atlas-pending">
-              Teaching content is imported from the authoritative master
-              manuscript in EV-ATLAS-02.
-            </p>
-          )}
-        </section>
-
-        {chapter.discussionQuestions.length > 0 ? (
-          <section className="atlas-section" aria-labelledby="atlas-questions-heading">
-            <h2 id="atlas-questions-heading">Discussion Questions</h2>
-            <ol>
-              {chapter.discussionQuestions.map((question) => (
-                <li key={question}>{question}</li>
-              ))}
-            </ol>
           </section>
         ) : null}
 
-        {chapter.practicalApplications.length > 0 ? (
-          <section className="atlas-section" aria-labelledby="atlas-application-heading">
-            <h2 id="atlas-application-heading">Practical Applications</h2>
-            <ul>
-              {chapter.practicalApplications.map((application) => (
-                <li key={application}>{application}</li>
+        {related.length > 0 ? (
+          <section className="atlas-section" aria-labelledby="atlas-related-heading">
+            <h2 id="atlas-related-heading">Related chapters</h2>
+            <ul className="atlas-related">
+              {related.map((c) => (
+                <li key={c.id}>
+                  <Link className="atlas-focus" href={`/biblical-atlas/${c.slug}`}>
+                    {String(c.sequence).padStart(2, "0")} · {c.title}
+                  </Link>
+                </li>
               ))}
             </ul>
           </section>
@@ -121,6 +156,10 @@ export default async function AtlasChapterPage({
             <span />
           )}
         </nav>
+
+        <p className="atlas-provenance">
+          Content v{chapter.contentVersion} · {chapter.provenance}
+        </p>
       </main>
 
       <footer className="atlas-footer">

@@ -26,7 +26,11 @@ export default function ChapterCard({ chapter }: { chapter: AtlasChapter }) {
           <p className="atlas-card-subtitle">{chapter.subtitle}</p>
         ) : null}
         <p className="atlas-card-status">
-          {isDraft ? "Draft — awaiting manuscript" : "Available"}
+          {isDraft
+            ? chapter.teachingSections.length > 0
+              ? "Draft — imported, awaiting review"
+              : "Draft — awaiting manuscript"
+            : "Available"}
         </p>
       </article>
     </Link>
