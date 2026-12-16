@@ -1,0 +1,195 @@
+import { describe, expect, it } from "vitest"
+import { atlasChapterBlockReason, isAtlasChapterPubliclyAvailable } from "../../lib/biblical-atlas/publication-guard"
+import {
+  ATLAS_CHAPTERS,
+  ATLAS_RESOURCE_MANIFEST,
+  getAdjacentChapters,
+  getChapterBySlug,
+} from "../../lib/biblical-atlas/registry"
+import {
+  ATLAS_COLORS,
+  ATLAS_TEXT_PAIRS,
+  contrastRatio,
+  WCAG_AA_NORMAL_TEXT,
+} from "../../lib/biblical-atlas/theme"
+import type { AtlasChapter } from "../../lib/biblical-atlas/types"
+import { validateAtlasChapter, validateAtlasRegistry } from "../../lib/biblical-atlas/validation"
+
+/** Canonical slugs exactly as specified in EV-ATLAS-01 §4, in order. */
+const CANONICAL_SLUGS = [
+  "master-timeline",
+  "promised-seed",
+  "covenants-of-god",
+  "the-blood",
+  "priesthood",
+  "dwelling-of-god",
+  "salvation",
+  "kingdom-of-god",
+  "paradise-restored",
+  "jesus-christ-the-centre",
+]
+
+function approvedFixture(): AtlasChapter {
+  const chapter = structuredClone(ATLAS_CHAPTERS[0])
+  chapter.review.editorial = {
+    status: "approved",
+    approvedBy: "director@echoesandvisions.test",
+    approvedAt: "2026-12-16T00:00:00.000Z",
+    note: "Fixture approval for guard tests.",
+  }
+  chapter.review.scripture = {
+    status: "verified",
+    verifiedBy: "editor@echoesandvisions.test",
+    verifiedAt: "2026-12-16T00:00:00.000Z",
+  }
+  chapter.teachingSections = [{ heading: "Fixture section", body: "Test content." }]
+  return chapter
+}
+
+describe("canonical chapter registry", () => {
+  it("contains exactly the ten canonical chapters in order", () => {
+    expect(ATLAS_CHAPTERS).toHaveLength(10)
+    expect(ATLAS_CHAPTERS.map((c) => c.slug)).toEqual(CANONICAL_SLUGS)
+    expect(ATLAS_CHAPTERS.map((c) => c.sequence)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
+  })
+
+  it("has unique ids and unique slugs", () => {
+    expect(new Set(ATLAS_CHAPTERS.map((c) => c.id)).size).toBe(10)
+    expect(new Set(ATLAS_CHAPTERS.map((c) => c.slug)).size).toBe(10)
+  })
+
+  it("passes registry validation as shipped", () => {
+    expect(validateAtlasRegistry(ATLAS_CHAPTERS)).toEqual([])
+  })
+
+  it("starts every chapter in draft with unverified scripture", () => {
+    for (const chapter of ATLAS_CHAPTERS) {
+      expect(chapter.review.editorial.status).toBe("draft")
+      expect(chapter.review.scripture.status).toBe("unverified")
+      expect(isAtlasChapterPubliclyAvailable(chapter)).toBe(false)
+    }
+  })
+
+  it("resolves chapters by slug and adjacency", () => {
+    expect(getChapterBySlug("the-blood")?.sequence).toBe(4)
+    expect(getChapterBySlug("not-a-chapter")).toBeUndefined()
+    const { previous, next } = getAdjacentChapters("master-timeline")
+    expect(previous).toBeUndefined()
+    expect(next?.slug).toBe("promised-seed")
+  })
+})
+
+describe("registry validation rejects invalid entries", () => {
+  it("rejects duplicate slugs and ids", () => {
+    const chapters = structuredClone([...ATLAS_CHAPTERS])
+    chapters[1].slug = chapters[0].slug
+    chapters[1].id = chapters[0].id
+    const problems = validateAtlasRegistry(chapters)
+    expect(problems.some((p) => p.includes("Duplicate chapter slug"))).toBe(true)
+    expect(problems.some((p) => p.includes("Duplicate chapter id"))).toBe(true)
+  })
+
+  it("rejects malformed slugs and sequence gaps", () => {
+    const chapter = structuredClone(ATLAS_CHAPTERS[0])
+    chapter.slug = "Not A Slug"
+    chapter.sequence = 0.5
+    const problems = validateAtlasChapter(chapter)
+    expect(problems.some((p) => p.includes("not lower-case kebab"))).toBe(true)
+    expect(problems.some((p) => p.includes("sequence"))).toBe(true)
+  })
+
+  it("rejects approval or verification without identity and timestamp", () => {
+    const chapter = approvedFixture()
+    chapter.review.editorial.approvedBy = null
+    chapter.review.scripture.verifiedAt = null
+    const problems = validateAtlasChapter(chapter)
+    expect(problems.some((p) => p.includes("editorial approval"))).toBe(true)
+    expect(problems.some((p) => p.includes("scripture verification"))).toBe(true)
+  })
+
+  it("rejects illustrations without alt text", () => {
+    const chapter = approvedFixture()
+    chapter.illustrations = [{ src: "/atlas/test.png", alt: "" }]
+    expect(validateAtlasChapter(chapter).some((p) => p.includes("alt text"))).toBe(true)
+  })
+
+  it("rejects broken resource states and unknown related chapters", () => {
+    const chapter = approvedFixture()
+    chapter.resources = [
+      { id: "r1", title: "No link", kind: "document", href: null, status: "available" },
+      { id: "r2", title: "Ghost link", kind: "document", href: "/nope.pdf", status: "unavailable" },
+      { id: "r3", title: "Silent gap", kind: "document", href: null, status: "unavailable" },
+    ]
+    chapter.relatedChapterIds = ["does-not-exist"]
+    const problems = validateAtlasChapter(chapter)
+    expect(problems.some((p) => p.includes("r1"))).toBe(true)
+    expect(problems.some((p) => p.includes("r2"))).toBe(true)
+    expect(problems.some((p) => p.includes("r3"))).toBe(true)
+    expect(validateAtlasRegistry([chapter, ...ATLAS_CHAPTERS.slice(1)])
+      .some((p) => p.includes("unknown related chapter"))).toBe(true)
+  })
+})
+
+describe("fail-closed publication guard", () => {
+  it("blocks every draft chapter with a reason", () => {
+    for (const chapter of ATLAS_CHAPTERS) {
+      expect(atlasChapterBlockReason(chapter)).toMatch(/editorial approval/)
+    }
+  })
+
+  it("allows a fully approved, verified chapter with real content", () => {
+    expect(atlasChapterBlockReason(approvedFixture())).toBeNull()
+  })
+
+  it("blocks when scripture verification is missing or failed", () => {
+    const missing = approvedFixture()
+    missing.review.scripture = { status: "unverified", verifiedBy: null, verifiedAt: null }
+    expect(atlasChapterBlockReason(missing)).toMatch(/Scripture verification/)
+
+    const failed = approvedFixture()
+    failed.review.scripture = { status: "failed", verifiedBy: "e@e.test", verifiedAt: "2026-12-16T00:00:00.000Z" }
+    expect(atlasChapterBlockReason(failed)).toMatch(/failed/)
+  })
+
+  it("blocks illustrated chapters without artwork verification", () => {
+    const chapter = approvedFixture()
+    chapter.illustrations = [{ src: "/atlas/tabernacle.png", alt: "The tabernacle in the wilderness." }]
+    expect(atlasChapterBlockReason(chapter)).toMatch(/Artwork verification/)
+    chapter.review.artwork = { status: "verified", verifiedBy: "e@e.test", verifiedAt: "2026-12-16T00:00:00.000Z" }
+    expect(atlasChapterBlockReason(chapter)).toBeNull()
+  })
+
+  it("never publishes placeholder chapters", () => {
+    const chapter = approvedFixture()
+    chapter.teachingSections = []
+    expect(atlasChapterBlockReason(chapter)).toMatch(/no teaching content/)
+  })
+})
+
+describe("resource manifest", () => {
+  it("declares every placeholder resource explicitly unavailable with a note and no link", () => {
+    expect(ATLAS_RESOURCE_MANIFEST.length).toBeGreaterThan(0)
+    for (const resource of ATLAS_RESOURCE_MANIFEST) {
+      expect(resource.status).toBe("unavailable")
+      expect(resource.href).toBeNull()
+      expect(resource.note?.trim().length).toBeGreaterThan(0)
+    }
+  })
+})
+
+describe("WCAG AA contrast pairings", () => {
+  it("approves only pairings that pass AA for normal text", () => {
+    for (const pair of ATLAS_TEXT_PAIRS) {
+      const ratio = contrastRatio(pair.foreground, pair.background)
+      expect(ratio, `${pair.name}: ${pair.foreground} on ${pair.background}`).toBeGreaterThanOrEqual(WCAG_AA_NORMAL_TEXT)
+    }
+  })
+
+  it("documents why gold is never text on cream", () => {
+    expect(contrastRatio(ATLAS_COLORS.gold, ATLAS_COLORS.cream)).toBeLessThan(WCAG_AA_NORMAL_TEXT)
+  })
+
+  it("computes a known ratio (black on white = 21)", () => {
+    expect(contrastRatio("#000000", "#FFFFFF")).toBeCloseTo(21, 0)
+  })
+})

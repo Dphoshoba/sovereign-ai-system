@@ -1,0 +1,250 @@
+/* EV-ATLAS-01 — Atlas identity. Explicit foreground/background pairs only
+   (values mirrored in lib/biblical-atlas/theme.ts, WCAG AA asserted in tests).
+   Gold is an accent on navy; it is never text on cream. */
+
+.atlas-shell {
+  --atlas-navy: #0b1930;
+  --atlas-gold: #d4af37;
+  --atlas-cream: #fff8e7;
+  --atlas-dark-text: #111827;
+  --atlas-light-text: #ffffff;
+  min-height: 100vh;
+  background: var(--atlas-cream);
+  color: var(--atlas-dark-text);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.atlas-focus:focus-visible {
+  outline: 3px solid var(--atlas-gold);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Navigation — dark panel, cream/light text */
+.atlas-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 14px 24px;
+  background: var(--atlas-navy);
+  color: var(--atlas-cream);
+  border-bottom: 3px solid var(--atlas-gold);
+}
+.atlas-nav-brand {
+  color: var(--atlas-cream);
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+.atlas-nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+.atlas-nav-link {
+  color: var(--atlas-light-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.atlas-nav-phase {
+  color: var(--atlas-gold);
+  font-size: 13px;
+  font-style: italic;
+}
+
+/* Hero — dark panel */
+.atlas-hero {
+  padding: 48px 24px 40px;
+  background: var(--atlas-navy);
+  color: var(--atlas-cream);
+  text-align: center;
+}
+.atlas-hero-kicker {
+  color: var(--atlas-gold);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 13px;
+  margin: 0 0 12px;
+}
+.atlas-hero h1 {
+  color: var(--atlas-light-text);
+  font-size: clamp(28px, 5vw, 44px);
+  margin: 0 0 12px;
+}
+.atlas-hero-note {
+  color: var(--atlas-cream);
+  max-width: 640px;
+  margin: 0 auto 20px;
+  line-height: 1.6;
+}
+.atlas-hero-status {
+  display: inline-block;
+  border: 1px solid var(--atlas-gold);
+  color: var(--atlas-gold);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Content — light panel */
+.atlas-main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 40px 24px 64px;
+}
+.atlas-main h2 {
+  color: var(--atlas-dark-text);
+  font-size: 26px;
+  margin: 0 0 20px;
+}
+
+.atlas-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+.atlas-card-link {
+  text-decoration: none;
+  color: inherit;
+  border-radius: 10px;
+}
+.atlas-card {
+  background: var(--atlas-light-text);
+  color: var(--atlas-dark-text);
+  border: 1px solid rgba(17, 24, 39, 0.18);
+  border-top: 4px solid var(--atlas-navy);
+  border-radius: 10px;
+  padding: 18px;
+  height: 100%;
+  box-sizing: border-box;
+}
+.atlas-card-link:hover .atlas-card {
+  border-top-color: var(--atlas-gold);
+}
+.atlas-card-sequence {
+  color: var(--atlas-navy);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+}
+.atlas-card-title {
+  font-size: 19px;
+  margin: 6px 0 8px;
+  color: var(--atlas-dark-text);
+}
+.atlas-card-subtitle {
+  font-size: 14px;
+  margin: 0 0 8px;
+  color: var(--atlas-dark-text);
+}
+.atlas-card-status {
+  font-size: 13px;
+  font-style: italic;
+  margin: 0;
+  color: var(--atlas-dark-text);
+}
+
+/* Resources */
+.atlas-resource-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.atlas-resource {
+  background: var(--atlas-light-text);
+  border: 1px solid rgba(17, 24, 39, 0.18);
+  border-radius: 8px;
+  padding: 14px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  justify-content: space-between;
+}
+.atlas-resource-title {
+  font-weight: 600;
+}
+.atlas-resource-state {
+  font-style: italic;
+  font-size: 14px;
+}
+
+/* Chapter pages */
+.atlas-chapter-header {
+  padding: 40px 24px 32px;
+  background: var(--atlas-navy);
+  color: var(--atlas-cream);
+  text-align: center;
+}
+.atlas-chapter-sequence {
+  color: var(--atlas-gold);
+  letter-spacing: 0.18em;
+  font-size: 13px;
+  margin: 0 0 10px;
+}
+.atlas-chapter-header h1 {
+  color: var(--atlas-light-text);
+  font-size: clamp(26px, 4.5vw, 38px);
+  margin: 0 0 10px;
+}
+.atlas-chapter-subtitle {
+  color: var(--atlas-cream);
+  margin: 0;
+  font-style: italic;
+}
+.atlas-draft-banner {
+  max-width: 1080px;
+  margin: 24px auto 0;
+  padding: 14px 18px;
+  background: var(--atlas-navy);
+  color: var(--atlas-cream);
+  border-left: 6px solid var(--atlas-gold);
+  border-radius: 6px;
+}
+.atlas-draft-banner strong {
+  color: var(--atlas-gold);
+}
+.atlas-section {
+  margin: 32px 0;
+}
+.atlas-section h2 {
+  font-size: 22px;
+  margin: 0 0 12px;
+}
+.atlas-pending {
+  font-style: italic;
+}
+.atlas-scripture {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--atlas-navy);
+}
+.atlas-scripture-translation {
+  font-weight: 400;
+}
+.atlas-chapter-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(17, 24, 39, 0.18);
+}
+.atlas-chapter-nav a {
+  color: var(--atlas-navy);
+  font-weight: 600;
+}
+
+.atlas-footer {
+  padding: 24px;
+  text-align: center;
+  background: var(--atlas-navy);
+  color: var(--atlas-cream);
+  font-style: italic;
+  border-top: 3px solid var(--atlas-gold);
+}

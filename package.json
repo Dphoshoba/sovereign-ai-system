@@ -11,6 +11,7 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "test:readers": "vitest run tests/readers/",
+    "test:atlas": "vitest run tests/biblical-atlas/",
     "test:determinism": "tsx scripts/check-determinism.ts",
     "ci": "npm run governance:executive-data && npm run build && npm run test && npm run test:determinism && npm run smoke:v1",
     "youtube:auth": "node scripts/youtube-auth.js",
