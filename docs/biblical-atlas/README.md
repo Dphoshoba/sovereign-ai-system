@@ -12,7 +12,10 @@
 |---|---|---|
 | EV-ATLAS-01 | Foundation and content architecture | **Complete** (see `acceptance-report.md`) |
 | EV-ATLAS-02 | Import the ten teaching chapters from the master manuscript | **Complete, awaiting review** (see `EV-ATLAS-02-acceptance-report.md`, `import-reconciliation.md`) |
-| EV-ATLAS-03+ | Timeline / genealogies / covenants / resources content routes | Not started |
+| EV-ATLAS-03 | Interactive timeline and genealogy explorers | **Complete, awaiting review** (see `EV-ATLAS-03-acceptance-report.md`, `timeline-source-register.md`, `genealogy-source-register.md`) |
+| EV-ATLAS-04+ | Covenants explorer / resources / publication workflow | Not started |
+
+**Unresolved release dependency (all phases):** the live production deploy runs the BA L2 lineage (`19ff97b7`), which has **diverged** from `origin/main`. The atlas branches build on the BA L2 lineage. Before any atlas release, the divergent lineages must be reconciled under separate authorisation — no phase may merge or deploy until then.
 
 ## Repository facts (Phase 01)
 
@@ -86,5 +89,46 @@ docs/biblical-atlas/                        — + EV-ATLAS-02.md · import-recon
 2. Director login walkthrough of the protected preview (mobile/tablet/desktop, light/dark).
 3. Timeline/genealogy/covenant explorer routes — must not invent dates the manuscript disclaims; genealogy explorer must carry the Matthew-Solomon/Luke-Nathan distinction and the traditional-interpretation label.
 4. When the first chapter reaches approved+verified, relax the layout gate to per-chapter `isAtlasChapterPubliclyAvailable()` (README Phase-01 decision 4).
+
+---
+
+## Phase 03 record (EV-ATLAS-03)
+
+**Branch:** `hermes/ev-atlas-03-timeline-genealogies` from accepted baseline `cf0abf0d`.
+**Sources:** timeline hand-authored from EV-ATLAS-03 §4 + cited Scripture; genealogies generated from committed KJV snapshots (bible-api.com, sha256-recorded in `genealogy-source-register.md`); milestones from the manuscript's chapter 02 progression.
+
+### Decisions
+
+1. **Generated from committed snapshots.** `scripts/atlas/build_genealogies.py` parses the committed KJV JSON snapshots into typed datasets; a test re-parses the same snapshots and asserts name-for-name equality — the datasets cannot silently drift from the recorded translation text.
+2. **No dates, ever.** The timeline asserts no numeric chronology (test-enforced); sequence is narrative order and `chronologicalCertainty` records only Scripture-explicit ordering.
+3. **Comparison is positional, not name-based.** Shared Abraham→David segment aligned position-by-position (14/14, zero mismatches; Judas/Juda flagged as spelling variant). Same-named men in different lines (Salathiel, Zorobabel, Eliakim) are explicitly NOT equated — flagged for editorial review.
+4. **All §7 safeguards encoded in data and tests:** Luke's "as was supposed" preserved verbatim; maternal-line reading labelled traditional interpretation; "son-in-law" never asserted; Solomon/Nathan branch distinctness test-enforced; no chromosome/blood claims anywhere.
+5. **Lists, not diagrams.** Both explorers render semantic ordered lists (native `<details>` disclosure, tablist, labelled search) — inherently the accessible alternative, keyboard-operable, no horizontal scroll on mobile, nothing implying consecutive generations.
+6. **Newly developed content is labelled as such** in every provenance string and in the UI ("newly developed from Scripture") — never presented as manuscript text.
+
+### Module map additions (Phase 03)
+
+```text
+scripts/atlas/build_genealogies.py             — KJV snapshot → typed datasets generator
+content/biblical-atlas/sources/kjv/*.json      — committed KJV snapshots (provenance)
+content/biblical-atlas/timeline.ts             — 18 typed events (draft, undated)
+content/biblical-atlas/genealogies/*.ts        — GENERATED matthew-1 · luke-3 · sources + hand-authored milestones
+lib/biblical-atlas/explorer.ts                 — aggregation + filter/search/compare helpers
+lib/biblical-atlas/types.ts                    — extended: timeline/genealogy types, TIMELINE_ERAS
+components/biblical-atlas/TimelineExplorer.tsx — client: era filter + native disclosure cards
+components/biblical-atlas/GenealogyExplorer.tsx— client: tabs, search, detail panel, comparison
+app/biblical-atlas/timeline/page.tsx           — explorer route (layout-gated, noindex)
+app/biblical-atlas/genealogies/page.tsx        — explorer route (layout-gated, noindex)
+tests/biblical-atlas/atlas-explorers.test.ts   — 29 Phase 03 tests (70 total, all passing)
+docs/biblical-atlas/                           — + EV-ATLAS-03.md · timeline/genealogy source registers · EV-ATLAS-03-acceptance-report.md
+```
+
+### Requirements for EV-ATLAS-04
+
+1. Complete the outstanding authenticated visual verification (Phase 01/02/03 carry-forward): mobile/tablet/desktop + light/dark screenshots of chapters AND both explorers.
+2. Editorial: verify timeline descriptions and genealogy significance lines against the KJV; record identity + timestamp.
+3. Plate corrections review (start: plate 02 chromosome claims).
+4. Covenants explorer + resource downloads per phase spec; keep fail-closed publication until approvals recorded.
+5. Resolve the divergent production lineage before any merge/deploy planning.
 
 **Soli Deo Gloria — To God Alone Be the Glory.**

@@ -11,13 +11,19 @@ export default function AtlasNav() {
         Echoes &amp; Visions · Biblical Atlas
       </Link>
       <div className="atlas-nav-links">
-        <a href="#atlas-chapters-heading" className="atlas-focus atlas-nav-link">
+        <Link href="/biblical-atlas#atlas-chapters-heading" className="atlas-focus atlas-nav-link">
           Chapters
-        </a>
-        <a href="#atlas-resources-heading" className="atlas-focus atlas-nav-link">
+        </Link>
+        <Link href="/biblical-atlas/timeline" className="atlas-focus atlas-nav-link">
+          Timeline
+        </Link>
+        <Link href="/biblical-atlas/genealogies" className="atlas-focus atlas-nav-link">
+          Genealogies
+        </Link>
+        <Link href="/biblical-atlas#atlas-resources-heading" className="atlas-focus atlas-nav-link">
           Resources
-        </a>
-        <span className="atlas-nav-phase">Phase 01 · Protected preview</span>
+        </Link>
+        <span className="atlas-nav-phase">Phase 03 · Protected preview</span>
       </div>
     </nav>
   )

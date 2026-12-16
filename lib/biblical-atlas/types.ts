@@ -197,3 +197,110 @@ export type AtlasSources = {
   artwork: AtlasArtworkAsset[]
   supportingSourcesPresent: { file: string; sha256: string; bytes: number }[]
 }
+
+/* ------------------------------------------------------------------ */
+/* EV-ATLAS-03 — Timeline and genealogy explorers                      */
+/* ------------------------------------------------------------------ */
+
+export type GenealogyListId = "matthew-1" | "luke-3" | "redemptive-milestones"
+
+export type AtlasGenealogySource = {
+  kind: "scripture-fetch" | "manuscript"
+  /** e.g. "Matthew 1:1-17" */
+  reference?: string
+  translation?: string
+  url?: string
+  retrievedAt?: string
+  sha256?: string
+  /** For manuscript-derived datasets. */
+  manuscriptFile?: string
+  manuscriptSha256?: string
+}
+
+export type AtlasGenealogyPerson = {
+  /** Position-scoped unique id, e.g. "luke-07-joseph" — duplicate names are distinct people. */
+  id: string
+  name: string
+  list: GenealogyListId
+  /** Order within the list; 0 = Jesus (subject) in Luke. */
+  position: number
+  /** Branch segment id, e.g. "set-1-abraham-to-david", "david-to-abraham-shared". */
+  segment: string
+  /** Exact Scripture locator, e.g. "Matthew 1:6". */
+  verse: string
+  /** Father within the same list; null where Scripture gives none (heads, Adam, Jesus). */
+  parentId: string | null
+  /** Scripture's own wording where it qualifies the entry (never invented biography). */
+  note?: string
+  /** Biblical significance — only explicit Scripture/manuscript statements. */
+  significance?: string
+  /** Supporting references for milestone entries (KJV). */
+  scriptures?: ScriptureReferenceData[]
+}
+
+export type AtlasGenealogyList = {
+  id: GenealogyListId
+  title: string
+  source: AtlasGenealogySource
+  /** true = complete record of the cited passage; false = selected milestones. */
+  complete: boolean
+  /** Editorial qualifications rendered with the list (traditional interpretations, omissions). */
+  qualifications: string[]
+  persons: AtlasGenealogyPerson[]
+  editorialStatus: "draft"
+  scriptureVerification: "unverified"
+  provenance: string
+}
+
+export type AtlasGenealogySources = {
+  translation: string
+  fetchedFrom: string
+  retrievedAt: string
+  snapshots: { file: string; sha256: string; url: string }[]
+}
+
+/** Eras used by the timeline explorer (ordered). */
+export const TIMELINE_ERAS = [
+  "Eternal purpose",
+  "Creation and fall",
+  "Patriarchs",
+  "Exodus and Law",
+  "Kingdom and prophets",
+  "Christ",
+  "Church",
+  "Consummation",
+] as const
+
+export type TimelineEra = (typeof TIMELINE_ERAS)[number]
+
+export type TimelineClassification =
+  | "historical-event"
+  | "promise"
+  | "fulfilment"
+  | "future-prophetic"
+
+export type AtlasTimelineEvent = {
+  id: string
+  title: string
+  era: TimelineEra
+  /** Canonical narrative sequence, 1-based. No numeric dates are asserted. */
+  sequence: number
+  scriptures: ScriptureReferenceData[]
+  description: string
+  relatedIndividuals: string[]
+  relatedCovenants: string[]
+  /** Canonical chapter ids from the atlas registry. */
+  relatedChapterIds: string[]
+  /**
+   * The atlas asserts no disputed chronological dates: sequence is the
+   * biblical narrative order; certainty records what Scripture itself makes
+   * explicit versus undated.
+   */
+  chronologicalCertainty: "explicit-sequence" | "sequential-undated"
+  classification: TimelineClassification
+  /** "manuscript" = one of the manuscript's milestone movements; descriptions developed from cited Scripture are recorded in provenance. */
+  contentOrigin: "manuscript" | "newly-developed"
+  editorialStatus: "draft"
+  scriptureVerification: "unverified"
+  provenance: string
+}
