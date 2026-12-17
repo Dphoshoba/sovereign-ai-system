@@ -1,7 +1,7 @@
 # TR-02 — Matthew and Luke genealogies
 **Review identifier:** TR-02 · **Decision owner:** David George (designated authorial reviewer — assignment pending explicit confirmation) · **Status:** AWAITING DECISION
-**Content version:** draft/unverified (all records) · **Content checksum (sha256/16 of the serialized teaching units below):** `90ec2ff2ab765db5`
-**Source file checksums:** `content/biblical-atlas/genealogies/matthew-1.ts`=`8cdb9ed5d6893ce2…` · `content/biblical-atlas/genealogies/luke-3.ts`=`545b53c0d73f30b8…` · `content/biblical-atlas/genealogies/milestones.ts`=`cf2d48bee3b0aa21…` · `content/biblical-atlas/genealogies/teaching.ts`=`3b9806214ce6e21d…`
+**Content version:** draft/unverified (all records) · **Content checksum (sha256/16 of the serialized teaching units below):** `43d67ed069a09fb5`
+**Source file checksums:** `content/biblical-atlas/genealogies/matthew-1.ts`=`8cdb9ed5d6893ce2…` · `content/biblical-atlas/genealogies/luke-3.ts`=`545b53c0d73f30b8…` · `content/biblical-atlas/genealogies/milestones.ts`=`cf2d48bee3b0aa21…` · `content/biblical-atlas/genealogies/teaching.ts`=`0b9123c55c56f51a…`
 ## Foundational Scripture (as implemented)
 - Matthew 1:1-17 (KJV)
 - Luke 3:23-38 (KJV)
@@ -55,7 +55,7 @@ _Scripture:_ Luke 3:23-38 (KJV)
 
 *comparative teaching (authorial review)*
 
-Matthew opens 'The book of the generation of Jesus Christ, the son of David, the son of Abraham' (Matthew 1:1): a royal and covenant emphasis — the Messiah of Israel, heir of David's throne (2 Samuel 7:12–16) and of the Abrahamic blessing to the nations (Genesis 22:18), presented in the covenantal structure of three sets of fourteen. Luke traces the lineage past Abraham to 'Adam, which was the son of God' (Luke 3:38): an emphasis on Christ's relationship to all humanity — the Saviour of every people. Luke's Gospel records the announcement of the Saviour's birth to shepherds (Luke 2:8–14), Simeon's declaration that He would be a light to lighten the Gentiles (Luke 2:25–32), and Christ's ministry extending beyond the boundaries of Israel (Luke 17:11–19). These emphases are theological synthesis drawn from the two accounts; neither evangelist states a comparative programme explicitly, and the synthesis asserts no harmonised genetic reconstruction. (Wording refined at authorial review EV-ATLAS-06R TR02-F01.)
+Matthew opens 'The book of the generation of Jesus Christ, the son of David, the son of Abraham' (Matthew 1:1): a royal and covenant emphasis — the Messiah of Israel, heir of David's throne (2 Samuel 7:12–16) and of the Abrahamic blessing to the nations (Genesis 22:18), presented in the covenantal structure of three sets of fourteen. Luke traces the lineage past Abraham to 'Adam, which was the son of God' (Luke 3:38): an emphasis on Christ's relationship to all humanity — the Saviour of every people. Luke's Gospel records the announcement of the Saviour's birth to shepherds, Simeon's declaration that He would be a light to lighten the Gentiles, and Christ's ministry extending beyond the boundaries of Israel. (Associated Scriptures per TR02-F01/AUTH-002: Luke 2:8–14; Luke 2:25–32; Luke 17:11–19.) These emphases are theological synthesis drawn from the two accounts; neither evangelist states a comparative programme explicitly, and the synthesis asserts no harmonised genetic reconstruction.
 
 _Scripture:_ Matthew 1:1 (KJV); Matthew 1:17 (KJV); Luke 3:23-38 (KJV); 2 Samuel 7:12-16 (KJV); Genesis 22:18 (KJV); Luke 2:8-14 (KJV); Luke 2:25-32 (KJV); Luke 17:11-19 (KJV)
 

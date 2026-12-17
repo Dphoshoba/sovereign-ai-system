@@ -12,8 +12,8 @@ Decisions are recorded **only** from David George's explicit words, with identit
 
 | Item | Stage 1 | Stage 2 | Stage 3 | Stage 4 | Stage 5 |
 |---|---|---|---|---|---|
-| TR-01 (C01–C05 + F01) | ✅ AUTH-001 (+ final-refinements directive) | ✅ `33cbd340` + F01 commit | ✅ 152/152, tsc 0, eslint 0; pack checksum `4401fb870e2bd019` | ❌ pending confirmation of revised passage | ❌ blocked (fail-closed) |
-| TR-02 (C01–C04 + F01) | ✅ AUTH-001 (+ final-refinements directive) | ✅ `33cbd340` + F01 commit | ✅ same; pack checksum `90ec2ff2ab765db5` (now includes the comparative teaching entries) | ❌ pending confirmation of revised passage | ❌ blocked (fail-closed) |
+| TR-01 (C01–C05 + F01) | ✅ AUTH-001; F01 wording **AUTH-002** | ✅ `33cbd340` + F01 + AUTH-002 verbatim restructuring | ✅ 152/152, tsc 0, eslint 0; pack checksum `391e481fe88adc10` | ❌ pending confirmation of revised passage | ❌ blocked (fail-closed) |
+| TR-02 (C01–C04 + F01) | ✅ AUTH-001; F01 wording **AUTH-002** | ✅ `33cbd340` + F01 + AUTH-002 verbatim restructuring | ✅ same; pack checksum `43d67ed069a09fb5` | ❌ pending confirmation of revised passage | ❌ blocked (fail-closed) |
 | Plate 02 corrected edition | ✅ AUTH-001 | ❌ awaiting actual artwork | — | ❌ | ❌ |
 | Front-matter proof | — (decision deferred until visual inspection) | — | — | ❌ | ❌ |
 

@@ -19,6 +19,26 @@ Authorisation: EV-ATLAS-06R-AUTH-001 (David George, 2026-12-17). Website-side ch
 
 `promised-seed.ts` (importer-generated), `matthew-1.ts` / `luke-3.ts` (build-script-generated) now carry authorial edits **on top of** generated content. Re-running `import_manuscript.py` or `build_genealogies.py` WILL OVERWRITE them until the manuscript/generator inputs are corrected — each file header carries the warning; this register is the tracking list. Divergence direction is controlled: website = corrected, resources = original, both explicitly recorded; nothing claims the resources already match.
 
+## Cumulative editorial change ledger (AUTH-002 §2)
+
+**Policy (David George, AUTH-002):** approved editorial changes accumulate across all seven review batches; **one coordinated regeneration** of the master manuscript, workbook, posters, presentations and associated resources happens **after all seven batches are approved** — no repeated per-batch regeneration. This ledger is the single cumulative record feeding that regeneration. Full before/after texts: `review-pack/batch-1-reconciliation.md` + regenerated TR packs.
+
+| ID | Original wording (abridged) | Revised wording (abridged) | Approval status | Affected resources | Source version/checksum (current) | Artwork dependency |
+|---|---|---|---|---|---|---|
+| TR01-C01 | 10 milestones, Eve→…→David→Jesus Christ | 11 milestones; Mary inserted (Luke 1:26–35), qualification retained | Authorised (AUTH-001) · implemented · verified · **final confirmation pending** | ch02 app; milestones dataset; manuscript/workbook/poster-02/deck-02 (future edition) | `milestones.ts`=`cf2d48bee3b0aa21…` | Plate 02 corrected edition must include Mary |
+| TR01-C02 | "The Son was promised, planned, prepared… fulfilled" | Eight dimensions restored: Planned/Prepared/Preserved/Promised/Protected/Projected/Propelled/Procured with refs; labelled synthesis; eternal-Son clarification | same | ch02 app; manuscript already carries the framework (no divergence); workbook/deck (future) | `promised-seed.ts`=`9d1f926eebadc0fc…` | — |
+| TR01-C03 | "Judah… preserved the family in Egypt (Genesis 45:4-8)" | Judah = royal significance (Gen 49:10); Joseph = Egypt ministry (Gen 45:4–8); Gen 44:18–34 optional devotional parallel | same | ch02 app; milestones; manuscript/workbook/deck-02 (future) | as above + `cf2d48bee3b0aa21…` | Poster-02 text check |
+| TR01-C04 | 4 foundational refs (incl. Luke 1:26–38) | 11 refs per directive (Luke 1:26–35 replaces 26–38) | same | ch02 app; workbook (future) | `promised-seed.ts`=`9d1f926eebadc0fc…` | — |
+| TR01-C05 | (absent) | New concluding section "The purpose of the prepared body" (Heb 2:14–18; 10:5–14) linking Blood/Priesthood/Salvation/Kingdom | same | ch02 app; manuscript/workbook/deck (future) | as above | — |
+| TR02-C01 | (absent) | New comparative entry "Distinct theological emphases" (synthesis) | same | genealogy explorer | `teaching.ts`=`0b9123c55c56f51a…` | — |
+| TR02-C02 | generic "traditional interpretation" | Benson's Commentary named; all disclaimers retained | same | luke-3 dataset quals | `luke-3.ts`=`545b53c0d73f30b8…` | Plate 02 must label maternal-line reading |
+| TR02-C03 | "41 persons… anchors"; "Four women are named"; "75 named ancestors" | Explicit counting convention (42 counted positions vs 41 direct-line entries); women description corrected; Luke 76/75/God-not-entry | same | matthew-1 + luke-3 quals; workbook (future) | `matthew-1.ts`=`8cdb9ed5d6893ce2…` | Plate 02 embedded refs verification |
+| TR02-C04 | (absent) | New comparative entry "The First Adam and the Last Adam" (created vs eternal sonship) | same | genealogy explorer | `teaching.ts`=`0b9123c55c56f51a…` | — |
+| TR01-F01 | refinement of C02 section intro ("the Son was Planned (…)…") | AUTH-002 verbatim: "The eternal Son, who was with God and was God before creation… eight devotional expressions: Planned, Prepared, … Procured." + Associated Scriptures line; safeguards retained | Authorised (**AUTH-002**) · implemented · verified · **final confirmation pending** | ch02 app; future manuscript edition | `promised-seed.ts`=`9d1f926eebadc0fc…` | — |
+| TR02-F01 | "announced to shepherds, Samaritans and Gentiles alike" | AUTH-002 verbatim: "Luke's Gospel records the announcement… beyond the boundaries of Israel." + associated refs Luke 2:8–14; 2:25–32; 17:11–19 | Authorised (**AUTH-002**) · implemented · verified · **final confirmation pending** | genealogy explorer | `teaching.ts`=`0b9123c55c56f51a…` | — |
+
+Batches 2–7 rows append here as decisions arrive. Pack content checksums after AUTH-002 restructuring: TR-01 `391e481fe88adc10`, TR-02 `43d67ed069a09fb5`.
+
 ## Verification hooks
 
 - Resource checksums: `resource-inventory.md` + test-enforced re-hash every run (divergence of bytes impossible unnoticed).

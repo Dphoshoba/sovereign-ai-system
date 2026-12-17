@@ -1,7 +1,7 @@
 # TR-01 — The promised Seed
 **Review identifier:** TR-01 · **Decision owner:** David George (designated authorial reviewer — assignment pending explicit confirmation) · **Status:** AWAITING DECISION
-**Content version:** draft/unverified (all records) · **Content checksum (sha256/16 of the serialized teaching units below):** `4401fb870e2bd019`
-**Source file checksums:** `content/biblical-atlas/chapters/promised-seed.ts`=`69bdfec28cfbaee4…` · `content/biblical-atlas/genealogies/milestones.ts`=`cf2d48bee3b0aa21…`
+**Content version:** draft/unverified (all records) · **Content checksum (sha256/16 of the serialized teaching units below):** `391e481fe88adc10`
+**Source file checksums:** `content/biblical-atlas/chapters/promised-seed.ts`=`9d1f926eebadc0fc…` · `content/biblical-atlas/genealogies/milestones.ts`=`cf2d48bee3b0aa21…`
 ## Foundational Scripture (as implemented)
 - Genesis 38 (KJV)
 - Ruth 4:13–22 (KJV)
@@ -54,7 +54,7 @@ _Scripture:_ —
 
 *chapter 2 · teaching section*
 
-Eight dimensions of divine preparation (the author’s devotional teaching framework, restored at authorial review EV-ATLAS-06R TR01-C02; theological synthesis and devotional teaching, not explicit Scripture): the eternal Son, who was with God and was God before creation, came into the world in fulfilment of God’s eternal redemptive purpose. The unfolding preparation for His incarnation may be celebrated through eight devotional expressions: Planned (Ephesians 1:4–10), Prepared (Hebrews 10:5–10), Preserved (Genesis 45:5–8), Promised (Genesis 3:15; Galatians 3:16), Protected (2 Kings 11:1–3), Projected (Isaiah 7:14; 9:6–7), Propelled (Galatians 4:4) and Procured (Luke 1:35; John 1:14). (Wording refined at authorial review EV-ATLAS-06R TR01-F01: the devotional expressions celebrate the preparation, never the eternal Son Himself as planned, prepared or procured.) The body was prepared for the eternal Son, whose existence did not begin at conception (John 1:1–2; Micah 5:2). Luke 1:35 declares conception by the Holy Ghost; Scripture supplies no chromosome count or genetic mechanism. The eternal Word truly became flesh (John 1:14).
+The eternal Son, who was with God and was God before creation, came into the world in fulfilment of God’s eternal redemptive purpose. The unfolding preparation for His incarnation may be celebrated through eight devotional expressions: Planned, Prepared, Preserved, Promised, Protected, Projected, Propelled and Procured. Associated Scriptures (eight dimensions of divine preparation — the author’s devotional teaching framework, restored at authorial review EV-ATLAS-06R TR01-C02, wording per TR01-F01/AUTH-002; theological synthesis and devotional teaching, not explicit Scripture): Planned — Ephesians 1:4–10; Prepared — Hebrews 10:5–10; Preserved — Genesis 45:5–8; Promised — Genesis 3:15; Galatians 3:16; Protected — 2 Kings 11:1–3; Projected — Isaiah 7:14; 9:6–7; Propelled — Galatians 4:4; Procured — Luke 1:35; John 1:14. The expressions celebrate the preparation, never the eternal Son Himself as planned, prepared or procured. The body was prepared for the eternal Son, whose existence did not begin at conception (John 1:1–2; Micah 5:2). Luke 1:35 declares conception by the Holy Ghost; Scripture supplies no chromosome count or genetic mechanism. The eternal Word truly became flesh (John 1:14).
 
 _Scripture:_ —
 
