@@ -11,6 +11,7 @@
 import lukeGenealogy from "../../content/biblical-atlas/genealogies/luke-3"
 import matthewGenealogy from "../../content/biblical-atlas/genealogies/matthew-1"
 import redemptiveMilestones from "../../content/biblical-atlas/genealogies/milestones"
+import genealogyComparisonTeaching from "../../content/biblical-atlas/genealogies/teaching"
 import genealogySources from "../../content/biblical-atlas/genealogies/sources"
 import { ATLAS_TIMELINE } from "../../content/biblical-atlas/timeline"
 import type {
@@ -27,6 +28,8 @@ export const GENEALOGY_MATTHEW: AtlasGenealogyList = matthewGenealogy
 export const GENEALOGY_LUKE: AtlasGenealogyList = lukeGenealogy
 export const GENEALOGY_MILESTONES: AtlasGenealogyList = redemptiveMilestones
 export const GENEALOGY_SOURCES = genealogySources
+/** Comparative teaching sections — authorial review EV-ATLAS-06R (TR02-C01/C04). */
+export const GENEALOGY_COMPARISON_TEACHING = genealogyComparisonTeaching
 
 export function filterTimelineByEra(
   events: readonly AtlasTimelineEvent[],

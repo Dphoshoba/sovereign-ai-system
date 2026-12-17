@@ -4,9 +4,11 @@ import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 import GenealogyExplorer from "../../components/biblical-atlas/GenealogyExplorer"
+import TeachingEntryCard from "../../components/biblical-atlas/TeachingEntryCard"
 import TimelineExplorer from "../../components/biblical-atlas/TimelineExplorer"
 import {
   ATLAS_TIMELINE,
+  GENEALOGY_COMPARISON_TEACHING,
   GENEALOGY_LUKE,
   GENEALOGY_MATTHEW,
   GENEALOGY_MILESTONES,
@@ -169,8 +171,9 @@ describe("Luke genealogy — completeness against the committed KJV snapshot", (
     expect(adam.name).toBe("Adam")
     expect(adam.note).toMatch(/son of God/)
     expect(adam.parentId).toBeNull()
-    expect(GENEALOGY_LUKE.qualifications.join(" ")).toMatch(/traditional interpretation, not an explicit statement/)
-    expect(GENEALOGY_LUKE.qualifications.join(" ")).toMatch(/does not literally say 'son-in-law'/)
+    // TR02-C02 wording (EV-ATLAS-06R): traditional interpretation retained, explicitly not the text's statement.
+    expect(GENEALOGY_LUKE.qualifications.join(" ")).toMatch(/traditional interpretation is retained; it is not an explicit statement/)
+    expect(GENEALOGY_LUKE.qualifications.join(" ")).toMatch(/does not literally use the term 'son-in-law'/)
   })
 
   it("records Luke verses", () => {
@@ -273,7 +276,7 @@ describe("Matthew/Luke comparison", () => {
 
 describe("milestone lineage", () => {
   it("is labelled selected — not consecutive generations — with no asserted parentage", () => {
-    expect(GENEALOGY_MILESTONES.persons).toHaveLength(10)
+    expect(GENEALOGY_MILESTONES.persons).toHaveLength(11)
     expect(GENEALOGY_MILESTONES.complete).toBe(false)
     expect(GENEALOGY_MILESTONES.qualifications.join(" ")).toMatch(/not consecutive generations/)
     for (const person of GENEALOGY_MILESTONES.persons) {
@@ -285,7 +288,8 @@ describe("milestone lineage", () => {
       }
     }
     expect(GENEALOGY_MILESTONES.persons[0].name).toBe("Eve")
-    expect(GENEALOGY_MILESTONES.persons[9].name).toBe("Jesus Christ")
+    expect(GENEALOGY_MILESTONES.persons[9].name).toBe("Mary")
+    expect(GENEALOGY_MILESTONES.persons[10].name).toBe("Jesus Christ")
   })
 
   it("records manuscript provenance and draft status", () => {
@@ -351,6 +355,8 @@ describe("explorer rendering and accessibility markup", () => {
         luke: GENEALOGY_LUKE,
         milestones: GENEALOGY_MILESTONES,
         comparison: compareGenealogies(GENEALOGY_MATTHEW, GENEALOGY_LUKE),
+        teaching: GENEALOGY_COMPARISON_TEACHING,
+        chapters: ATLAS_CHAPTERS.map((c) => ({ id: c.id, slug: c.slug, title: c.title, sequence: c.sequence })),
       }),
     )
     expect(html).toContain('role="tablist"')
@@ -370,5 +376,112 @@ describe("explorer rendering and accessibility markup", () => {
     expect(href).toContain("biblegateway.com")
     expect(href).toContain("version=KJV")
     expect(href).toContain(encodeURIComponent("Genesis 22:13"))
+  })
+})
+
+/**
+ * EV-ATLAS-06R Batch 1 authorial corrections (David George, 2026-12-17).
+ * Regression pins for TR01-C01…C05 and TR02-C01…C04: the corrections must
+ * survive regeneration and never be silently reverted; all remain draft/
+ * unverified pending the author's re-inspection.
+ */
+describe("EV-ATLAS-06R Batch 1 authorial corrections", () => {
+  const chapterTwo = ATLAS_CHAPTERS.find((c) => c.slug === "promised-seed")!
+
+  it("TR01-C02: restores the eight-dimension framework as labelled synthesis", () => {
+    const section = chapterTwo.teachingSections.find((s) => s.heading === "The promised and prepared body")!
+    for (const dimension of ["Planned", "Prepared", "Preserved", "Promised", "Protected", "Projected", "Propelled", "Procured"]) {
+      expect(section.body, dimension).toContain(dimension)
+    }
+    expect(section.body).toContain("theological synthesis and devotional teaching, not explicit Scripture")
+    expect(section.body).toContain("whose existence did not begin at conception")
+    expect(section.body).toContain("no chromosome count or genetic mechanism")
+    expect(section.body).toContain("Ephesians 1:4–10")
+    expect(section.body).toContain("Galatians 4:4")
+  })
+
+  it("TR01-C04: foundational reading expanded, providence refs retained", () => {
+    const refs = chapterTwo.foundationalScriptures.map((r) => r.reference)
+    for (const expected of [
+      "Genesis 3:15", "Genesis 22:18", "Genesis 49:10", "2 Samuel 7:12–16", "Matthew 1:1–17",
+      "Luke 1:26–35", "Luke 3:21–38", "John 1:1–14", "Galatians 3:16", "Galatians 4:4–5", "Hebrews 10:5–10",
+    ]) {
+      expect(refs, expected).toContain(expected)
+    }
+    const further = chapterTwo.teachingSections.flatMap((s) => s.furtherReading ?? []).map((r) => r.reference)
+    for (const kept of ["Genesis 38", "Ruth 4:13–22", "2 Kings 11:1–3"]) {
+      expect(further, kept).toContain(kept)
+    }
+  })
+
+  it("TR01-C05: concluding purpose section links the four chapters", () => {
+    const section = chapterTwo.teachingSections.find((s) => s.heading === "The purpose of the prepared body")!
+    expect(chapterTwo.teachingSections[chapterTwo.teachingSections.length - 1].heading).toBe("The purpose of the prepared body")
+    expect(section.body).toContain("merciful and faithful high priest")
+    expect(section.body).toContain("victory over death")
+    for (const linked of ["Blood", "Priesthood", "Salvation", "Kingdom of God"]) {
+      expect(section.body, linked).toContain(linked)
+    }
+    const further = (section.furtherReading ?? []).map((r) => r.reference)
+    expect(further).toContain("Hebrews 2:14–18")
+    expect(further).toContain("Hebrews 10:5–14")
+  })
+
+  it("TR01-C01/C03: chapter progression and providence attribution corrected", () => {
+    const steps = chapterTwo.progressions[0].steps
+    expect(steps).toHaveLength(11)
+    expect(steps[9]).toBe("Mary")
+    expect(steps[10]).toBe("Jesus Christ")
+    const providence = chapterTwo.teachingSections.find((s) => s.heading === "Providence through generations")!
+    expect(providence.body).toContain("Joseph through the family’s preservation in Egypt (Genesis 45:4–8)")
+    expect(providence.body).toContain("Judah through the royal line")
+    // The misattribution survives only inside the quoted manuscript note, never as live teaching.
+    expect(providence.body).not.toContain("barrenness, Judah through the family’s preservation")
+  })
+
+  it("TR02-C03: counting convention and women description pinned", () => {
+    const qualifications = GENEALOGY_MATTHEW.qualifications.join(" ")
+    expect(qualifications).toContain("Counting convention (explicitly identified)")
+    expect(qualifications).toContain("Jechonias repeated as the boundary figure")
+    expect(qualifications).toContain("14+14+14 = 42")
+    expect(qualifications).toContain("41 direct-line entries")
+    expect(qualifications).toContain("Tamar, Rachab and Ruth are named")
+    expect(qualifications).toContain("Uriah's wife is mentioned indirectly")
+    expect(qualifications).toContain("Mary is subsequently named (Matthew 1:16)")
+  })
+
+  it("TR02-C02/C03: Benson attribution retained as traditional; Luke counting clarified", () => {
+    const qualifications = GENEALOGY_LUKE.qualifications.join(" ")
+    expect(qualifications).toContain("Benson's Commentary")
+    expect(qualifications).toContain("traditional interpretation")
+    expect(qualifications).toContain("nowhere identifies Mary as Heli's daughter")
+    expect(qualifications).toContain("does not literally use the term 'son-in-law'")
+    expect(qualifications).toContain("76 human person entries including Jesus")
+    expect(qualifications).toContain("75 ancestral entries from Joseph through Adam inclusive")
+    expect(qualifications).toContain("God is not a person entry")
+  })
+
+  it("TR02-C01/C04: comparative teaching entries are labelled synthesis and render with badges", () => {
+    expect(GENEALOGY_COMPARISON_TEACHING).toHaveLength(2)
+    for (const entry of GENEALOGY_COMPARISON_TEACHING) {
+      expect(entry.classification).toBe("theological-interpretation")
+      expect(entry.origin).toBe("newly-developed")
+      expect(entry.provenance).toContain("EV-ATLAS-06R")
+      for (const id of entry.relatedChapterIds) {
+        expect(ATLAS_CHAPTERS.some((c) => c.id === id), id).toBe(true)
+      }
+      const html = renderToStaticMarkup(
+        createElement(TeachingEntryCard, { entry, relatedChapters: [], relatedTimelineEvents: [] }),
+      )
+      expect(html).toContain("Theological interpretation")
+      expect(html).toContain("Newly developed")
+    }
+    const [emphases, adam] = GENEALOGY_COMPARISON_TEACHING
+    expect(emphases.body).toContain("royal and covenant emphasis")
+    expect(emphases.body).toContain("theological synthesis")
+    expect(adam.body).toContain("baptism of Jesus")
+    expect(adam.body).toContain("Adam's sonship was created")
+    expect(adam.body).toContain("eternal and divine")
+    expect(adam.body).toContain("second man is the Lord from heaven")
   })
 })

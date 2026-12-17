@@ -1,12 +1,14 @@
 # TR-01 — The promised Seed
 **Review identifier:** TR-01 · **Decision owner:** David George (designated authorial reviewer — assignment pending explicit confirmation) · **Status:** AWAITING DECISION
-**Content version:** draft/unverified (all records) · **Content checksum (sha256/16 of the serialized teaching units below):** `102583c9ff33dfeb`
-**Source file checksums:** `content/biblical-atlas/chapters/promised-seed.ts`=`9c57aeae929691b3…` · `content/biblical-atlas/genealogies/milestones.ts`=`3f4becb9b7ed1c54…`
+**Content version:** draft/unverified (all records) · **Content checksum (sha256/16 of the serialized teaching units below):** `a3c039d210fa33d8`
+**Source file checksums:** `content/biblical-atlas/chapters/promised-seed.ts`=`7aef0ef615139ac0…` · `content/biblical-atlas/genealogies/milestones.ts`=`cf2d48bee3b0aa21…`
 ## Foundational Scripture (as implemented)
 - Genesis 38 (KJV)
 - Ruth 4:13–22 (KJV)
 - 2 Kings 11:1–3 (KJV)
 - Matthew 1:1–17 (KJV)
+- Hebrews 2:14–18 (KJV)
+- Hebrews 10:5–14 (KJV)
 ## Actual implemented teaching text (verbatim from the content modules)
 ### The first and last Adam
 
@@ -22,7 +24,7 @@ _Scripture:_ —
 
 *chapter 2 · teaching section*
 
-Selected milestones: Eve → Seth → Noah → Shem → Abraham → Isaac → Jacob → Judah → David → Jesus Christ. These are not consecutive generations. The promise to Abraham embraces blessing for the nations; Paul identifies the Seed with Christ (Galatians 3:16).
+Selected milestones: Eve → Seth → Noah → Shem → Abraham → Isaac → Jacob → Judah → David → Mary → Jesus Christ. These are not consecutive generations. (Mary is included by authorial-review decision, EV-ATLAS-06R TR01-C01; the manuscript progression lists ten.) The promise to Abraham embraces blessing for the nations; Paul identifies the Seed with Christ (Galatians 3:16).
 
 _Scripture:_ —
 
@@ -42,7 +44,7 @@ _Scripture:_ —
 
 *chapter 2 · teaching section*
 
-Seth after Abel’s death, Noah through the flood, Isaac through Sarah’s barrenness, Judah through the family’s preservation in Egypt, and Joash through the danger to David’s house illustrate providential preservation. Tamar, Rahab, Ruth, the wife of Uriah and Mary appear in Matthew’s genealogy, reminding readers of grace amid complex human histories.
+Seth after Abel’s death, Noah through the flood, Isaac through Sarah’s barrenness, Judah through the royal line and his willingness to stand in Benjamin’s place (Genesis 44:18–34), Joseph through the family’s preservation in Egypt (Genesis 45:4–8), and Joash through the danger to David’s house illustrate providential preservation. (The Judah/Joseph attribution is corrected at authorial review, EV-ATLAS-06R TR01-C03; the manuscript reads ‘Judah through the family’s preservation in Egypt’.) Tamar, Rahab, Ruth, the wife of Uriah and Mary appear in Matthew’s genealogy, reminding readers of grace amid complex human histories.
 
 _Scripture:_ —
 
@@ -52,7 +54,7 @@ _Scripture:_ —
 
 *chapter 2 · teaching section*
 
-The Son was promised, planned, prepared, preserved, protected, prophesied and fulfilled in the unfolding divine purpose. Hebrews 10:5–10 presents the body prepared for the obedient offering of Christ. Luke 1:35 declares conception by the Holy Ghost; Scripture supplies no chromosome count or genetic mechanism. The eternal Word truly became flesh (John 1:14).
+Eight dimensions of divine preparation (the author’s devotional teaching framework, restored at authorial review EV-ATLAS-06R TR01-C02; theological synthesis and devotional teaching, not explicit Scripture): the Son was Planned (Ephesians 1:4–10), Prepared (Hebrews 10:5–10), Preserved (Genesis 45:5–8), Promised (Genesis 3:15; Galatians 3:16), Protected (2 Kings 11:1–3), Projected (Isaiah 7:14; 9:6–7), Propelled (Galatians 4:4) and Procured (Luke 1:35; John 1:14). The body was prepared for the eternal Son, whose existence did not begin at conception (John 1:1–2; Micah 5:2). Luke 1:35 declares conception by the Holy Ghost; Scripture supplies no chromosome count or genetic mechanism. The eternal Word truly became flesh (John 1:14).
 
 _Scripture:_ —
 
@@ -78,6 +80,16 @@ _Scripture:_ Genesis 38 (KJV); Ruth 4:13–22 (KJV); 2 Kings 11:1–3 (KJV); Mat
 
 ---
 
+### The purpose of the prepared body
+
+*chapter 2 · teaching section*
+
+The incarnation serves the offering: the body was prepared so that by death the Son might destroy him that had the power of death, and deliver those who through fear of death were all their lifetime subject to bondage (Hebrews 2:14–15). Having taken a body, He said, ‘Lo, I come to do thy will, O God’ — the obedient offering that takes away the first covenant’s repeated sacrifices and sanctifies us once for all (Hebrews 10:5–14). Redemption accomplished, He is risen and crowned, the victory over death (1 Corinthians 15:54–57); wherefore in all things it behoved Him to be made like unto His brethren, that He might be a merciful and faithful high priest (Hebrews 2:17). Follow this purpose into the Blood (the offered sacrifice), the Priesthood (the merciful and faithful High Priest), Salvation (the delivered) and the Kingdom of God (the crowned Victor) chapters.
+
+_Scripture:_ Hebrews 2:14–18 (KJV); Hebrews 10:5–14 (KJV)
+
+---
+
 ### Selected redemptive lineage milestones
 
 *milestone dataset*
@@ -89,9 +101,10 @@ _Scripture:_ Genesis 38 (KJV); Ruth 4:13–22 (KJV); 2 Kings 11:1–3 (KJV); Mat
 5. Abraham — Received the promise of blessing for all nations; Paul identifies the promised Seed with Christ (Galatians 3:16). [Genesis 12:1-3 (KJV); Genesis 22:18 (KJV); Galatians 3:16 (KJV)]
 6. Isaac — The son of promise born to Abraham and Sarah (Genesis 21:1-2); spared on Moriah when God provided the ram (Genesis 22:13). [Genesis 21:1-2 (KJV)]
 7. Jacob — Named Israel (Genesis 32:28); father of the twelve patriarchs. [Genesis 32:28 (KJV); Genesis 49:1-28 (KJV)]
-8. Judah — The sceptre promise of Genesis 49:10; preserved the family in Egypt (Genesis 45:4-8) — the manuscript's providence-through-generations example. [Genesis 29:35 (KJV); Genesis 49:10 (KJV); Genesis 45:4-8 (KJV)]
+8. Judah — The sceptre promise of Genesis 49:10 — Judah's royal significance in the lineage. The providential preservation of the family in Egypt was Joseph's ministry (Genesis 45:4-8), distinguished here from Judah's line; Judah's willingness to stand in Benjamin's place (Genesis 44:18-34) is offered as an optional devotional parallel. (Attribution corrected at authorial review, EV-ATLAS-06R TR01-C03, 2026-12-17.) [Genesis 29:35 (KJV); Genesis 49:10 (KJV); Genesis 44:18-34 (KJV); Genesis 45:4-8 (KJV)]
 9. David — Received the covenant promise of an everlasting throne (2 Samuel 7), fulfilled in Christ's reign (Luke 1:32-33). [1 Samuel 16:12-13 (KJV); 2 Samuel 7:12-16 (KJV); Ruth 4:17-22 (KJV); Luke 1:32-33 (KJV)]
-10. Jesus Christ — The promised Seed in whom the lineage finds its centre (Galatians 3:16); conceived by the Holy Ghost and born of the virgin Mary (Luke 1:35). [Galatians 3:16 (KJV); Matthew 1:1 (KJV); Luke 1:31-35 (KJV)]
+10. Mary — The virgin betrothed to Joseph, of whom Jesus was born (Matthew 1:16); the Holy Ghost shall come upon her and the power of the Highest shall overshadow her (Luke 1:35). Added between David and Jesus Christ at authorial review (EV-ATLAS-06R TR01-C01, David George, 2026-12-17). [Luke 1:26-35 (KJV); Matthew 1:16 (KJV); Luke 1:46-55 (KJV)]
+11. Jesus Christ — The promised Seed in whom the lineage finds its centre (Galatians 3:16); conceived by the Holy Ghost and born of the virgin Mary (Luke 1:35). [Galatians 3:16 (KJV); Matthew 1:1 (KJV); Luke 1:31-35 (KJV)]
 
 _Scripture:_ —
 ## Manuscript excerpt (supporting context — master docx `aa2a5eda30489a46…`)

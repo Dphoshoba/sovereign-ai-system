@@ -19,11 +19,11 @@ import { join } from "node:path"
 // tsx's ESM linker intermittently fails named-export detection on some .ts
 // content modules (CJS require works — verified). require() all data modules.
 const require = createRequire(import.meta.url)
-const { ATLAS_GALLERY_PLATES } = require("../../content/biblical-atlas/gallery")
-const luke = require("../../content/biblical-atlas/genealogies/luke-3").default
-const matthew = require("../../content/biblical-atlas/genealogies/matthew-1").default
-const milestones = require("../../content/biblical-atlas/genealogies/milestones").default
-const { ATLAS_ARTWORK_CORRECTIONS } = require("../../content/biblical-atlas/corrections")
+const { ATLAS_GALLERY_PLATES } = require("../../content/biblical-atlas/gallery") as typeof import("../../content/biblical-atlas/gallery")
+const luke = require("../../content/biblical-atlas/genealogies/luke-3").default as typeof import("../../content/biblical-atlas/genealogies/luke-3").default
+const matthew = require("../../content/biblical-atlas/genealogies/matthew-1").default as typeof import("../../content/biblical-atlas/genealogies/matthew-1").default
+const milestones = require("../../content/biblical-atlas/genealogies/milestones").default as typeof import("../../content/biblical-atlas/genealogies/milestones").default
+const { ATLAS_ARTWORK_CORRECTIONS } = require("../../content/biblical-atlas/corrections") as typeof import("../../content/biblical-atlas/corrections")
 const {
   ATLAS_COVENANTS,
   EDEN_CONTEXT,
@@ -31,14 +31,17 @@ const {
   NEW_COVENANT_CONTEXT,
   NEW_COVENANT_PROVISIONS,
   THEME_EXPLORERS,
-} = require("../../lib/biblical-atlas/explorer")
-const { ATLAS_CHAPTERS } = require("../../lib/biblical-atlas/registry")
+} = require("../../lib/biblical-atlas/explorer") as typeof import("../../lib/biblical-atlas/explorer")
+const { ATLAS_CHAPTERS } = require("../../lib/biblical-atlas/registry") as typeof import("../../lib/biblical-atlas/registry")
 
 const ROOT = process.cwd()
 const OUT_DIR = join(ROOT, "docs/biblical-atlas/review-pack")
 const excerpts = JSON.parse(
   readFileSync(join(OUT_DIR, "manuscript-excerpts.json"), "utf8"),
-) as { areas: Record<string, { keyword: string; excerpt: string }[]> }
+) as {
+  source: { file: string; sha256: string }
+  areas: Record<string, { keyword: string; excerpt: string }[]>
+}
 
 type Unit = {
   kind: string
@@ -201,9 +204,6 @@ const AREAS: Area[] = [
   },
 ]
 
-const sha = (value: unknown) =>
-  createHash("sha256").update(JSON.stringify(value, Object.keys(value as object).sort())).digest("hex")
-
 const fileSha = (rel: string) => createHash("sha256").update(readFileSync(join(ROOT, rel))).digest("hex")
 
 const refList = (refs: { reference: string; translation: string }[] | undefined) =>
@@ -266,7 +266,7 @@ function unitsFor(area: Area): Unit[] {
     }
   }
   if (area.extras?.includes("covenants")) {
-    units.push({ kind: "covenant data · Eden context", heading: EDEN_CONTEXT.id, body: JSON.stringify(EDEN_CONTEXT, null, 1) })
+    units.push({ kind: "covenant data · Eden context", heading: EDEN_CONTEXT.heading, body: JSON.stringify(EDEN_CONTEXT, null, 1) })
     for (const covenant of ATLAS_COVENANTS) {
       units.push({
         kind: "covenant data", heading: covenant.name,
@@ -277,7 +277,7 @@ function unitsFor(area: Area): Unit[] {
         scriptures: covenant.scriptures,
       })
     }
-    units.push({ kind: "covenant data · New Covenant context", heading: NEW_COVENANT_CONTEXT.id, body: JSON.stringify(NEW_COVENANT_CONTEXT, null, 1) })
+    units.push({ kind: "covenant data · New Covenant context", heading: NEW_COVENANT_CONTEXT.heading, body: JSON.stringify(NEW_COVENANT_CONTEXT, null, 1) })
     units.push({ kind: "covenant data · New Covenant provisions", heading: NEW_COVENANT_PROVISIONS.id, body: JSON.stringify(NEW_COVENANT_PROVISIONS, null, 1) })
   }
   if (area.extras?.includes("genealogies")) {

@@ -12,6 +12,7 @@ import {
   ATLAS_COVENANTS,
   EDEN_CONTEXT,
   EPILOGUE_EXPLORER,
+  GENEALOGY_COMPARISON_TEACHING,
   NEW_COVENANT_CONTEXT,
   NEW_COVENANT_PROVISIONS,
   THEME_EXPLORERS,
@@ -134,6 +135,7 @@ const ALL_DATA = {
   matthew: matthewGenealogy,
   luke: lukeGenealogy,
   milestones: redemptiveMilestones,
+  genealogyTeaching: GENEALOGY_COMPARISON_TEACHING,
   covenants: ATLAS_COVENANTS,
   edenContext: EDEN_CONTEXT,
   provisions: NEW_COVENANT_PROVISIONS,
@@ -270,18 +272,36 @@ describe("V1 — genealogy datasets vs source passages (independent of the gener
     for (const dup of ["Matthat", "Levi", "Melchi", "Mattathias", "Cainan"]) {
       expect(count(dup), dup).toBe(2)
     }
-    expect(lukeGenealogy.qualifications.join(" ")).toContain("75 named ancestors")
-    expect(matthewGenealogy.qualifications.join(" ")).toContain("41 persons")
+    expect(lukeGenealogy.qualifications.join(" ")).toContain("75 ancestral entries")
+    expect(matthewGenealogy.qualifications.join(" ")).toContain("41 direct-line entries")
   })
 
-  it("milestones follow the manuscript chapter-02 progression exactly", () => {
+  it("milestones follow the manuscript chapter-02 progression plus the authorial Mary addition", () => {
     const names = redemptiveMilestones.persons.map((p) => p.name)
     expect(names).toEqual([
-      "Eve", "Seth", "Noah", "Shem", "Abraham", "Isaac", "Jacob", "Judah", "David", "Jesus Christ",
+      "Eve", "Seth", "Noah", "Shem", "Abraham", "Isaac", "Jacob", "Judah", "David", "Mary", "Jesus Christ",
     ])
     // Milestone scripture references are audited by the structured walk above
     // (redemptiveMilestones is part of ALL_DATA).
-    expect(redemptiveMilestones.persons.length).toBe(10)
+    expect(redemptiveMilestones.persons.length).toBe(11)
+  })
+
+  it("records the authorial-review corrections (EV-ATLAS-06R Batch 1)", () => {
+    // TR01-C01: Mary between David and Jesus Christ, Luke 1:26–35, qualified.
+    const mary = redemptiveMilestones.persons[9]
+    expect(mary.name).toBe("Mary")
+    expect(mary.verse).toBe("Luke 1:26-35")
+    expect(mary.scriptures.map((s) => s.reference)).toContain("Luke 1:26-35")
+    expect(mary.parentId).toBeNull()
+    const qualifications = redemptiveMilestones.qualifications.join(" ")
+    expect(qualifications).toContain("authorial-review")
+    expect(qualifications).toContain("not a consecutive-generations claim")
+    // TR01-C03: Judah's royal significance distinguished from Joseph's ministry.
+    const judah = redemptiveMilestones.persons[7]
+    expect(judah.significance).toContain("royal significance")
+    expect(judah.significance).toContain("Joseph's ministry")
+    expect(judah.significance).toContain("Genesis 44:18-34")
+    expect(judah.significance).not.toMatch(/preserved the family in Egypt \(Genesis 45:4-8\)/)
   })
 })
 

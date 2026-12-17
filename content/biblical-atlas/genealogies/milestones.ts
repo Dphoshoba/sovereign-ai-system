@@ -7,12 +7,23 @@
  * significance lines are newly developed editorial content from the cited
  * passages — draft, unverified. No parentage is asserted between milestones:
  * the manuscript states these "are not consecutive generations."
+ *
+ * MODIFIED BY AUTHORIAL REVIEW — EV-ATLAS-06R Batch 1 (David George,
+ * 2026-12-17; decisions TR01-C01, TR01-C03). These are authorial-review
+ * changes, NOT text imported from the master manuscript: Mary added between
+ * David and Jesus Christ (Luke 1:26–35; count 10 → 11), and the Judah
+ * milestone's Egypt-preservation attribution corrected (Joseph's ministry,
+ * Genesis 45:4–8, distinguished from Judah's royal significance, Genesis
+ * 49:10). Corresponding future corrections to the manuscript, workbook,
+ * posters and presentations are recorded in editorial-reconciliation-report.md.
  */
 import type { AtlasGenealogyList } from "../../../lib/biblical-atlas/types"
 
 const MILESTONE_PROVENANCE =
   "Milestone sequence from the master manuscript chapter 02 progression " +
-  "(From_Creation_to_Eternity_Revised_Master.docx, sha256 aa2a5eda30489a46…). " +
+  "(From_Creation_to_Eternity_Revised_Master.docx, sha256 aa2a5eda30489a46…), " +
+  "extended at authorial review (EV-ATLAS-06R TR01-C01, David George, " +
+  "2026-12-17) with Mary between David and Jesus Christ. " +
   "Scripture references and significance notes newly developed from the cited " +
   "passages for EV-ATLAS-03. Draft; unverified."
 
@@ -31,6 +42,7 @@ const redemptiveMilestones: AtlasGenealogyList = {
     "Selected milestones, not a complete genealogical record — the manuscript states these 'are not consecutive generations'.",
     "No parent-child relationship is asserted between milestone entries (parentId is null throughout).",
     "For the full scriptural lineages see the Matthew 1:1–17 and Luke 3:23–38 datasets.",
+    "Mary is included between David and Jesus Christ by authorial-review decision (EV-ATLAS-06R TR01-C01, 2026-12-17, Luke 1:26–35); the milestone selection remains theological, not a consecutive-generations claim.",
   ],
   persons: [
     {
@@ -118,8 +130,8 @@ const redemptiveMilestones: AtlasGenealogyList = {
       segment: "redemptive-lineage",
       verse: "Genesis 49:10",
       parentId: null,
-      scriptures: [ref("Genesis 29:35"), ref("Genesis 49:10"), ref("Genesis 45:4-8")],
-      significance: "The sceptre promise of Genesis 49:10; preserved the family in Egypt (Genesis 45:4-8) — the manuscript's providence-through-generations example.",
+      scriptures: [ref("Genesis 29:35"), ref("Genesis 49:10"), ref("Genesis 44:18-34"), ref("Genesis 45:4-8")],
+      significance: "The sceptre promise of Genesis 49:10 — Judah's royal significance in the lineage. The providential preservation of the family in Egypt was Joseph's ministry (Genesis 45:4-8), distinguished here from Judah's line; Judah's willingness to stand in Benjamin's place (Genesis 44:18-34) is offered as an optional devotional parallel. (Attribution corrected at authorial review, EV-ATLAS-06R TR01-C03, 2026-12-17.)",
     },
     {
       id: "milestone-09-david",
@@ -133,10 +145,21 @@ const redemptiveMilestones: AtlasGenealogyList = {
       significance: "Received the covenant promise of an everlasting throne (2 Samuel 7), fulfilled in Christ's reign (Luke 1:32-33).",
     },
     {
-      id: "milestone-10-jesus-christ",
-      name: "Jesus Christ",
+      id: "milestone-10-mary",
+      name: "Mary",
       list: "redemptive-milestones",
       position: 10,
+      segment: "redemptive-lineage",
+      verse: "Luke 1:26-35",
+      parentId: null,
+      scriptures: [ref("Luke 1:26-35"), ref("Matthew 1:16"), ref("Luke 1:46-55")],
+      significance: "The virgin betrothed to Joseph, of whom Jesus was born (Matthew 1:16); the Holy Ghost shall come upon her and the power of the Highest shall overshadow her (Luke 1:35). Added between David and Jesus Christ at authorial review (EV-ATLAS-06R TR01-C01, David George, 2026-12-17).",
+    },
+    {
+      id: "milestone-11-jesus-christ",
+      name: "Jesus Christ",
+      list: "redemptive-milestones",
+      position: 11,
       segment: "redemptive-lineage",
       verse: "Galatians 3:16",
       parentId: null,

@@ -10,8 +10,8 @@
 
 | # | Area | Where | Machine evidence (wording pinned by tests) | Human decision |
 |---|---|---|---|---|
-| 1 | The promised Seed | ch02; plate 02; milestones | Chromosome claims never taught as fact; Luke maternal-line labelled traditional; Genesis 3:15 promise framing | Not started |
-| 2 | Matthew & Luke genealogies | genealogy explorer; datasets | Solomon vs Nathan lines kept distinct; segment-aware comparison; 14 collisions flagged, never equated; counts/qualifications pinned (41/76) | Not started |
+| 1 | The promised Seed | ch02; plate 02; milestones | Chromosome claims never taught as fact; Luke maternal-line labelled traditional; Genesis 3:15 promise framing | **CORRECTED per Batch 1 (2026-12-17) — awaiting re-inspection** (TR01-C01…C05 implemented; `review-decisions.md`, `review-pack/batch-1-reconciliation.md`) |
+| 2 | Matthew & Luke genealogies | genealogy explorer; datasets | Solomon vs Nathan lines kept distinct; segment-aware comparison; 14 collisions flagged, never equated; counts/qualifications pinned (41/76) | **CORRECTED per Batch 1 (2026-12-17) — awaiting re-inspection** (TR02-C01…C04 implemented: comparative emphases, Benson attribution, counting convention, First/Last Adam) |
 | 3 | Incarnation & prepared body | ch10; ch02 | Virgin birth by Holy Ghost; **no chromosome/genetic mechanism claims** (EV-BIBLE-AUTHORITY-001 §6.2); "prepared body" language stays within Hebrews 10:5 quotation | Not started |
 | 4 | The five principal covenants | covenant explorer | No invented signs; Eden context-only; Moses mediator ≠ Aaron high priest; New Covenant four provisions tied to Hebrews 8:10-12; Israel not erased (Romans 11:1-2), Gentile grafting honest | Not started |
 | 5 | Former sacrifices vs Christ's perfect sacrifice | blood explorer; ch04 | Repeated/could-not-take-away vs once-for-all/eternal redemption (Hebrews 9-10); kaphar wider range; seven provisions exact refs | Not started |

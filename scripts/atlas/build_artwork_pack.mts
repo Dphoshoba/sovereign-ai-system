@@ -14,25 +14,25 @@ import { createRequire } from "node:module"
 import { join } from "node:path"
 
 const require = createRequire(import.meta.url)
-const { ATLAS_GALLERY_PLATES } = require("../../content/biblical-atlas/gallery")
-const { ATLAS_ARTWORK_CORRECTIONS } = require("../../content/biblical-atlas/corrections")
-const { ATLAS_ARTWORK_INVENTORY } = require("../../lib/biblical-atlas/registry")
+const { ATLAS_GALLERY_PLATES } = require("../../content/biblical-atlas/gallery") as typeof import("../../content/biblical-atlas/gallery")
+const { ATLAS_ARTWORK_CORRECTIONS } = require("../../content/biblical-atlas/corrections") as typeof import("../../content/biblical-atlas/corrections")
+const { ATLAS_ARTWORK_INVENTORY } = require("../../lib/biblical-atlas/registry") as typeof import("../../lib/biblical-atlas/registry")
 
 const ROOT = process.cwd()
 const OUT = join(ROOT, "docs/biblical-atlas/review-pack/artwork-inspection.md")
 const img = (file: string) => `../../../content/biblical-atlas/artwork/${file}`
 
-const facts = (file: string) => ATLAS_ARTWORK_INVENTORY.find((a: { file: string }) => a.file === file)
+const facts = (file: string) => ATLAS_ARTWORK_INVENTORY.find((a) => a.file === file)
 
-const sections = ATLAS_GALLERY_PLATES.map((plate: any) => {
+const sections = ATLAS_GALLERY_PLATES.map((plate) => {
   const asset = facts(plate.file)
   const corrections = plate.correctionIds
-    .map((id: string) => ATLAS_ARTWORK_CORRECTIONS.find((c: { id: string }) => c.id === id))
-    .filter(Boolean)
+    .map((id: string) => ATLAS_ARTWORK_CORRECTIONS.find((c) => c.id === id))
+    .filter((c): c is (typeof ATLAS_ARTWORK_CORRECTIONS)[number] => c !== undefined)
   const corrBlock = corrections.length
     ? corrections
         .map(
-          (c: any) =>
+          (c) =>
             `| ${c.id} | ${c.issue} | ${c.requiredCorrection} | ${c.verificationStatus} | ${c.responsibleReviewer} |`,
         )
         .join("\n")
@@ -45,7 +45,7 @@ const sections = ATLAS_GALLERY_PLATES.map((plate: any) => {
     `**Description:** ${plate.description}`,
     `**Format/dimensions:** ${plate.format}, ${plate.widthPx}×${plate.heightPx}px${asset ? ` · ${asset.bytes.toLocaleString("en-US")} bytes · sha256 \`${asset.sha256.slice(0, 16)}…\`` : ""}`,
     `**Theological classification:** ${plate.theologicalClassification} · **Editorial status:** ${plate.editorialStatus} · **Artwork verification:** ${plate.artworkVerification}`,
-    `**Associated Scripture:** ${plate.scriptures.map((r: any) => `${r.reference} (${r.translation})`).join("; ") || "—"}`,
+    `**Associated Scripture:** ${plate.scriptures.map((r) => `${r.reference} (${r.translation})`).join("; ") || "—"}`,
     plate.versionRelations.length ? `**Version relations:** ${plate.versionRelations.join(" · ")}` : "",
     `**Provenance:** ${plate.provenance}`,
     "",
@@ -56,7 +56,7 @@ const sections = ATLAS_GALLERY_PLATES.map((plate: any) => {
     `### Reviewer decision (David George — only from explicit words)`,
     "",
     `- [ ] Accept plate as-is (with qualifications)  - [ ] Require corrected edition (new asset; original preserved)  - [ ] Reject plate`,
-    `- Per-correction dispositions: ${corrections.length ? corrections.map((c: any) => `${c.id}: ☐ accept-caption-qualified ☐ corrected-edition-required ☐ reject`).join(" · ") : "n/a"}`,
+    `- Per-correction dispositions: ${corrections.length ? corrections.map((c) => `${c.id}: ☐ accept-caption-qualified ☐ corrected-edition-required ☐ reject`).join(" · ") : "n/a"}`,
     `- Reviewer identity: ____________  Date/timestamp: ____________`,
     "",
   ]

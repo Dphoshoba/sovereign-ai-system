@@ -5,10 +5,12 @@ import { bibleGatewayHref } from "../../lib/biblical-atlas/explorer"
 import type {
   AtlasGenealogyList,
   AtlasGenealogyPerson,
+  AtlasTeachingEntry,
   GenealogyListId,
 } from "../../lib/biblical-atlas/types"
 import type { GenealogyComparison } from "../../lib/biblical-atlas/explorer"
 import ScriptureReference from "./ScriptureReference"
+import TeachingEntryCard from "./TeachingEntryCard"
 
 /**
  * Genealogy explorer (EV-ATLAS-03 §6/§8).
@@ -47,11 +49,16 @@ export default function GenealogyExplorer({
   luke,
   milestones,
   comparison,
+  teaching,
+  chapters,
 }: {
   matthew: AtlasGenealogyList
   luke: AtlasGenealogyList
   milestones: AtlasGenealogyList
   comparison: GenealogyComparison
+  /** Comparative teaching sections (authorial review EV-ATLAS-06R TR02-C01/C04). */
+  teaching: readonly AtlasTeachingEntry[]
+  chapters: { id: string; slug: string; title: string; sequence: number }[]
 }) {
   const [view, setView] = useState<View>("matthew-1")
   const [query, setQuery] = useState("")
@@ -312,6 +319,23 @@ export default function GenealogyExplorer({
                 </li>
               ))}
             </ul>
+          </section>
+
+          {/* Authorial-review comparative teaching (EV-ATLAS-06R TR02-C01/C04) */}
+          <section className="atlas-section" aria-labelledby="atlas-genealogy-teaching-heading">
+            <h3 id="atlas-genealogy-teaching-heading">Comparative teaching — theological synthesis</h3>
+            <ol className="atlas-entry-list">
+              {teaching.map((entry) => (
+                <TeachingEntryCard
+                  key={entry.id}
+                  entry={entry}
+                  relatedChapters={entry.relatedChapterIds
+                    .map((id) => chapters.find((c) => c.id === id))
+                    .filter((c): c is { id: string; slug: string; title: string; sequence: number } => c !== undefined)}
+                  relatedTimelineEvents={[]}
+                />
+              ))}
+            </ol>
           </section>
         </div>
       )}

@@ -1,7 +1,7 @@
 # TR-04 — The five principal covenants
 **Review identifier:** TR-04 · **Decision owner:** David George (designated authorial reviewer — assignment pending explicit confirmation) · **Status:** AWAITING DECISION
-**Content version:** draft/unverified (all records) · **Content checksum (sha256/16 of the serialized teaching units below):** `2b6587d2805e36c0`
-**Source file checksums:** `content/biblical-atlas/chapters/covenants-of-god.ts`=`1fae563eb68ed03f…` · `lib/biblical-atlas/explorer.ts`=`be7cdc2d1e0a6559…`
+**Content version:** draft/unverified (all records) · **Content checksum (sha256/16 of the serialized teaching units below):** `24d9dec4b36fb658`
+**Source file checksums:** `content/biblical-atlas/chapters/covenants-of-god.ts`=`1fae563eb68ed03f…` · `lib/biblical-atlas/explorer.ts`=`ac6675b58e129e48…`
 ## Foundational Scripture (as implemented)
 - Jeremiah 31:31–34 (KJV)
 - Hebrews 8:6–13 (KJV)
@@ -110,7 +110,7 @@ _Scripture:_ Jeremiah 31:31–34 (KJV); Hebrews 8:6–13 (KJV); 9:15 (KJV)
 
 ---
 
-### undefined
+### Eden — introductory theological context
 
 *covenant data · Eden context*
 
@@ -228,7 +228,7 @@ _Scripture:_ Jeremiah 31:31-34 (KJV); Hebrews 8:6-13 (KJV); Hebrews 9:11-15 (KJV
 
 ---
 
-### undefined
+### Jeremiah's context and the New Testament application
 
 *covenant data · New Covenant context*
 

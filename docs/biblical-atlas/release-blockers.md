@@ -39,3 +39,5 @@ Every RB item from `master-verification-register.md`, with the precise remaining
 ---
 
 **EV-ATLAS-06R status (2026-12-17):** every blocker now has a prepared, evidence-backed disposition — see `blocker-dispositions.md` (verbatim descriptions, owners, evidence requirements, dependencies) and the review packs in `review-pack/`. **None is resolved; HOLD stands** pending David George's recorded decisions.
+
+**Batch 1 update (2026-12-17):** David George decided TR-01/TR-02 = **CORRECT AND RESUBMIT** and plate 02 = **corrected edition required** (`review-decisions.md`). Corrections implemented, packs regenerated (151/151 tests, tsc 0, eslint 0 — `review-pack/batch-1-reconciliation.md`). TR-01/TR-02 remain NOT APPROVED pending re-inspection; B1/B2 partially advanced (2 of 14 areas corrected, none closed); B3 advanced (plate 02 decision recorded; corrected artwork not yet supplied); B6 unchanged. **HOLD stands.**

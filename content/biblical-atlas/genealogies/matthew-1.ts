@@ -4,6 +4,11 @@
  * (bible-api.com, King James Version). Names and order are the KJV text;
  * nothing is added or harmonised.
  * Matthew 1:1–17 lineage.
+ * QUALIFICATIONS MODIFIED BY AUTHORIAL REVIEW — EV-ATLAS-06R Batch 1 (David
+ * George, 2026-12-17; TR02-C03): counting convention and women description.
+ * Persons/order remain the generator's KJV output; re-running the generator
+ * must re-apply these qualification edits (tracked in
+ * editorial-reconciliation-report.md).
  */
 import type { AtlasGenealogyList } from "../../../lib/biblical-atlas/types"
 
@@ -20,10 +25,10 @@ const matthewGenealogy: AtlasGenealogyList = {
   },
   "complete": true,
   "qualifications": [
-    "Matthew 1:17 states three sets of fourteen generations; the KJV names 41 persons from Abraham to Jesus. The set counts treat David and Jechonias as anchors of adjacent sets. No person has been added or removed to force the count.",
+    "Matthew 1:17 states three sets of fourteen generations. Counting convention (explicitly identified): set 1 counts Abraham through David, set 2 Solomon through Jechonias, and set 3 Jechonias through Jesus, with Jechonias repeated as the boundary figure of sets 2 and 3. The counted positions (14+14+14 = 42) are distinguished from the 41 direct-line entries the KJV names from Abraham to Jesus. No person has been added or removed to force the count. (Counting convention clarified at authorial review, EV-ATLAS-06R TR02-C03, 2026-12-17.)",
     "The KJV moves directly from Joram to Ozias (Matthew 1:8–9); 2 Kings records Ahaziah, Joash and Amaziah between them (2 Kings 8:25; 11:2; 14:1). The genealogy is selective — names may be omitted; it is not a record of consecutive generations. (Editorial note developed for EV-ATLAS-03; draft, unverified.)",
     "Matthew 1:16 explicitly identifies Joseph as 'the husband of Mary, of whom was born Jesus, who is called Christ.'",
-    "Four women are named in the lineage: Thamar, Rachab, Ruth, and her that had been the wife of Urias (Matthew 1:3, 5–6)."
+    "Tamar, Rachab and Ruth are named; Uriah's wife is mentioned indirectly ('her that had been the wife of Urias', Matthew 1:6); Mary is subsequently named (Matthew 1:16). (Description corrected at authorial review, EV-ATLAS-06R TR02-C03, 2026-12-17.)"
   ],
   "persons": [
     {

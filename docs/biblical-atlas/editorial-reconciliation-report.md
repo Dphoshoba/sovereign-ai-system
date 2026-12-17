@@ -29,3 +29,20 @@ Resources compared against the approved manuscript baseline (`From_Creation_to_E
 2. Poster + PDF manual text inspection (13 files).
 3. Decision on the "The Kingdom" vs "The Kingdom of God" variance: keep manuscript-family titles inside resources, canonical title in-app (current state), or normalise resources in a corrected edition (new version, never overwrite).
 4. Third-party content check inside visual PDFs.
+
+---
+
+## EV-ATLAS-06R Batch 1 — authorial-review changes and future resource corrections
+
+Batch 1 decisions (David George, 2026-12-17; `review-decisions.md`) modified app content **after** import; these are authorial-review changes, not manuscript text. The master manuscript and derived resources still carry the pre-correction readings — **future corrections required** (new editions only; originals never overwritten):
+
+| Resource | Required future correction | Source directive |
+|---|---|---|
+| Master docx/PDF (`From_Creation_to_Eternity_Revised_Master`) | ch02 "Providence through generations": Judah/Joseph Egypt-preservation attribution; milestone progression to include Mary (11); eight-dimension framework is already the manuscript's own (app text now restored to it); concluding prepared-body purpose section | TR01-C01/C03/C05 |
+| Workbook (docx/PDF) | Session 02 exercises/discussion: same attribution correction + Mary milestone + counting-convention and women-description clarifications (Tamar/Rachab/Ruth named; Uriah's wife indirect; Mary subsequently) | TR01-C01/C03, TR02-C03 |
+| Poster 02 (`02_The_Promised_Seed.pdf`) | Plate 02 corrected edition requirements (genetic claims removed, maternal-line labelled, Mary in milestone presentation, refs verified, high-contrast lettering) | 06R §3 artwork decision |
+| Presentations 02 (`02_The_Promised_Seed.pptx`) + master deck ch02 slides | Same attribution + milestone + framework alignment as master docx | TR01-C01/C03 |
+| Plate 02 artwork (`image12.jpg`) | Corrected edition as NEW asset with supersedes relationship | 06R §3 |
+| App generator caveat | `promised-seed.ts` (importer-generated) and `matthew-1.ts`/`luke-3.ts` (build-script-generated) now carry authorial edits — re-running the importer/generator overwrites them until the sources above are corrected; headers carry the warning | — |
+
+No manuscript, workbook, poster or presentation file was modified in 06R (all checksums unchanged — the test suite re-verifies on every run).

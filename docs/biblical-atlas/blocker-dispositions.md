@@ -24,3 +24,9 @@ The acceptance report §17 abbreviated B1–B7 to "David George (theological dec
 ## Closing rule (spec §13)
 
 EV-ATLAS-06R closes only when every row shows recorded evidence (identity + timestamp for human decisions; artifacts for visual evidence; authorisation references for engineering steps; real bytes for B11). Until then: **HOLD**.
+
+## Batch 1 progress (2026-12-17, David George — `review-decisions.md`)
+
+- **B1/B2:** areas 1–2 (TR-01/TR-02) decided **CORRECT AND RESUBMIT**; all nine corrections implemented, regression-pinned (151/151), packs regenerated with fresh checksums. **Not closed** — re-inspection and explicit acceptance of the corrected versions required; areas 3–14 still Not started.
+- **B3:** plate 02 = **corrected edition required** (consolidated requirements recorded in `corrections.ts` + artwork register); front-matter proof decision withheld pending image inspection; corrected artwork not yet supplied — nothing closed.
+- **B6:** untouched by Batch 1.

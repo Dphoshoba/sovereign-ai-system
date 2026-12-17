@@ -1,12 +1,14 @@
 import AtlasNav from "../../../components/biblical-atlas/AtlasNav"
 import GenealogyExplorer from "../../../components/biblical-atlas/GenealogyExplorer"
 import {
+  GENEALOGY_COMPARISON_TEACHING,
   GENEALOGY_LUKE,
   GENEALOGY_MATTHEW,
   GENEALOGY_MILESTONES,
   GENEALOGY_SOURCES,
   compareGenealogies,
 } from "../../../lib/biblical-atlas/explorer"
+import { ATLAS_CHAPTERS } from "../../../lib/biblical-atlas/registry"
 
 export default function AtlasGenealogiesPage() {
   const comparison = compareGenealogies(GENEALOGY_MATTHEW, GENEALOGY_LUKE)
@@ -35,6 +37,8 @@ export default function AtlasGenealogiesPage() {
           luke={GENEALOGY_LUKE}
           milestones={GENEALOGY_MILESTONES}
           comparison={comparison}
+          teaching={GENEALOGY_COMPARISON_TEACHING}
+          chapters={ATLAS_CHAPTERS.map((c) => ({ id: c.id, slug: c.slug, title: c.title, sequence: c.sequence }))}
         />
 
         <p className="atlas-provenance">

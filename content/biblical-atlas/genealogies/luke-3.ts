@@ -4,6 +4,11 @@
  * (bible-api.com, King James Version). Names and order are the KJV text;
  * nothing is added or harmonised.
  * Luke 3:23–38 lineage.
+ * QUALIFICATIONS MODIFIED BY AUTHORIAL REVIEW — EV-ATLAS-06R Batch 1 (David
+ * George, 2026-12-17; TR02-C02 Benson's Commentary attribution, TR02-C03
+ * counting/terminology). Persons/order remain the generator's KJV output;
+ * re-running the generator must re-apply these qualification edits (tracked
+ * in editorial-reconciliation-report.md).
  */
 import type { AtlasGenealogyList } from "../../../lib/biblical-atlas/types"
 
@@ -21,9 +26,9 @@ const lukeGenealogy: AtlasGenealogyList = {
   "complete": true,
   "qualifications": [
     "Luke 3:23 preserves the phrase 'being (as was supposed) the son of Joseph' — the sonship language is qualified by Luke himself.",
-    "Luke names Joseph as 'the son of Heli' (Luke 3:23). The view that this records Mary's ancestry through Joseph as son-in-law is a traditional interpretation, not an explicit statement of the text; Luke's wording does not literally say 'son-in-law'.",
+    "Luke names Joseph as 'the son of Heli' (Luke 3:23). Some Christian interpreters — represented here by Benson's Commentary — understand Luke as recording Mary's ancestry through Joseph's relationship to Heli. This traditional interpretation is retained; it is not an explicit statement of the text: Luke nowhere identifies Mary as Heli's daughter and does not literally use the term 'son-in-law'. (Refined at authorial review, EV-ATLAS-06R TR02-C02, 2026-12-17.)",
     "The list closes: 'Adam, which was the son of God' (Luke 3:38).",
-    "75 named ancestors between Joseph and Adam; no generation count is claimed.",
+    "76 human person entries including Jesus; 75 ancestral entries from Joseph through Adam inclusive; the list then closes with the reference to God — 'Adam, which was the son of God' (Luke 3:38) — God is not a person entry. No generation count is claimed. (Counting and terminology clarified at authorial review, EV-ATLAS-06R TR02-C03, 2026-12-17.)",
     "Duplicate names (Joseph, Mattathias, Melchi, Matthat, Levi, Juda, Cainan) are distinct individuals, disambiguated by position."
   ],
   "persons": [
