@@ -23,6 +23,7 @@ const { ATLAS_GALLERY_PLATES } = require("../../content/biblical-atlas/gallery")
 const luke = require("../../content/biblical-atlas/genealogies/luke-3").default as typeof import("../../content/biblical-atlas/genealogies/luke-3").default
 const matthew = require("../../content/biblical-atlas/genealogies/matthew-1").default as typeof import("../../content/biblical-atlas/genealogies/matthew-1").default
 const milestones = require("../../content/biblical-atlas/genealogies/milestones").default as typeof import("../../content/biblical-atlas/genealogies/milestones").default
+const genealogyTeaching = require("../../content/biblical-atlas/genealogies/teaching").default as typeof import("../../content/biblical-atlas/genealogies/teaching").default
 const { ATLAS_ARTWORK_CORRECTIONS } = require("../../content/biblical-atlas/corrections") as typeof import("../../content/biblical-atlas/corrections")
 const {
   ATLAS_COVENANTS,
@@ -92,7 +93,7 @@ const AREAS: Area[] = [
       "Three sets of fourteen: David/Jechonias anchor treatment recorded; no person added or removed.",
     ],
     proposedCorrection: "None proposed — datasets verified generator-independently against KJV snapshots (V1); human decision is on the qualifications' wording.",
-    sourceFiles: ["content/biblical-atlas/genealogies/matthew-1.ts", "content/biblical-atlas/genealogies/luke-3.ts", "content/biblical-atlas/genealogies/milestones.ts"],
+    sourceFiles: ["content/biblical-atlas/genealogies/matthew-1.ts", "content/biblical-atlas/genealogies/luke-3.ts", "content/biblical-atlas/genealogies/milestones.ts", "content/biblical-atlas/genealogies/teaching.ts"],
   },
   {
     id: "TR-03", title: "The incarnation and prepared body", slugs: ["jesus-christ-the-centre"], explorerIds: [],
@@ -286,6 +287,13 @@ function unitsFor(area: Area): Unit[] {
         kind: "genealogy dataset", heading: list.title,
         body: `Qualifications:\n- ${list.qualifications.join("\n- ")}\n\nPersons (${list.persons.length}): ${list.persons.map((p) => p.name).join(" → ")}`,
         scriptures: [{ reference: list.source.reference ?? list.id, translation: "KJV" }] as never,
+      })
+    }
+    // Comparative teaching entries (EV-ATLAS-06R TR02-C01/C04, refined TR02-F01).
+    for (const entry of genealogyTeaching) {
+      units.push({
+        kind: "comparative teaching (authorial review)", heading: entry.heading,
+        body: entry.body, scriptures: entry.scriptures,
       })
     }
   }

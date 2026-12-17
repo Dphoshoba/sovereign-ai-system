@@ -1,10 +1,22 @@
 # TR-02 — Matthew and Luke genealogies
 **Review identifier:** TR-02 · **Decision owner:** David George (designated authorial reviewer — assignment pending explicit confirmation) · **Status:** AWAITING DECISION
-**Content version:** draft/unverified (all records) · **Content checksum (sha256/16 of the serialized teaching units below):** `24d7e379af6c6ba3`
-**Source file checksums:** `content/biblical-atlas/genealogies/matthew-1.ts`=`8cdb9ed5d6893ce2…` · `content/biblical-atlas/genealogies/luke-3.ts`=`545b53c0d73f30b8…` · `content/biblical-atlas/genealogies/milestones.ts`=`cf2d48bee3b0aa21…`
+**Content version:** draft/unverified (all records) · **Content checksum (sha256/16 of the serialized teaching units below):** `90ec2ff2ab765db5`
+**Source file checksums:** `content/biblical-atlas/genealogies/matthew-1.ts`=`8cdb9ed5d6893ce2…` · `content/biblical-atlas/genealogies/luke-3.ts`=`545b53c0d73f30b8…` · `content/biblical-atlas/genealogies/milestones.ts`=`cf2d48bee3b0aa21…` · `content/biblical-atlas/genealogies/teaching.ts`=`3b9806214ce6e21d…`
 ## Foundational Scripture (as implemented)
 - Matthew 1:1-17 (KJV)
 - Luke 3:23-38 (KJV)
+- Matthew 1:1 (KJV)
+- Matthew 1:17 (KJV)
+- 2 Samuel 7:12-16 (KJV)
+- Genesis 22:18 (KJV)
+- Luke 2:8-14 (KJV)
+- Luke 2:25-32 (KJV)
+- Luke 17:11-19 (KJV)
+- Luke 3:21-38 (KJV)
+- Romans 5:12-21 (KJV)
+- 1 Corinthians 15:45-49 (KJV)
+- John 1:1-14 (KJV)
+- Romans 1:4 (KJV)
 ## Actual implemented teaching text (verbatim from the content modules)
 ### Matthew 1:1–17 — the genealogy of Jesus Christ (KJV)
 
@@ -36,6 +48,26 @@ Qualifications:
 Persons (76): Jesus → Joseph → Heli → Matthat → Levi → Melchi → Janna → Joseph → Mattathias → Amos → Naum → Esli → Nagge → Maath → Mattathias → Semei → Joseph → Juda → Joanna → Rhesa → Zorobabel → Salathiel → Neri → Melchi → Addi → Cosam → Elmodam → Er → Jose → Eliezer → Jorim → Matthat → Levi → Simeon → Juda → Joseph → Jonan → Eliakim → Melea → Menan → Mattatha → Nathan → David → Jesse → Obed → Booz → Salmon → Naasson → Aminadab → Aram → Esrom → Phares → Juda → Jacob → Isaac → Abraham → Thara → Nachor → Saruch → Ragau → Phalec → Heber → Sala → Cainan → Arphaxad → Sem → Noe → Lamech → Mathusala → Enoch → Jared → Maleleel → Cainan → Enos → Seth → Adam
 
 _Scripture:_ Luke 3:23-38 (KJV)
+
+---
+
+### Distinct theological emphases — royal covenant and universal humanity
+
+*comparative teaching (authorial review)*
+
+Matthew opens 'The book of the generation of Jesus Christ, the son of David, the son of Abraham' (Matthew 1:1): a royal and covenant emphasis — the Messiah of Israel, heir of David's throne (2 Samuel 7:12–16) and of the Abrahamic blessing to the nations (Genesis 22:18), presented in the covenantal structure of three sets of fourteen. Luke traces the lineage past Abraham to 'Adam, which was the son of God' (Luke 3:38): an emphasis on Christ's relationship to all humanity — the Saviour of every people. Luke's Gospel records the announcement of the Saviour's birth to shepherds (Luke 2:8–14), Simeon's declaration that He would be a light to lighten the Gentiles (Luke 2:25–32), and Christ's ministry extending beyond the boundaries of Israel (Luke 17:11–19). These emphases are theological synthesis drawn from the two accounts; neither evangelist states a comparative programme explicitly, and the synthesis asserts no harmonised genetic reconstruction. (Wording refined at authorial review EV-ATLAS-06R TR02-F01.)
+
+_Scripture:_ Matthew 1:1 (KJV); Matthew 1:17 (KJV); Luke 3:23-38 (KJV); 2 Samuel 7:12-16 (KJV); Genesis 22:18 (KJV); Luke 2:8-14 (KJV); Luke 2:25-32 (KJV); Luke 17:11-19 (KJV)
+
+---
+
+### The First Adam and the Last Adam
+
+*comparative teaching (authorial review)*
+
+Luke sets the genealogy immediately after the baptism of Jesus: the Holy Ghost descended in a bodily shape like a dove, and the Father declared, 'Thou art my beloved Son; in thee I am well pleased' (Luke 3:21–22). The list then runs back to 'Adam, which was the son of God' (Luke 3:38). Adam's sonship was created — he was made by God; Christ's sonship is eternal and divine — the only begotten of the Father (John 1:14; 1:1–2), declared with power by the resurrection (Romans 1:4). As by one man sin entered and death by sin, so by the obedience of one shall many be made righteous (Romans 5:12–21): the first Adam a living soul, the last Adam a quickening spirit; the first man of the earth, earthy — the second man is the Lord from heaven (1 Corinthians 15:45–49). The created sonship of Adam and the eternal divine sonship of Christ are never equated.
+
+_Scripture:_ Luke 3:21-38 (KJV); Romans 5:12-21 (KJV); 1 Corinthians 15:45-49 (KJV); John 1:1-14 (KJV); Romans 1:4 (KJV)
 ## Manuscript excerpt (supporting context — master docx `aa2a5eda30489a46…`)
 **"genealogy"**:
 

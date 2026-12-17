@@ -6,8 +6,8 @@ Authorisation: EV-ATLAS-06R-AUTH-001 (David George, 2026-12-17). Website-side ch
 
 | Resource | Batch-1 state | Divergence from website | Required future correction | Directive |
 |---|---|---|---|---|
-| **Interactive genealogy explorer** (app) | **CORRECTED** (comparison teaching entries, Benson attribution, counting convention, Luke 76/75/God clarification) | — (website side) | none | TR02-C01…C04 |
-| **Chapter 2 teaching content** (app, `promised-seed.ts`) | **CORRECTED** (Mary milestone, eight dimensions, Judah/Joseph attribution, 11 foundational refs, purpose section) | — (website side) | none | TR01-C01…C05 |
+| **Interactive genealogy explorer** (app) | **CORRECTED** (comparison teaching entries, Benson attribution, counting convention, Luke 76/75/God clarification) + final wording refinement TR02-F01 (Luke 2:8–14; 2:25–32; 17:11–19 replace the Samaritans/Gentiles summary) | — (website side) | none | TR02-C01…C04, TR02-F01 |
+| **Chapter 2 teaching content** (app, `promised-seed.ts`) | **CORRECTED** (Mary milestone, eight dimensions, Judah/Joseph attribution, 11 foundational refs, purpose section) + final wording refinement TR01-F01 (eight devotional expressions celebrate the preparation; the eternal Son is never described as planned/prepared/procured) | — | none | TR01-C01…C05, TR01-F01 |
 | **Milestone dataset** (app, `milestones.ts`) | **CORRECTED** (11 persons) | — | none | TR01-C01/C03 |
 | **Master manuscript** (`From_Creation_to_Eternity_Revised_Master.docx`/`.pdf`, sha256 `aa2a5eda…`) | unchanged original | ch02 "Providence through generations" attribution; ten-name milestone progression; no concluding purpose section; (eight-dimension framework is the manuscript's own — website restored to it, so no divergence there) | corrected edition when the author next revises the manuscript | TR01-C01/C03/C05 |
 | **Teaching workbook** (docx/PDF, sha256 `fba5f47c…`) | unchanged original | Session 02 exercises/discussion: attribution, milestone count, counting-convention and women-description clarifications | corrected edition (new version) | TR01-C01/C03, TR02-C03 |

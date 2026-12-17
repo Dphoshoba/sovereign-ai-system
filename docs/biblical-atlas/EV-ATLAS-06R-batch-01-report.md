@@ -69,4 +69,8 @@ All B1–B12 remain open (`release-blockers.md`): B1/B2 advanced (2 of 14 areas 
 
 **Not marked approved anywhere.** Stage 4 (final authorial approval) and Stage 5 (publication eligibility) remain unmet for both items (`review-decisions.md` stage table).
 
+## Addendum — final editorial refinements (TR01-F01, TR02-F01; baseline `d4927ff1`)
+
+Directive: `EV-ATLAS-06R-batch-1-final-refinements.md`. TR01-F01: "The promised and prepared body" now opens with the eternal Son "who was with God and was God before creation"; the eight expressions celebrate the **preparation for His incarnation**, never the Son Himself as planned/prepared/procured (all eight refs, classification and genetic-claims safeguard retained). TR02-F01: "announced to shepherds, Samaritans and Gentiles alike" replaced with Luke's own record — shepherds (Luke 2:8–14), Simeon's light-to-the-Gentiles declaration (Luke 2:25–32), ministry beyond Israel's boundaries (Luke 17:11–19); refs associated in the entry. Revised checksums: TR-01 content `4401fb870e2bd019`; TR-02 content `90ec2ff2ab765db5` (TR-02 pack now also serializes the two comparative teaching entries — they were previously missing from the pack; `teaching.ts` source checksum `3b9806214ce6e21d…` added to the header). Verification: 152/152, tsc exit 0 (clean protocol), raw eslint exit 0, cross-resource register updated. Artwork corrections and cross-resource reconciliation remain open; **final approval not marked**; HOLD; nothing merged/deployed/published.
+
 **Soli Deo Gloria — To God Alone Be the Glory.**

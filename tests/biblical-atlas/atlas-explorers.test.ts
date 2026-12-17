@@ -411,6 +411,10 @@ describe("EV-ATLAS-06R Batch 1 authorial corrections", () => {
     expect(section.body).toContain("no chromosome count or genetic mechanism")
     expect(section.body).toContain("Ephesians 1:4–10")
     expect(section.body).toContain("Galatians 4:4")
+    // TR01-F01: the eight expressions celebrate the preparation — never the Son Himself as planned/prepared/procured.
+    expect(section.body).toContain("who was with God and was God before creation")
+    expect(section.body).toContain("eight devotional expressions")
+    expect(section.body).not.toContain("the Son was Planned")
   })
 
   it("TR01-C04: foundational reading expanded, providence refs retained", () => {
@@ -492,6 +496,11 @@ describe("EV-ATLAS-06R Batch 1 authorial corrections", () => {
     const [emphases, adam] = GENEALOGY_COMPARISON_TEACHING
     expect(emphases.body).toContain("royal and covenant emphasis")
     expect(emphases.body).toContain("theological synthesis")
+    // TR02-F01: universal-humanity evidence pinned to Luke's own record.
+    expect(emphases.body).toContain("Simeon's declaration that He would be a light to lighten the Gentiles")
+    expect(emphases.body).toContain("extending beyond the boundaries of Israel")
+    expect(emphases.body).not.toContain("Samaritans and Gentiles alike")
+    expect(emphases.scriptures.map((s) => s.reference)).toEqual(expect.arrayContaining(["Luke 2:8-14", "Luke 2:25-32", "Luke 17:11-19"]))
     expect(adam.body).toContain("baptism of Jesus")
     expect(adam.body).toContain("Adam's sonship was created")
     expect(adam.body).toContain("eternal and divine")
