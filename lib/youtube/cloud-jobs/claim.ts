@@ -28,6 +28,8 @@ export type SpecificClaimFailureCode =
   | "article_identity_mismatch"
   | "lost_race"
   | "post_claim_identity_mismatch"
+  /** Post-claim re-read: not running, claimedBy mismatch, or cancelled before return. */
+  | "post_claim_ownership_lost"
 
 export type SpecificClaimResult =
   | {
@@ -283,6 +285,30 @@ async function confirmPostClaimIdentity(input: {
     }
   }
 
+  // EV-OPS-08C-PRE M1: claim success requires running + matching worker ownership
+  // on the re-read. Ownership loss, cancellation, or concurrent reassignment
+  // must fail closed before the caller treats the claim as held.
+  if (!workerOwnsRunningJob(after, input.workerId)) {
+    const status = after.status
+    const cancelled =
+      status === "cancelled" ||
+      status === "canceled" ||
+      status === "completed" ||
+      status === "failed"
+    // Do not releaseClaim here — another worker may own the row, or the job
+    // left running. releaseClaim would no-op without matching claimedBy anyway.
+    return {
+      claimed: false,
+      code: "post_claim_ownership_lost",
+      reason: cancelled
+        ? `Post-claim ownership check failed; job status is ${status}.`
+        : "Post-claim ownership check failed; job is not running under this worker.",
+    }
+  }
+
+  const claimedAt =
+    after.claimedAt != null ? new Date(after.claimedAt) : input.now
+
   return {
     claimed: true,
     jobId: input.jobId,
@@ -291,7 +317,7 @@ async function confirmPostClaimIdentity(input: {
     packageFingerprint: input.expectedPackageFingerprint,
     status: "running",
     claimedBy: input.workerId,
-    claimedAt: input.now,
+    claimedAt,
   }
 }
 
