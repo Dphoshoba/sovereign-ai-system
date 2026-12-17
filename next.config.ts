@@ -41,6 +41,15 @@ const outputFileTracingExcludes = Object.fromEntries(
 )
 
 const nextConfig: NextConfig = {
+  /**
+   * Pin the Turbopack workspace root to this checkout (EV-ATLAS-06R).
+   * Unrelated ~/package.json + ~/pnpm-lock.yaml in the Windows home directory
+   * otherwise flip root inference to the home dir, and git-worktree dev runs
+   * mix module factories between sibling checkouts ("module factory is not
+   * available" on first page compile). Documented remedy for the
+   * multiple-lockfiles warning; harmless in the primary checkout.
+   */
+  turbopack: { root: __dirname },
   env: {
     BUILD_TIME: new Date().toISOString(),
   },
