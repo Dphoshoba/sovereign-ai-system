@@ -16,7 +16,8 @@
 | EV-ATLAS-04 (+04A) | Covenant & theological explorers; "Rod of His Strength" epilogue | **Complete, awaiting review** (see `EV-ATLAS-04-acceptance-report.md`, `theological-source-register.md`, `visual-verification-matrix.md`) |
 | EV-ATLAS-05 | Illustration gallery & resource centre | **Complete, awaiting review** (see `EV-ATLAS-05-acceptance-report.md`, `resource-inventory.md`, `artwork-correction-register.md`, `resource-delivery-architecture.md`) |
 | EV-ATLAS-06 | Comprehensive verification & publication readiness | **Complete, awaiting review — HOLD on release** (see `EV-ATLAS-06-acceptance-report.md`, `master-verification-register.md`, `release-blockers.md`) |
-| EV-ATLAS-07 | Publication workflow / release | Not started |
+| EV-ATLAS-06R | Release blocker resolution | **Complete — HOLD stands** (see `EV-ATLAS-06R-acceptance-report.md`, `blocker-dispositions.md`, `review-pack/`) |
+| EV-ATLAS-07 | Publication workflow / release | Not started (requires explicit authorisation) |
 
 **Unresolved release dependency (all phases):** the live production deploy runs the BA L2 lineage (`19ff97b7`), which has **diverged** from `origin/main`. The atlas branches build on the BA L2 lineage. Before any atlas release, the divergent lineages must be reconciled under separate authorisation — no phase may merge or deploy until then.
 

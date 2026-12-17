@@ -35,3 +35,7 @@ Every RB item from `master-verification-register.md`, with the precise remaining
 | B12 | 11 pre-existing platform test failures (env: missing media fixtures, credential-dependent tests, slow-FS timeouts) | Identical on baseline — **not atlas regressions, not atlas release risks**; the two route-auth timeout tests should pass on production-grade CI hardware — verify on CI before promoting any release branch |
 
 **HOLD stands until B1–B9 resolve** (B10/B11 gate the epilogue release scope only; B12 is CI hygiene). No blocker may be marked resolved without recorded evidence (identity + timestamp for human decisions; artifacts for visual evidence; authorisation reference for engineering steps).
+
+---
+
+**EV-ATLAS-06R status (2026-12-17):** every blocker now has a prepared, evidence-backed disposition — see `blocker-dispositions.md` (verbatim descriptions, owners, evidence requirements, dependencies) and the review packs in `review-pack/`. **None is resolved; HOLD stands** pending David George's recorded decisions.

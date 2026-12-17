@@ -1,0 +1,206 @@
+# TR-10 — The Ark of Salvation
+**Review identifier:** TR-10 · **Decision owner:** David George (designated authorial reviewer — assignment pending explicit confirmation) · **Status:** AWAITING DECISION
+**Content version:** draft/unverified (all records) · **Content checksum (sha256/16 of the serialized teaching units below):** `4a643eb76ffe5dab`
+**Source file checksums:** `content/biblical-atlas/chapters/salvation.ts`=`44e257ccac999efc…` · `content/biblical-atlas/explorers/salvation.ts`=`5886b6139db4c70a…`
+## Foundational Scripture (as implemented)
+- Genesis 9:8–17 (KJV)
+- 1 Peter 3:18–22 (KJV)
+- Romans 8:18–25 (KJV)
+- Romans 3:23 (KJV)
+- Romans 6:23 (KJV)
+- John 9:1-3 (KJV)
+- Ephesians 2:1-3 (KJV)
+- Genesis 6:8-22 (KJV)
+- Genesis 7:16 (KJV)
+- Hebrews 11:7 (KJV)
+- Genesis 9:8-17 (KJV)
+- 1 Peter 3:18-22 (KJV)
+- John 10:28 (KJV)
+- Hebrews 6:18 (KJV)
+- Hebrews 6:13-20 (KJV)
+- Genesis 22:16-18 (KJV)
+- Ephesians 1:7 (KJV)
+- Ephesians 2:8-10 (KJV)
+- Romans 5:9 (KJV)
+- Romans 8:23 (KJV)
+- Colossians 1:20-22 (KJV)
+- Colossians 1:13-14 (KJV)
+- 1 Peter 1:3-5 (KJV)
+- Hebrews 7:25 (KJV)
+> Salvation-explorer core; the ark typology and its limits.
+
+## Actual implemented teaching text (verbatim from the content modules)
+### The human condition
+
+*chapter 7 · teaching section*
+
+Sin brings guilt, alienation, bondage and death. Suffering and sickness belong to the fallen creation, but Scripture does not attribute every individual illness to personal sin (John 9:1–3). Salvation addresses guilt, dominion and ultimately the presence of sin.
+
+_Scripture:_ —
+
+---
+
+### Noah’s refuge
+
+*chapter 7 · teaching section*
+
+Noah found grace, received divine instruction and obeyed by faith (Genesis 6; Hebrews 11:7). God shut him in the Ark. Eight souls were preserved through the flood. Noah’s altar followed deliverance, and the covenant promised preservation of earthly life.
+
+_Scripture:_ —
+
+---
+
+### The greater refuge
+
+*chapter 7 · teaching section*
+
+First Peter 3:18–22 explicitly connects Noah’s deliverance with baptism and Christ’s resurrection. Calling Christ the Ark of Salvation is an illustrative analogy, not a formal biblical title. The Ark preserved mortal life; Christ gives eternal life. The analogy does not promise immunity from earthly suffering.
+
+_Scripture:_ —
+
+---
+
+### The anchor of hope
+
+*chapter 7 · teaching section*
+
+Picture a vessel representing refuge in Christ amid a sea depicting sin and its consequences. Its anchor is secured within the heavenly veil, where Jesus has entered. The promise and oath of God undergird this hope. Hebrews 6:18–20 supplies the controlling image.
+
+_Scripture:_ —
+
+---
+
+### The fullness of salvation
+
+*chapter 7 · teaching section*
+
+Redemption, forgiveness, justification, reconciliation, regeneration, sanctification and glorification describe complementary dimensions of salvation. Grace through faith is the basis; good works are its fruit (Ephesians 2:8–10). The resurrection of the body remains a future hope (Romans 8:23).
+
+_Scripture:_ —
+
+---
+
+### From darkness to inheritance
+
+*chapter 7 · teaching section*
+
+God delivers believers from the power of darkness into the kingdom of His dear Son (Colossians 1:13–14). Christ’s continuing intercession sustains hope, and the inheritance is reserved in heaven (1 Peter 1:3–5).
+
+_Scripture:_ —
+
+---
+
+### Refuge, resurrection and inheritance
+
+*chapter 7 · teaching section*
+
+Noah’s deliverance was followed by worship and a covenant of preservation. Yet the flood did not remove the sinful condition of humanity. Christ’s salvation reaches deeper: forgiveness addresses guilt, regeneration brings new life, sanctification transforms conduct, and resurrection brings the redemption of the body. The believer may encounter storms, grief and suffering while remaining anchored in hope. The promise is not that every storm disappears, but that the risen Forerunner has entered God’s presence.
+
+_Scripture:_ Genesis 9:8–17 (KJV); 1 Peter 3:18–22 (KJV); Romans 8:18–25 (KJV)
+
+---
+
+### The human condition
+
+*explorer salvation · entry salvation-human-condition · classification: **explicit-scripture** · origin: manuscript*
+
+Sin brings guilt, alienation, bondage and death. Suffering and sickness belong to the fallen creation, but Scripture does not attribute every individual illness to personal sin (John 9:1-3). Salvation addresses guilt, dominion and ultimately the presence of sin.
+
+_Scripture:_ Romans 3:23 (KJV); Romans 6:23 (KJV); John 9:1-3 (KJV); Ephesians 2:1-3 (KJV)
+
+---
+
+### Noah's refuge
+
+*explorer salvation · entry salvation-noahs-refuge · classification: **explicit-scripture** · origin: manuscript*
+
+Noah found grace, received divine instruction and obeyed by faith (Genesis 6:8-22; Hebrews 11:7). God shut him in the Ark (Genesis 7:16). Eight souls were preserved through the flood. Noah's altar followed deliverance, and the covenant promised preservation of earthly life (Genesis 8:20-22; 9:8-17).
+
+_Scripture:_ Genesis 6:8-22 (KJV); Genesis 7:16 (KJV); Hebrews 11:7 (KJV); Genesis 9:8-17 (KJV)
+
+---
+
+### The greater refuge — analogy, not title
+
+*explorer salvation · entry salvation-greater-refuge · classification: **illustrative-typology** · origin: manuscript*
+
+First Peter 3:18-22 explicitly connects Noah's deliverance with baptism and Christ's resurrection. Calling Christ the 'Ark of Salvation' is an illustrative analogy, not a formal biblical title. The Ark preserved mortal life; Christ gives eternal life. The analogy does not promise immunity from earthly suffering.
+
+_Scripture:_ 1 Peter 3:18-22 (KJV); John 10:28 (KJV); Hebrews 6:18 (KJV)
+
+---
+
+### The anchor of hope — promise and oath
+
+*explorer salvation · entry salvation-anchor-of-hope · classification: **explicit-scripture** · origin: manuscript*
+
+God confirmed His promise by oath, giving two immutable things in which it is impossible for God to lie (Hebrews 6:13-18). The controlling image: 'which hope we have as an anchor of the soul, both sure and stedfast, and which entereth into that within the veil' (Hebrews 6:19). The anchor is secured within the heavenly veil, where Jesus has entered as Forerunner — not in the sea of human distress.
+
+_Scripture:_ Hebrews 6:13-20 (KJV); Genesis 22:16-18 (KJV)
+
+---
+
+### The fullness of salvation
+
+*explorer salvation · entry salvation-fullness · classification: **theological-interpretation** · origin: manuscript*
+
+Redemption, forgiveness, justification, reconciliation, regeneration, sanctification and glorification describe complementary dimensions of salvation. Grace through faith is the basis; good works are its fruit (Ephesians 2:8-10). The resurrection of the body remains a future hope (Romans 8:23).
+
+_Scripture:_ Ephesians 1:7 (KJV); Ephesians 2:8-10 (KJV); Romans 5:9 (KJV); Romans 8:23 (KJV); Colossians 1:20-22 (KJV)
+
+---
+
+### From darkness to inheritance
+
+*explorer salvation · entry salvation-darkness-to-inheritance · classification: **explicit-scripture** · origin: manuscript*
+
+God delivers believers from the power of darkness into the kingdom of His dear Son (Colossians 1:13-14). Christ's continuing intercession sustains hope, and the inheritance is reserved in heaven (1 Peter 1:3-5). The believer may encounter storms, grief and suffering while remaining anchored in hope; the promise is not that every storm disappears, but that the risen Forerunner has entered God's presence.
+
+_Scripture:_ Colossians 1:13-14 (KJV); 1 Peter 1:3-5 (KJV); Hebrews 7:25 (KJV)
+## Manuscript excerpt (supporting context — master docx `aa2a5eda30489a46…`)
+**"salvation"**:
+
+> This reconstructed teaching manuscript preserves the earlier editorial edition and integrates revised atlas artwork. It is not a verbatim compilation of the original conversation. Captions identify remaining interpretive and lettering issues; they take precedence over the artwork. Independent verification of every quotation and reference, final pastoral review and print preflight remain outstanding.
+> Contents
+> 01 The Master Timeline
+> 02 The Promised Seed
+> 03 The Covenants of God
+> 04 The Blood
+> 05 The Priesthood
+> 06 The Dwelling of God
+> 07 Salvation
+> 08 The Kingdom
+> 09 Paradise Lost to Paradise Restored
+> 10 Jesus Christ — The Centre
+> 01 The Master Timeline
+> The eternal purpose of God
+> Foundational reading: Ephesians 1:4–10; Genesis 1–3; Revelation 21–22
+> Before creation
+> Redemption is not an improvised response to the fall. Ephesians 1:4–10 locates God’s purpose in Christ before the foundation of the world. The unfolding of history reveals that purpose progressively. The eternal Word precedes the created order (John 1:1–3).
+> Creation, fall and promise
+> Humanity was created in God’s image for fellowship and stewardship (Genesis 1:26–28). Disobedience brought alienation and death (Romans 5:12). Genesis 3:15 is traditionally understood by Christians as the first announcement of the coming victory over the serpent.
+> The unfolding history
+> Creation → Fall → Promise → Noah → Abraham → Israel → Exodus → Law → David → Prophets → Incarnation → Cross and resurrection → Ascension → Pentecost and Church → Return of Christ → New creation. These are selected theological milestones rather than a complete dated chronology.
+
+**"salvation"**:
+
+> Creation → Fall → Promise → Noah → Abraham → Israel → Exodus → Law → David → Prophets → Incarnation → Cross and resurrection → Ascension → Pentecost and Church → Return of Christ → New creation. These are selected theological milestones rather than a complete dated chronology.
+> The seven threads
+> The promised Seed identifies the Redeemer; the covenants reveal the promises; the blood reveals the price; the priesthood reveals the Mediator; the dwelling reveals fellowship; salvation reveals deliverance; the kingdom reveals the reign. Each finds its centre in Jesus Christ.
+> Shadow and substance
+> Hebrews 10:1–18 distinguishes the repeated sacrifices of the Law from the effective offering of Christ. The cross and resurrection are the decisive redemptive events; the return of Christ brings the promised consummation.
+> The eternal purpose and the fullness of time
+> Further reading: Ephesians 3:11; 2 Timothy 1:9; Galatians 4:4–5
+> The promise precedes the Law, and the Law precedes the manifestation of the Son. The fullness of time is not merely a date on a chart: it is the appointed arrival of the Redeemer. The patriarchs received promises; the prophets anticipated their fulfillment; the apostles proclaimed the crucified and risen Christ. The Church now witnesses to Him while awaiting His appearing. This progression teaches us to read each passage in its own historical setting and in relation to the whole biblical witness.
+## Existing editorial flags
+- 'Ark of Salvation' is an illustrative analogy, never an explicit biblical title; no immunity-from-suffering claim.
+## Related artwork
+| Asset | Title | Classification | Corrections |
+|---|---|---|---|
+| image17.jpg (atlas-plate-07) | Atlas plate 07 — Salvation | illustrative-typology | none registered |
+## Proposed correction
+None proposed by the agent.
+## Decision (completed ONLY from David George's explicit words — never inferred, never blanket)
+- [ ] **Approve** as written  - [ ] **Correct** (specify below)  - [ ] **Defer**
+- Reviewer identity: ____________  Date/timestamp: ____________
+- Correction specification / notes: ____________________________________________

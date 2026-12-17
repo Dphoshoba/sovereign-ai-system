@@ -42,3 +42,27 @@ The 12 main-side commits are operationally significant (production monitor retar
 ## Production storage proposal (protected + approved resources)
 
 Reaffirms `resource-delivery-architecture.md` (Phase 05): private Supabase Storage bucket `atlas-resources` + the existing route as auth broker (proxy-stream small files; ≤60 s signed URLs for >5 MB and future video); checksum audit against the generated facts on upload and on schedule. **Packaging exposure check (V5/V6):** the Phase-06 production build output was inspected for draft binaries — see acceptance report §11 (`.next` contains no `content/biblical-atlas/resources` or artwork bytes; drafts ship only via the git-tracked content directory read at runtime by the guarded routes, never as static assets). Nothing provisioned this phase.
+
+---
+
+## EV-ATLAS-06R §10 refresh (2026-12-17, read-only)
+
+Values re-fetched before any future integration authorisation:
+
+| Item | Phase-06 value | 06R refresh |
+|---|---|---|
+| `origin/main` | `297352d2` | `297352d2` — **unchanged** |
+| Atlas branch HEAD | `4e64d46f` (06 branch tip) | `c4169f9d` (06 acceptance SHA; 06R branch continues from it) |
+| Merge base | `d564ce13` | `d564ce13` — unchanged |
+| Production SHA | `19ff97b7` (BA L2, ancestor) | unchanged |
+| Predicted conflict | `vercel.json` | `vercel.json` — unchanged (merge-tree re-run at `c4169f9d`) |
+
+### Complete deployment configuration & cron inspection (not a blind union)
+
+- **main-side `vercel.json`:** cron `/api/cron/run-pipeline` daily `0 0 * * *` + `ignoreCommand: node scripts/vercel-ignore-build.mjs`.
+- **atlas-side `vercel.json`:** crons `/api/cron/run-pipeline` daily + `/api/cron/publish-scheduled` `*/15 * * * *` (the BA L2 **article-publishing schedule**); no `ignoreCommand`.
+- **Correct integration resolution (proposed, not executed):** keep **both cron entries** (run-pipeline appears identically on both sides — one copy) **and keep main's `ignoreCommand`**. Rationale: `publish-scheduled` is the existing article-publishing schedule (protected per §10); `run-pipeline` is the existing ops schedule (protected); `vercel-ignore-build.mjs` is allowlist-based — it skips builds **only** when every changed file matches ops/monitoring prefixes/exacts (`ev-ops-*` workflows, `ops/ev-ops-*`, `docs/governance/`, `vercel.json`, …), so atlas or application commits always build. It cannot suppress an atlas release build.
+- **Workflows:** main carries 4 (incl. `ev-ops-01-production-monitor.yml` retargeted to the BA L2 LIVE pin); the atlas worktree carries 3 (no `ev-ops-*`). No workflow file conflicts (main-only additions ride along untouched).
+- **Caveat for integration time:** verify `vercel-ignore-build.mjs` behaviour on the merge commit itself (changed-file set vs the allowlist) before relying on it; a merge touching app files will not be skipped, but confirm empirically on the preview deploy.
+
+**Still no merge, rebase or cherry-pick performed (B9).**
