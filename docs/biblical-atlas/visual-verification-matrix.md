@@ -32,7 +32,7 @@ Non-visual evidence already recorded: WCAG AA contrast pairs asserted by unit te
 
 Prereqs: WSL, repo worktree `C:\Users\David\echoes-visions-nextjs-cta-ev-atlas-01`, an editor/Director login for the platform.
 
-1. **Start the preview server** (WSL): `cd /mnt/c/Users/David/echoes-visions-nextjs-cta-ev-atlas-01 && PORT=3111 npm run dev` — wait for `✓ Ready`. (Windows-installed node_modules on WSL needs the documented Linux bindings: rolldown, lightningcss, oxide, esbuild — see README "WSL native-dependency workaround"; `npm run build`/`dev` on the Windows side needs none of this.)
+1. **Start the preview server** (WSL): `cd /mnt/c/Users/David/echoes-visions-nextjs-cta-ev-atlas-01 && PORT=3111 npm run dev` — wait for `✓ Ready`. (Windows-installed node_modules on WSL needs the documented Linux bindings: rolldown, lightningcss, oxide, esbuild, sharp — see README "WSL native-dependency workaround"; `npm run build`/`dev` on the Windows side needs none of this.)
 2. **Log in** at `http://localhost:3111/login` with editor credentials (agent never handles these).
 3. **Walk each matrix row** at four viewports — Chrome DevTools (F12) → device toolbar: Desktop 1440×900, Tablet 834×1112, Mobile 390×844, Mobile-S 360×640.
 4. **Light/dark:** DevTools → Rendering → "Emulate CSS prefers-color-scheme: dark" (and light). Atlas surfaces are theme-independent by design (explicit navy/cream/gold pairings); verify readability in both and that no OS-theme bleed creates gold-on-cream anywhere.
