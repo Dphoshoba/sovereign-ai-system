@@ -1,6 +1,6 @@
 # TR-04 — The five principal covenants
 **Review identifier:** TR-04 · **Decision owner:** David George (designated authorial reviewer — assignment pending explicit confirmation) · **Status:** AWAITING DECISION
-**Content version:** draft/unverified (all records) · **Content checksum (sha256/16 of the serialized teaching units below):** `24d9dec4b36fb658`
+**Content version:** draft/unverified (all records) · **Content checksum (sha256/16 of the serialized teaching units below):** `fd4fc133aa0fbaa9`
 **Source file checksums:** `content/biblical-atlas/chapters/covenants-of-god.ts`=`1fae563eb68ed03f…` · `lib/biblical-atlas/explorer.ts`=`ac6675b58e129e48…`
 ## Foundational Scripture (as implemented)
 - Jeremiah 31:31–34 (KJV)
@@ -144,7 +144,7 @@ _Scripture:_ —
 
 Established with Noah after the flood, extending to his descendants and every living creature; God promised that a flood would not again destroy all flesh.
 Parties: God, Noah, his descendants, and every living creature (Genesis 9:8-10).
-Promises: No further universal flood to destroy all flesh (Genesis 9:11).; Preservation of the created order (Genesis 8:22; 9:1-3).
+Promises: No further universal flood to destroy all flesh (Genesis 9:11); Preservation of the created order (Genesis 8:22; 9:1-3)
 Obligations: None imposed as conditions of the promise; the instructions of Genesis 9:1-7 (filling the earth, the sanctity of lifeblood) precede the covenant itself.
 Mediator: None recorded — God declares the covenant directly.
 Sign: The rainbow, explicitly established by Scripture: 'I do set my bow in the cloud' (Genesis 9:12-13).
@@ -162,7 +162,7 @@ _Scripture:_ Genesis 8:20-22 (KJV); Genesis 9:1-17 (KJV); Isaiah 54:9 (KJV); 1 P
 
 God called Abraham out of Ur and promised a people, a land and blessing for all nations; Abraham believed God and was counted righteous before circumcision and before the Mosaic Law.
 Parties: God and Abraham, extending to his seed (Genesis 12:1-3; 15:18; 17:7).
-Promises: A great nation and a great name (Genesis 12:2).; The land (Genesis 15:18).; Blessing for all nations through his seed (Genesis 12:3; 22:18).; An explicit divine oath (Genesis 22:16-18; Hebrews 6:13).
+Promises: A great nation and a great name (Genesis 12:2); The land (Genesis 15:18); Blessing for all nations through his seed (Genesis 12:3; 22:18); An explicit divine oath (Genesis 22:16-18; Hebrews 6:13)
 Obligations: Circumcision for Abraham's household as the covenant sign (Genesis 17:9-14); righteousness was counted through faith before that obligation (Genesis 15:6; Romans 4:9-12).
 Mediator: None recorded — God binds Himself by oath (Hebrews 6:13).
 Sign: Circumcision, explicitly established: 'my covenant in your flesh' (Genesis 17:11-13).
@@ -180,7 +180,7 @@ _Scripture:_ Genesis 12:1-3 (KJV); Genesis 15:1-18 (KJV); Genesis 17:1-14 (KJV);
 
 Given at Sinai after the deliverance from Egypt: God delivered Israel to bring them to Himself, and the Law reveals sin and establishes a holy order of worship.
 Parties: God and Israel (Exodus 19:3-6; 24:3-8).
-Promises: A peculiar treasure, a kingdom of priests, a holy nation — upon obedience (Exodus 19:5-6).; Blessings and curses set before Israel (Deuteronomy 28).
+Promises: A peculiar treasure, a kingdom of priests, a holy nation — upon obedience (Exodus 19:5-6); Blessings and curses set before Israel (Deuteronomy 28)
 Obligations: The whole Law, including the appointed sacrificial system; its repeated sacrifices could not perfect the conscience or take away sins (Hebrews 10:1-4).
 Mediator: Moses mediated the Mosaic Covenant (Exodus 20:19; Galatians 3:19). Aaron served as high priest — distinct offices that are never merged (Exodus 28:1; Leviticus 8).
 Sign: None identified in Scripture as a designated sign of the Sinai covenant. (The Sabbath is called a perpetual sign between God and Israel in Exodus 31:16-17; Scripture does not formally label it the covenant sign — no sign is invented here.)
@@ -198,7 +198,7 @@ _Scripture:_ Exodus 19:3-8 (KJV); Exodus 24:1-8 (KJV); Exodus 31:16-17 (KJV); Le
 
 Given through Nathan the prophet after David sought to build a house for God; God promised instead a house, throne and kingdom for David's line.
 Parties: God and David's house (2 Samuel 7:11-16).
-Promises: A house established for ever (2 Samuel 7:11-13).; A throne established for ever (2 Samuel 7:13, 16; Psalm 89:35-37).; An immediate historical setting in Solomon and, in Christian fulfilment, an everlasting reign in Jesus (Luke 1:32-33).
+Promises: A house established for ever (2 Samuel 7:11-13); A throne established for ever (2 Samuel 7:13, 16; Psalm 89:35-37); An immediate historical setting in Solomon and, in Christian fulfilment, an everlasting reign in Jesus (Luke 1:32-33)
 Obligations: No condition attached to the everlasting promise; correction for iniquity was promised without removing mercy (2 Samuel 7:14-15).
 Mediator: None recorded — the promise was delivered through Nathan the prophet (2 Samuel 7:4), a messenger, not a covenant mediator.
 Sign: None identified in Scripture for the Davidic covenant.
@@ -216,7 +216,7 @@ _Scripture:_ 2 Samuel 7:4-17 (KJV); Psalm 89:3-4 (KJV); Psalm 89:35-37 (KJV); Ge
 
 Promised by Jeremiah to Israel in the shadow of exile — 'Behold, the days come, saith the LORD, that I will make a new covenant with the house of Israel, and with the house of Judah' (Jeremiah 31:31) — and instituted by Christ at the Last Supper.
 Parties: Jeremiah's original context: the house of Israel and the house of Judah (Jeremiah 31:31). New Testament application extends participation to Gentiles by faith, grafted in (Romans 11:17-24; Ephesians 2:11-22) — without erasing Israel, for 'God hath not cast away his people' (Romans 11:1-2).
-Promises: Transformation — God's laws written on hearts (Hebrews 8:10).; Relationship — 'I will be to them a God, and they shall be to me a people' (Hebrews 8:10).; Revelation — 'all shall know me' (Hebrews 8:11).; Forgiveness — sins and iniquities remembered no more (Hebrews 8:12).
+Promises: Transformation — God's laws written on hearts (Hebrews 8:10); Relationship — 'I will be to them a God, and they shall be to me a people' (Hebrews 8:10); Revelation — 'all shall know me' (Hebrews 8:11); Forgiveness — sins and iniquities remembered no more (Hebrews 8:12)
 Obligations: Received rather than earned: a covenant of grace secured by Christ, not by the merit of the worshipper; faith and obedience flow from the transformed heart (Hebrews 8:10; Ephesians 2:8-10 — theological interpretation).
 Mediator: Christ is the Mediator and Surety (Hebrews 8:6; 7:22; 9:15; 12:24) — the explicit New Testament statement.
 Sign: None formally designated in Scripture. The Lord's Supper remembers Christ's death rather than repeating His sacrifice (Luke 22:19; 1 Corinthians 11:23-26); Scripture does not label it a covenant sign, so none is invented here.
@@ -235,7 +235,7 @@ _Scripture:_ Jeremiah 31:31-34 (KJV); Hebrews 8:6-13 (KJV); Hebrews 9:11-15 (KJV
 {
  "heading": "Jeremiah's context and the New Testament application",
  "paragraphs": [
-  "Jeremiah prophesied the new covenant to Judah on the edge of exile (Jeremiah 31:31-34): its original addressees are the house of Israel and the house of Judah, and its promise is restoration after judgment — 'I will turn their mourning into joy' (Jeremiah 31:13). The covenant is made 'not according to the covenant that I made with their fathers' — a contrast with Sinai, not with the Abrahamic promise.",
+  "Jeremiah prophesied the new covenant to Judah on the edge of exile (Jeremiah 31:31-34): its original addressees are the house of Israel and the house of Judah, and its promise is restoration after judgment — 'I will turn their mourning into joy' (Jeremiah 31:13). The covenant is made 'not according to the covenant that I made with their fathers' (Jeremiah 31:32) — a contrast with Sinai, not with the Abrahamic promise.",
   "The New Testament applies Jeremiah's prophecy to Christ's work: Hebrews 8 quotes Jeremiah 31:31-34 in full as the charter of the better covenant Christ mediates, and Jesus identifies the cup with 'the new testament in my blood' (Luke 22:20; 1 Corinthians 11:25). Gentiles participate by faith — grafted into the cultivated olive tree (Romans 11:17-24), made nigh and fellow-heirs in Christ (Ephesians 2:11-22; 3:6) — while Paul insists that 'God hath not cast away his people' (Romans 11:1-2, 25-29). The atlas therefore presents the New Testament application without erasing Israel and without misrepresenting Gentile participation as replacement."
  ],
  "scriptures": [
@@ -364,6 +364,17 @@ _Scripture:_ —
 > Humanity was created in God’s image for fellowship and stewardship (Genesis 1:26–28). Disobedience brought alienation and death (Romans 5:12). Genesis 3:15 is traditionally understood by Christians as the first announcement of the coming victory over the serpent.
 > The unfolding history
 > Creation → Fall → Promise → Noah → Abraham → Israel → Exodus → Law → David → Prophets → Incarnation → Cross and resurrection → Ascension → Pentecost and Church → Return of Christ → New creation. These are selected theological milestones rather than a complete dated chronology.
+
+**"covenant"**:
+
+> Creation → Fall → Promise → Noah → Abraham → Israel → Exodus → Law → David → Prophets → Incarnation → Cross and resurrection → Ascension → Pentecost and Church → Return of Christ → New creation. These are selected theological milestones rather than a complete dated chronology.
+> The seven threads
+> The promised Seed identifies the Redeemer; the covenants reveal the promises; the blood reveals the price; the priesthood reveals the Mediator; the dwelling reveals fellowship; salvation reveals deliverance; the kingdom reveals the reign. Each finds its centre in Jesus Christ.
+> Shadow and substance
+> Hebrews 10:1–18 distinguishes the repeated sacrifices of the Law from the effective offering of Christ. The cross and resurrection are the decisive redemptive events; the return of Christ brings the promised consummation.
+> The eternal purpose and the fullness of time
+> Further reading: Ephesians 3:11; 2 Timothy 1:9; Galatians 4:4–5
+> The promise precedes the Law, and the Law precedes the manifestation of the Son. The fullness of time is not merely a date on a chart: it is the appointed arrival of the Redeemer. The patriarchs received promises; the prophets anticipated their fulfillment; the apostles proclaimed the crucified and risen Christ. The Church now witnesses to Him while awaiting His appearing. This progression teaches us to read each passage in its own historical setting and in relation to the whole biblical witness.
 ## Existing editorial flags
 - Manuscript title variance: resources use 'The Kingdom' for chapter 08 (B6 decision pending).
 - Elided continuation reference 'Hebrews 8:6–13; 9:15' preserved as written (B6 normalisation pending).

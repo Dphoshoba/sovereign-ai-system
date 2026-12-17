@@ -39,7 +39,7 @@ const priesthood: AtlasThemeExplorer = {
         ["Tribal lineage", "Levi, house of Aaron (Exodus 28:1; Numbers 18:1-7)", "Judah (Hebrews 7:14)"],
         ["Priestly order", "Aaronic order, by descent", "Order of Melchizedek (Psalm 110:4; Hebrews 7:17)"],
         ["Appointment", "By the law of a fleshly commandment (Hebrews 7:16)", "By divine oath (Hebrews 7:20-21)"],
-        ["Divine oath", "None recorded for the Aaronic order", "'The Lord sware and will not repent' (Psalm 110:4; Hebrews 7:21)"],
+        ["Divine oath", "None recorded for the Aaronic order", "'The Lord sware and will not repent' (Hebrews 7:21, citing Psalm 110:4)"],
         ["Duration", "Many priests, prevented by death from continuing (Hebrews 7:23)", "Everlasting — the power of an endless life (Hebrews 7:16, 24)"],
         ["Sacrificial ministry", "Daily, repeated offerings that could not take away sins (Hebrews 10:11)", "One offering of Himself, once for all, then seated (Hebrews 10:12-14)"],
         ["Sanctuary", "Earthly sanctuary, the pattern of things in the heavens (Hebrews 8:5; 9:1-11)", "Heaven itself, the presence of God (Hebrews 9:24)"],
@@ -103,7 +103,7 @@ const priesthood: AtlasThemeExplorer = {
       id: "priesthood-within-the-veil",
       heading: "Within the veil — the anchor of the soul",
       body:
-        "Christ entered heaven itself to appear in God's presence for us (Hebrews 9:24). The anchor of the soul belongs within the heavenly veil — 'which hope we have as an anchor of the soul, both sure and stedfast, and which entereth into that within the veil; whither the forerunner is for us entered, even Jesus' (Hebrews 6:19-20) — not in the sea of human distress. The teaching diagram below places the anchor inside the veil; the visual is symbolic.",
+        "Christ entered heaven itself to appear in God's presence for us (Hebrews 9:24). The anchor of the soul belongs within the heavenly veil — 'which hope we have as an anchor of the soul, both sure and stedfast, and which entereth into that within the veil; whither the forerunner is for us entered, even Jesus' (Hebrews 6:19-20) — not in the sea of human distress. The teaching diagram above places the anchor inside the veil; the visual is symbolic.",
       scriptures: [ref("Hebrews 6:18-20"), ref("Hebrews 9:24"), ref("Leviticus 16:2"), ref("Leviticus 16:12-15")],
       classification: "explicit-scripture",
       origin: "manuscript",

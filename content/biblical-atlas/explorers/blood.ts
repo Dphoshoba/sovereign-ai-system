@@ -55,7 +55,7 @@ const blood: AtlasThemeExplorer = {
       classification: "explicit-scripture",
       items: [
         { label: "Forgiveness", reference: ref("Ephesians 1:7"), note: "'In whom we have redemption through his blood, the forgiveness of sins.'" },
-        { label: "Justification", reference: ref("Romans 5:9"), note: "'Being justified by his blood, we shall be saved from wrath through him.'" },
+        { label: "Justification", reference: ref("Romans 5:9"), note: "'Being now justified by his blood, we shall be saved from wrath through him.'" },
         { label: "Cleansing", reference: ref("1 John 1:7"), note: "'The blood of Jesus Christ his Son cleanseth us from all sin.' See also Hebrews 9:14 — conscience cleansed." },
         { label: "Reconciliation", reference: ref("Colossians 1:20-22"), note: "'Having made peace through the blood of his cross.' Note: Romans 5:11 uses 'atonement' in the KJV for reconciliation." },
         { label: "Sanctification", reference: ref("Hebrews 13:12"), note: "'That he might sanctify the people with his own blood.'" },

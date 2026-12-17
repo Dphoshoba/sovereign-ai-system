@@ -1,7 +1,7 @@
 # TR-09 — The dwelling of God
 **Review identifier:** TR-09 · **Decision owner:** David George (designated authorial reviewer — assignment pending explicit confirmation) · **Status:** AWAITING DECISION
-**Content version:** draft/unverified (all records) · **Content checksum (sha256/16 of the serialized teaching units below):** `8629fca9ecb93dd6`
-**Source file checksums:** `content/biblical-atlas/chapters/dwelling-of-god.ts`=`072a559af82441a1…` · `content/biblical-atlas/explorers/dwelling.ts`=`4d9e052451871ca8…`
+**Content version:** draft/unverified (all records) · **Content checksum (sha256/16 of the serialized teaching units below):** `d766767e6174ba14`
+**Source file checksums:** `content/biblical-atlas/chapters/dwelling-of-god.ts`=`072a559af82441a1…` · `content/biblical-atlas/explorers/dwelling.ts`=`ec48bbf5e5950dfe…`
 ## Foundational Scripture (as implemented)
 - Exodus 25:8 (KJV)
 - 40:34–38 (KJV)
@@ -15,6 +15,7 @@
 - Genesis 28:10-22 (KJV)
 - John 1:51 (KJV)
 - Genesis 12:6-8 (KJV)
+- Exodus 19:4 (KJV)
 - Exodus 40:34-38 (KJV)
 - 2 Chronicles 5:11-14 (KJV)
 - John 1:14 (KJV)
@@ -133,7 +134,7 @@ _Scripture:_ Genesis 28:10-22 (KJV); John 1:51 (KJV); Genesis 12:6-8 (KJV)
 
 God delivered Israel to bring them to Himself (Exodus 19:4) and commanded 'let them make me a sanctuary; that I may dwell among them' (Exodus 25:8). The glory filled the tabernacle (Exodus 40:34-38) and later the temple (2 Chronicles 5:11-14). Solomon's Temple was a fixed earthly sanctuary, not an eternal building or a permanent limitation of God's presence — even Solomon acknowledged that heaven cannot contain God (1 Kings 8:27).
 
-_Scripture:_ Exodus 25:8 (KJV); Exodus 40:34-38 (KJV); 2 Chronicles 5:11-14 (KJV); 1 Kings 8:27 (KJV)
+_Scripture:_ Exodus 19:4 (KJV); Exodus 25:8 (KJV); Exodus 40:34-38 (KJV); 2 Chronicles 5:11-14 (KJV); 1 Kings 8:27 (KJV)
 
 ---
 
@@ -200,19 +201,20 @@ _Scripture:_ Revelation 21:3 (KJV); Revelation 21:22 (KJV); Revelation 22:4 (KJV
 > Further reading: Ephesians 3:11; 2 Timothy 1:9; Galatians 4:4–5
 > The promise precedes the Law, and the Law precedes the manifestation of the Son. The fullness of time is not merely a date on a chart: it is the appointed arrival of the Redeemer. The patriarchs received promises; the prophets anticipated their fulfillment; the apostles proclaimed the crucified and risen Christ. The Church now witnesses to Him while awaiting His appearing. This progression teaches us to read each passage in its own historical setting and in relation to the whole biblical witness.
 
-**"tabernacle"**:
+**"dwelling"**:
 
+> Read the foundational passages in context. Identify the explicit biblical teaching and distinguish it from illustrative parallels. How does this chapter reveal Christ? What response of faith, worship or obedience does it call for?
+> Scripture reading resource: https://www.biblegateway.com/
+> Further teaching: https://www.echoesandvisions.com/
+> 06 The Dwelling of God
+> From Eden to everlasting fellowship
+> Foundational reading: Genesis 2–3; Exodus 25:8; John 1:14; Revelation 21–22
+> Presence and fellowship
 > God is omnipresent (Psalm 139), yet Scripture describes particular manifestations of His presence. Eden portrays fellowship disrupted by sin. The guarded entrance anticipates, as a teaching parallel, the question of access to God.
 > Bethel and the patriarchs
 > Jacob encountered God at Bethel and called it the house of God (Genesis 28:10–22). Jesus’ reference to angels ascending and descending upon the Son of Man (John 1:51) directs attention to Himself as the meeting point of heaven and earth.
 > Tabernacle and Temple
 > God delivered Israel to bring them to Himself (Exodus 19:4). The Tabernacle stood among the tribes; the cloud and fire signified divine guidance. Solomon’s Temple was a fixed earthly sanctuary, not an eternal building. Even Solomon acknowledged that heaven cannot contain God (1 Kings 8:27).
-> The Word tabernacled among us
-> John 1:14 announces that the Word became flesh and dwelt among us. Jesus identified His body as the temple (John 2:19–22). In Him dwells all the fullness of the Godhead bodily (Colossians 2:9).
-> The Spirit and the Church
-> At Pentecost the disciples were filled with the Holy Spirit (Acts 2). The believer’s body is a temple of the Holy Ghost (1 Corinthians 6:19–20); the Church collectively is a habitation of God through the Spirit (Ephesians 2:19–22). This does not make believers divine by nature.
-> The city without a temple
-> Revelation 21:22 declares that God and the Lamb are the temple of the New Jerusalem. The movement is from fellowship disrupted, through appointed sanctuary and incarnation, to indwelling and everlasting fellowship. The redeemed shall see His face (Revelation 22:4).
 ## Existing editorial flags
 - corr-temple-fixed-sanctuary open — Temple never a permanent/eternal dwelling (1 Kings 8:27).
 - Omnipresence vs manifested presence vs fixed sanctuary distinctions kept; individual temple ≠ corporate habitation.
@@ -220,6 +222,7 @@ _Scripture:_ Revelation 21:3 (KJV); Revelation 21:22 (KJV); Revelation 22:4 (KJV
 | Asset | Title | Classification | Corrections |
 |---|---|---|---|
 | image16.jpg (atlas-plate-06) | Atlas plate 06 — The Dwelling of God | theological-interpretation | corr-temple-fixed-sanctuary — Solomon's Temple must read as a fixed earthly sanctuary. (open) |
+| image19.jpg (atlas-plate-09) | Atlas plate 09 — Paradise Lost to Paradise Restored | theological-interpretation | corr-sun-moon-no-need — New Jerusalem plate must not teach that sun and moon cease to exist. (open) |
 ## Proposed correction
 Artwork correction required (B3); no teaching-text change proposed.
 ## Decision (completed ONLY from David George's explicit words — never inferred, never blanket)

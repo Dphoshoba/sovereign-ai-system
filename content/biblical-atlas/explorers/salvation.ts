@@ -59,7 +59,7 @@ const salvation: AtlasThemeExplorer = {
         {
           label: "Saved from sin's penalty — justification",
           reference: ref("Romans 5:9"),
-          note: "'Being justified by his blood, we shall be saved from wrath through him.' Completed standing: no condemnation (Romans 8:1).",
+          note: "'Being now justified by his blood, we shall be saved from wrath through him.' Completed standing: no condemnation (Romans 8:1).",
         },
         {
           label: "Being delivered from sin's power — sanctification",
@@ -92,7 +92,7 @@ const salvation: AtlasThemeExplorer = {
       heading: "Noah's refuge",
       body:
         "Noah found grace, received divine instruction and obeyed by faith (Genesis 6:8-22; Hebrews 11:7). God shut him in the Ark (Genesis 7:16). Eight souls were preserved through the flood. Noah's altar followed deliverance, and the covenant promised preservation of earthly life (Genesis 8:20-22; 9:8-17).",
-      scriptures: [ref("Genesis 6:8-22"), ref("Genesis 7:16"), ref("Hebrews 11:7"), ref("Genesis 9:8-17")],
+      scriptures: [ref("Genesis 6:8-22"), ref("Genesis 7:16"), ref("Genesis 8:20-22"), ref("Hebrews 11:7"), ref("Genesis 9:8-17")],
       classification: "explicit-scripture",
       origin: "manuscript",
       relatedChapterIds: ["ev-atlas-07-salvation", "ev-atlas-03-covenants-of-god"],

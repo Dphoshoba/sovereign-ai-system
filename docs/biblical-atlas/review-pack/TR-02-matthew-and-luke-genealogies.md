@@ -93,27 +93,23 @@ _Scripture:_ Luke 3:21-38 (KJV); Romans 5:12-21 (KJV); 1 Corinthians 15:45-49 (K
 > What does Hebrews 10:5–10 teach about the prepared body?
 > Atlas plate 02 — revised artwork, editorial proof. Luke names Joseph and Heli; the maternal-line reading is traditional. The genetic statements in this proof are unverified and must not be taught as biblical or scientific facts.
 
-**"generations"**:
+**"genealogy"**:
 
-> To the Almighty God, whose wisdom, love, mercy and eternal purpose are revealed throughout the Holy Scriptures. To Jesus Christ, the promised Seed, the Lamb of God, the Mediator of the New Covenant, our everlasting High Priest and the King of kings. To the Holy Spirit, who illuminates the Scriptures and guides us into truth. May every page lead generations into a deeper knowledge of our Lord Jesus Christ.
-> Not unto us, O LORD, not unto us, but unto thy name give glory. — Psalm 115:1 (KJV)
-> Editorial note
-> This reconstructed teaching manuscript preserves the earlier editorial edition and integrates revised atlas artwork. It is not a verbatim compilation of the original conversation. Captions identify remaining interpretive and lettering issues; they take precedence over the artwork. Independent verification of every quotation and reference, final pastoral review and print preflight remain outstanding.
-> Contents
-> 01 The Master Timeline
-> 02 The Promised Seed
+> The genealogy is not a catalogue of flawless people. Judah’s family history, Ruth’s loyalty and the preservation of Joash show that divine providence works through real human circumstances. The women named by Matthew remind us that grace is not restricted to human prestige. The promise narrows through Abraham, Isaac, Jacob, Judah and David, yet its blessing extends to the nations. Matthew follows Solomon’s branch; Luke follows Nathan’s. The distinction between the two accounts is explicit, while explanations of their relationship remain interpretive.
+> Chapter-specific discussion
+> What does Ruth contribute to the genealogy?
+> How does the preservation of Joash illuminate the Davidic promise?
+> What does Hebrews 10:5–10 teach about the prepared body?
+> Atlas plate 02 — revised artwork, editorial proof. Luke names Joseph and Heli; the maternal-line reading is traditional. The genetic statements in this proof are unverified and must not be taught as biblical or scientific facts.
+> Study and application
+> Read the foundational passages in context. Identify the explicit biblical teaching and distinguish it from illustrative parallels. How does this chapter reveal Christ? What response of faith, worship or obedience does it call for?
+> Scripture reading resource: https://www.biblegateway.com/
+> Further teaching: https://www.echoesandvisions.com/
 > 03 The Covenants of God
-> 04 The Blood
-> 05 The Priesthood
-> 06 The Dwelling of God
-> 07 Salvation
-> 08 The Kingdom
-> 09 Paradise Lost to Paradise Restored
-> 10 Jesus Christ — The Centre
-> 01 The Master Timeline
-> The eternal purpose of God
-> Foundational reading: Ephesians 1:4–10; Genesis 1–3; Revelation 21–22
-> Before creation
+> From promise to eternal inheritance
+> Foundational reading: Genesis 9; Genesis 12–22; Exodus 24; 2 Samuel 7; Hebrews 8–9
+> Noah and preservation
+> God covenanted with Noah, his descendants and living creatures, promising that a flood would not again destroy all flesh. The rainbow is the sign (Genesis 9:8–17). Preservation of earthly life is not itself the removal of sin.
 ## Existing editorial flags
 - Luke maternal-line reading labelled traditional interpretation only (dataset qualifications).
 - Joram→Ozias selective gap noted (2 Kings 8:25; 11:2; 14:1) — names may be omitted; not consecutive generations.

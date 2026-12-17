@@ -1,7 +1,7 @@
 # TR-10 — The Ark of Salvation
 **Review identifier:** TR-10 · **Decision owner:** David George (designated authorial reviewer — assignment pending explicit confirmation) · **Status:** AWAITING DECISION
-**Content version:** draft/unverified (all records) · **Content checksum (sha256/16 of the serialized teaching units below):** `4a643eb76ffe5dab`
-**Source file checksums:** `content/biblical-atlas/chapters/salvation.ts`=`44e257ccac999efc…` · `content/biblical-atlas/explorers/salvation.ts`=`5886b6139db4c70a…`
+**Content version:** draft/unverified (all records) · **Content checksum (sha256/16 of the serialized teaching units below):** `f2ea4b835e360659`
+**Source file checksums:** `content/biblical-atlas/chapters/salvation.ts`=`44e257ccac999efc…` · `content/biblical-atlas/explorers/salvation.ts`=`381a4ef9f6dec754…`
 ## Foundational Scripture (as implemented)
 - Genesis 9:8–17 (KJV)
 - 1 Peter 3:18–22 (KJV)
@@ -12,6 +12,7 @@
 - Ephesians 2:1-3 (KJV)
 - Genesis 6:8-22 (KJV)
 - Genesis 7:16 (KJV)
+- Genesis 8:20-22 (KJV)
 - Hebrews 11:7 (KJV)
 - Genesis 9:8-17 (KJV)
 - 1 Peter 3:18-22 (KJV)
@@ -116,7 +117,7 @@ _Scripture:_ Romans 3:23 (KJV); Romans 6:23 (KJV); John 9:1-3 (KJV); Ephesians 2
 
 Noah found grace, received divine instruction and obeyed by faith (Genesis 6:8-22; Hebrews 11:7). God shut him in the Ark (Genesis 7:16). Eight souls were preserved through the flood. Noah's altar followed deliverance, and the covenant promised preservation of earthly life (Genesis 8:20-22; 9:8-17).
 
-_Scripture:_ Genesis 6:8-22 (KJV); Genesis 7:16 (KJV); Hebrews 11:7 (KJV); Genesis 9:8-17 (KJV)
+_Scripture:_ Genesis 6:8-22 (KJV); Genesis 7:16 (KJV); Genesis 8:20-22 (KJV); Hebrews 11:7 (KJV); Genesis 9:8-17 (KJV)
 
 ---
 
@@ -157,6 +158,23 @@ _Scripture:_ Ephesians 1:7 (KJV); Ephesians 2:8-10 (KJV); Romans 5:9 (KJV); Roma
 God delivers believers from the power of darkness into the kingdom of His dear Son (Colossians 1:13-14). Christ's continuing intercession sustains hope, and the inheritance is reserved in heaven (1 Peter 1:3-5). The believer may encounter storms, grief and suffering while remaining anchored in hope; the promise is not that every storm disappears, but that the risen Forerunner has entered God's presence.
 
 _Scripture:_ Colossians 1:13-14 (KJV); 1 Peter 1:3-5 (KJV); Hebrews 7:25 (KJV)
+
+---
+
+### Noah's Ark and salvation in Christ — illustrative typology (not an explicit biblical title)
+
+*explorer salvation · comparison table · classification: **illustrative-typology***
+
+Sin and its consequences | The earth was filled with violence; the flood came (Genesis 6:5-13) | The wages of sin is death (Romans 6:23)
+Divine warning | God's longsuffering waited while the ark was preparing (1 Peter 3:20) | The gospel warns and calls while the day of salvation lasts (2 Corinthians 6:2; Hebrews 3:7-8)
+Grace | 'Noah found grace in the eyes of the LORD' (Genesis 6:8) | By grace are ye saved through faith (Ephesians 2:8)
+Faith | Noah moved with fear and obeyed (Hebrews 11:7) | Faith in Christ receives salvation (Romans 3:22; Ephesians 2:8)
+Refuge | One ark of refuge; God shut him in (Genesis 7:16) | We have fled for refuge to lay hold upon the hope set before us (Hebrews 6:18)
+Preservation | Eight souls preserved through water — mortal life preserved (1 Peter 3:20) | Kept by the power of God unto eternal life (1 Peter 1:3-5; John 10:28)
+Redemption | Deliverance from the flood's judgment | Redemption through His blood, the forgiveness of sins (Ephesians 1:7)
+Eternal inheritance | An inherited earth renewed after judgment (Genesis 8:11-12) | An inheritance incorruptible, reserved in heaven (1 Peter 1:4)
+
+_Scripture:_ —
 ## Manuscript excerpt (supporting context — master docx `aa2a5eda30489a46…`)
 **"salvation"**:
 
@@ -192,11 +210,28 @@ _Scripture:_ Colossians 1:13-14 (KJV); 1 Peter 1:3-5 (KJV); Hebrews 7:25 (KJV)
 > The eternal purpose and the fullness of time
 > Further reading: Ephesians 3:11; 2 Timothy 1:9; Galatians 4:4–5
 > The promise precedes the Law, and the Law precedes the manifestation of the Son. The fullness of time is not merely a date on a chart: it is the appointed arrival of the Redeemer. The patriarchs received promises; the prophets anticipated their fulfillment; the apostles proclaimed the crucified and risen Christ. The Church now witnesses to Him while awaiting His appearing. This progression teaches us to read each passage in its own historical setting and in relation to the whole biblical witness.
+
+**"salvation"**:
+
+> Read the foundational passages in context. Identify the explicit biblical teaching and distinguish it from illustrative parallels. How does this chapter reveal Christ? What response of faith, worship or obedience does it call for?
+> Scripture reading resource: https://www.biblegateway.com/
+> Further teaching: https://www.echoesandvisions.com/
+> 07 Salvation
+> From the Ark of Noah to the Ark of Salvation
+> Foundational reading: Genesis 6–9; 1 Peter 3:18–22; Hebrews 6:18–20
+> The human condition
+> Sin brings guilt, alienation, bondage and death. Suffering and sickness belong to the fallen creation, but Scripture does not attribute every individual illness to personal sin (John 9:1–3). Salvation addresses guilt, dominion and ultimately the presence of sin.
+> Noah’s refuge
+> Noah found grace, received divine instruction and obeyed by faith (Genesis 6; Hebrews 11:7). God shut him in the Ark. Eight souls were preserved through the flood. Noah’s altar followed deliverance, and the covenant promised preservation of earthly life.
+> The greater refuge
+> First Peter 3:18–22 explicitly connects Noah’s deliverance with baptism and Christ’s resurrection. Calling Christ the Ark of Salvation is an illustrative analogy, not a formal biblical title. The Ark preserved mortal life; Christ gives eternal life. The analogy does not promise immunity from earthly suffering.
 ## Existing editorial flags
 - 'Ark of Salvation' is an illustrative analogy, never an explicit biblical title; no immunity-from-suffering claim.
 ## Related artwork
 | Asset | Title | Classification | Corrections |
 |---|---|---|---|
+| image13.jpg (atlas-plate-03) | Atlas plate 03 — The Covenants of God | theological-interpretation | corr-moses-aaron-offices — Moses and Aaron offices must never be merged. (open) |
+| image15.jpg (atlas-plate-05) | Atlas plate 05 — The Priesthood | illustrative-typology | corr-anchor-within-veil — Anchor must be entirely within the heavenly veil. (open) |
 | image17.jpg (atlas-plate-07) | Atlas plate 07 — Salvation | illustrative-typology | none registered |
 ## Proposed correction
 None proposed by the agent.

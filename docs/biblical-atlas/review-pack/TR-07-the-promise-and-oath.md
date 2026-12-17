@@ -1,7 +1,7 @@
 # TR-07 — The promise and oath
 **Review identifier:** TR-07 · **Decision owner:** David George (designated authorial reviewer — assignment pending explicit confirmation) · **Status:** AWAITING DECISION
-**Content version:** draft/unverified (all records) · **Content checksum (sha256/16 of the serialized teaching units below):** `85f9df7469655bcc`
-**Source file checksums:** `content/biblical-atlas/explorers/priesthood.ts`=`e56e7a85763ae327…`
+**Content version:** draft/unverified (all records) · **Content checksum (sha256/16 of the serialized teaching units below):** `0f95b460a21b8999`
+**Source file checksums:** `content/biblical-atlas/explorers/priesthood.ts`=`3d543d5ee02cef73…`
 ## Foundational Scripture (as implemented)
 - Hebrews 7:11-17 (KJV)
 - Psalm 110:4 (KJV)
@@ -39,9 +39,28 @@ _Scripture:_ Hebrews 6:13-20 (KJV); Hebrews 7:20-22 (KJV); Psalm 110:4 (KJV); Ge
 
 *explorer priesthood · entry priesthood-within-the-veil · classification: **explicit-scripture** · origin: manuscript*
 
-Christ entered heaven itself to appear in God's presence for us (Hebrews 9:24). The anchor of the soul belongs within the heavenly veil — 'which hope we have as an anchor of the soul, both sure and stedfast, and which entereth into that within the veil; whither the forerunner is for us entered, even Jesus' (Hebrews 6:19-20) — not in the sea of human distress. The teaching diagram below places the anchor inside the veil; the visual is symbolic.
+Christ entered heaven itself to appear in God's presence for us (Hebrews 9:24). The anchor of the soul belongs within the heavenly veil — 'which hope we have as an anchor of the soul, both sure and stedfast, and which entereth into that within the veil; whither the forerunner is for us entered, even Jesus' (Hebrews 6:19-20) — not in the sea of human distress. The teaching diagram above places the anchor inside the veil; the visual is symbolic.
 
 _Scripture:_ Hebrews 6:18-20 (KJV); Hebrews 9:24 (KJV); Leviticus 16:2 (KJV); Leviticus 16:12-15 (KJV)
+
+---
+
+### The Levitical priesthood under Aaron versus Christ's everlasting priesthood
+
+*explorer priesthood · comparison table · classification: **explicit-scripture***
+
+Tribal lineage | Levi, house of Aaron (Exodus 28:1; Numbers 18:1-7) | Judah (Hebrews 7:14)
+Priestly order | Aaronic order, by descent | Order of Melchizedek (Psalm 110:4; Hebrews 7:17)
+Appointment | By the law of a fleshly commandment (Hebrews 7:16) | By divine oath (Hebrews 7:20-21)
+Divine oath | None recorded for the Aaronic order | 'The Lord sware and will not repent' (Hebrews 7:21, citing Psalm 110:4)
+Duration | Many priests, prevented by death from continuing (Hebrews 7:23) | Everlasting — the power of an endless life (Hebrews 7:16, 24)
+Sacrificial ministry | Daily, repeated offerings that could not take away sins (Hebrews 10:11) | One offering of Himself, once for all, then seated (Hebrews 10:12-14)
+Sanctuary | Earthly sanctuary, the pattern of things in the heavens (Hebrews 8:5; 9:1-11) | Heaven itself, the presence of God (Hebrews 9:24)
+Access to God | Restricted; the high priest alone, once a year (Hebrews 9:6-8) | Boldness to enter the holiest for all believers (Hebrews 10:19-22)
+Intercession | Priests who died; no continuing personal intercession | He ever liveth to make intercession (Hebrews 7:25)
+Covenant relationship | Ministry of the first covenant (Hebrews 8:7-9) | Mediator and Surety of a better covenant (Hebrews 7:22; 8:6)
+
+_Scripture:_ —
 ## Manuscript excerpt (supporting context — master docx `aa2a5eda30489a46…`)
 **"oath"**:
 
@@ -63,10 +82,27 @@ _Scripture:_ Hebrews 6:18-20 (KJV); Hebrews 9:24 (KJV); Leviticus 16:2 (KJV); Le
 > Study and application
 > Read the foundational passages in context. Identify the explicit biblical teaching and distinguish it from illustrative parallels. How does this chapter reveal Christ? What response of faith, worship or obedience does it call for?
 > Scripture reading resource: https://www.biblegateway.com/
+
+**"oath"**:
+
+> First, God writes His laws upon the heart: obedience is not merely external conformity. Second, He establishes relationship: He is their God and they are His people. Third, knowledge of God becomes a defining covenant privilege. Fourth, He promises mercy and no further remembrance of sins. These provisions are secured by Christ, not by the merit of the worshipper. The promise and oath in Hebrews 6 give strong consolation, while the priestly oath in Hebrews 7 establishes Christ’s enduring priesthood. These related passages should not be confused.
+> Chapter-specific discussion
+> How do the four provisions relate to one another?
+> Why does the Law not annul the Abrahamic promise?
+> What distinguishes a mediator from a priest?
+> Atlas plate 03 — revised artwork, editorial proof. Eden is an introductory theological framework; the five major covenants follow. Moses mediated Sinai; Aaron served as high priest. The explicit oath to Abraham is in Genesis 22:16–18; Christ is Surety in Hebrews 7:22.
+> Study and application
+> Read the foundational passages in context. Identify the explicit biblical teaching and distinguish it from illustrative parallels. How does this chapter reveal Christ? What response of faith, worship or obedience does it call for?
+> Scripture reading resource: https://www.biblegateway.com/
+> Further teaching: https://www.echoesandvisions.com/
 ## Existing editorial flags
 - Hebrews 6 promise/oath ≠ Hebrews 7 priestly-appointment oath — dedicated entry keeps them distinct.
 ## Related artwork
-_No plate is registered to this area's chapters._
+| Asset | Title | Classification | Corrections |
+|---|---|---|---|
+| image13.jpg (atlas-plate-03) | Atlas plate 03 — The Covenants of God | theological-interpretation | corr-moses-aaron-offices — Moses and Aaron offices must never be merged. (open) |
+| image15.jpg (atlas-plate-05) | Atlas plate 05 — The Priesthood | illustrative-typology | corr-anchor-within-veil — Anchor must be entirely within the heavenly veil. (open) |
+| image20.jpg (atlas-plate-10) | Atlas plate 10 — Jesus Christ, The Centre | illustrative-typology | corr-perfect-sacrifice-distinction — Repeated former sacrifices vs Christ's perfect sacrifice must be visually distinguished. (open) |
 ## Proposed correction
 None proposed by the agent.
 ## Decision (completed ONLY from David George's explicit words — never inferred, never blanket)

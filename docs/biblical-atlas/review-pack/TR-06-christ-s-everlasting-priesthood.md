@@ -1,7 +1,7 @@
 # TR-06 — Christ's everlasting priesthood
 **Review identifier:** TR-06 · **Decision owner:** David George (designated authorial reviewer — assignment pending explicit confirmation) · **Status:** AWAITING DECISION
-**Content version:** draft/unverified (all records) · **Content checksum (sha256/16 of the serialized teaching units below):** `2ea207ede59de645`
-**Source file checksums:** `content/biblical-atlas/chapters/priesthood.ts`=`2e820222c6812b53…` · `content/biblical-atlas/explorers/priesthood.ts`=`e56e7a85763ae327…`
+**Content version:** draft/unverified (all records) · **Content checksum (sha256/16 of the serialized teaching units below):** `2dc0d20d6d88a2f9`
+**Source file checksums:** `content/biblical-atlas/chapters/priesthood.ts`=`2e820222c6812b53…` · `content/biblical-atlas/explorers/priesthood.ts`=`3d543d5ee02cef73…`
 ## Foundational Scripture (as implemented)
 - Psalm 110:4 (KJV)
 - Hebrews 7:11–28 (KJV)
@@ -141,6 +141,25 @@ _Scripture:_ Hebrews 10:11-14 (KJV); Hebrews 7:23-28 (KJV); Hebrews 4:14-16 (KJV
 Believers offer spiritual sacrifices through Jesus Christ (1 Peter 2:5, 9). Worship, thanksgiving, generosity and obedient service are responses to redemption, not payments for forgiveness.
 
 _Scripture:_ 1 Peter 2:5 (KJV); 1 Peter 2:9 (KJV); Hebrews 13:15-16 (KJV)
+
+---
+
+### The Levitical priesthood under Aaron versus Christ's everlasting priesthood
+
+*explorer priesthood · comparison table · classification: **explicit-scripture***
+
+Tribal lineage | Levi, house of Aaron (Exodus 28:1; Numbers 18:1-7) | Judah (Hebrews 7:14)
+Priestly order | Aaronic order, by descent | Order of Melchizedek (Psalm 110:4; Hebrews 7:17)
+Appointment | By the law of a fleshly commandment (Hebrews 7:16) | By divine oath (Hebrews 7:20-21)
+Divine oath | None recorded for the Aaronic order | 'The Lord sware and will not repent' (Hebrews 7:21, citing Psalm 110:4)
+Duration | Many priests, prevented by death from continuing (Hebrews 7:23) | Everlasting — the power of an endless life (Hebrews 7:16, 24)
+Sacrificial ministry | Daily, repeated offerings that could not take away sins (Hebrews 10:11) | One offering of Himself, once for all, then seated (Hebrews 10:12-14)
+Sanctuary | Earthly sanctuary, the pattern of things in the heavens (Hebrews 8:5; 9:1-11) | Heaven itself, the presence of God (Hebrews 9:24)
+Access to God | Restricted; the high priest alone, once a year (Hebrews 9:6-8) | Boldness to enter the holiest for all believers (Hebrews 10:19-22)
+Intercession | Priests who died; no continuing personal intercession | He ever liveth to make intercession (Hebrews 7:25)
+Covenant relationship | Ministry of the first covenant (Hebrews 8:7-9) | Mediator and Surety of a better covenant (Hebrews 7:22; 8:6)
+
+_Scripture:_ —
 ## Manuscript excerpt (supporting context — master docx `aa2a5eda30489a46…`)
 **"priesthood"**:
 
@@ -177,26 +196,28 @@ _Scripture:_ 1 Peter 2:5 (KJV); 1 Peter 2:9 (KJV); Hebrews 13:15-16 (KJV)
 > Further reading: Ephesians 3:11; 2 Timothy 1:9; Galatians 4:4–5
 > The promise precedes the Law, and the Law precedes the manifestation of the Son. The fullness of time is not merely a date on a chart: it is the appointed arrival of the Redeemer. The patriarchs received promises; the prophets anticipated their fulfillment; the apostles proclaimed the crucified and risen Christ. The Church now witnesses to Him while awaiting His appearing. This progression teaches us to read each passage in its own historical setting and in relation to the whole biblical witness.
 
-**"Melchizedek"**:
+**"priesthood"**:
 
+> First, God writes His laws upon the heart: obedience is not merely external conformity. Second, He establishes relationship: He is their God and they are His people. Third, knowledge of God becomes a defining covenant privilege. Fourth, He promises mercy and no further remembrance of sins. These provisions are secured by Christ, not by the merit of the worshipper. The promise and oath in Hebrews 6 give strong consolation, while the priestly oath in Hebrews 7 establishes Christ’s enduring priesthood. These related passages should not be confused.
+> Chapter-specific discussion
+> How do the four provisions relate to one another?
+> Why does the Law not annul the Abrahamic promise?
+> What distinguishes a mediator from a priest?
+> Atlas plate 03 — revised artwork, editorial proof. Eden is an introductory theological framework; the five major covenants follow. Moses mediated Sinai; Aaron served as high priest. The explicit oath to Abraham is in Genesis 22:16–18; Christ is Surety in Hebrews 7:22.
+> Study and application
 > Read the foundational passages in context. Identify the explicit biblical teaching and distinguish it from illustrative parallels. How does this chapter reveal Christ? What response of faith, worship or obedience does it call for?
 > Scripture reading resource: https://www.biblegateway.com/
 > Further teaching: https://www.echoesandvisions.com/
-> 05 The Priesthood
-> Aaron and the Law versus Christ after the order of Melchizedek
-> Foundational reading: Genesis 14:18–20; Psalm 110; Hebrews 5–10
-> Melchizedek
-> The king of Salem and priest of the Most High God blessed Abraham, who gave him tithes. Hebrews 7 interprets his titles as righteousness and peace and uses the absence of recorded genealogy to present a likeness to the Son of God. His precise identity should not be asserted beyond Scripture.
-> Aaron and Levi
-> The Aaronic priesthood belonged to the tribe of Levi, but not every Levite was an Aaronic priest. The high priest bore Israel’s names on his garments (Exodus 28). The earthly sanctuary and repeated offerings represented an appointed but limited administration.
-> Judah and the eternal order
-> Jesus descended from Judah, not Levi (Hebrews 7:14). His priesthood is after the order of Melchizedek, established by divine oath and the power of an endless life. The change of priesthood entails a change of law (Hebrews 7:12). “Judahic” describes His tribal descent, not the formal name of His priestly order.
+> 04 The Blood
+> From sacrificial covering to eternal redemption
 ## Existing editorial flags
 - 'Judahic' is never used as a formally named order; finished sacrifice vs continuing intercession kept distinct.
 ## Related artwork
 | Asset | Title | Classification | Corrections |
 |---|---|---|---|
+| image13.jpg (atlas-plate-03) | Atlas plate 03 — The Covenants of God | theological-interpretation | corr-moses-aaron-offices — Moses and Aaron offices must never be merged. (open) |
 | image15.jpg (atlas-plate-05) | Atlas plate 05 — The Priesthood | illustrative-typology | corr-anchor-within-veil — Anchor must be entirely within the heavenly veil. (open) |
+| image20.jpg (atlas-plate-10) | Atlas plate 10 — Jesus Christ, The Centre | illustrative-typology | corr-perfect-sacrifice-distinction — Repeated former sacrifices vs Christ's perfect sacrifice must be visually distinguished. (open) |
 ## Proposed correction
 None proposed by the agent.
 ## Decision (completed ONLY from David George's explicit words — never inferred, never blanket)

@@ -68,7 +68,7 @@ const kingdom: AtlasThemeExplorer = {
       heading: "The royal promise",
       body:
         "Melchizedek unites kingship and priesthood in the biblical pattern (Genesis 14:18). Abraham received promises involving kings (Genesis 17:6, 16); Israel was called a kingdom of priests (Exodus 19:6). David's covenant establishes the hope of an everlasting throne, fulfilled in Christ (2 Samuel 7:12-16; Luke 1:32-33).",
-      scriptures: [ref("Genesis 14:18"), ref("Genesis 17:6"), ref("Exodus 19:6"), ref("2 Samuel 7:12-16")],
+      scriptures: [ref("Genesis 14:18"), ref("Genesis 17:6"), ref("Genesis 17:16"), ref("Exodus 19:6"), ref("2 Samuel 7:12-16"), ref("Luke 1:32-33")],
       classification: "explicit-scripture",
       origin: "manuscript",
       relatedChapterIds: ["ev-atlas-08-kingdom-of-god", "ev-atlas-03-covenants-of-god", "ev-atlas-05-priesthood"],

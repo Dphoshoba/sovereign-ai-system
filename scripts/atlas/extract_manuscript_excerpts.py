@@ -35,7 +35,7 @@ AREA_KEYWORDS = {
     "TR-10": ["salvation"],
     "TR-11": ["sovereign"],
     "TR-12": ["kingdom"],
-    "TR-13": ["paradise"],
+    "TR-13": ["paradise restored", "New Jerusalem", "paradise"],
     "TR-14": ["rod of his strength", "Psalm 110"],
 }
 WINDOW = 900  # chars around each hit
@@ -55,7 +55,7 @@ def main() -> int:
     for area, keywords in AREA_KEYWORDS.items():
         excerpts = []
         for kw in keywords:
-            for m in list(re.finditer(re.escape(kw), text, re.I))[:2]:
+            for m in list(re.finditer(re.escape(kw), text, re.I))[:4]:
                 start = max(0, m.start() - WINDOW // 3)
                 # snap to paragraph boundaries where possible
                 start = text.rfind("\n", 0, start) + 1
@@ -63,7 +63,7 @@ def main() -> int:
                 nl = text.find("\n", end)
                 end = nl if 0 < nl < end + 400 else end
                 snippet = text[start:end].strip()
-                if len(snippet) > 60:
+                if len(snippet) > 60 and snippet not in [e["excerpt"] for e in excerpts]:
                     excerpts.append({"keyword": kw, "excerpt": snippet})
             if len(excerpts) >= 3:
                 break

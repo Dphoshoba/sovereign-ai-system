@@ -153,7 +153,7 @@ _Scripture:_ Revelation 21:3-5 (KJV); Revelation 22:3-4 (KJV); Revelation 21:22 
 
 _Scripture:_ —
 ## Manuscript excerpt (supporting context — master docx `aa2a5eda30489a46…`)
-**"paradise"**:
+**"paradise restored"**:
 
 > This reconstructed teaching manuscript preserves the earlier editorial edition and integrates revised atlas artwork. It is not a verbatim compilation of the original conversation. Captions identify remaining interpretive and lettering issues; they take precedence over the artwork. Independent verification of every quotation and reference, final pastoral review and print preflight remain outstanding.
 > Contents
@@ -177,35 +177,41 @@ _Scripture:_ —
 > The unfolding history
 > Creation → Fall → Promise → Noah → Abraham → Israel → Exodus → Law → David → Prophets → Incarnation → Cross and resurrection → Ascension → Pentecost and Church → Return of Christ → New creation. These are selected theological milestones rather than a complete dated chronology.
 
-**"paradise"**:
+**"paradise restored"**:
 
-> This reconstructed teaching manuscript preserves the earlier editorial edition and integrates revised atlas artwork. It is not a verbatim compilation of the original conversation. Captions identify remaining interpretive and lettering issues; they take precedence over the artwork. Independent verification of every quotation and reference, final pastoral review and print preflight remain outstanding.
-> Contents
-> 01 The Master Timeline
-> 02 The Promised Seed
-> 03 The Covenants of God
-> 04 The Blood
-> 05 The Priesthood
-> 06 The Dwelling of God
-> 07 Salvation
-> 08 The Kingdom
+> Read the foundational passages in context. Identify the explicit biblical teaching and distinguish it from illustrative parallels. How does this chapter reveal Christ? What response of faith, worship or obedience does it call for?
+> Scripture reading resource: https://www.biblegateway.com/
+> Further teaching: https://www.echoesandvisions.com/
 > 09 Paradise Lost to Paradise Restored
-> 10 Jesus Christ — The Centre
-> 01 The Master Timeline
-> The eternal purpose of God
-> Foundational reading: Ephesians 1:4–10; Genesis 1–3; Revelation 21–22
-> Before creation
-> Redemption is not an improvised response to the fall. Ephesians 1:4–10 locates God’s purpose in Christ before the foundation of the world. The unfolding of history reveals that purpose progressively. The eternal Word precedes the created order (John 1:1–3).
-> Creation, fall and promise
-> Humanity was created in God’s image for fellowship and stewardship (Genesis 1:26–28). Disobedience brought alienation and death (Romans 5:12). Genesis 3:15 is traditionally understood by Christians as the first announcement of the coming victory over the serpent.
-> The unfolding history
-> Creation → Fall → Promise → Noah → Abraham → Israel → Exodus → Law → David → Prophets → Incarnation → Cross and resurrection → Ascension → Pentecost and Church → Return of Christ → New creation. These are selected theological milestones rather than a complete dated chronology.
+> The beginning and the glorious consummation
+> Foundational reading: Genesis 1–3; Revelation 21–22
+> Creation and new creation
+> Genesis opens with the creation of heaven and earth. Revelation closes with a new heaven and new earth. Redemption culminates not merely in escape from the world but in God’s promised renewal.
+> Light and life
+> Genesis 1 introduces light; Revelation 21:23 describes the city illuminated by God’s glory and the Lamb. The tree of life, guarded after the fall, appears again in Revelation 22:2. The river of Eden and the river of life form a striking canonical parallel.
+> Marriage and dominion
+> The marriage of Adam and Eve introduces human companionship; Revelation 19 celebrates the marriage of the Lamb. The redeemed reign forever (Revelation 22:5), fulfilling the hope of righteous stewardship under God.
+> Serpent, curse and death
+> The serpent’s deception, the curse and death mark the tragedy of Genesis 3. Revelation 20–22 announces the defeat of evil, the end of death and the absence of the curse. These parallels illuminate the scope of redemption.
+
+**"New Jerusalem"**:
+
+> At Pentecost the disciples were filled with the Holy Spirit (Acts 2). The believer’s body is a temple of the Holy Ghost (1 Corinthians 6:19–20); the Church collectively is a habitation of God through the Spirit (Ephesians 2:19–22). This does not make believers divine by nature.
+> The city without a temple
+> Revelation 21:22 declares that God and the Lamb are the temple of the New Jerusalem. The movement is from fellowship disrupted, through appointed sanctuary and incarnation, to indwelling and everlasting fellowship. The redeemed shall see His face (Revelation 22:4).
+> From sanctuary to spiritual habitation
+> Further reading: Exodus 25:8; 40:34–38; 2 Chronicles 5:11–14; Ephesians 2:19–22
+> The Tabernacle expressed God’s desire to dwell among His people. Its furnishings and priestly service taught holiness, worship and appointed access. The Temple later became a fixed centre of worship, yet Solomon confessed that even heaven could not contain God. The glory filling these sanctuaries anticipates, as a teaching parallel, the Spirit filling believers at Pentecost. Christ is the true meeting point of God and humanity. The Church is a people being built together, not merely a sacred building.
+> Chapter-specific discussion
+> Why did God deliver Israel from Egypt?
+> How does John 2 identify the true temple?
 ## Existing editorial flags
 - corr-sun-moon-no-need open — Revelation 21:23: no NEED of sun/moon, not annihilation.
 - Eden↔New Jerusalem parallels carry an explicit/illustrative Kind column.
 ## Related artwork
 | Asset | Title | Classification | Corrections |
 |---|---|---|---|
+| image16.jpg (atlas-plate-06) | Atlas plate 06 — The Dwelling of God | theological-interpretation | corr-temple-fixed-sanctuary — Solomon's Temple must read as a fixed earthly sanctuary. (open) |
 | image19.jpg (atlas-plate-09) | Atlas plate 09 — Paradise Lost to Paradise Restored | theological-interpretation | corr-sun-moon-no-need — New Jerusalem plate must not teach that sun and moon cease to exist. (open) |
 ## Proposed correction
 Artwork correction required (B3); no teaching-text change proposed.

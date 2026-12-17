@@ -178,7 +178,7 @@ const AREAS: Area[] = [
   },
   {
     id: "TR-12", title: "Present and future Kingdom realities", slugs: [], explorerIds: ["kingdom", "rod-of-his-strength"],
-    filter: /(already|not yet|future|consummat|subjection|millennium|Revelation 20|second coming|return)/i,
+    filter: /(already|not yet|future|consummat|subjection|millennium|Revelation 20|second coming|return|kingdom living|citizenship)/i,
     filterNote: "Already/not-yet and consummation material from the kingdom explorer + epilogue.",
     flags: ["Revelation 20 positions presented as differing interpretations — none universally established (machine-pinned)."],
     proposedCorrection: "None proposed by the agent.",
@@ -233,6 +233,18 @@ function unitsFor(area: Area): Unit[] {
           classification: table.classification,
         })
       }
+    } else {
+      // Filtered areas: include comparison tables whose content matches the filter
+      // (TR-11/TR-12 coverage gap: the kingdom already/not-yet table was invisible).
+      for (const table of chapter.comparisonTables) {
+        if (!matches(`${table.title} ${table.rows.map((row) => row.join(" ")).join(" ")}`)) continue
+        units.push({
+          kind: `chapter ${chapter.sequence} · comparison table`,
+          heading: table.title,
+          body: table.rows.map((row) => row.join(" | ")).join("\n"),
+          classification: table.classification,
+        })
+      }
     }
   }
   for (const id of area.explorerIds) {
@@ -248,15 +260,17 @@ function unitsFor(area: Area): Unit[] {
         origin: entry.origin,
       })
     }
+    // Filter-aware: filtered areas still get comparison tables matching their scope.
+    for (const table of explorer.comparisonTables) {
+      if (!matches(`${table.title} ${table.rows.map((row) => row.join(" ")).join(" ")}`)) continue
+      units.push({
+        kind: `explorer ${explorer.id} · comparison table`,
+        heading: table.title,
+        body: table.rows.map((row) => row.join(" | ")).join("\n"),
+        classification: table.classification,
+      })
+    }
     if (!area.filter) {
-      for (const table of explorer.comparisonTables) {
-        units.push({
-          kind: `explorer ${explorer.id} · comparison table`,
-          heading: table.title,
-          body: table.rows.map((row) => row.join(" | ")).join("\n"),
-          classification: table.classification,
-        })
-      }
       for (const set of explorer.provisionSets) {
         units.push({
           kind: `explorer ${explorer.id} · provision set`,
@@ -271,7 +285,7 @@ function unitsFor(area: Area): Unit[] {
     for (const covenant of ATLAS_COVENANTS) {
       units.push({
         kind: "covenant data", heading: covenant.name,
-        body: [covenant.biblicalContext, `Parties: ${covenant.parties}`, `Promises: ${covenant.promises.join("; ")}`,
+        body: [covenant.biblicalContext, `Parties: ${covenant.parties}`, `Promises: ${covenant.promises.map((p) => p.replace(/\.$/, "")).join("; ")}`,
           `Obligations: ${covenant.obligations}`, `Mediator: ${covenant.mediator}`, `Sign: ${covenant.sign}`,
           `Sacrificial provision: ${covenant.sacrificialProvision}`, `Relation to preceding: ${covenant.relationToPreceding}`,
           `Relation to Christ: ${covenant.relationToChrist}`].join("\n"),
@@ -310,6 +324,11 @@ function unitsFor(area: Area): Unit[] {
 
 function artworkFor(area: Area): string {
   const areaChapterIds = new Set(area.slugs.map((slug) => chapterBySlug(slug).id))
+  // Explorer areas: plates registered to the chapters their entries reference
+  // (TR-07/TR-08 defect: pack said "no plate" while flagging plate 05 corrections).
+  for (const id of area.explorerIds) {
+    for (const cid of explorerById(id).relatedChapterIds) areaChapterIds.add(cid)
+  }
   const plates = ATLAS_GALLERY_PLATES.filter((p) => (p.chapterId && areaChapterIds.has(p.chapterId)))
   const lines = plates.map((plate) => {
     const corrections = plate.correctionIds

@@ -1,7 +1,7 @@
 # TR-14 — The Rod of His Strength (epilogue)
 **Review identifier:** TR-14 · **Decision owner:** David George (designated authorial reviewer — assignment pending explicit confirmation) · **Status:** AWAITING DECISION
-**Content version:** draft/unverified (all records) · **Content checksum (sha256/16 of the serialized teaching units below):** `240ed3d7b27cc33a`
-**Source file checksums:** `content/biblical-atlas/explorers/rod-of-his-strength.ts`=`0ba5faaaa7e0d5bc…`
+**Content version:** draft/unverified (all records) · **Content checksum (sha256/16 of the serialized teaching units below):** `6b04bf78404a58e8`
+**Source file checksums:** `content/biblical-atlas/explorers/rod-of-his-strength.ts`=`fc7ec2b477820d37…`
 ## Foundational Scripture (as implemented)
 - Psalm 110:1 (KJV)
 - Acts 2:33-36 (KJV)
@@ -22,10 +22,13 @@
 - Hebrews 7:25 (KJV)
 - Hebrews 9:24 (KJV)
 - Joel 2:28 (KJV)
+- Acts 2:32-33 (KJV)
 - Acts 5:3-4 (KJV)
 - John 16:7 (KJV)
+- Ephesians 4:30 (KJV)
 - John 3:5-8 (KJV)
 - Hebrews 8:10 (KJV)
+- Jeremiah 31:33 (KJV)
 - Titus 3:5-6 (KJV)
 - Colossians 1:13-14 (KJV)
 - Matthew 12:28-29 (KJV)
@@ -37,6 +40,7 @@
 - Psalm 110:3 (KJV)
 - 2 Corinthians 10:3-4 (KJV)
 - Titus 2:14 (KJV)
+- 1 Peter 2:5 (KJV)
 - Acts 1:8 (KJV)
 - Psalm 2:1-9 (KJV)
 - Psalm 110:5-6 (KJV)
@@ -64,7 +68,7 @@ _Scripture:_ Psalm 110:1 (KJV); Acts 2:33-36 (KJV); Ephesians 1:20-23 (KJV); Heb
 
 *explorer rod-of-his-strength · entry rod-heavenly-zion · classification: **theological-interpretation** · origin: newly-developed*
 
-Psalm 110:2 sends the rod of God's strength forth 'out of Zion'. Hebrews 12:22-24 identifies the assembly's destination as 'mount Sion, the city of the living God, the heavenly Jerusalem' — where Jesus the mediator of the new covenant reigns. Reading Psalm 110's Zion as the heavenly Zion from which Christ reigns is a theological synthesis of the two passages: Psalm 110 itself names Zion without defining which; the connection is interpretive, and is labelled as such.
+Psalm 110:2 sends the rod of God's strength forth 'out of Zion'. Hebrews 12:22-24 identifies the assembly's destination as 'mount Sion, and unto the city of the living God, the heavenly Jerusalem' — where Jesus the mediator of the new covenant reigns. Reading Psalm 110's Zion as the heavenly Zion from which Christ reigns is a theological synthesis of the two passages: Psalm 110 itself names Zion without defining which; the connection is interpretive, and is labelled as such.
 
 _Scripture:_ Psalm 110:2 (KJV); Hebrews 12:22-24 (KJV); Psalm 2:6 (KJV)
 
@@ -104,9 +108,9 @@ _Scripture:_ Psalm 110:4 (KJV); Hebrews 7:20-28 (KJV); Hebrews 7:25 (KJV); Hebre
 
 *explorer rod-of-his-strength · entry rod-spirit-promise · classification: **explicit-scripture** · origin: newly-developed*
 
-The Father's promise — 'I will pour out my spirit upon all flesh' (Joel 2:28) — was fulfilled at Pentecost: 'this Jesus hath God raised up… and having received of the Father the promise of the Holy Ghost, he hath shed forth this, which ye now see and hear' (Acts 2:33). The Spirit is a divine Person who can be lied to and grieved (Acts 5:3-4; Ephesians 4:30) — never presented in this atlas as an impersonal force.
+The Father's promise — 'I will pour out my spirit upon all flesh' (Joel 2:28) — was fulfilled at Pentecost: 'this Jesus hath God raised up… and having received of the Father the promise of the Holy Ghost, he hath shed forth this, which ye now see and hear' (Acts 2:32-33). The Spirit is a divine Person who can be lied to and grieved (Acts 5:3-4; Ephesians 4:30) — never presented in this atlas as an impersonal force.
 
-_Scripture:_ Joel 2:28 (KJV); Acts 2:33 (KJV); Acts 5:3-4 (KJV); John 16:7 (KJV)
+_Scripture:_ Joel 2:28 (KJV); Acts 2:32-33 (KJV); Acts 5:3-4 (KJV); John 16:7 (KJV); Ephesians 4:30 (KJV)
 
 ---
 
@@ -116,7 +120,7 @@ _Scripture:_ Joel 2:28 (KJV); Acts 2:33 (KJV); Acts 5:3-4 (KJV); John 16:7 (KJV)
 
 The Spirit of truth guides into all truth, receives of Christ's and shews it, and glorifies Christ (John 16:13-14). What the cross accomplished once for all is administered now: the Spirit convicts of sin, righteousness and judgment (John 16:8), regenerates (John 3:5-8), and writes the law of the New Covenant on hearts (Hebrews 8:10; Jeremiah 31:33). Redemption accomplished is past and finished; redemption administered is the Spirit's present ministry of the finished work.
 
-_Scripture:_ John 16:7-15 (KJV); John 3:5-8 (KJV); Hebrews 8:10 (KJV); Titus 3:5-6 (KJV)
+_Scripture:_ John 16:7-15 (KJV); John 3:5-8 (KJV); Hebrews 8:10 (KJV); Jeremiah 31:33 (KJV); Titus 3:5-6 (KJV)
 
 ---
 
@@ -134,7 +138,7 @@ _Scripture:_ Colossians 1:13-14 (KJV); Matthew 12:28-29 (KJV); Romans 6:14 (KJV)
 
 *explorer rod-of-his-strength · entry rod-refuge-ark · classification: **illustrative-typology** · origin: newly-developed*
 
-We have fled for refuge to lay hold upon the hope set before us (Hebrews 6:18). The atlas illustrates this refuge through Noah's ark: one appointed refuge, God's warning before judgment, preservation inside. 'Ark of Salvation' remains an illustrative analogy, not a formal biblical title for Christ (manuscript chapter 07). The anchor of that hope enters within the heavenly veil, where Jesus the Forerunner has entered (Hebrews 6:19-20) — depicted in the diagram below with the anchor inside the veil.
+We have fled for refuge to lay hold upon the hope set before us (Hebrews 6:18). The atlas illustrates this refuge through Noah's ark: one appointed refuge, God's warning before judgment, preservation inside. 'Ark of Salvation' remains an illustrative analogy, not a formal biblical title for Christ (manuscript chapter 07). The anchor of that hope enters within the heavenly veil, where Jesus the Forerunner has entered (Hebrews 6:19-20) — depicted in the diagram above with the anchor inside the veil.
 
 _Scripture:_ Hebrews 6:18-20 (KJV); Genesis 7:16 (KJV); 1 Peter 3:20 (KJV)
 
@@ -146,7 +150,7 @@ _Scripture:_ Hebrews 6:18-20 (KJV); Genesis 7:16 (KJV); 1 Peter 3:20 (KJV)
 
 'Thy people shall be willing in the day of thy power, in the beauties of holiness' (Psalm 110:3). The rod's rule produces willing hearts, not conscripts: the Spirit's work makes a people zealous of good works (Titus 2:14), offering spiritual sacrifices acceptable to God by Jesus Christ (1 Peter 2:5). Participation in Christ's mission is by witness, service and the gospel — 'the weapons of our warfare are not carnal' (2 Corinthians 10:3-4). The atlas never teaches that Christians are commissioned to conquer nations through coercion.
 
-_Scripture:_ Psalm 110:3 (KJV); 2 Corinthians 10:3-4 (KJV); Titus 2:14 (KJV); Acts 1:8 (KJV)
+_Scripture:_ Psalm 110:3 (KJV); 2 Corinthians 10:3-4 (KJV); Titus 2:14 (KJV); 1 Peter 2:5 (KJV); Acts 1:8 (KJV)
 
 ---
 
@@ -166,7 +170,7 @@ _Scripture:_ Psalm 2:1-9 (KJV); Psalm 110:5-6 (KJV); Revelation 1:5 (KJV); Danie
 
 The reign continues 'until I make thine enemies thy footstool' (Psalm 110:1): 'for he must reign, till he hath put all enemies under his feet' (1 Corinthians 15:25). The subjection is progressive and certain — the kingdom arrives with power in Christ's ministry (Matthew 12:28), advances as the gospel is witnessed (Acts 1:8), and will be manifest when every rule and authority is put down. Present kingdom realities are distinguished from the future consummation; the atlas does not collapse the 'already' into the 'not yet'.
 
-_Scripture:_ Psalm 110:1 (KJV); 1 Corinthians 15:24-26 (KJV); Matthew 12:28 (KJV); Hebrews 10:12-13 (KJV)
+_Scripture:_ Psalm 110:1 (KJV); 1 Corinthians 15:24-26 (KJV); Matthew 12:28 (KJV); Acts 1:8 (KJV); Hebrews 10:12-13 (KJV)
 
 ---
 
@@ -174,7 +178,7 @@ _Scripture:_ Psalm 110:1 (KJV); 1 Corinthians 15:24-26 (KJV); Matthew 12:28 (KJV
 
 *explorer rod-of-his-strength · entry rod-consummation · classification: **explicit-scripture** · origin: newly-developed*
 
-'The last enemy that shall be destroyed is death' (1 Corinthians 15:26). When all things are subdued, the Son Himself becomes subject to the Father, 'that God may be all in all' (1 Corinthians 15:28). Death and hell are cast into the lake of fire (Revelation 20:14); God dwells with men, wipes away all tears, and makes all things new (Revelation 21:3-5). Christ shall appear the second time without a sin unto salvation (Hebrews 9:28) — the kingdom is delivered up, not lost, and the Redeemer is worshipped for ever (Revelation 5:12-13).
+'The last enemy that shall be destroyed is death' (1 Corinthians 15:26). When all things are subdued, the Son Himself becomes subject to the Father, 'that God may be all in all' (1 Corinthians 15:28). Death and hell are cast into the lake of fire (Revelation 20:14); God dwells with men, wipes away all tears, and makes all things new (Revelation 21:3-5). Christ shall appear the second time without sin unto salvation (Hebrews 9:28) — the kingdom is delivered up, not lost, and the Redeemer is worshipped for ever (Revelation 5:12-13).
 
 _Scripture:_ 1 Corinthians 15:24-28 (KJV); Revelation 20:14 (KJV); Revelation 21:3-5 (KJV); Hebrews 9:28 (KJV); Revelation 5:12-13 (KJV)
 
@@ -186,7 +190,7 @@ _Scripture:_ 1 Corinthians 15:24-28 (KJV); Revelation 20:14 (KJV); Revelation 21
 
 Past — Redemption accomplished | Christ appeared once to put away sin by the sacrifice of Himself; 'It is finished' | Hebrews 9:26; John 19:30
 Present — Redemption administered | He ever liveth to make intercession; the Spirit of truth receives of Christ's and shews it; believers are delivered from the power of darkness | Hebrews 7:25; John 16:13-15; Acts 2:33; Colossians 1:13
-Future — Redemption consummated | He shall appear the second time without a sin unto salvation; the last enemy, death, is destroyed; God all in all | Hebrews 9:28; 1 Corinthians 15:24-28; Revelation 21:3-5
+Future — Redemption consummated | He shall appear the second time without sin unto salvation; the last enemy, death, is destroyed; God all in all | Hebrews 9:28; 1 Corinthians 15:24-28; Revelation 21:3-5
 
 _Scripture:_ —
 
@@ -256,12 +260,32 @@ _Scripture:_ —
 > The Aaronic priesthood belonged to the tribe of Levi, but not every Levite was an Aaronic priest. The high priest bore Israel’s names on his garments (Exodus 28). The earthly sanctuary and repeated offerings represented an appointed but limited administration.
 > Judah and the eternal order
 > Jesus descended from Judah, not Levi (Hebrews 7:14). His priesthood is after the order of Melchizedek, established by divine oath and the power of an endless life. The change of priesthood entails a change of law (Hebrews 7:12). “Judahic” describes His tribal descent, not the formal name of His priestly order.
+
+**"Psalm 110"**:
+
+> The former priests stood daily offering sacrifices. Christ offered one sacrifice for sins and sat down (Hebrews 10:11–14). His sacrifice is not repeated, yet He ever lives to intercede (Hebrews 7:25). Believers approach the throne of grace for mercy and help (Hebrews 4:14–16).
+> A royal priesthood
+> Believers offer spiritual sacrifices through Jesus Christ (1 Peter 2:5,9). Worship, thanksgiving, generosity and obedient service are responses to redemption, not payments for forgiveness.
+> The priest who lives forever
+> Further reading: Psalm 110:4; Hebrews 7:11–28; 10:11–14
+> Aaron’s priesthood depended on descent and succession; death prevented individual priests from continuing indefinitely. Jesus comes from Judah and is priest after the order of Melchizedek, according to the power of an endless life. The change of priesthood entails a change of law in Hebrews 7:12. The standing priests of Hebrews 10 contrast with Christ seated after His single offering. His continuing intercession is not another sacrifice. Believers approach the throne of grace because their High Priest is merciful and faithful.
+> Chapter-specific discussion
+> Why is Judah significant?
+> How does the priestly oath differ from Abraham’s oath?
+> Why does continuing intercession not imply repeated sacrifice?
+> Atlas plate 05 — revised artwork, editorial proof. Revised anchor illustration. Hebrews 6:19–20 places the anchor within the veil; the visual is symbolic.
+> Study and application
 ## Existing editorial flags
 - All EV-ATLAS-04A safeguards machine-pinned: rod↔Spirit = theological synthesis (never an explicit Psalm 110 definition); Spirit as divine Person; present reign ≠ future consummation; no coercive conquest; no suffering-ceased claim.
 - Epilogue deliverables missing (B11): manuscript, Rod & Dove artwork, poster, PPTX, documentary — registered honestly, never fabricated.
 - Passage chain for review: Psalm 110 → Acts 2:33 → Hebrews 12:22-24 → 1 Corinthians 15:24-28.
 ## Related artwork
-_No plate is registered to this area's chapters._
+| Asset | Title | Classification | Corrections |
+|---|---|---|---|
+| image15.jpg (atlas-plate-05) | Atlas plate 05 — The Priesthood | illustrative-typology | corr-anchor-within-veil — Anchor must be entirely within the heavenly veil. (open) |
+| image17.jpg (atlas-plate-07) | Atlas plate 07 — Salvation | illustrative-typology | none registered |
+| image18.jpg (atlas-plate-08) | Atlas plate 08 — The Kingdom of God | theological-interpretation | corr-sovereignty-never-lost — Kingdom plate must not imply God's sovereignty was lost or legally transferred to Satan. (open) |
+| image20.jpg (atlas-plate-10) | Atlas plate 10 — Jesus Christ, The Centre | illustrative-typology | corr-perfect-sacrifice-distinction — Repeated former sacrifices vs Christ's perfect sacrifice must be visually distinguished. (open) |
 ## Proposed correction
 None proposed by the agent — decision needed on the synthesis chain itself (B1).
 ## Decision (completed ONLY from David George's explicit words — never inferred, never blanket)

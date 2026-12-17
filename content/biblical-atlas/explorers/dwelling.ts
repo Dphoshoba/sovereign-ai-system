@@ -77,7 +77,7 @@ const dwelling: AtlasThemeExplorer = {
       heading: "Tabernacle and Temple",
       body:
         "God delivered Israel to bring them to Himself (Exodus 19:4) and commanded 'let them make me a sanctuary; that I may dwell among them' (Exodus 25:8). The glory filled the tabernacle (Exodus 40:34-38) and later the temple (2 Chronicles 5:11-14). Solomon's Temple was a fixed earthly sanctuary, not an eternal building or a permanent limitation of God's presence — even Solomon acknowledged that heaven cannot contain God (1 Kings 8:27).",
-      scriptures: [ref("Exodus 25:8"), ref("Exodus 40:34-38"), ref("2 Chronicles 5:11-14"), ref("1 Kings 8:27")],
+      scriptures: [ref("Exodus 19:4"), ref("Exodus 25:8"), ref("Exodus 40:34-38"), ref("2 Chronicles 5:11-14"), ref("1 Kings 8:27")],
       classification: "explicit-scripture",
       origin: "manuscript",
       relatedChapterIds: ["ev-atlas-06-dwelling-of-god"],

@@ -1,7 +1,7 @@
 # TR-03 — The incarnation and prepared body
 **Review identifier:** TR-03 · **Decision owner:** David George (designated authorial reviewer — assignment pending explicit confirmation) · **Status:** AWAITING DECISION
-**Content version:** draft/unverified (all records) · **Content checksum (sha256/16 of the serialized teaching units below):** `6eaeefd318040286`
-**Source file checksums:** `content/biblical-atlas/chapters/jesus-christ-the-centre.ts`=`a3570ffe972e5f1e…`
+**Content version:** draft/unverified (all records) · **Content checksum (sha256/16 of the serialized teaching units below):** `54ff7e38a67c2fda`
+**Source file checksums:** `content/biblical-atlas/chapters/jesus-christ-the-centre.ts`=`6eb4552378d416fd…`
 ## Foundational Scripture (as implemented)
 - (see unit-level references below)
 > Keyword-filtered subset of chapter 10 plus any matching sections elsewhere; review the full chapter for context.
@@ -11,7 +11,7 @@
 
 *chapter 10 · teaching section*
 
-The promised Seed, Son of David and Son of Man entered history in the prepared body. Truly divine and truly human, He revealed the Father and obeyed where Adam disobeyed. The incarnation is the foundation of His representative and sacrificial work.
+The promised Seed, Son of David and Son of Man, entered history in the prepared body. Truly divine and truly human, He revealed the Father and obeyed where Adam disobeyed. The incarnation is the foundation of His representative and sacrificial work.
 
 _Scripture:_ —
 ## Manuscript excerpt (supporting context — master docx `aa2a5eda30489a46…`)
@@ -40,6 +40,24 @@ _Scripture:_ —
 > The preservation of the royal line
 > Further reading: Genesis 38; Ruth 4:13–22; 2 Kings 11:1–3; Matthew 1:1–17
 > The genealogy is not a catalogue of flawless people. Judah’s family history, Ruth’s loyalty and the preservation of Joash show that divine providence works through real human circumstances. The women named by Matthew remind us that grace is not restricted to human prestige. The promise narrows through Abraham, Isaac, Jacob, Judah and David, yet its blessing extends to the nations. Matthew follows Solomon’s branch; Luke follows Nathan’s. The distinction between the two accounts is explicit, while explanations of their relationship remain interpretive.
+
+**"prepared body"**:
+
+> The genealogy is not a catalogue of flawless people. Judah’s family history, Ruth’s loyalty and the preservation of Joash show that divine providence works through real human circumstances. The women named by Matthew remind us that grace is not restricted to human prestige. The promise narrows through Abraham, Isaac, Jacob, Judah and David, yet its blessing extends to the nations. Matthew follows Solomon’s branch; Luke follows Nathan’s. The distinction between the two accounts is explicit, while explanations of their relationship remain interpretive.
+> Chapter-specific discussion
+> What does Ruth contribute to the genealogy?
+> How does the preservation of Joash illuminate the Davidic promise?
+> What does Hebrews 10:5–10 teach about the prepared body?
+> Atlas plate 02 — revised artwork, editorial proof. Luke names Joseph and Heli; the maternal-line reading is traditional. The genetic statements in this proof are unverified and must not be taught as biblical or scientific facts.
+> Study and application
+> Read the foundational passages in context. Identify the explicit biblical teaching and distinguish it from illustrative parallels. How does this chapter reveal Christ? What response of faith, worship or obedience does it call for?
+> Scripture reading resource: https://www.biblegateway.com/
+> Further teaching: https://www.echoesandvisions.com/
+> 03 The Covenants of God
+> From promise to eternal inheritance
+> Foundational reading: Genesis 9; Genesis 12–22; Exodus 24; 2 Samuel 7; Hebrews 8–9
+> Noah and preservation
+> God covenanted with Noah, his descendants and living creatures, promising that a flood would not again destroy all flesh. The rainbow is the sign (Genesis 9:8–17). Preservation of earthly life is not itself the removal of sin.
 ## Existing editorial flags
 - EV-ATLAS-01 §6.2: no unsupported chromosome/genetic claims anywhere (machine-audited).
 ## Related artwork

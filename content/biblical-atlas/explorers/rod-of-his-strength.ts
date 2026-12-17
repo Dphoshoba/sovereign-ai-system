@@ -58,7 +58,7 @@ const rodOfHisStrength: AtlasThemeExplorer = {
       rows: [
         ["Past — Redemption accomplished", "Christ appeared once to put away sin by the sacrifice of Himself; 'It is finished'", "Hebrews 9:26; John 19:30"],
         ["Present — Redemption administered", "He ever liveth to make intercession; the Spirit of truth receives of Christ's and shews it; believers are delivered from the power of darkness", "Hebrews 7:25; John 16:13-15; Acts 2:33; Colossians 1:13"],
-        ["Future — Redemption consummated", "He shall appear the second time without a sin unto salvation; the last enemy, death, is destroyed; God all in all", "Hebrews 9:28; 1 Corinthians 15:24-28; Revelation 21:3-5"],
+        ["Future — Redemption consummated", "He shall appear the second time without sin unto salvation; the last enemy, death, is destroyed; God all in all", "Hebrews 9:28; 1 Corinthians 15:24-28; Revelation 21:3-5"],
       ],
     },
   ],
@@ -103,7 +103,7 @@ const rodOfHisStrength: AtlasThemeExplorer = {
       id: "rod-heavenly-zion",
       heading: "Heavenly Zion",
       body:
-        "Psalm 110:2 sends the rod of God's strength forth 'out of Zion'. Hebrews 12:22-24 identifies the assembly's destination as 'mount Sion, the city of the living God, the heavenly Jerusalem' — where Jesus the mediator of the new covenant reigns. Reading Psalm 110's Zion as the heavenly Zion from which Christ reigns is a theological synthesis of the two passages: Psalm 110 itself names Zion without defining which; the connection is interpretive, and is labelled as such.",
+        "Psalm 110:2 sends the rod of God's strength forth 'out of Zion'. Hebrews 12:22-24 identifies the assembly's destination as 'mount Sion, and unto the city of the living God, the heavenly Jerusalem' — where Jesus the mediator of the new covenant reigns. Reading Psalm 110's Zion as the heavenly Zion from which Christ reigns is a theological synthesis of the two passages: Psalm 110 itself names Zion without defining which; the connection is interpretive, and is labelled as such.",
       scriptures: [ref("Psalm 110:2"), ref("Hebrews 12:22-24"), ref("Psalm 2:6")],
       classification: "theological-interpretation",
       origin: "newly-developed",
@@ -151,8 +151,8 @@ const rodOfHisStrength: AtlasThemeExplorer = {
       id: "rod-spirit-promise",
       heading: "The promise and outpouring of the Holy Spirit",
       body:
-        "The Father's promise — 'I will pour out my spirit upon all flesh' (Joel 2:28) — was fulfilled at Pentecost: 'this Jesus hath God raised up… and having received of the Father the promise of the Holy Ghost, he hath shed forth this, which ye now see and hear' (Acts 2:33). The Spirit is a divine Person who can be lied to and grieved (Acts 5:3-4; Ephesians 4:30) — never presented in this atlas as an impersonal force.",
-      scriptures: [ref("Joel 2:28"), ref("Acts 2:33"), ref("Acts 5:3-4"), ref("John 16:7")],
+        "The Father's promise — 'I will pour out my spirit upon all flesh' (Joel 2:28) — was fulfilled at Pentecost: 'this Jesus hath God raised up… and having received of the Father the promise of the Holy Ghost, he hath shed forth this, which ye now see and hear' (Acts 2:32-33). The Spirit is a divine Person who can be lied to and grieved (Acts 5:3-4; Ephesians 4:30) — never presented in this atlas as an impersonal force.",
+      scriptures: [ref("Joel 2:28"), ref("Acts 2:32-33"), ref("Acts 5:3-4"), ref("John 16:7"), ref("Ephesians 4:30")],
       classification: "explicit-scripture",
       origin: "newly-developed",
       relatedChapterIds: ["ev-atlas-06-dwelling-of-god", "ev-atlas-10-jesus-christ-the-centre"],
@@ -164,7 +164,7 @@ const rodOfHisStrength: AtlasThemeExplorer = {
       heading: "The Spirit's present application of Christ's accomplished redemption",
       body:
         "The Spirit of truth guides into all truth, receives of Christ's and shews it, and glorifies Christ (John 16:13-14). What the cross accomplished once for all is administered now: the Spirit convicts of sin, righteousness and judgment (John 16:8), regenerates (John 3:5-8), and writes the law of the New Covenant on hearts (Hebrews 8:10; Jeremiah 31:33). Redemption accomplished is past and finished; redemption administered is the Spirit's present ministry of the finished work.",
-      scriptures: [ref("John 16:7-15"), ref("John 3:5-8"), ref("Hebrews 8:10"), ref("Titus 3:5-6")],
+      scriptures: [ref("John 16:7-15"), ref("John 3:5-8"), ref("Hebrews 8:10"), ref("Jeremiah 31:33"), ref("Titus 3:5-6")],
       classification: "theological-interpretation",
       origin: "newly-developed",
       relatedChapterIds: ["ev-atlas-07-salvation", "ev-atlas-03-covenants-of-god"],
@@ -187,7 +187,7 @@ const rodOfHisStrength: AtlasThemeExplorer = {
       id: "rod-refuge-ark",
       heading: "Refuge in Christ — illustrated through the Ark of Salvation",
       body:
-        "We have fled for refuge to lay hold upon the hope set before us (Hebrews 6:18). The atlas illustrates this refuge through Noah's ark: one appointed refuge, God's warning before judgment, preservation inside. 'Ark of Salvation' remains an illustrative analogy, not a formal biblical title for Christ (manuscript chapter 07). The anchor of that hope enters within the heavenly veil, where Jesus the Forerunner has entered (Hebrews 6:19-20) — depicted in the diagram below with the anchor inside the veil.",
+        "We have fled for refuge to lay hold upon the hope set before us (Hebrews 6:18). The atlas illustrates this refuge through Noah's ark: one appointed refuge, God's warning before judgment, preservation inside. 'Ark of Salvation' remains an illustrative analogy, not a formal biblical title for Christ (manuscript chapter 07). The anchor of that hope enters within the heavenly veil, where Jesus the Forerunner has entered (Hebrews 6:19-20) — depicted in the diagram above with the anchor inside the veil.",
       scriptures: [ref("Hebrews 6:18-20"), ref("Genesis 7:16"), ref("1 Peter 3:20")],
       classification: "illustrative-typology",
       origin: "newly-developed",
@@ -200,7 +200,7 @@ const rodOfHisStrength: AtlasThemeExplorer = {
       heading: "The willing people in the day of His power",
       body:
         "'Thy people shall be willing in the day of thy power, in the beauties of holiness' (Psalm 110:3). The rod's rule produces willing hearts, not conscripts: the Spirit's work makes a people zealous of good works (Titus 2:14), offering spiritual sacrifices acceptable to God by Jesus Christ (1 Peter 2:5). Participation in Christ's mission is by witness, service and the gospel — 'the weapons of our warfare are not carnal' (2 Corinthians 10:3-4). The atlas never teaches that Christians are commissioned to conquer nations through coercion.",
-      scriptures: [ref("Psalm 110:3"), ref("2 Corinthians 10:3-4"), ref("Titus 2:14"), ref("Acts 1:8")],
+      scriptures: [ref("Psalm 110:3"), ref("2 Corinthians 10:3-4"), ref("Titus 2:14"), ref("1 Peter 2:5"), ref("Acts 1:8")],
       classification: "explicit-scripture",
       origin: "newly-developed",
       relatedChapterIds: ["ev-atlas-05-priesthood", "ev-atlas-08-kingdom-of-god"],
@@ -224,7 +224,7 @@ const rodOfHisStrength: AtlasThemeExplorer = {
       heading: "The progressive subjection of enemies",
       body:
         "The reign continues 'until I make thine enemies thy footstool' (Psalm 110:1): 'for he must reign, till he hath put all enemies under his feet' (1 Corinthians 15:25). The subjection is progressive and certain — the kingdom arrives with power in Christ's ministry (Matthew 12:28), advances as the gospel is witnessed (Acts 1:8), and will be manifest when every rule and authority is put down. Present kingdom realities are distinguished from the future consummation; the atlas does not collapse the 'already' into the 'not yet'.",
-      scriptures: [ref("Psalm 110:1"), ref("1 Corinthians 15:24-26"), ref("Matthew 12:28"), ref("Hebrews 10:12-13")],
+      scriptures: [ref("Psalm 110:1"), ref("1 Corinthians 15:24-26"), ref("Matthew 12:28"), ref("Acts 1:8"), ref("Hebrews 10:12-13")],
       classification: "theological-interpretation",
       origin: "newly-developed",
       relatedChapterIds: ["ev-atlas-08-kingdom-of-god", "ev-atlas-10-jesus-christ-the-centre"],
@@ -235,7 +235,7 @@ const rodOfHisStrength: AtlasThemeExplorer = {
       id: "rod-consummation",
       heading: "The final destruction of death and the consummation of the Kingdom",
       body:
-        "'The last enemy that shall be destroyed is death' (1 Corinthians 15:26). When all things are subdued, the Son Himself becomes subject to the Father, 'that God may be all in all' (1 Corinthians 15:28). Death and hell are cast into the lake of fire (Revelation 20:14); God dwells with men, wipes away all tears, and makes all things new (Revelation 21:3-5). Christ shall appear the second time without a sin unto salvation (Hebrews 9:28) — the kingdom is delivered up, not lost, and the Redeemer is worshipped for ever (Revelation 5:12-13).",
+        "'The last enemy that shall be destroyed is death' (1 Corinthians 15:26). When all things are subdued, the Son Himself becomes subject to the Father, 'that God may be all in all' (1 Corinthians 15:28). Death and hell are cast into the lake of fire (Revelation 20:14); God dwells with men, wipes away all tears, and makes all things new (Revelation 21:3-5). Christ shall appear the second time without sin unto salvation (Hebrews 9:28) — the kingdom is delivered up, not lost, and the Redeemer is worshipped for ever (Revelation 5:12-13).",
       scriptures: [ref("1 Corinthians 15:24-28"), ref("Revelation 20:14"), ref("Revelation 21:3-5"), ref("Hebrews 9:28"), ref("Revelation 5:12-13")],
       classification: "explicit-scripture",
       origin: "newly-developed",
