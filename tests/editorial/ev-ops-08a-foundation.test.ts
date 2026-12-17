@@ -53,7 +53,6 @@ import {
   assessWebsiteInvitation,
   isWebsiteInvitationEnforcementEnabled,
   WEBSITE_INVITATION_ENFORCEMENT_ENV,
-  websiteInvitationBlockReason,
   websiteInvitationGateReason,
 } from "../../lib/editorial/website-invitation"
 import {
@@ -89,7 +88,9 @@ function matchesWhere(
   job: YoutubeWorkerJob,
   where: Record<string, unknown>,
 ): boolean {
-  if (where.id !== undefined && job.id !== where.id) return false
+  if (typeof where.id === "string" && job.id !== where.id) return false
+  const notIn = (where.id as { notIn?: string[] } | undefined)?.notIn
+  if (notIn && notIn.includes(job.id)) return false
   if (where.status !== undefined && job.status !== where.status) return false
   if (typeof where.type === "string" && job.type !== where.type) return false
   const types = (where.type as { in?: string[] } | undefined)?.in
@@ -352,27 +353,22 @@ describe("EV-OPS-08A foundation", () => {
     if (!crossKind.claimed) expect(crossKind.code).toBe("wrong_job_type")
   })
 
-  it("claims Long and Shorts independently", async () => {
+  it("claims Long and Shorts independently with shared identity gates", async () => {
     expect(assertUploadKindsRegistered()).toBe(true)
     const now = new Date("2026-12-16T20:30:00.000Z")
     const store = createJobStore([
-      {
-        id: "job-long",
-        type: YOUTUBE_UPLOAD_LONG_JOB,
-        status: "queued",
-        scheduledAt: now,
-      },
-      {
+      authorisedUploadJob({ id: "job-long", type: YOUTUBE_UPLOAD_LONG_JOB }),
+      authorisedUploadJob({
         id: "job-shorts",
         type: YOUTUBE_UPLOAD_SHORTS_JOB,
-        status: "queued",
-        scheduledAt: now,
-      },
+      }),
     ])
     const long = await claimNextYoutubeUploadJob({
       store,
       workerId: "w1",
       kind: YOUTUBE_UPLOAD_LONG_JOB,
+      expectedArticleId: ART_ID,
+      expectedPackageFingerprint: PKG_FP,
       now,
     })
     expect(long?.id).toBe("job-long")
@@ -381,9 +377,103 @@ describe("EV-OPS-08A foundation", () => {
       store,
       workerId: "w2",
       kind: YOUTUBE_UPLOAD_SHORTS_JOB,
+      expectedArticleId: ART_ID,
+      expectedPackageFingerprint: PKG_FP,
       now,
     })
     expect(shorts?.id).toBe("job-shorts")
+  })
+
+  it("claimNext blocks unauthorised, premature, wrong-type, and stale-package", async () => {
+    const now = new Date("2026-12-16T20:30:00.000Z")
+    const future = new Date("2026-12-16T21:00:00.000Z")
+
+    const premature = await claimNextYoutubeUploadJob({
+      store: createJobStore([
+        authorisedUploadJob({
+          id: "job-future",
+          type: YOUTUBE_UPLOAD_LONG_JOB,
+          scheduledAt: future,
+        }),
+      ]),
+      workerId: "w",
+      kind: YOUTUBE_UPLOAD_LONG_JOB,
+      expectedArticleId: ART_ID,
+      expectedPackageFingerprint: PKG_FP,
+      now,
+    })
+    expect(premature).toBeNull()
+
+    const unauth = await claimNextYoutubeUploadJob({
+      store: createJobStore([
+        authorisedUploadJob({
+          id: "job-unauth",
+          type: YOUTUBE_UPLOAD_LONG_JOB,
+          payload: { authorised: false },
+        }),
+      ]),
+      workerId: "w",
+      kind: YOUTUBE_UPLOAD_LONG_JOB,
+      expectedArticleId: ART_ID,
+      expectedPackageFingerprint: PKG_FP,
+      now,
+    })
+    expect(unauth).toBeNull()
+
+    const stalePkg = await claimNextYoutubeUploadJob({
+      store: createJobStore([
+        authorisedUploadJob({ id: "job-stale", type: YOUTUBE_UPLOAD_LONG_JOB }),
+      ]),
+      workerId: "w",
+      kind: YOUTUBE_UPLOAD_LONG_JOB,
+      expectedArticleId: ART_ID,
+      expectedPackageFingerprint: "c".repeat(64),
+      now,
+    })
+    expect(stalePkg).toBeNull()
+
+    // Wrong kind filter: only shorts requested, long is present → null
+    const wrongKind = await claimNextYoutubeUploadJob({
+      store: createJobStore([
+        authorisedUploadJob({ id: "job-long-only", type: YOUTUBE_UPLOAD_LONG_JOB }),
+      ]),
+      workerId: "w",
+      kind: YOUTUBE_UPLOAD_SHORTS_JOB,
+      expectedArticleId: ART_ID,
+      expectedPackageFingerprint: PKG_FP,
+      now,
+    })
+    expect(wrongKind).toBeNull()
+
+    // Skips bad head-of-queue and claims the next authorised matching job.
+    const skipStore = createJobStore([
+      authorisedUploadJob({
+        id: "job-bad",
+        type: YOUTUBE_UPLOAD_LONG_JOB,
+        payload: { authorised: false },
+      }),
+      authorisedUploadJob({ id: "job-good", type: YOUTUBE_UPLOAD_LONG_JOB }),
+    ])
+    const skippedToGood = await claimNextYoutubeUploadJob({
+      store: skipStore,
+      workerId: "w",
+      kind: YOUTUBE_UPLOAD_LONG_JOB,
+      expectedArticleId: ART_ID,
+      expectedPackageFingerprint: PKG_FP,
+      now,
+    })
+    expect(skippedToGood?.id).toBe("job-good")
+
+    // Duplicate claimNext after first success.
+    const dup = await claimNextYoutubeUploadJob({
+      store: skipStore,
+      workerId: "w2",
+      kind: YOUTUBE_UPLOAD_LONG_JOB,
+      expectedArticleId: ART_ID,
+      expectedPackageFingerprint: PKG_FP,
+      now,
+    })
+    expect(dup).toBeNull()
   })
 
   it("reconciles interrupted upload without a second insert", () => {
@@ -844,32 +934,71 @@ For more Bible teachings and reflections, visit [Echoes & Visions](https://www.e
     ).toBe(true)
 
     // Full evidence → PASS
-    const full = generateReportB({
+    const fullFixture = {
+      articleId,
+      title: "The Price of Purpose",
+      slug: "the-price-of-purpose",
+      canonicalUrl:
+        "https://www.echoesandvisions.com/blog/the-price-of-purpose",
+      publishedAt: "2026-12-16T20:30:14.000Z",
+      applicationPinCommit: "19ff97b7",
+      applicationDeploymentId: "dpl_EX2wGq7rEt5Rtv6iB8i6izMDhppD",
+      monitorCheckoutSha: "297352d2",
+      websiteHttpStatus: 200 as number | null,
+      closingInvitationPresent: true,
+      contentFingerprint: "b".repeat(64),
+      packageFingerprint: "a".repeat(64),
+      expectedContentFingerprint: "b".repeat(64),
+      expectedPackageFingerprint: "a".repeat(64),
+      summary,
+    }
+    const full = generateReportB({ fixture: fullFixture })
+    expect(full.decision).toBe("PASS")
+
+    // Missing expected fingerprints = missing evidence → not PASS
+    const missingExpected = generateReportB({
       fixture: {
-        articleId,
-        title: "The Price of Purpose",
-        slug: "the-price-of-purpose",
-        canonicalUrl:
-          "https://www.echoesandvisions.com/blog/the-price-of-purpose",
-        publishedAt: "2026-12-16T20:30:14.000Z",
-        applicationPinCommit: "19ff97b7",
-        applicationDeploymentId: "dpl_EX2wGq7rEt5Rtv6iB8i6izMDhppD",
-        monitorCheckoutSha: "297352d2",
-        websiteHttpStatus: 200,
-        closingInvitationPresent: true,
-        contentFingerprint: "b".repeat(64),
-        packageFingerprint: "a".repeat(64),
-        expectedContentFingerprint: "b".repeat(64),
-        expectedPackageFingerprint: "a".repeat(64),
-        summary,
+        ...fullFixture,
+        expectedContentFingerprint: null,
+        expectedPackageFingerprint: null,
       },
     })
-    expect(full.decision).toBe("PASS")
+    expect(missingExpected.decision).not.toBe("PASS")
+    expect(
+      missingExpected.evidenceChecks.find((c) => c.name === "fingerprint_integrity")
+        ?.missingEvidence,
+    ).toBe(true)
+
+    // Mismatch vs expected bound fingerprints blocks PASS
+    const mismatch = generateReportB({
+      fixture: {
+        ...fullFixture,
+        expectedContentFingerprint: "d".repeat(64),
+        expectedPackageFingerprint: "e".repeat(64),
+      },
+    })
+    expect(mismatch.decision).not.toBe("PASS")
+    expect(
+      mismatch.evidenceChecks.find((c) => c.name === "fingerprint_integrity")?.ok,
+    ).toBe(false)
+
+    // Invalid publishedAt blocks PASS
+    const badPublishedAt = generateReportB({
+      fixture: {
+        ...fullFixture,
+        publishedAt: "not-a-timestamp",
+      },
+    })
+    expect(badPublishedAt.decision).not.toBe("PASS")
+    expect(
+      badPublishedAt.evidenceChecks.find((c) => c.name === "publication_evidence")
+        ?.ok,
+    ).toBe(false)
 
     // Wrong canonical → HOLD even with eight SUCCESS
     const badCanonical = generateReportB({
       fixture: {
-        ...full.fixture,
+        ...fullFixture,
         canonicalUrl: "https://sovereign-ai-executive.vercel.app/blog/x",
       },
     })
@@ -1206,31 +1335,348 @@ For more Bible teachings and reflections, visit [Echoes & Visions](https://www.e
     expect(createData.action).toBe(BOUND_SCHEDULE_ACTION)
   })
 
-  it("covers invitation gates for prepare/approve/schedule/publish/revise paths", () => {
-    const missing = "Body without invitation."
-    const valid = `Body paragraph.\n\nFor more Bible teachings and reflections, visit [Echoes & Visions](https://www.echoesandvisions.com/).`
+  it("behaviourally blocks invitation-missing transitions when enforcement is on", async () => {
+    const missingBody = "Body without invitation."
+    const validBody = `See [NIST](https://www.nist.gov/artificial-intelligence).\n\nFor more Bible teachings and reflections, visit [Echoes & Visions](https://www.echoesandvisions.com/).`
+    const auditCreatedAt = new Date("2026-12-13T00:00:00.000Z")
 
-    // Assessor always available.
-    expect(assessWebsiteInvitation(missing)?.code).toBe(
-      "missing_website_invitation",
+    function buildArticle(content: string, status: string) {
+      const articleState = {
+        title: "Invitation gate article",
+        excerpt: "Evidence-backed operations.",
+        content,
+        category: "ai-tools",
+        seoTitle: "Invitation gate article",
+        seoDescription: "Invitation behavioural test.",
+        seoKeywords: "invitation",
+        featuredImage: null,
+      }
+      // Fingerprint sources must match extractArticleSourceLinks on content.
+      const sourceUrls = content.includes("nist.gov")
+        ? ["https://www.nist.gov/artificial-intelligence"]
+        : []
+      const fp = computeArticleAuditFingerprint(articleState, sourceUrls)
+      return {
+        id: "invite-1",
+        ...articleState,
+        status,
+        scheduledFor: null as Date | null,
+        publishedAt: null as Date | null,
+        approvedAt:
+          status === "approved" || status === "scheduled"
+            ? new Date("2026-12-13T00:00:00.000Z")
+            : null,
+        approvedBy:
+          status === "approved" || status === "scheduled" ? "director" : null,
+        researchSources: [] as Array<{
+          title: string | null
+          url: string | null
+          sourceType: string | null
+          authorityScore: number
+          trustScore: number
+        }>,
+        researchAudits: [
+          {
+            id: "audit-invite",
+            articleId: "invite-1",
+            createdAt: auditCreatedAt,
+            consensusScore: 90,
+            sourceQualityScore: 80,
+            averageVerificationScore: 80,
+            unverifiedCount: 0,
+            publicationRecommendation: "publish-ready",
+            specificationVersion: null,
+            disputes: null,
+            facts: [
+              {
+                verificationStatus: "verified",
+                verificationMethod: "exact",
+                verificationCount: 2,
+                supportingSources: [
+                  {
+                    sourceUrl:
+                      "https://www.nist.gov/itl/ai-risk-management-framework",
+                  },
+                  {
+                    sourceUrl: "https://airc.nist.gov/airmf-resources/airmf/",
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+        reviewNotes: [
+          {
+            action: RESEARCH_AUDIT_FINGERPRINT_ACTION,
+            note: serializeArticleAuditAssociation({
+              auditId: "audit-invite",
+              contentFingerprint: fp,
+              createdAt: auditCreatedAt,
+            }),
+          },
+        ] as Array<{ action: string; note: string | null }>,
+      }
+    }
+
+    let article = buildArticle(missingBody, "review-required")
+    let updated = false
+    const store = {
+      $transaction: async <T>(fn: (tx: unknown) => Promise<T>) => {
+        const tx = {
+          $queryRaw: async () => [],
+          article: {
+            findUnique: async () => article,
+            update: async ({ data }: { data: Record<string, unknown> }) => {
+              updated = true
+              article = { ...article, ...data } as typeof article
+              return article
+            },
+          },
+          articleReviewNote: {
+            create: async ({ data }: { data: Record<string, unknown> }) => {
+              updated = true
+              article.reviewNotes = [
+                ...article.reviewNotes,
+                {
+                  action: String(data.action),
+                  note: (data.note as string) ?? null,
+                },
+              ]
+              return data
+            },
+          },
+          publishingQueue: { update: async () => ({}) },
+        }
+        return fn(tx)
+      },
+    }
+
+    // Default-off: approve proceeds without invitation.
+    updated = false
+    const offApprove = await transitionArticleLifecycle(
+      {
+        articleId: "invite-1",
+        transition: "approve",
+        actor: "director",
+      },
+      { prisma: store },
     )
-    expect(assessWebsiteInvitation(valid)).toBeNull()
-    expect(websiteInvitationBlockReason(missing)).toMatch(
-      /missing_website_invitation/,
-    )
+    expect(offApprove.ok).toBe(true)
+    expect(updated).toBe(true)
 
-    // Gate default off for all lifecycle callers.
-    expect(websiteInvitationGateReason(missing)).toBeNull()
-
+    // Reset and enable enforcement.
+    article = buildArticle(missingBody, "review-required")
     process.env[WEBSITE_INVITATION_ENFORCEMENT_ENV] = "1"
-    // prepare / approve / schedule / publish / revise all use the gate helper.
-    expect(websiteInvitationGateReason(missing)).toMatch(
-      /missing_website_invitation/,
+    updated = false
+    const blockedApprove = await transitionArticleLifecycle(
+      {
+        articleId: "invite-1",
+        transition: "approve",
+        actor: "director",
+      },
+      { prisma: store },
     )
-    expect(websiteInvitationGateReason(valid)).toBeNull()
+    expect(blockedApprove.ok).toBe(false)
+    if (!blockedApprove.ok) {
+      expect(blockedApprove.code).toBe("website_invitation")
+    }
+    expect(updated).toBe(false)
+    expect(article.status).toBe("review-required")
 
-    // Source wiring exists in lifecycle + prepare + revision modules.
-    // (Static path coverage — behavioural gate tested above.)
+    // Valid invitation accepted on approve.
+    article = buildArticle(validBody, "review-required")
+    updated = false
+    const okApprove = await transitionArticleLifecycle(
+      {
+        articleId: "invite-1",
+        transition: "approve",
+        actor: "director",
+      },
+      { prisma: store },
+    )
+    expect(okApprove.ok).toBe(true)
+    expect(article.status).toBe("approved")
+
+    // Schedule blocked when missing invitation.
+    article = buildArticle(missingBody, "approved")
+    updated = false
+    const blockedSchedule = await transitionArticleLifecycle(
+      {
+        articleId: "invite-1",
+        transition: "schedule",
+        actor: "director",
+        scheduledFor: new Date("2026-12-16T20:30:00.000Z"),
+      },
+      { prisma: store },
+    )
+    expect(blockedSchedule.ok).toBe(false)
+    if (!blockedSchedule.ok) {
+      expect(blockedSchedule.code).toBe("website_invitation")
+    }
+    expect(updated).toBe(false)
+
+    // Publish blocked when missing invitation.
+    article = buildArticle(missingBody, "scheduled")
+    article.scheduledFor = new Date("2026-12-16T20:30:00.000Z")
+    updated = false
+    const blockedPublish = await transitionArticleLifecycle(
+      {
+        articleId: "invite-1",
+        transition: "publish",
+        actor: "director",
+        requireDueAt: new Date("2026-12-16T20:31:00.000Z"),
+      },
+      { prisma: store },
+    )
+    expect(blockedPublish.ok).toBe(false)
+    if (!blockedPublish.ok) {
+      expect(blockedPublish.code).toBe("website_invitation")
+    }
+    expect(updated).toBe(false)
+
+    // Prepare entry point with enforcement on.
+    const { prepareArticleForReview } = await import(
+      "../../lib/research/prepare-article-for-review"
+    )
+    const prepareArticle = {
+      id: "prep-1",
+      title: "Prep",
+      slug: "prep",
+      excerpt: null,
+      content: missingBody,
+      category: "ai-tools",
+      seoTitle: null,
+      seoDescription: null,
+      seoKeywords: null,
+      featuredImage: null,
+      status: "draft",
+      researchSources: [],
+      researchAudits: [],
+      reviewNotes: [],
+    }
+    let prepareUpdated = false
+    const prepareStore = {
+      article: {
+        findUnique: async () => prepareArticle,
+        update: async () => {
+          prepareUpdated = true
+          return prepareArticle
+        },
+      },
+      researchSource: {
+        deleteMany: async () => {
+          prepareUpdated = true
+          return { count: 0 }
+        },
+        createMany: async () => {
+          prepareUpdated = true
+          return { count: 0 }
+        },
+      },
+      researchAudit: {
+        create: async () => {
+          prepareUpdated = true
+          return { id: "x" }
+        },
+      },
+      articleReviewNote: {
+        create: async () => {
+          prepareUpdated = true
+          return {}
+        },
+      },
+      $transaction: async <T>(fn: (tx: typeof prepareStore) => Promise<T>) =>
+        fn(prepareStore),
+    }
+    const prepareBlocked = await prepareArticleForReview("prep-1", {
+      prisma: prepareStore as never,
+      collectEvidence: async () =>
+        ({
+          ok: true,
+          evidence: [],
+          diagnostics: [],
+        }) as never,
+    })
+    expect(prepareBlocked.ok).toBe(false)
+    if (!prepareBlocked.ok) {
+      expect(prepareBlocked.code).toBe("website_invitation")
+    }
+    expect(prepareUpdated).toBe(false)
+    expect(prepareArticle.content).toBe(missingBody)
+
+    // Authorised revision: proposed content missing invitation must not persist.
+    const { revisePublishedArticleContent } = await import(
+      "../../lib/publishing/article-lifecycle"
+    )
+    const published = buildArticle(validBody, "published")
+    published.publishedAt = new Date("2026-12-16T20:30:14.000Z")
+    const currentFp = computeArticleAuditFingerprint(published, [
+      "https://www.nist.gov/artificial-intelligence",
+    ])
+    published.reviewNotes = [
+      {
+        action: RESEARCH_AUDIT_FINGERPRINT_ACTION,
+        note: serializeArticleAuditAssociation({
+          auditId: "audit-invite",
+          contentFingerprint: currentFp,
+          createdAt: auditCreatedAt,
+        }),
+      },
+    ]
+    // Proposed markdown keeps the NIST citation so FP sources stay aligned,
+    // but drops the closing invitation.
+    const proposedMissingInvitation = `See [NIST](https://www.nist.gov/artificial-intelligence).\n\nClosing without homepage invitation.`
+    const approvedFp = computeArticleAuditFingerprint(
+      { ...published, content: proposedMissingInvitation },
+      ["https://www.nist.gov/artificial-intelligence"],
+    )
+    let reviseUpdated = false
+    const reviseStore = {
+      $transaction: async <T>(fn: (tx: unknown) => Promise<T>) => {
+        const tx = {
+          $queryRaw: async () => [],
+          article: {
+            findUnique: async () => published,
+            update: async ({ data }: { data: Record<string, unknown> }) => {
+              reviseUpdated = true
+              Object.assign(published, data)
+              return published
+            },
+          },
+          articleReviewNote: {
+            create: async () => {
+              reviseUpdated = true
+              return {}
+            },
+          },
+          publishingQueue: { update: async () => ({}) },
+        }
+        return fn(tx)
+      },
+    }
+    const reviseBlocked = await revisePublishedArticleContent(
+      {
+        articleId: "invite-1",
+        reason: "Test invitation gate on revision",
+        content: proposedMissingInvitation,
+        expectedCurrentContentFingerprint: currentFp,
+        approvedRevisionContentFingerprint: approvedFp,
+        directorRevisionApproval: {
+          approverIdentity: "director",
+          approvedAt: "2026-12-18T00:00:00.000Z",
+          statement: "Authorised revision for invitation test.",
+          boundExpectedCurrentFingerprint: currentFp,
+          boundApprovedRevisionFingerprint: approvedFp,
+        },
+        actor: "director",
+      },
+      { prisma: reviseStore },
+    )
+    expect(reviseBlocked.ok).toBe(false)
+    if (!reviseBlocked.ok) {
+      expect(reviseBlocked.code).toBe("website_invitation")
+    }
+    expect(reviseUpdated).toBe(false)
   })
 
   it("excludes promotional invitation from research without suppressing factual claims", () => {

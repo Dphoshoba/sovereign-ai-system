@@ -10,6 +10,8 @@ export {
 export {
   claimNextYoutubeUploadJob,
   tryClaimSpecificYoutubeJob,
+  validateYoutubeUploadClaimCandidate,
+  type ClaimIdentityExpectation,
   type SpecificClaimFailureCode,
   type SpecificClaimResult,
 } from "./claim"

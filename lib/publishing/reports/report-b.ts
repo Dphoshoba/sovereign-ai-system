@@ -27,12 +27,19 @@ export type ReportBFixture = {
   monitorCheckoutSha: string
   websiteHttpStatus?: number | null
   closingInvitationPresent: boolean
-  /** Bound / live content fingerprint; required for PASS. */
+  /** Observed content fingerprint from live/bound evidence. */
   contentFingerprint?: string | null
-  /** Bound package fingerprint; required for PASS. */
+  /** Observed package fingerprint from live/bound evidence. */
   packageFingerprint?: string | null
-  /** Optional expected fingerprints; mismatch blocks PASS. */
+  /**
+   * Expected bound content fingerprint — required for PASS.
+   * Missing expected FP is missing evidence (not a confirmed failure).
+   */
   expectedContentFingerprint?: string | null
+  /**
+   * Expected bound package fingerprint — required for PASS.
+   * Missing expected FP is missing evidence (not a confirmed failure).
+   */
   expectedPackageFingerprint?: string | null
   summary: ScheduledPublishSummary
 }
@@ -74,6 +81,15 @@ function isHexFingerprint(value: string | null | undefined): value is string {
   return typeof value === "string" && /^[a-f0-9]{64}$/i.test(value)
 }
 
+/** True when publishedAt parses to a real finite instant (not Invalid Date). */
+export function isValidPublicationTimestamp(
+  value: string | null | undefined,
+): boolean {
+  if (value == null || String(value).trim() === "") return false
+  const ms = Date.parse(String(value))
+  return Number.isFinite(ms)
+}
+
 export function evaluateReportBEvidence(
   fixture: ReportBFixture,
   destinations: Array<{ destination: string; outcome: string }>,
@@ -90,14 +106,19 @@ export function evaluateReportBEvidence(
 
   const contentFp = fixture.contentFingerprint
   const packageFp = fixture.packageFingerprint
+  const expectedContent = fixture.expectedContentFingerprint
+  const expectedPackage = fixture.expectedPackageFingerprint
   const contentPresent = isHexFingerprint(contentFp)
   const packagePresent = isHexFingerprint(packageFp)
+  const expectedContentPresent = isHexFingerprint(expectedContent)
+  const expectedPackagePresent = isHexFingerprint(expectedPackage)
   const contentMatch =
-    !fixture.expectedContentFingerprint ||
-    contentFp === fixture.expectedContentFingerprint
+    expectedContentPresent && contentPresent && contentFp === expectedContent
   const packageMatch =
-    !fixture.expectedPackageFingerprint ||
-    packageFp === fixture.expectedPackageFingerprint
+    expectedPackagePresent && packagePresent && packageFp === expectedPackage
+
+  const publishedMissing = fixture.publishedAt == null || fixture.publishedAt === ""
+  const publishedValid = isValidPublicationTimestamp(fixture.publishedAt)
 
   return [
     {
@@ -127,19 +148,32 @@ export function evaluateReportBEvidence(
     },
     {
       name: "publication_evidence",
-      ok: Boolean(fixture.publishedAt),
-      missingEvidence: !fixture.publishedAt,
-      detail: fixture.publishedAt
-        ? `publishedAt=${fixture.publishedAt}`
-        : "publishedAt missing (missing evidence)",
+      ok: publishedValid,
+      missingEvidence: publishedMissing,
+      detail: publishedMissing
+        ? "publishedAt missing (missing evidence)"
+        : publishedValid
+          ? `publishedAt=${fixture.publishedAt}`
+          : `publishedAt is not a valid timestamp: ${fixture.publishedAt}`,
     },
     {
       name: "fingerprint_integrity",
-      ok: contentPresent && packagePresent && contentMatch && packageMatch,
-      missingEvidence: !contentPresent || !packagePresent,
-      detail:
-        !contentPresent || !packagePresent
-          ? "Content/package fingerprint missing (missing evidence)"
+      ok:
+        contentPresent &&
+        packagePresent &&
+        expectedContentPresent &&
+        expectedPackagePresent &&
+        contentMatch &&
+        packageMatch,
+      missingEvidence:
+        !contentPresent ||
+        !packagePresent ||
+        !expectedContentPresent ||
+        !expectedPackagePresent,
+      detail: !expectedContentPresent || !expectedPackagePresent
+        ? "Expected bound content/package fingerprint missing (missing evidence)"
+        : !contentPresent || !packagePresent
+          ? "Observed content/package fingerprint missing (missing evidence)"
           : !contentMatch || !packageMatch
             ? "Fingerprint mismatch vs expected bound values"
             : `content=${contentFp}; package=${packageFp}`,
