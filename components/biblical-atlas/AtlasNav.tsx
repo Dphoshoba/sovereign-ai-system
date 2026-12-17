@@ -26,10 +26,13 @@ export default function AtlasNav() {
         <Link href="/biblical-atlas/explore" className="atlas-focus atlas-nav-link">
           Explore
         </Link>
-        <Link href="/biblical-atlas#atlas-resources-heading" className="atlas-focus atlas-nav-link">
+        <Link href="/biblical-atlas/gallery" className="atlas-focus atlas-nav-link">
+          Gallery
+        </Link>
+        <Link href="/biblical-atlas/resources" className="atlas-focus atlas-nav-link">
           Resources
         </Link>
-        <span className="atlas-nav-phase">Phase 04 · Protected preview</span>
+        <span className="atlas-nav-phase">Phase 05 · Protected preview</span>
       </div>
     </nav>
   )

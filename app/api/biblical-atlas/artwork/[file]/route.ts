@@ -3,6 +3,7 @@ import { join } from "node:path"
 import { createSupabaseServerClient } from "@/lib/supabase/server"
 import { canPublishAsEditor } from "../../../../../lib/publishing/editor-access"
 import { ATLAS_ARTWORK_INVENTORY } from "../../../../../lib/biblical-atlas/registry"
+import { ATLAS_GALLERY_THUMBNAILS } from "../../../../../content/biblical-atlas/gallery"
 
 // Editorial proofs must never be cached by shared/public caches.
 export const dynamic = "force-dynamic"
@@ -36,7 +37,12 @@ export async function GET(
   const notFound = new Response("Not found", { status: 404 })
   const { file } = await params
 
-  if (!ATLAS_ARTWORK_INVENTORY.some((asset) => asset.file === file)) {
+  // Exact-match allowlist: original plates + generated gallery thumbnails
+  // (EV-ATLAS-05 §5/§13). Path traversal is impossible; auth is unchanged.
+  if (
+    !ATLAS_ARTWORK_INVENTORY.some((asset) => asset.file === file) &&
+    !ATLAS_GALLERY_THUMBNAILS.some((thumb) => thumb.file === file)
+  ) {
     return notFound
   }
 

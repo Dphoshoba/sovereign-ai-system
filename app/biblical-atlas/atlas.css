@@ -1008,3 +1008,192 @@
 .atlas-epilogue-link {
   max-width: 640px;
 }
+
+/* Phase 05 — illustration gallery & resource centre */
+.atlas-gallery-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 22px;
+  align-items: center;
+  margin: 8px 0 20px;
+}
+.atlas-gallery-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: var(--atlas-navy);
+  font-size: 14px;
+}
+.atlas-gallery-filter select,
+.atlas-gallery-filter input {
+  font: inherit;
+  color: var(--atlas-dark-text);
+  background: var(--atlas-light-text);
+  border: 1px solid rgba(17, 24, 39, 0.35);
+  border-radius: 8px;
+  padding: 6px 10px;
+  min-width: 180px;
+}
+.atlas-gallery-count {
+  margin: 0;
+  font-size: 14px;
+  color: var(--atlas-dark-text);
+}
+.atlas-gallery-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+.atlas-gallery-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  font: inherit;
+  text-align: left;
+  background: var(--atlas-light-text);
+  border: 1px solid rgba(17, 24, 39, 0.2);
+  border-radius: 10px;
+  padding: 10px;
+  cursor: pointer;
+}
+.atlas-gallery-card:hover {
+  border-color: var(--atlas-navy);
+}
+.atlas-gallery-thumb {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  background: var(--atlas-cream);
+}
+.atlas-gallery-card-title {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--atlas-dark-text);
+  line-height: 1.4;
+}
+.atlas-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.atlas-badge[data-state] {
+  background: var(--atlas-cream);
+  color: var(--atlas-dark-text);
+  border: 1px solid rgba(17, 24, 39, 0.35);
+  font-size: 12px;
+}
+.atlas-badge[data-state="corrections-required"],
+.atlas-badge[data-state="missing"] {
+  border-color: var(--atlas-navy);
+  font-weight: 700;
+}
+
+/* Lightbox — native dialog, platform focus trap, Esc closes */
+.atlas-lightbox {
+  max-width: min(1100px, 94vw);
+  max-height: 92vh;
+  width: 100%;
+  padding: 0;
+  border: 2px solid var(--atlas-navy);
+  border-radius: 12px;
+  background: var(--atlas-cream);
+  color: var(--atlas-dark-text);
+  overflow: auto;
+}
+.atlas-lightbox::backdrop {
+  background: rgba(8, 15, 40, 0.78);
+}
+.atlas-lightbox-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: var(--atlas-navy);
+  position: sticky;
+  top: 0;
+}
+.atlas-lightbox-bar button {
+  font: inherit;
+  font-size: 14px;
+  background: none;
+  border: 1px solid var(--atlas-gold);
+  border-radius: 8px;
+  color: var(--atlas-gold);
+  padding: 5px 12px;
+  cursor: pointer;
+}
+.atlas-lightbox-position {
+  color: var(--atlas-cream);
+  font-size: 14px;
+}
+.atlas-lightbox-image {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+.atlas-lightbox-info {
+  padding: 14px 18px 20px;
+}
+.atlas-lightbox-title {
+  margin: 4px 0 10px;
+  color: var(--atlas-navy);
+  font-size: 20px;
+}
+.atlas-lightbox-caption {
+  font-weight: 600;
+  line-height: 1.6;
+  border-left: 4px solid var(--atlas-gold);
+  padding-left: 12px;
+  margin: 12px 0;
+}
+.atlas-lightbox-versions,
+.atlas-lightbox-corrections {
+  font-size: 14px;
+  line-height: 1.6;
+}
+.atlas-lightbox-corrections {
+  font-weight: 600;
+}
+
+/* Resource centre cards */
+.atlas-resource-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+.atlas-resource-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+}
+.atlas-resource-download {
+  display: inline-block;
+  font-weight: 700;
+  color: var(--atlas-navy);
+  border: 1px solid var(--atlas-navy);
+  border-radius: 8px;
+  padding: 7px 14px;
+  text-decoration: none;
+}
+.atlas-resource-download:hover {
+  background: var(--atlas-navy);
+  color: var(--atlas-cream);
+}
+.atlas-resource-missing {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.6;
+}

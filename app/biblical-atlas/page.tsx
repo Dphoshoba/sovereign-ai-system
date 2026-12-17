@@ -56,9 +56,18 @@ export default function BiblicalAtlasPage() {
             {ATLAS_RESOURCE_MANIFEST.map((resource) => (
               <li key={resource.id} className="atlas-resource">
                 <span className="atlas-resource-title">{resource.title}</span>
-                <span className="atlas-resource-state">
-                  Unavailable &mdash; {resource.note}
-                </span>
+                {resource.status === "available" && resource.href ? (
+                  <span className="atlas-resource-state">
+                    <a className="atlas-focus" href={resource.href}>
+                      Available in the resource centre
+                    </a>{" "}
+                    &mdash; {resource.note}
+                  </span>
+                ) : (
+                  <span className="atlas-resource-state">
+                    Unavailable &mdash; {resource.note}
+                  </span>
+                )}
               </li>
             ))}
           </ul>

@@ -14,7 +14,8 @@
 | EV-ATLAS-02 | Import the ten teaching chapters from the master manuscript | **Complete, awaiting review** (see `EV-ATLAS-02-acceptance-report.md`, `import-reconciliation.md`) |
 | EV-ATLAS-03 | Interactive timeline and genealogy explorers | **Complete, awaiting review** (see `EV-ATLAS-03-acceptance-report.md`, `timeline-source-register.md`, `genealogy-source-register.md`) |
 | EV-ATLAS-04 (+04A) | Covenant & theological explorers; "Rod of His Strength" epilogue | **Complete, awaiting review** (see `EV-ATLAS-04-acceptance-report.md`, `theological-source-register.md`, `visual-verification-matrix.md`) |
-| EV-ATLAS-05+ | Resources / publication workflow | Not started |
+| EV-ATLAS-05 | Illustration gallery & resource centre | **Complete, awaiting review** (see `EV-ATLAS-05-acceptance-report.md`, `resource-inventory.md`, `artwork-correction-register.md`, `resource-delivery-architecture.md`) |
+| EV-ATLAS-06+ | Consolidated verification / publication workflow | Not started |
 
 **Unresolved release dependency (all phases):** the live production deploy runs the BA L2 lineage (`19ff97b7`), which has **diverged** from `origin/main`. The atlas branches build on the BA L2 lineage. Before any atlas release, the divergent lineages must be reconciled under separate authorisation — no phase may merge or deploy until then.
 
@@ -170,5 +171,43 @@ docs/biblical-atlas/                           — + EV-ATLAS-04.md · EV-ATLAS-
 3. Plate corrections review (start: plate 02) and resource/download production per phase spec.
 4. Incorporate the epilogue into illustration, resource and verification phases (EV-ATLAS-04A instruction).
 5. Resolve the divergent production lineage before any merge/deploy planning.
+
+---
+
+## Phase 05 record (EV-ATLAS-05)
+
+**Branch:** `hermes/ev-atlas-05-gallery-resources` from accepted baseline `8d673576`.
+**Scope:** illustration gallery (`/gallery`), resource centre (`/resources`), protected resource delivery endpoint, canonical illustration registry (11 plates), consolidated artwork correction register (10 entries), typed resource registry (29 file-backed + 4 interactive tools + separate 6-entry epilogue collection). Registers: `resource-inventory.md`, `artwork-correction-register.md`, `resource-delivery-architecture.md`.
+
+### Decisions
+
+1. **No second artwork pipeline.** The existing protected artwork route was extended with a thumbnail allowlist (auth untouched); the new resources endpoint mirrors its exact fail-closed pattern (uniform 404 for anonymous/unknown/malformed). The security invariants live in one pure resolver (`resolveResourceDownload`) — unit-testable without Supabase.
+2. **Byte honesty by generation.** `scripts/atlas/import_resources.py` (re-runnable) located every source file, copied/extracted into `content/biblical-atlas/resources/` (never `public/`), checksum-verified after copy, generated 480 px thumbnails, and emitted the generated facts module. Tests re-verify every checksum against disk. Byte-identical duplicates registered once with provenance notes; missing deliverables stay file-less with honest `missing` notes.
+3. **Gallery joins, never duplicates.** Plate captions/alt/states stay owned by chapter + front-matter records (`buildGalleryPlates` join throws on drift); the gallery module adds only new metadata (dimensions, classification, version relations, correction ids).
+4. **Native interaction.** Lightbox = `<dialog>` (platform focus trap, Esc); filters/search = native select/input in two client components — the only client JS added this phase.
+5. **Landing manifest updated to reality.** Workbook + poster entries became available (editor-only links to the resource centre); the two Phase-01/02 tests asserting "everything unavailable" were repointed at the durable invariant (no broken links, honest notes) — their snapshot of pre-import reality had expired.
+6. **Production delivery architecture documented, not built** (`resource-delivery-architecture.md`): Supabase Storage private bucket + signed-URL/proxy broker behind the same resolver seam; nothing provisioned.
+
+### Module map additions (Phase 05)
+
+```text
+content/biblical-atlas/{gallery,corrections,resources}.ts   — plate registry, correction register, resource registry (+ generated resource-files.ts)
+content/biblical-atlas/resources/                           — 29 verified draft files (~25 MB, git-tracked, non-public)
+content/biblical-atlas/artwork/thumb_*.jpg                  — 11 generated thumbnails
+scripts/atlas/import_resources.py                           — re-runnable copy/extract/verify/thumbnail importer
+lib/biblical-atlas/gallery.ts · resource-delivery.ts        — join builders · pure download resolver
+components/biblical-atlas/GalleryExplorer.tsx · ResourceExplorer.tsx
+app/biblical-atlas/gallery/ · resources/                    — pages
+app/api/biblical-atlas/resources/[id]/route.ts              — protected delivery
+tests/biblical-atlas/atlas-gallery-resources.test.ts        — 23 new tests (128 total)
+docs/biblical-atlas/                                        — + EV-ATLAS-05.md, resource-inventory.md, artwork-correction-register.md, resource-delivery-architecture.md
+```
+
+### Requirements for EV-ATLAS-06
+
+1. Complete the visual verification matrix (now Phases 01–05, all ⬜ cells) with recorded evidence.
+2. Editorial verification pass across chapters, explorers, plates and resources (identity + timestamp per record); assign correction-register reviewers and work the 10 open entries.
+3. Consolidated theological/pastoral review per Phase 06 spec; publication workflow design against the documented delivery architecture.
+4. Resolve the divergent production lineage before any merge/deploy planning.
 
 **Soli Deo Gloria — To God Alone Be the Glory.**

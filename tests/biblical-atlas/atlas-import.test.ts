@@ -296,11 +296,14 @@ describe("navigation", () => {
 })
 
 describe("resource availability", () => {
-  it("keeps downloadable resources explicitly unavailable without links", () => {
+  it("keeps manifest links honest — available only with real hrefs, unavailable only with notes", () => {
     for (const resource of ATLAS_RESOURCE_MANIFEST) {
-      expect(resource.status).toBe("unavailable")
-      expect(resource.href).toBeNull()
-      expect(resource.note?.trim().length).toBeGreaterThan(0)
+      if (resource.status === "available") {
+        expect(resource.href, resource.id).toBeTruthy()
+      } else {
+        expect(resource.href, resource.id).toBeNull()
+        expect(resource.note?.trim().length).toBeGreaterThan(0)
+      }
     }
   })
 

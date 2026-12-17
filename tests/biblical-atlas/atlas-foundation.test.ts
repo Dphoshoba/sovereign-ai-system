@@ -187,13 +187,22 @@ describe("fail-closed publication guard", () => {
 })
 
 describe("resource manifest", () => {
-  it("declares every placeholder resource explicitly unavailable with a note and no link", () => {
+  it("keeps statuses honest — no broken links, unavailable entries carry notes (EV-ATLAS-05)", () => {
     expect(ATLAS_RESOURCE_MANIFEST.length).toBeGreaterThan(0)
     for (const resource of ATLAS_RESOURCE_MANIFEST) {
-      expect(resource.status).toBe("unavailable")
-      expect(resource.href).toBeNull()
-      expect(resource.note?.trim().length).toBeGreaterThan(0)
+      expect(resource.note?.trim().length, resource.id).toBeGreaterThan(0)
+      if (resource.status === "available") {
+        expect(resource.href, resource.id).toMatch(/^\/biblical-atlas\//)
+      } else {
+        expect(resource.href, resource.id).toBeNull()
+      }
     }
+  })
+
+  it("keeps the scripture index unavailable until verification completes", () => {
+    const index = ATLAS_RESOURCE_MANIFEST.find((r) => r.id === "atlas-scripture-index")!
+    expect(index.status).toBe("unavailable")
+    expect(index.href).toBeNull()
   })
 })
 

@@ -1,0 +1,104 @@
+/**
+ * Consolidated artwork correction register (EV-ATLAS-05 §6).
+ *
+ * Every known artwork issue from EV-ATLAS-01 §6, the EV-ATLAS-02 import
+ * flags and the plate captions, with affected assets, required correction,
+ * responsible reviewer (null until a human is assigned) and verification
+ * status. Nothing here is auto-approved: closing an entry requires a named
+ * reviewer and an explicit verification step. Mirrored (human-readable) in
+ * docs/biblical-atlas/artwork-correction-register.md.
+ */
+import type { AtlasArtworkCorrection } from "../../lib/biblical-atlas/types"
+
+function entry(
+  id: string,
+  issue: string,
+  plateFile: string,
+  requiredCorrection: string,
+  source: string,
+): AtlasArtworkCorrection {
+  // Thumbnails derive from the plate, so they share its correction state.
+  const thumb = `thumb_${plateFile.replace(/\.(png|jpg)$/, "")}.jpg`
+  return {
+    id,
+    issue,
+    assetFiles: [plateFile, thumb],
+    requiredCorrection,
+    responsibleReviewer: null,
+    verificationStatus: "open",
+    source,
+  }
+}
+
+export const ATLAS_ARTWORK_CORRECTIONS: AtlasArtworkCorrection[] = [
+  entry(
+    "corr-chromosome-claims",
+    "Unsupported chromosome/genetic claims in the plate lettering.",
+    "image12.jpg",
+    "Remove or relabel the genetic statements — they are unverified and must not be taught as biblical or scientific facts (caption already qualifies this).",
+    "EV-ATLAS-01 §6.2; EV-ATLAS-02 import flag 2; plate 02 caption.",
+  ),
+  entry(
+    "corr-luke-traditional-reading",
+    "Luke's genealogy presented via the maternal-line reading without labelling.",
+    "image12.jpg",
+    "Label the maternal-line (Mary) reading of Luke 3 as traditional interpretation, not explicit Scripture.",
+    "EV-ATLAS-01 §6.3; plate 02 caption.",
+  ),
+  entry(
+    "corr-moses-aaron-offices",
+    "Moses and Aaron offices must never be merged.",
+    "image13.jpg",
+    "Lettering/visuals must show Moses as covenant mediator and Aaron as high priest — distinct offices.",
+    "EV-ATLAS-01 §6.4; plate 03 caption.",
+  ),
+  entry(
+    "corr-ram-not-lamb",
+    "Abraham's sacrificial substitute depicted or lettered as a lamb.",
+    "image14.jpg",
+    "The substitute was a ram (Genesis 22:13) — correct any lamb depiction or lettering.",
+    "EV-ATLAS-01 §6.5; plate 04 caption.",
+  ),
+  entry(
+    "corr-anchor-within-veil",
+    "Anchor must be entirely within the heavenly veil.",
+    "image15.jpg",
+    "Hebrews 6:19-20 places the anchor within the veil; the visual must show full containment (symbolic).",
+    "EV-ATLAS-01 §6.6; EV-ATLAS-04 §7; plate 05 caption.",
+  ),
+  entry(
+    "corr-temple-fixed-sanctuary",
+    "Solomon's Temple must read as a fixed earthly sanctuary.",
+    "image16.jpg",
+    "Never depict the Temple as a permanent or eternal dwelling of God (1 Kings 8:27).",
+    "Plate 06 caption; EV-ATLAS-04 §8.",
+  ),
+  entry(
+    "corr-sovereignty-never-lost",
+    "Kingdom plate must not imply God's sovereignty was lost or legally transferred to Satan.",
+    "image18.jpg",
+    "God's sovereignty was never lost; Genesis does not explicitly describe a legal transfer of divine authority — yielded-authority language is interpretive only.",
+    "Plate 08 caption; EV-ATLAS-04 §10.",
+  ),
+  entry(
+    "corr-sun-moon-no-need",
+    "New Jerusalem plate must not teach that sun and moon cease to exist.",
+    "image19.jpg",
+    "Revelation 21:23 says the city has no NEED of sun or moon — not that they are annihilated.",
+    "Plate 09 caption; EV-ATLAS-04 §11.",
+  ),
+  entry(
+    "corr-perfect-sacrifice-distinction",
+    "Repeated former sacrifices vs Christ's perfect sacrifice must be visually distinguished.",
+    "image20.jpg",
+    "Former sacrifices could not take away sins; Christ's perfect sacrifice does (Hebrews 9:26) — no visual equation of the two.",
+    "Plate 10 caption; EV-ATLAS-04 §6; Hebrews 9-10.",
+  ),
+  entry(
+    "corr-front-lettering-review",
+    "Front-matter timeline artwork pending final lettering and theological review.",
+    "image1.png",
+    "Complete final lettering pass and theological review before any publication use.",
+    "EV-ATLAS-02 import flag 3; front-matter caption.",
+  ),
+]
