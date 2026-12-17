@@ -154,3 +154,77 @@ export function compareGenealogies(
 
   return { sharedSegment, samePersons, nameCollisions, sharedSegmentMismatches }
 }
+
+/* ------------------------------------------------------------------ */
+/* EV-ATLAS-04 / 04A — Covenant and theological explorers              */
+/* ------------------------------------------------------------------ */
+
+import bloodExplorer from "../../content/biblical-atlas/explorers/blood"
+import {
+  ATLAS_COVENANTS as COVENANTS_CONTENT,
+  EDEN_CONTEXT as EDEN_CONTEXT_CONTENT,
+  NEW_COVENANT_CONTEXT as NEW_COVENANT_CONTEXT_CONTENT,
+  NEW_COVENANT_PROVISIONS as NEW_COVENANT_PROVISIONS_CONTENT,
+} from "../../content/biblical-atlas/explorers/covenants"
+import dwellingExplorer from "../../content/biblical-atlas/explorers/dwelling"
+import kingdomExplorer from "../../content/biblical-atlas/explorers/kingdom"
+import paradiseExplorer from "../../content/biblical-atlas/explorers/paradise"
+import priesthoodExplorer from "../../content/biblical-atlas/explorers/priesthood"
+import rodExplorer from "../../content/biblical-atlas/explorers/rod-of-his-strength"
+import salvationExplorer from "../../content/biblical-atlas/explorers/salvation"
+import type {
+  AtlasComparisonTable,
+  AtlasCovenant,
+  AtlasThemeExplorer,
+} from "./types"
+
+/** The six thematic explorers of EV-ATLAS-04 §3, in display order. */
+export const THEME_EXPLORERS: readonly AtlasThemeExplorer[] = [
+  bloodExplorer,
+  priesthoodExplorer,
+  dwellingExplorer,
+  salvationExplorer,
+  kingdomExplorer,
+  paradiseExplorer,
+]
+
+/**
+ * The EV-ATLAS-04A epilogue — registered separately from the six thematic
+ * explorers and from the canonical ten-chapter registry.
+ */
+export const EPILOGUE_EXPLORER: AtlasThemeExplorer = rodExplorer
+
+export const ATLAS_COVENANTS: readonly AtlasCovenant[] = COVENANTS_CONTENT
+export const EDEN_CONTEXT = EDEN_CONTEXT_CONTENT
+export const NEW_COVENANT_PROVISIONS = NEW_COVENANT_PROVISIONS_CONTENT
+export const NEW_COVENANT_CONTEXT = NEW_COVENANT_CONTEXT_CONTENT
+
+/**
+ * Resolve an /explore/<slug> route: thematic explorers first, then the
+ * separately registered epilogue. Unknown slugs resolve to nothing (404).
+ */
+export function getThemeExplorer(slug: string): AtlasThemeExplorer | undefined {
+  if (slug === EPILOGUE_EXPLORER.id) return EPILOGUE_EXPLORER
+  return THEME_EXPLORERS.find((explorer) => explorer.id === slug)
+}
+
+/** Facet-by-covenant comparison table derived from the registry (EV-ATLAS-04 §5). */
+export function covenantComparisonTable(): AtlasComparisonTable {
+  const facets: [string, (c: AtlasCovenant) => string][] = [
+    ["Biblical context", (c) => c.biblicalContext],
+    ["Parties", (c) => c.parties],
+    ["Promises", (c) => c.promises.join(" ")],
+    ["Obligations", (c) => c.obligations],
+    ["Mediator", (c) => c.mediator],
+    ["Sign or memorial", (c) => c.sign],
+    ["Sacrificial provision", (c) => c.sacrificialProvision],
+    ["Relation to preceding covenants", (c) => c.relationToPreceding],
+    ["Relation to Christ", (c) => c.relationToChrist],
+    ["Key Scriptures", (c) => c.scriptures.map((s) => s.reference).join("; ")],
+  ]
+  return {
+    title: "The five covenants compared",
+    headers: ["Facet", ...ATLAS_COVENANTS.map((c) => c.name)],
+    rows: facets.map(([label, get]) => [label, ...ATLAS_COVENANTS.map(get)]),
+  }
+}

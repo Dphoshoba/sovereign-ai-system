@@ -38,6 +38,8 @@ export type AtlasTimelineEntry = {
 
 export type AtlasComparisonTable = {
   title: string
+  /** Optional classification badge for the whole table (EV-ATLAS-04 §12). */
+  classification?: ContentClassification
   headers: string[]
   rows: string[][]
 }
@@ -300,6 +302,89 @@ export type AtlasTimelineEvent = {
   classification: TimelineClassification
   /** "manuscript" = one of the manuscript's milestone movements; descriptions developed from cited Scripture are recorded in provenance. */
   contentOrigin: "manuscript" | "newly-developed"
+  editorialStatus: "draft"
+  scriptureVerification: "unverified"
+  provenance: string
+}
+
+/* ------------------------------------------------------------------ */
+/* EV-ATLAS-04 — Covenant and theological explorers                    */
+/* ------------------------------------------------------------------ */
+
+/** EV-BIBLE-AUTHORITY-001 §3 categories, extended per EV-ATLAS-04 §4. */
+export type ContentClassification =
+  | "explicit-scripture"
+  | "theological-interpretation"
+  | "traditional-interpretation"
+  | "illustrative-typology"
+  | "practical-application"
+
+export type AtlasProvision = {
+  label: string
+  reference: ScriptureReferenceData
+  note?: string
+}
+
+export type AtlasProvisionSet = {
+  id: string
+  title: string
+  classification: ContentClassification
+  items: AtlasProvision[]
+}
+
+export type AtlasTeachingEntry = {
+  id: string
+  heading: string
+  body: string
+  scriptures: ScriptureReferenceData[]
+  classification: ContentClassification
+  /** Manuscript-derived teaching vs newly developed from Scripture — never conflated. */
+  origin: "manuscript" | "newly-developed"
+  relatedChapterIds: string[]
+  relatedTimelineEventIds: string[]
+  provenance: string
+}
+
+export type AtlasThemeExplorer = {
+  /** The six thematic explorers plus the separately registered EV-ATLAS-04A epilogue. */
+  id: "blood" | "priesthood" | "dwelling" | "salvation" | "kingdom" | "paradise" | "rod-of-his-strength"
+  title: string
+  subtitle: string
+  /** How this theme finds its centre in Jesus Christ (chapter 01/10 threads). */
+  christFocus: string
+  progressions: AtlasProgression[]
+  comparisonTables: AtlasComparisonTable[]
+  entries: AtlasTeachingEntry[]
+  provisionSets: AtlasProvisionSet[]
+  /** Reflection questions — manuscript chapter-discussion questions. */
+  reflection: string[]
+  application: string[]
+  /** Theological safeguards rendered with the theme. */
+  qualifications: string[]
+  relatedChapterIds: string[]
+  relatedTimelineEventIds: string[]
+  editorialStatus: "draft"
+  scriptureVerification: "unverified"
+  provenance: string
+}
+
+export type AtlasCovenant = {
+  id: string
+  name: string
+  biblicalContext: string
+  parties: string
+  promises: string[]
+  obligations: string
+  /** Moses mediated the Mosaic Covenant; Aaron served as high priest — offices never merged. "None recorded" where Scripture names none. */
+  mediator: string
+  /** Only where Scripture explicitly establishes one; otherwise an explicit "none identified" statement — never invented. */
+  sign: string
+  sacrificialProvision: string
+  relationToPreceding: string
+  relationToChrist: string
+  scriptures: ScriptureReferenceData[]
+  relatedChapterIds: string[]
+  relatedTimelineEventIds: string[]
   editorialStatus: "draft"
   scriptureVerification: "unverified"
   provenance: string

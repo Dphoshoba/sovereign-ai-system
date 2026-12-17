@@ -13,7 +13,8 @@
 | EV-ATLAS-01 | Foundation and content architecture | **Complete** (see `acceptance-report.md`) |
 | EV-ATLAS-02 | Import the ten teaching chapters from the master manuscript | **Complete, awaiting review** (see `EV-ATLAS-02-acceptance-report.md`, `import-reconciliation.md`) |
 | EV-ATLAS-03 | Interactive timeline and genealogy explorers | **Complete, awaiting review** (see `EV-ATLAS-03-acceptance-report.md`, `timeline-source-register.md`, `genealogy-source-register.md`) |
-| EV-ATLAS-04+ | Covenants explorer / resources / publication workflow | Not started |
+| EV-ATLAS-04 (+04A) | Covenant & theological explorers; "Rod of His Strength" epilogue | **Complete, awaiting review** (see `EV-ATLAS-04-acceptance-report.md`, `theological-source-register.md`, `visual-verification-matrix.md`) |
+| EV-ATLAS-05+ | Resources / publication workflow | Not started |
 
 **Unresolved release dependency (all phases):** the live production deploy runs the BA L2 lineage (`19ff97b7`), which has **diverged** from `origin/main`. The atlas branches build on the BA L2 lineage. Before any atlas release, the divergent lineages must be reconciled under separate authorisation — no phase may merge or deploy until then.
 
@@ -129,6 +130,45 @@ docs/biblical-atlas/                           — + EV-ATLAS-03.md · timeline/
 2. Editorial: verify timeline descriptions and genealogy significance lines against the KJV; record identity + timestamp.
 3. Plate corrections review (start: plate 02 chromosome claims).
 4. Covenants explorer + resource downloads per phase spec; keep fail-closed publication until approvals recorded.
+5. Resolve the divergent production lineage before any merge/deploy planning.
+
+---
+
+## Phase 04 record (EV-ATLAS-04 + 04A)
+
+**Branch:** `hermes/ev-atlas-04-theological-explorers` from accepted baseline `7c63f724`.
+**Scope:** covenant explorer + six thematic explorers + the EV-ATLAS-04A epilogue "The Rod of His Strength" (issued mid-phase, delivered on the same branch). Sources: master manuscript chapters 03–09 (manuscript-origin entries) + newly developed Scripture teaching (labelled per entry). Detail: `theological-source-register.md`.
+
+### Decisions
+
+1. **One shared view, seven datasets.** All explorers render through `ThemeExplorerView` + shared components (ProgressionDiagram, ComparisonTable, ChapterPractice, TeachingEntryCard, CovenantDetails) — no per-theme applications (EV-ATLAS-04 §3). Routes: `/covenants`, `/explore` hub, `/explore/[theme]` dynamic (unknown slug → `notFound()`); the whole subtree inherits the editor gate + noindex layout.
+2. **Epilogue registered separately.** `EPILOGUE_EXPLORER` lives outside `THEME_EXPLORERS`; `getThemeExplorer()` resolves themes first, then the epilogue; the ten-chapter registry is untouched (test-enforced).
+3. **Classification is data, rendered as text badges.** Every entry/table/provision set carries an EV-BIBLE-AUTHORITY-001-aligned classification; synthesis (rod↔Spirit, heavenly Zion, threefold frameworks) is `theological-interpretation` and says so in its own body text.
+4. **Diagrams are semantic text structures.** AnchorVeilDiagram places the anchor *inside* the "within the veil" zone as DOM containment — a test asserts the structure, so the theological placement can never silently regress. RodOfStrengthDiagram composes it inside the Zion zone. Native `<details>` = the only interaction; zero client JS added this phase.
+5. **No invented covenant signs.** Mosaic/Davidic/New record explicit "none identified/formally designated" statements; the Sabbath and Lord's Supper are described accurately without being labelled covenant signs.
+6. **Visual verification consolidated, not fabricated.** `visual-verification-matrix.md` carries all Phase 01–04 outstanding visual checks in one matrix with a reproducible manual procedure; no cell is marked complete without a saved artifact.
+7. **Dev-server artifact note.** Long-running `next dev` on NTFS/WSL can miss newly added route directories and corrupt `.next/dev/types` during route churn — restart the server (and clear `find .next/dev/types -type f -delete`) before trusting probes or tsc; `rm -rf` is denied by policy, targeted `find -delete` is the sanctioned cleanup.
+
+### Module map additions (Phase 04)
+
+```text
+content/biblical-atlas/explorers/*.ts          — covenants + 6 themes + rod-of-his-strength (hand-authored, typed, provenance per record)
+lib/biblical-atlas/explorer.ts                 — + THEME_EXPLORERS · EPILOGUE_EXPLORER · ATLAS_COVENANTS · getThemeExplorer · covenantComparisonTable
+lib/biblical-atlas/types.ts                    — + ContentClassification · AtlasTeachingEntry · AtlasProvisionSet · AtlasThemeExplorer · AtlasCovenant
+components/biblical-atlas/                     — + TeachingEntryCard · ThemeExplorerView · CovenantDetails · AnchorVeilDiagram · RodOfStrengthDiagram
+app/biblical-atlas/covenants/page.tsx          — covenant explorer
+app/biblical-atlas/explore/page.tsx            — hub (6 themes + epilogue + covenants)
+app/biblical-atlas/explore/[theme]/page.tsx    — shared dynamic explorer route
+tests/biblical-atlas/atlas-theology.test.ts    — 35 Phase 04/04A tests (105 total, all passing)
+docs/biblical-atlas/                           — + EV-ATLAS-04.md · EV-ATLAS-04A.md · theological-source-register.md · visual-verification-matrix.md · EV-ATLAS-04-acceptance-report.md
+```
+
+### Requirements for EV-ATLAS-05
+
+1. Complete the visual verification matrix (all ⬜ cells) — the single consolidated carry-forward for Phases 01–04.
+2. Editorial verification pass: timeline descriptions, genealogy significance lines, covenant facets, explorer entries, epilogue synthesis — human identity + timestamp per record.
+3. Plate corrections review (start: plate 02) and resource/download production per phase spec.
+4. Incorporate the epilogue into illustration, resource and verification phases (EV-ATLAS-04A instruction).
 5. Resolve the divergent production lineage before any merge/deploy planning.
 
 **Soli Deo Gloria — To God Alone Be the Glory.**

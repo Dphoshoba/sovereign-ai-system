@@ -65,7 +65,7 @@ export default function TimelineExplorer({
             .map((id) => chapters.find((c) => c.id === id))
             .filter((c) => c !== undefined)
           return (
-            <li key={event.id} className="atlas-timeline-item" data-era={event.era}>
+            <li key={event.id} id={event.id} className="atlas-timeline-item" data-era={event.era}>
               <details className="atlas-event-card">
                 <summary className="atlas-focus atlas-event-summary">
                   <span className="atlas-event-sequence" aria-hidden="true">

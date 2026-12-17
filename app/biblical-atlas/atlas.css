@@ -742,3 +742,269 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Phase 04 — covenant & theological explorers */
+.atlas-christ-focus {
+  background: var(--atlas-navy);
+  color: var(--atlas-cream);
+  border-left: 6px solid var(--atlas-gold);
+  border-radius: 8px;
+  padding: 14px 18px;
+  line-height: 1.7;
+}
+.atlas-christ-focus strong {
+  color: var(--atlas-gold);
+}
+.atlas-qualifications-list li {
+  margin-bottom: 8px;
+  line-height: 1.6;
+}
+.atlas-entry-list,
+.atlas-provision-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: atlas-entry;
+}
+.atlas-entry {
+  margin-bottom: 10px;
+  counter-increment: atlas-entry;
+}
+.atlas-entry-card {
+  background: var(--atlas-light-text);
+  border: 1px solid rgba(17, 24, 39, 0.18);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.atlas-entry-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  cursor: pointer;
+  list-style: none;
+}
+.atlas-entry-summary::-webkit-details-marker {
+  display: none;
+}
+.atlas-entry-summary::before {
+  content: counter(atlas-entry, decimal-leading-zero);
+  color: var(--atlas-gold);
+  background: var(--atlas-navy);
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+.atlas-provision .atlas-entry-summary::before {
+  content: none;
+}
+.atlas-entry-title {
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--atlas-dark-text);
+}
+.atlas-badge[data-kind="classification"],
+.atlas-badge[data-kind="origin"],
+.atlas-badge[data-kind="status"] {
+  background: var(--atlas-cream);
+  color: var(--atlas-dark-text);
+  border: 1px solid rgba(17, 24, 39, 0.35);
+  font-size: 12px;
+}
+.atlas-badge[data-kind="theological-interpretation"],
+.atlas-badge[data-kind="illustrative-typology"] {
+  border-color: var(--atlas-navy);
+  font-weight: 700;
+}
+.atlas-entry-body {
+  padding: 4px 18px 16px;
+  border-top: 1px solid rgba(17, 24, 39, 0.12);
+}
+.atlas-entry-scriptures,
+.atlas-entry-related {
+  font-size: 15px;
+  line-height: 1.7;
+}
+.atlas-entry-scriptures a,
+.atlas-entry-related a {
+  color: var(--atlas-navy);
+}
+.atlas-covenant-facets {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 18px;
+  margin: 10px 0;
+}
+.atlas-covenant-facets dt {
+  font-weight: 700;
+  color: var(--atlas-navy);
+  font-size: 14px;
+}
+.atlas-covenant-facets dd {
+  margin: 0;
+  line-height: 1.6;
+}
+.atlas-covenant-facets dd ul {
+  margin: 0;
+  padding-left: 20px;
+}
+@media (max-width: 640px) {
+  .atlas-covenant-facets {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Teaching diagrams — semantic zones, text labels, no colour-only meaning */
+.atlas-diagram {
+  margin: 28px 0;
+  border: 2px solid var(--atlas-navy);
+  border-radius: 12px;
+  background: var(--atlas-cream);
+  padding: 16px;
+}
+.atlas-diagram-caption {
+  font-weight: 600;
+  color: var(--atlas-dark-text);
+  margin-bottom: 14px;
+  line-height: 1.6;
+}
+.atlas-diagram-zone {
+  background: var(--atlas-light-text);
+  border: 1px solid rgba(17, 24, 39, 0.25);
+  border-radius: 10px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+.atlas-diagram-zone > summary {
+  padding: 12px 16px;
+  font-weight: 700;
+  color: var(--atlas-navy);
+  cursor: pointer;
+  list-style: none;
+}
+.atlas-diagram-zone > summary::-webkit-details-marker {
+  display: none;
+}
+.atlas-zone-body {
+  padding: 4px 18px 14px;
+  border-top: 1px solid rgba(17, 24, 39, 0.12);
+}
+.atlas-zone-body ul {
+  margin: 8px 0;
+  padding-left: 20px;
+}
+.atlas-zone-body li {
+  margin-bottom: 6px;
+  line-height: 1.6;
+}
+.atlas-zone-nations {
+  border-left: 6px solid var(--atlas-navy);
+}
+.atlas-zone-rod {
+  border-left: 6px solid var(--atlas-gold);
+}
+.atlas-zone-zion {
+  border-left: 6px solid var(--atlas-gold);
+  background: var(--atlas-light-text);
+}
+.atlas-zone-spirit {
+  border-left: 6px solid var(--atlas-navy);
+}
+.atlas-zone-ark {
+  border-left: 6px solid var(--atlas-navy);
+}
+
+/* Anchor-within-the-veil diagram */
+.atlas-veil-diagram {
+  border-color: var(--atlas-gold);
+}
+.atlas-veil-zones {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 10px;
+  align-items: stretch;
+}
+.atlas-veil-zone {
+  background: var(--atlas-light-text);
+  border: 1px solid rgba(17, 24, 39, 0.25);
+  border-radius: 10px;
+  padding: 12px 16px;
+}
+.atlas-veil-zone ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+.atlas-veil-zone li {
+  margin-bottom: 6px;
+  line-height: 1.6;
+}
+.atlas-veil-zone-title {
+  margin: 0;
+  font-size: 15px;
+  color: var(--atlas-navy);
+}
+.atlas-veil-inside {
+  border: 2px solid var(--atlas-gold);
+  background: var(--atlas-navy);
+}
+.atlas-veil-inside .atlas-veil-zone-title {
+  color: var(--atlas-gold);
+}
+.atlas-veil-inside li {
+  color: var(--atlas-cream);
+}
+.atlas-veil-anchor {
+  font-weight: 700;
+  color: var(--atlas-light-text) !important;
+}
+.atlas-veil-curtain {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--atlas-navy) 0 8px,
+    var(--atlas-gold) 8px 10px
+  );
+  border-radius: 6px;
+}
+.atlas-veil-curtain-label {
+  writing-mode: vertical-rl;
+  color: var(--atlas-light-text);
+  background: var(--atlas-navy);
+  border: 1px solid var(--atlas-gold);
+  border-radius: 4px;
+  padding: 8px 2px;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+@media (max-width: 640px) {
+  .atlas-veil-zones {
+    grid-template-columns: 1fr;
+  }
+  .atlas-veil-curtain {
+    width: auto;
+    height: 26px;
+    background: repeating-linear-gradient(
+      to right,
+      var(--atlas-navy) 0 8px,
+      var(--atlas-gold) 8px 10px
+    );
+  }
+  .atlas-veil-curtain-label {
+    writing-mode: horizontal-tb;
+    padding: 2px 10px;
+  }
+}
+
+/* Epilogue card emphasis (border + label only — no colour-only meaning) */
+.atlas-card-epilogue {
+  border-top: 4px solid var(--atlas-gold);
+}
+.atlas-epilogue-link {
+  max-width: 640px;
+}
