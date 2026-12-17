@@ -61,9 +61,9 @@
 | id | Requirement | Affected | Method | Evidence | Reviewer | Status | Outstanding | Class |
 |---|---|---|---|---|---|---|---|---|
 | V5-01 | 128 existing tests retained | suite | machine | **143/143** (128 + 11 V1 + 4 V5) | HG | PASS | — | RB |
-| V5-02 | Full-repo type-check (clean protocol) | repo | tsc, dev server stopped, types cleared | see acceptance report §11 | HG | *(pending final run)* | — | RB |
-| V5-03 | Scoped ESLint | atlas dirs | machine | see acceptance report §11 | HG | *(pending final run)* | — | RB |
-| V5-04 | Production-equivalent build, isolated | repo | `next build` | see acceptance report §11 (first attempt failed on ext4-symlink Turbopack limitation — environment, rerun in worktree) | HG | *(pending)* | — | RB |
+| V5-02 | Full-repo type-check (clean protocol) | repo | tsc, dev server stopped, corrupt generated types quarantined | **exit 0** (`/tmp/tsc-atlas06b.txt`; acceptance §11) | HG | PASS | — | RB |
+| V5-03 | Scoped ESLint | atlas dirs | machine | **exit 0** (acceptance §11) | HG | PASS | — | RB |
+| V5-04 | Production-equivalent build, isolated | repo | `next build` | **exit 0** — compiled 9.1 min, build-TS passed, 685/685 pages, all atlas routes dynamic; two OOM-killed attempts (runner cgroup) resolved via `systemd-run` 6G scope; Turbopack rejects symlinked node_modules (acceptance §11) | HG | PASS | — | RB |
 | V5-05 | Route/link integrity | all surfaces | new `atlas-links.test.ts` | PASS — **caught + fixed the Phase-05 download-seam bug** (resource-id vs fact-key) | HG | PASS | — | RB |
 | V5-06 | Resource checksum verification | registry | tests re-hash disk | PASS | HG | PASS | — | RB |
 | V5-07 | Performance inspection | gallery/resources | size analysis | thumbs ≤84 KB lazy; full-res dialog-only; no embedded docs; ceilings documented | HG | PASS | — | NB |
@@ -82,7 +82,7 @@
 | V6-06 | Headers, containment, cache isolation | endpoints | source assertions + unit | PASS | HG | PASS | header observation on live download (V6-03) | RB |
 | V6-07 | Publication eligibility fail-closed | guards | tests | PASS | HG | PASS | — | RB |
 | V6-08 | Persisted approval mechanism assessment | governance | analysis | git-based sufficient; Prisma transition plan documented; no migration introduced | DG | PASS (analysis) | DG decision if runtime toggles wanted | NB |
-| V6-09 | Build packaging excludes draft bytes | `.next` | post-build inspection | acceptance report §11 | HG | *(pending build)* | — | RB |
+| V6-09 | Build packaging excludes draft bytes | `.next` | post-build inspection | **PASS** — zero docx/pptx/zip/pdf/plate/thumb bytes in `.next` (336 MB output); acceptance §11 | HG | PASS | — | RB |
 
 ## V7 — Integration & operational readiness (detail: `integration-readiness-report.md`)
 
