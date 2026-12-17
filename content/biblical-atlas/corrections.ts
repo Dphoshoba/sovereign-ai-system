@@ -13,7 +13,7 @@
 import type { AtlasArtworkCorrection } from "../../lib/biblical-atlas/types"
 
 const DESIGNATED_REVIEWER =
-  "David George (designated authorial reviewer, EV-ATLAS-06 §5 — assignment pending explicit confirmation)"
+  "David George (authorial reviewer — assignment confirmed by EV-ATLAS-06R-AUTH-001, 2026-12-17; confirmation of assignment is not approval of any item)"
 
 function entry(
   id: string,

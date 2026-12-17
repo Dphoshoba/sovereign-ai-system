@@ -16,7 +16,7 @@ All eleven imported plates (additional supplied illustrations append below when 
 
 | id | Identified defect | Required correction | Status | Reviewer (PROPOSED, pending confirmation) |
 |---|---|---|---|---|
-| corr-front-lettering-review | Front-matter timeline artwork pending final lettering and theological review. | Complete final lettering pass and theological review before any publication use. | open | David George (designated authorial reviewer, EV-ATLAS-06 §5 — assignment pending explicit confirmation) |
+| corr-front-lettering-review | Front-matter timeline artwork pending final lettering and theological review. | Complete final lettering pass and theological review before any publication use. | open | David George (authorial reviewer — assignment confirmed by EV-ATLAS-06R-AUTH-001, 2026-12-17; confirmation of assignment is not approval of any item) |
 ### Reviewer decision (David George — only from explicit words)
 - [ ] Accept plate as-is (with qualifications)  - [ ] Require corrected edition (new asset; original preserved)  - [ ] Reject plate
 - Per-correction dispositions: corr-front-lettering-review: ☐ accept-caption-qualified ☐ corrected-edition-required ☐ reject
@@ -48,8 +48,8 @@ None registered for this plate.
 
 | id | Identified defect | Required correction | Status | Reviewer (PROPOSED, pending confirmation) |
 |---|---|---|---|---|
-| corr-chromosome-claims | Unsupported chromosome/genetic claims in the plate lettering. | Remove the genetic statements from the corrected edition — they are unverified and must not be taught as biblical or scientific facts. AUTHORIAL DECISION (David George, EV-ATLAS-06R Batch 1, 2026-12-17): CORRECTED EDITION REQUIRED. Corrected-edition requirements: remove unsupported genetic claims; label the maternal-line interpretation appropriately; include Mary in the selected milestone presentation; verify all embedded Scripture references; maintain high-contrast lettering. Original asset preserved unchanged; corrected edition is a NEW asset with an explicit supersedes relationship. | open | David George (designated authorial reviewer, EV-ATLAS-06 §5 — assignment pending explicit confirmation) |
-| corr-luke-traditional-reading | Luke's genealogy presented via the maternal-line reading without labelling. | Label the maternal-line (Mary) reading of Luke 3 as traditional interpretation, not explicit Scripture. AUTHORIAL DECISION (David George, EV-ATLAS-06R Batch 1, 2026-12-17): CORRECTED EDITION REQUIRED — see corr-chromosome-claims for the consolidated corrected-edition requirements. | open | David George (designated authorial reviewer, EV-ATLAS-06 §5 — assignment pending explicit confirmation) |
+| corr-chromosome-claims | Unsupported chromosome/genetic claims in the plate lettering. | Remove the genetic statements from the corrected edition — they are unverified and must not be taught as biblical or scientific facts. AUTHORIAL DECISION (David George, EV-ATLAS-06R Batch 1, 2026-12-17): CORRECTED EDITION REQUIRED. Corrected-edition requirements: remove unsupported genetic claims; label the maternal-line interpretation appropriately; include Mary in the selected milestone presentation; verify all embedded Scripture references; maintain high-contrast lettering. Original asset preserved unchanged; corrected edition is a NEW asset with an explicit supersedes relationship. | open | David George (authorial reviewer — assignment confirmed by EV-ATLAS-06R-AUTH-001, 2026-12-17; confirmation of assignment is not approval of any item) |
+| corr-luke-traditional-reading | Luke's genealogy presented via the maternal-line reading without labelling. | Label the maternal-line (Mary) reading of Luke 3 as traditional interpretation, not explicit Scripture. AUTHORIAL DECISION (David George, EV-ATLAS-06R Batch 1, 2026-12-17): CORRECTED EDITION REQUIRED — see corr-chromosome-claims for the consolidated corrected-edition requirements. | open | David George (authorial reviewer — assignment confirmed by EV-ATLAS-06R-AUTH-001, 2026-12-17; confirmation of assignment is not approval of any item) |
 ### Reviewer decision (David George — only from explicit words)
 - [ ] Accept plate as-is (with qualifications)  - [ ] Require corrected edition (new asset; original preserved)  - [ ] Reject plate
 - Per-correction dispositions: corr-chromosome-claims: ☐ accept-caption-qualified ☐ corrected-edition-required ☐ reject · corr-luke-traditional-reading: ☐ accept-caption-qualified ☐ corrected-edition-required ☐ reject
@@ -66,7 +66,7 @@ None registered for this plate.
 
 | id | Identified defect | Required correction | Status | Reviewer (PROPOSED, pending confirmation) |
 |---|---|---|---|---|
-| corr-moses-aaron-offices | Moses and Aaron offices must never be merged. | Lettering/visuals must show Moses as covenant mediator and Aaron as high priest — distinct offices. | open | David George (designated authorial reviewer, EV-ATLAS-06 §5 — assignment pending explicit confirmation) |
+| corr-moses-aaron-offices | Moses and Aaron offices must never be merged. | Lettering/visuals must show Moses as covenant mediator and Aaron as high priest — distinct offices. | open | David George (authorial reviewer — assignment confirmed by EV-ATLAS-06R-AUTH-001, 2026-12-17; confirmation of assignment is not approval of any item) |
 ### Reviewer decision (David George — only from explicit words)
 - [ ] Accept plate as-is (with qualifications)  - [ ] Require corrected edition (new asset; original preserved)  - [ ] Reject plate
 - Per-correction dispositions: corr-moses-aaron-offices: ☐ accept-caption-qualified ☐ corrected-edition-required ☐ reject
@@ -83,7 +83,7 @@ None registered for this plate.
 
 | id | Identified defect | Required correction | Status | Reviewer (PROPOSED, pending confirmation) |
 |---|---|---|---|---|
-| corr-ram-not-lamb | Abraham's sacrificial substitute depicted or lettered as a lamb. | The substitute was a ram (Genesis 22:13) — correct any lamb depiction or lettering. | open | David George (designated authorial reviewer, EV-ATLAS-06 §5 — assignment pending explicit confirmation) |
+| corr-ram-not-lamb | Abraham's sacrificial substitute depicted or lettered as a lamb. | The substitute was a ram (Genesis 22:13) — correct any lamb depiction or lettering. | open | David George (authorial reviewer — assignment confirmed by EV-ATLAS-06R-AUTH-001, 2026-12-17; confirmation of assignment is not approval of any item) |
 ### Reviewer decision (David George — only from explicit words)
 - [ ] Accept plate as-is (with qualifications)  - [ ] Require corrected edition (new asset; original preserved)  - [ ] Reject plate
 - Per-correction dispositions: corr-ram-not-lamb: ☐ accept-caption-qualified ☐ corrected-edition-required ☐ reject
@@ -100,7 +100,7 @@ None registered for this plate.
 
 | id | Identified defect | Required correction | Status | Reviewer (PROPOSED, pending confirmation) |
 |---|---|---|---|---|
-| corr-anchor-within-veil | Anchor must be entirely within the heavenly veil. | Hebrews 6:19-20 places the anchor within the veil; the visual must show full containment (symbolic). | open | David George (designated authorial reviewer, EV-ATLAS-06 §5 — assignment pending explicit confirmation) |
+| corr-anchor-within-veil | Anchor must be entirely within the heavenly veil. | Hebrews 6:19-20 places the anchor within the veil; the visual must show full containment (symbolic). | open | David George (authorial reviewer — assignment confirmed by EV-ATLAS-06R-AUTH-001, 2026-12-17; confirmation of assignment is not approval of any item) |
 ### Reviewer decision (David George — only from explicit words)
 - [ ] Accept plate as-is (with qualifications)  - [ ] Require corrected edition (new asset; original preserved)  - [ ] Reject plate
 - Per-correction dispositions: corr-anchor-within-veil: ☐ accept-caption-qualified ☐ corrected-edition-required ☐ reject
@@ -117,7 +117,7 @@ None registered for this plate.
 
 | id | Identified defect | Required correction | Status | Reviewer (PROPOSED, pending confirmation) |
 |---|---|---|---|---|
-| corr-temple-fixed-sanctuary | Solomon's Temple must read as a fixed earthly sanctuary. | Never depict the Temple as a permanent or eternal dwelling of God (1 Kings 8:27). | open | David George (designated authorial reviewer, EV-ATLAS-06 §5 — assignment pending explicit confirmation) |
+| corr-temple-fixed-sanctuary | Solomon's Temple must read as a fixed earthly sanctuary. | Never depict the Temple as a permanent or eternal dwelling of God (1 Kings 8:27). | open | David George (authorial reviewer — assignment confirmed by EV-ATLAS-06R-AUTH-001, 2026-12-17; confirmation of assignment is not approval of any item) |
 ### Reviewer decision (David George — only from explicit words)
 - [ ] Accept plate as-is (with qualifications)  - [ ] Require corrected edition (new asset; original preserved)  - [ ] Reject plate
 - Per-correction dispositions: corr-temple-fixed-sanctuary: ☐ accept-caption-qualified ☐ corrected-edition-required ☐ reject
@@ -149,7 +149,7 @@ None registered for this plate.
 
 | id | Identified defect | Required correction | Status | Reviewer (PROPOSED, pending confirmation) |
 |---|---|---|---|---|
-| corr-sovereignty-never-lost | Kingdom plate must not imply God's sovereignty was lost or legally transferred to Satan. | God's sovereignty was never lost; Genesis does not explicitly describe a legal transfer of divine authority — yielded-authority language is interpretive only. | open | David George (designated authorial reviewer, EV-ATLAS-06 §5 — assignment pending explicit confirmation) |
+| corr-sovereignty-never-lost | Kingdom plate must not imply God's sovereignty was lost or legally transferred to Satan. | God's sovereignty was never lost; Genesis does not explicitly describe a legal transfer of divine authority — yielded-authority language is interpretive only. | open | David George (authorial reviewer — assignment confirmed by EV-ATLAS-06R-AUTH-001, 2026-12-17; confirmation of assignment is not approval of any item) |
 ### Reviewer decision (David George — only from explicit words)
 - [ ] Accept plate as-is (with qualifications)  - [ ] Require corrected edition (new asset; original preserved)  - [ ] Reject plate
 - Per-correction dispositions: corr-sovereignty-never-lost: ☐ accept-caption-qualified ☐ corrected-edition-required ☐ reject
@@ -166,7 +166,7 @@ None registered for this plate.
 
 | id | Identified defect | Required correction | Status | Reviewer (PROPOSED, pending confirmation) |
 |---|---|---|---|---|
-| corr-sun-moon-no-need | New Jerusalem plate must not teach that sun and moon cease to exist. | Revelation 21:23 says the city has no NEED of sun or moon — not that they are annihilated. | open | David George (designated authorial reviewer, EV-ATLAS-06 §5 — assignment pending explicit confirmation) |
+| corr-sun-moon-no-need | New Jerusalem plate must not teach that sun and moon cease to exist. | Revelation 21:23 says the city has no NEED of sun or moon — not that they are annihilated. | open | David George (authorial reviewer — assignment confirmed by EV-ATLAS-06R-AUTH-001, 2026-12-17; confirmation of assignment is not approval of any item) |
 ### Reviewer decision (David George — only from explicit words)
 - [ ] Accept plate as-is (with qualifications)  - [ ] Require corrected edition (new asset; original preserved)  - [ ] Reject plate
 - Per-correction dispositions: corr-sun-moon-no-need: ☐ accept-caption-qualified ☐ corrected-edition-required ☐ reject
@@ -183,7 +183,7 @@ None registered for this plate.
 
 | id | Identified defect | Required correction | Status | Reviewer (PROPOSED, pending confirmation) |
 |---|---|---|---|---|
-| corr-perfect-sacrifice-distinction | Repeated former sacrifices vs Christ's perfect sacrifice must be visually distinguished. | Former sacrifices could not take away sins; Christ's perfect sacrifice does (Hebrews 9:26) — no visual equation of the two. | open | David George (designated authorial reviewer, EV-ATLAS-06 §5 — assignment pending explicit confirmation) |
+| corr-perfect-sacrifice-distinction | Repeated former sacrifices vs Christ's perfect sacrifice must be visually distinguished. | Former sacrifices could not take away sins; Christ's perfect sacrifice does (Hebrews 9:26) — no visual equation of the two. | open | David George (authorial reviewer — assignment confirmed by EV-ATLAS-06R-AUTH-001, 2026-12-17; confirmation of assignment is not approval of any item) |
 ### Reviewer decision (David George — only from explicit words)
 - [ ] Accept plate as-is (with qualifications)  - [ ] Require corrected edition (new asset; original preserved)  - [ ] Reject plate
 - Per-correction dispositions: corr-perfect-sacrifice-distinction: ☐ accept-caption-qualified ☐ corrected-edition-required ☐ reject

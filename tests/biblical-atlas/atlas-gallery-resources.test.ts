@@ -148,7 +148,8 @@ describe("artwork correction register (EV-ATLAS-05 §6)", () => {
   it("assigns the designated reviewer and approves nothing automatically", () => {
     for (const correction of ATLAS_ARTWORK_CORRECTIONS) {
       expect(correction.responsibleReviewer, correction.id).toContain("David George")
-      expect(correction.responsibleReviewer, correction.id).toContain("pending explicit confirmation")
+      expect(correction.responsibleReviewer, correction.id).toContain("confirmed by EV-ATLAS-06R-AUTH-001")
+      expect(correction.responsibleReviewer, correction.id).toContain("not approval")
       expect(correction.verificationStatus, correction.id).toBe("open")
     }
     // Plates with open corrections are never verified/approved.

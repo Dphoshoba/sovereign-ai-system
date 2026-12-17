@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest"
 import GenealogyExplorer from "../../components/biblical-atlas/GenealogyExplorer"
 import TeachingEntryCard from "../../components/biblical-atlas/TeachingEntryCard"
 import TimelineExplorer from "../../components/biblical-atlas/TimelineExplorer"
+import { atlasChapterBlockReason } from "../../lib/biblical-atlas/publication-guard"
 import {
   ATLAS_TIMELINE,
   GENEALOGY_COMPARISON_TEACHING,
@@ -387,6 +388,18 @@ describe("explorer rendering and accessibility markup", () => {
  */
 describe("EV-ATLAS-06R Batch 1 authorial corrections", () => {
   const chapterTwo = ATLAS_CHAPTERS.find((c) => c.slug === "promised-seed")!
+
+  it("keeps publication fail-closed after the corrections (AUTH-001 §6)", () => {
+    // Authorisation to implement ≠ approval ≠ publication eligibility.
+    expect(atlasChapterBlockReason(chapterTwo)).not.toBeNull()
+    expect(atlasChapterBlockReason(chapterTwo)).toMatch(/human editorial approval/)
+    expect(chapterTwo.review.editorial.status).not.toBe("approved")
+    expect(GENEALOGY_MILESTONES.editorialStatus).toBe("draft")
+    expect(GENEALOGY_MILESTONES.scriptureVerification).toBe("unverified")
+    for (const entry of GENEALOGY_COMPARISON_TEACHING) {
+      expect(entry.provenance).toContain("unverified")
+    }
+  })
 
   it("TR01-C02: restores the eight-dimension framework as labelled synthesis", () => {
     const section = chapterTwo.teachingSections.find((s) => s.heading === "The promised and prepared body")!
