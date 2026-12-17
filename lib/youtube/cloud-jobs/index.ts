@@ -10,6 +10,8 @@ export {
 export {
   claimNextYoutubeUploadJob,
   tryClaimSpecificYoutubeJob,
+  type SpecificClaimFailureCode,
+  type SpecificClaimResult,
 } from "./claim"
 export {
   classifyMissingProviderReceipt,
