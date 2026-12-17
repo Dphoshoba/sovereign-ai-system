@@ -9,6 +9,11 @@
  * - download filename is the registry basename (flat, ASCII, no headers).
  */
 import { join, normalize, sep } from "node:path"
+import {
+  ATLAS_INTERACTIVE_TOOLS,
+  ATLAS_TEACHING_RESOURCES,
+  EPILOGUE_RESOURCE_COLLECTION,
+} from "../../content/biblical-atlas/resources"
 import { RESOURCE_FILES } from "../../content/biblical-atlas/resource-files"
 
 const CONTENT_TYPES: Record<string, string> = {
@@ -17,6 +22,15 @@ const CONTENT_TYPES: Record<string, string> = {
   pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation",
   zip: "application/zip",
 }
+
+/** Single allowlist chain: URL resource id → registry entry → generated file facts. */
+const REGISTRY_BY_ID = new Map(
+  [
+    ...ATLAS_TEACHING_RESOURCES,
+    ...ATLAS_INTERACTIVE_TOOLS,
+    ...EPILOGUE_RESOURCE_COLLECTION.resources,
+  ].map((resource) => [resource.id, resource]),
+)
 
 export type ResourceDownload = {
   absolutePath: string
@@ -28,7 +42,9 @@ export function resolveResourceDownload(
   id: string,
   resourcesRoot: string,
 ): ResourceDownload | null {
-  const facts = RESOURCE_FILES[id]
+  const resource = REGISTRY_BY_ID.get(id)
+  if (!resource?.fileId) return null
+  const facts = RESOURCE_FILES[resource.fileId]
   if (!facts) return null
 
   const root = normalize(resourcesRoot)

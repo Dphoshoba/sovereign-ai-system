@@ -145,9 +145,10 @@ describe("artwork correction register (EV-ATLAS-05 §6)", () => {
     }
   })
 
-  it("assigns no reviewer and approves nothing automatically", () => {
+  it("assigns the designated reviewer and approves nothing automatically", () => {
     for (const correction of ATLAS_ARTWORK_CORRECTIONS) {
-      expect(correction.responsibleReviewer, correction.id).toBeNull()
+      expect(correction.responsibleReviewer, correction.id).toContain("David George")
+      expect(correction.responsibleReviewer, correction.id).toContain("pending explicit confirmation")
       expect(correction.verificationStatus, correction.id).toBe("open")
     }
     // Plates with open corrections are never verified/approved.
@@ -259,14 +260,14 @@ describe("teaching resource registry (EV-ATLAS-05 §7)", () => {
   })
 })
 
-describe("protected resource delivery resolver (EV-ATLAS-05 §9)", () => {
-  it("resolves registered ids to allowlisted paths with correct content types", () => {
+describe("protected resource delivery resolver (EV-ATLAS-05 §9, EV-ATLAS-06 seam fix)", () => {
+  it("resolves registry ids through the full allowlist chain", () => {
     const cases: [string, string, string][] = [
-      ["master-docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "From_Creation_to_Eternity_Revised_Master.docx"],
-      ["workbook-pdf", "application/pdf", "From_Creation_to_Eternity_Workbook.pdf"],
-      ["master-pptx", "application/vnd.openxmlformats-officedocument.presentationml.presentation", "From_Creation_to_Eternity_Teaching_Series.pptx"],
-      ["ten-posters-zip", "application/zip", "Echoes_and_Visions_Ten_Posters.zip"],
-      ["poster-01", "application/pdf", "01_The_Master_Timeline.pdf"],
+      ["res-master-docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "From_Creation_to_Eternity_Revised_Master.docx"],
+      ["res-workbook-pdf", "application/pdf", "From_Creation_to_Eternity_Workbook.pdf"],
+      ["res-master-pptx", "application/vnd.openxmlformats-officedocument.presentationml.presentation", "From_Creation_to_Eternity_Teaching_Series.pptx"],
+      ["res-ten-posters-zip", "application/zip", "Echoes_and_Visions_Ten_Posters.zip"],
+      ["res-poster-01", "application/pdf", "01_The_Master_Timeline.pdf"],
     ]
     for (const [id, contentType, filename] of cases) {
       const resolved = resolveResourceDownload(id, resourcesRoot)
@@ -274,27 +275,32 @@ describe("protected resource delivery resolver (EV-ATLAS-05 §9)", () => {
       expect(resolved!.contentType, id).toBe(contentType)
       expect(resolved!.downloadFilename, id).toBe(filename)
       expect(resolved!.absolutePath.startsWith(resourcesRoot), id).toBe(true)
-      expect(resolved!.absolutePath, id).toBe(join(resourcesRoot, RESOURCE_FILES[id].path))
     }
-    // Every registered id resolves.
-    for (const id of Object.keys(RESOURCE_FILES)) {
-      expect(resolveResourceDownload(id, resourcesRoot), id).not.toBeNull()
+    // Every registry entry with verified bytes resolves (the rendered hrefs work).
+    for (const resource of ATLAS_TEACHING_RESOURCES) {
+      if (resource.fileId) {
+        expect(resolveResourceDownload(resource.id, resourcesRoot), resource.id).not.toBeNull()
+      }
     }
   })
 
-  it("rejects unknown ids, traversal attempts and identifier manipulation", () => {
+  it("rejects unknown ids, raw fact keys, traversal attempts and identifier manipulation", () => {
     for (const bad of [
-      "", "nope", "../.env", "..%2F..%2F.env", "master-docx/..",
-      "../../package.json", "poster-01/../../sources.ts", ".env",
-      "master-docx.pdf", "MASTER-DOCX",
+      "", "nope", "../.env", "..%2F..%2F.env", "res-master-docx/..",
+      "../../package.json", "res-poster-01/../../sources.ts", ".env",
+      "master-docx", // raw generated fact key is NOT a valid download id (the Phase-05 seam bug)
+      "res-epilogue-diagram", // app tool — no bytes
+      "res-epilogue-manuscript", // missing deliverable — no bytes
+      "MASTER-DOCX",
     ]) {
       expect(resolveResourceDownload(bad, resourcesRoot), bad).toBeNull()
     }
   })
 
   it("produces only safe download filenames", () => {
-    for (const id of Object.keys(RESOURCE_FILES)) {
-      const resolved = resolveResourceDownload(id, resourcesRoot)!
+    for (const resource of ATLAS_TEACHING_RESOURCES) {
+      if (!resource.fileId) continue
+      const resolved = resolveResourceDownload(resource.id, resourcesRoot)!
       expect(resolved.downloadFilename).not.toMatch(/[\\/;"'\r\n]/)
       expect(resolved.downloadFilename).toMatch(/^[\w .()-]+$/)
     }

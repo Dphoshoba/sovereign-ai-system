@@ -3,12 +3,17 @@
  *
  * Every known artwork issue from EV-ATLAS-01 §6, the EV-ATLAS-02 import
  * flags and the plate captions, with affected assets, required correction,
- * responsible reviewer (null until a human is assigned) and verification
- * status. Nothing here is auto-approved: closing an entry requires a named
- * reviewer and an explicit verification step. Mirrored (human-readable) in
+ * responsible reviewer and verification status. EV-ATLAS-06 §7 requires each
+ * correction assigned to an identified reviewer: David George is the
+ * designated authorial reviewer (EV-ATLAS-06 §5); assignment is not approval
+ * — nothing here is auto-approved, and closing an entry still requires his
+ * explicit recorded decision with timestamp. Mirrored (human-readable) in
  * docs/biblical-atlas/artwork-correction-register.md.
  */
 import type { AtlasArtworkCorrection } from "../../lib/biblical-atlas/types"
+
+const DESIGNATED_REVIEWER =
+  "David George (designated authorial reviewer, EV-ATLAS-06 §5 — assignment pending explicit confirmation)"
 
 function entry(
   id: string,
@@ -24,7 +29,7 @@ function entry(
     issue,
     assetFiles: [plateFile, thumb],
     requiredCorrection,
-    responsibleReviewer: null,
+    responsibleReviewer: DESIGNATED_REVIEWER,
     verificationStatus: "open",
     source,
   }
