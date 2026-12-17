@@ -36,6 +36,11 @@ export type SpecificClaimResult =
       kind: YoutubeUploadJobKind
       articleId: string
       packageFingerprint: string
+      /** Post-claim running status — always "running" on success. */
+      status: "running"
+      /** Worker that owns the running claim. */
+      claimedBy: string
+      claimedAt: Date
     }
   | {
       claimed: false
@@ -154,13 +159,72 @@ export function validateYoutubeUploadClaimCandidate(input: {
     }
   }
 
+  // Pre-claim validation success does not yet own the job; ownership is
+  // attached only after the atomic queued→running transition.
   return {
     claimed: true,
     jobId: job.id,
     kind: String(job.type) as YoutubeUploadJobKind,
     articleId: input.expectedArticleId,
     packageFingerprint: input.expectedPackageFingerprint,
+    status: "running",
+    claimedBy: "",
+    claimedAt: input.now,
   }
+}
+
+/**
+ * True when the job is running under the named worker's ownership.
+ */
+export function workerOwnsRunningJob(
+  job: Pick<YoutubeWorkerJob, "status" | "claimedBy"> | null | undefined,
+  workerId: string,
+): boolean {
+  if (!job) return false
+  if (job.status !== "running") return false
+  return job.claimedBy === workerId
+}
+
+/**
+ * Refuse an ownership change when another worker already holds the running claim.
+ * Concurrent-safe companion to claim: never silently reassigns claimedBy.
+ */
+export async function refuseForeignOwnershipTakeover(input: {
+  store: YoutubeWorkerStore
+  jobId: string
+  workerId: string
+}): Promise<
+  | { ok: true; owned: true; claimedBy: string }
+  | {
+      ok: false
+      code: "not_found" | "not_running" | "ownership_held_by_other"
+      reason: string
+      claimedBy?: string | null
+    }
+> {
+  const job = await input.store.aiJob.findFirst({
+    where: { id: input.jobId },
+  })
+  if (!job) {
+    return { ok: false, code: "not_found", reason: "Job not found." }
+  }
+  if (job.status !== "running") {
+    return {
+      ok: false,
+      code: "not_running",
+      reason: `Job status is ${job.status}, not running.`,
+      claimedBy: job.claimedBy ?? null,
+    }
+  }
+  if (job.claimedBy !== input.workerId) {
+    return {
+      ok: false,
+      code: "ownership_held_by_other",
+      reason: "Running job is owned by another worker; ownership change refused.",
+      claimedBy: job.claimedBy ?? null,
+    }
+  }
+  return { ok: true, owned: true, claimedBy: input.workerId }
 }
 
 async function releaseClaim(input: {
@@ -225,6 +289,9 @@ async function confirmPostClaimIdentity(input: {
     kind: input.kind,
     articleId: input.expectedArticleId,
     packageFingerprint: input.expectedPackageFingerprint,
+    status: "running",
+    claimedBy: input.workerId,
+    claimedAt: input.now,
   }
 }
 

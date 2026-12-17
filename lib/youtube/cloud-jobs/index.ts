@@ -11,6 +11,8 @@ export {
   claimNextYoutubeUploadJob,
   tryClaimSpecificYoutubeJob,
   validateYoutubeUploadClaimCandidate,
+  workerOwnsRunningJob,
+  refuseForeignOwnershipTakeover,
   type ClaimIdentityExpectation,
   type SpecificClaimFailureCode,
   type SpecificClaimResult,

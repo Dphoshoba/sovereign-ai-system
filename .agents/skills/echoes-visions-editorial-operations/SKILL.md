@@ -175,6 +175,75 @@ These deployment ids and article counts are **not** the December 2026 pin. Curre
 - OR-5B.5 report proposed updating `title`, `excerpt`, `content`, `seoTitle`, `seoDescription`, `seoKeywords` and intentionally replacing stored `ResearchSource` rows, while preserving slug/category/image. **This is a plan, not authority to execute.** Exact final Markdown must be retrieved from the accepted OR-5B.5 artifact/user-provided text, never reconstructed from memory.
 - **Next step:** request separate approval for a controlled production article/source save after verifying the current live record and the exact accepted draft. Then separately authorise audit preparation. Do not change the audit timestamp logic as part of editorial saving.
 
+## Cloud publication operations (EV-OPS-08A / 08B)
+
+Permanent operator contract for laptop-independent Prepare → Report. Application pin for article LIVE remains `19ff97b7` until a separately authorised Production programme moves it. Draft PR #26 is Preview discussion only — **do not merge #26 or #24 to ship.** Production HOLD.
+
+### Editorial and theological approval
+
+- Prepare for Review, Director L2 (biblical paraphrase / pastoral), editorial approve, schedule, and publish are **distinct** gates. L2 is not schedule eligibility by itself.
+- Authorised revision of published content requires Director binding of current + approved revision fingerprints. Never redistribute on revise.
+- Do not silently rewrite Ordinary Work, Living Beyond, or Price of Purpose frozen packages.
+
+### Closing website invitation
+
+- Operator checklist always. Application gate: `websiteInvitationGateReason` when `WEBSITE_INVITATION_ENFORCEMENT=1` (default **off**).
+- Entry points when armed: prepare, approve, schedule, publish, authorised revise. Rejection must not persist.
+- Canonical target: `https://www.echoesandvisions.com/`. Chrome CTAs are not the invitation. Homepage invitation is not a research source (`isPromotionalSiteInvitationUrl`).
+
+### Media, staging, and laptop independence
+
+- Stage accepted media to cloud object keys (`youtube-masters/{articleId}/…`). Verify SHA-256 before dispatch.
+- Never treat Windows absolute paths, UNC shares, or a powered-off laptop as the execution host for due-window uploads.
+- Synthetic / Preview staging uses `MediaStagingStore` (in-memory in tests). Production bucket wiring is a separate ops approval.
+
+### Schedule and bound package
+
+- Convert Adelaide wall time explicitly to UTC. Bind content + package fingerprints before schedule.
+- Optional persistence: `BOUND_SCHEDULE_PERSISTENCE=1` / `persistBoundSchedule` writes an append-only bound-schedule note in the **same** schedule transaction.
+- Reschedule replaces intent; cancel clears schedule. Neither force-uploads completed destinations.
+
+### Eight destinations (closed set per article)
+
+1. Website 2. X 3. Newsletter 4. LinkedIn 5. Threads 6. Facebook 7. YouTube long 8. YouTube Shorts
+
+- `publishDueArticles` covers website + X + newsletter + LinkedIn + Threads + Facebook. It does **not** upload YouTube.
+- YouTube Long and Shorts are independent AiJobs (`youtube-upload-long` / `youtube-upload-shorts`) with shared authorisation + package identity on **both** `claimNextYoutubeUploadJob` and `tryClaimSpecificYoutubeJob`.
+- Successful claim → `status=running` with `claimedBy` / `claimedAt`. Foreign ownership takeover is refused. Concurrent race → one winner.
+- Prefer private + `publishAt` behind `YOUTUBE_PREFER_PRIVATE_PUBLISH_AT=1` (default off) so Actions prepare/dispatch/reconcile rather than being the sole Adelaide wall-clock trigger.
+
+### Report A / Report B
+
+- **Report A** (scheduled and bound): schedule UTC, Adelaide wall, eight destinations, fingerprints, pin + deployment id, staging verify. PASS or HOLD.
+- **Report B** (publication and delivery): website 200, canonical URL, closing invitation, valid `publishedAt`, expected bound content + package fingerprints, destination receipts. Eight SUCCESS alone is never PASS. Missing expected FP = missing evidence. PARTIAL is legal. Monitor checkout SHA ≠ application pin.
+
+### Exceptions, duplicates, recovery
+
+- Outcome vocabulary: SUCCESS, UNKNOWN, ambiguous, blocked, missing_provider_receipt, skipped_already_published, failed.
+- **Never blind-retry** UNKNOWN or ambiguous to discover state. Reconcile first (`reconcileInterruptedYoutubeUpload`, `shouldBlockRetry`).
+- Interrupted upload with provider video id → complete from receipt. Submit without id → mark ambiguous.
+- Duplicate scheduler / existing external id → block retry. `invalid_grant` → FAIL closed; do not refresh tokens from this guide.
+- Stale package fingerprint → refuse claim. Corrupt/missing staged media → refuse dispatch.
+- Partial destination success remains PARTIAL. Preserve published content.
+
+### Credential readiness (boolean only)
+
+- `assessYoutubeCredentialReadiness` / `youtubeCredentialsReadyForEnqueue` — presence and grant-state flags only. No secret values in reports. No live OAuth from agents without separate authority.
+
+### Flags (Preview arming only; Production default off)
+
+| Flag | Default | Effect when `1` |
+| --- | --- | --- |
+| `WEBSITE_INVITATION_ENFORCEMENT` | off | Gate prepare/approve/schedule/publish/revise |
+| `BOUND_SCHEDULE_PERSISTENCE` | off | Persist bound-schedule note in schedule txn |
+| `YOUTUBE_PREFER_PRIVATE_PUBLISH_AT` | off | Force private + publishAt on upload drafts |
+
+### Preview readiness (discussion)
+
+Optional disposable Preview with dummy secrets after Director GO. Require a real CI vitest job before any pin talk. Ignore-build cancel ≠ promote. Missing CI ≠ PASS. YouTube Long/Shorts remain UNKNOWN until live provider evidence exists. Six SUCCESS destinations stay as evidenced.
+
+Store packet: `/cursor/stores/bc-981b874d-c1e8-4d64-b551-e458f746e420/docs/ev-ops-08b/`.
+
 ## Maintenance
 
 Keep this skill in version control with the application. After each approved milestone, update only the checkpoint and any genuinely reusable process learning, then review the diff and commit **only with explicit approval**. Avoid embedding secrets, private customer data or transient log dumps. If repository agent-discovery conventions differ, add a short pointer from existing `AGENTS.md` or agent instructions rather than duplicating the entire skill. Do not claim every external agent automatically discovers this file; configure each agent's skill path explicitly.
