@@ -1,5 +1,6 @@
 import { articleQualityScorer } from "../editorial/article-quality-scorer";
 import { publicBodyLeakBlockReason } from "../editorial/public-body-safeguard";
+import { websiteInvitationGateReason } from "../editorial/website-invitation";
 import { calculateEditorialQualityScore } from "../editorial/quality-score";
 import { seoScorer } from "../editorial/seo-scorer";
 import {
@@ -62,7 +63,8 @@ export type PrepareForReviewErrorCode =
   | "audit_failure"
   | "duplicate_audit"
   | "invalid_status"
-  | "public_body_leak";
+  | "public_body_leak"
+  | "website_invitation";
 
 export type PrepareForReviewSuccess = {
   ok: true;
@@ -342,6 +344,16 @@ export async function prepareArticleForReview(
       ok: false,
       code: "public_body_leak",
       error: publicBodyLeak,
+      articleUnchanged: true,
+    };
+  }
+
+  const websiteInvitation = websiteInvitationGateReason(article.content);
+  if (websiteInvitation) {
+    return {
+      ok: false,
+      code: "website_invitation",
+      error: websiteInvitation,
       articleUnchanged: true,
     };
   }

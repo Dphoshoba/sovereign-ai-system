@@ -24,11 +24,60 @@ Engineering implementation of the adopted research-governance specification uses
 
 ## Startup: required verification
 
-1. Confirm repository path, Git branch, full HEAD, clean/dirty state, current release deployment, Vercel project and public alias targets. Do not assume the development branch equals the deployed branch.
+1. Confirm repository path, Git branch, full HEAD, clean/dirty state, current release deployment, Vercel project and public alias targets. Do not assume the development branch equals the deployed branch. The GitHub ref the hourly monitor checks out is **not** the application pin. Read the deployment id from the public site and the workflow tip from the Actions run, and write both. Do not treat a green hourly run as proof of the article commit. (Report B example: monitor `main` at `297352d2`; live article pin `19ff97b7` / `dpl_EX2wGq7rEt5Rtv6iB8i6izMDhppD`.)
 2. Read the relevant route handlers, publication eligibility guards, research/audit fingerprint implementation, Prisma schema, test scripts and cron configuration before proposing a write.
 3. Establish whether the task uses production, Preview, a disposable database or a local checkout. **Do not treat Preview as safe** if it shares production database or credentials.
 4. Identify the current milestone and last completed action from the repository and user-provided execution evidence. Avoid duplicate publication, promotion, retries, cron runs and audits.
 5. State GO/NO-GO for the *specific next action*, not for all subsequent actions.
+
+## Every article • preparation through delivery
+
+Apply to every new article and authorised revision, including imported, AI-generated and manually written drafts. For an already approved, bound, scheduled or published article, inspect only. Record any missing invitation for a separately authorised revision. Never silently change a frozen package.
+
+### Reader invitation before draft acceptance
+
+End the reader-facing text after the reflection, prayer and any visible notes with one natural next step. Default final paragraph:
+
+> For more Bible teachings and reflections, visit [Echoes & Visions](https://www.echoesandvisions.com/).
+
+Use topic-appropriate wording for other subjects. Keep an equivalent existing closing once. Replace a stale or duplicate closing in the working draft. Use the full public HTTPS address in plain text. A navigation link, site footer or link buried in the body does not count. Never use an admin, preview, localhost or deployment URL. Keep the invitation outside quotations and Scripture. Do not count it as research evidence.
+
+The invitation paragraph must be the last reader paragraph **before** a `## Sources` heading if one exists. `Article.content` holds reader prose only — I1/I2 labels, fingerprints, and audit notes stay out of it. “Get the Free Guide” and “Book a Strategy Session” sit **outside** `<article>`; they are page chrome and are **not** the invitation.
+
+Application enforcement (when activated) is `assessWebsiteInvitation` / `WEBSITE_INVITATION_ENFORCEMENT=1` per `docs/ev-ops-06/website-invitation-enforcement-design.md` (Project store). Until that flag is on for a pin, this skill section remains an **operator checklist** and does not itself enforce the gate.
+
+Do **not** append the invitation to Ordinary Work (`cmwrevh7j000i08jmldtvmtxx`), Living Beyond the Present (`cmwytw0h8000007l3t7v45c5k`), or The Price of Purpose (`cmxhcire7000008l729wh2syr`) to make a checklist pass. The live Price of Purpose reader body has no closing website invitation; record the gap — do not silently rewrite frozen packages.
+
+Check the rendered draft, including mobile view, for one visible closing, a working link to the intended public page and no raw Markdown. Verify the final destination after redirects. If missing, broken, duplicated or stripped, correct the draft and check again before requesting acceptance. If the renderer or source collector interferes, report the specific failure. Never remove the invitation just to pass an audit.
+
+### Resume from evidence
+
+1. **Identify scope.** Read the article ID, slug, revision, audit, approvals, accepted assets, delivery manifest, existing jobs and receipts. Compare with the last checkpoint. Reuse verified work. Gather missing decisions together at the relevant gate. Continue routine checks within existing authority without asking for repeated confirmations. Keep separate approvals for consequential actions.
+2. **Save and audit.** Follow sections A–E. Include the invitation in the accepted text. Recompute the content fingerprint and the package fingerprint from the Production row and its live `ResearchSource` URL set at bind time — a store-file hash, a candidate hash with `sourceUrls: []`, or a public-HTML hash is not the bind value. Bound values to keep citing until a fresh Production recompute: content `b17c62c45ec2d45a53ddc7e0eea34f9603162ab10d82163686945a31f9cd8647`, package `67094b8c3444951a4a7352e3090b2407d4cb454cbdc637c4bdbd17ea481331bc`. After authorised save, read back the exact revision and run the authorised fresh audit. Document Director L2 approval against that revision for eligible Category B biblical paraphrase and D pastoral application. **A recorded Director L2 approval is not schedule eligibility.** On the pin before `19ff97b7`, schedule returned HTTP 409 `research_not_publishable` while L2 was already stored. Do not invent `publish-ready` scores to clear that 409. On `19ff97b7`, `evaluateBiblicalPastoralPublicationEligibility` can accept Category B and D (including `unsupported`) when documented L2 exists; `unverifiedCount` does not block by itself. Category A still needs §9 confirmation; Category C still needs evidence. Re-read `researchPublicationBlockReason` on the live pin before the next schedule. A 200 from the schedule API is the eligibility evidence. AI cannot certify theology. On a text change, repeat affected review gates.
+3. **Preserve media.** Reuse exact accepted files. Verify SHA-256, usage rights and association. Host the accepted image once in authorised article-images storage and attach via featuredImage without changing the text. For video, check narration against final copy, spoken Scripture references, caption timing against speech, music balance, thumbnail and final playback. Verify a spoken or visible website direction and the description link where applicable. Never regenerate or spend again without authority.
+4. **Prepare distribution.** Use https://www.echoesandvisions.com/blog/{slug} with the actual slug and no category segment for off-site article links. Use a clear website direction when links are unavailable. Check platform length, truncation, media, account identity, permissions and existing post IDs. Include YouTube readiness and Threads client configuration when selected. The authorised destination list is closed for that article — do not add or drop a destination because a previous article had it or because cron calls a channel. Authorised eight-destination names: (1) Website (2) X (3) Newsletter (4) LinkedIn (5) Threads (6) Facebook (7) YouTube long (8) YouTube Shorts. Ordinary Work stays X-only in `resolveAuthorisedChannels`. Living Beyond’s protected set is X, newsletter, and LinkedIn. Price of Purpose’s bound scope is the eight names above. **YouTube long and Shorts are not published by `lib/publishing/publish-due-articles.ts`.** That cron can run website, X, LinkedIn, newsletter, Threads, and Facebook. Website success is not a YouTube upload. Cloud YouTube execution (when approved) is independent of the laptop; see EV-OPS-07R / EV-OPS-08A. Never copy a previous article's bindings.
+5. **Report A • scheduled and bound.** Confirm explicit scheduling and distribution authority. Convert Adelaide wall time explicitly (example: 17 December 2026, 7:00 am ACDT = `2026-12-16T20:30:00.000Z`). Verify eligibility and record content and package fingerprints before binding. Reconcile existing jobs first. Bind once, read back schedule, destination states and fingerprints, and verify no early publication or delivery. For a new unpublished slug expect public 404. Record any mismatch as blocked. Never manually fire cron to prove natural execution. Keep the YouTube / Production-credential host powered on and reachable across the due window when that host is still required; if it is offline / unavailable, write that evidenced state (do not claim sleep was observed unless evidenced). Prefer cloud staging + private/`publishAt` so Actions prepare/dispatch/reconcile rather than being the sole wall-clock trigger.
+6. **Report B • publication and delivery.** After the due time, obtain natural scheduler evidence and publication timestamp. Verify public HTTP 200, canonical URL, matching title, final invitation and clickable target inside `<article>`, image and applicable media. Chrome does not pass the invitation row. Reconcile every authorised destination with a provider receipt or public URL and check for duplicates. Outcome words: `unknown` has neither success nor failure receipt — do **not** retry UNKNOWN destinations to discover which they are; `ambiguous` (provider accepted, timed out, or returned no id) stays blocked until reconciliation (`channel-execution-guard` → `ambiguous_unresolved`); YouTube with the worker/executor offline is `blocked`, not failed. An hourly monitor pass does not publish and does not list this article’s channel results. PARTIAL remains a legal Report B result. Newsletter FROM investigation is closed: Director confirmation of `Echoes & Visions <newsletter@news.echoesandvisions.com>` stays; do not reopen, rotate, or redeploy to read the masked secret. Escalate only unresolved items with evidence and the smallest next decision.
+
+### Reusable handover
+
+Record both reports under the article's own operations folder. Include evidence links and times, never credentials. Mark unavailable evidence pending. Leave unrelated articles untouched.
+
+| Check | Report A | Report B |
+| --- | --- | --- |
+| Identity | ID, slug, revision, audit, L2 record, fingerprints | Published revision, timestamp, canonical URL |
+| Deployment | Application deployment id and commit, distinct from the monitor checkout SHA | Same pair after publish, plus whether ignore-build left the pin unchanged |
+| Reader experience | Exact closing, target, rendered check, accepted asset hashes | Live closing, link result, image and playback |
+| Execution | Local and UTC time, job ID, pre-publication result | Natural run ID, actual time, duplicate check |
+| Distribution | One row per destination with binding and readiness | One result per destination with receipt or exception |
+| Decision | PASS or HOLD, missing evidence, owner | PASS, PARTIAL or HOLD, next decision — PARTIAL is legal; unknown destinations do not become FAIL |
+
+### Historical example • 13 December 2026 (closed; inspect-only)
+
+- Report A PASS. Schedule `2026-12-16T20:30:00.000Z` (Thursday 17 December 2026, 7:00 am ACDT). Eight destinations. Content and package fingerprints as bound in Report A.
+- LIVE application pin `dpl_EX2wGq7rEt5Rtv6iB8i6izMDhppD` at `19ff97b7`. [PR #24](https://github.com/Dphoshoba/sovereign-ai-system/pull/24) stays **HOLD** and open. The site already serves that commit. Do not merge #24 from this guide.
+- [PR #25](https://github.com/Dphoshoba/sovereign-ai-system/pull/25) merged as `297352d2` and changed the monitor checkout only. Vercel ignore-build canceled the app rebuild. The public pin did not move.
+- Report B PARTIAL (Thursday 17 December 2026). Website 200 on the assigned www URL. X `@GmDavidoshoba` tweet `2133298732858798085` at 7:00:27 am ACDT. Newsletter, LinkedIn, Threads, and Facebook unknown. YouTube long and Shorts blocked on the offline laptop / unavailable worker. Closing invitation absent from the reader body. No retry, no content edit, no credential change.
 
 ## Research-backed editorial workflow (OR-5B)
 
@@ -66,14 +115,14 @@ Engineering implementation of the adopted research-governance specification uses
 - After an authorised save, read the record back and verify its exact content, slug, source set and expected review-required state.
 - Run the **existing** research-preparation process once, only with separate approval and only when the article is in an allowed status. Ensure content and sources are stable first.
 - Check the new audit's actual content fingerprint, source set, engine version and timestamp association. An audit may be rejected for stale association even if the fingerprint matches.
-- **Publication gate (as reported for the 2026-11 release):** consensus >= 80, source quality >= 70, recommendation exactly `publish-ready`, current valid audit, valid lifecycle/schedule and required human editorial approval. Re-read code to verify the gate has not changed. Never bypass or lower it.
+- **Publication gate:** the numeric gate (consensus >= 80, source quality >= 70, recommendation exactly `publish-ready`) is still what the code uses when the pastoral pathway does not apply. When the article is biblical teaching, the audit is EV-REG-SPEC-1.1.0, and documented L2 exists, Category B and D can be eligible without a fabricated `publish-ready` recommendation. A 409 with “Current research audit is not publish-ready.” means the live helper returned not eligible — it does not mean L2 was never recorded. Read the response code and the pin before changing copy or scores. Never bypass or lower the gate.
 - An approved article with a stale audit is **not publishable**. If the audit fails, return to evidence/editorial improvement; do not game scores or automatically retry.
 - Human approval, scheduling and publication are distinct actions, each requiring explicit authorisation. Never invoke cron to force a publish. No automatic email or social send without independent approval.
 - After publication, verify actual status, URL, content and downstream draft-only social/newsletter effects using non-mutating checks. Record the outcome; do not retry a possibly completed publish.
 
 ## Research and audit technical watchpoints
 
-- Source URLs and article content may both participate in the audit fingerprint. Markdown links, including a CTA, may be collected by the research pipeline and affect source quality. Verify how code handles non-evidence links before preparing a new audit.
+- Source URLs and article content may both participate in the audit fingerprint. `isNonResearchNavigationUrl` drops same-site URLs whose path is not `/blog/{slug}`, so the homepage invitation is not a research source, and a prior essay at `/blog/{slug}` still is. The named predicate `isPromotionalSiteInvitationUrl` is the permanent form of that exclusion. Claims extraction skips the closing invitation sentence when `isWebsiteInvitationPassage` matches. Do not delete the invitation to improve source quality.
 - Historical issue: a matching `article-grounded-v7` fingerprint was rejected because the fingerprint note's UTC association timestamp differed from the audit row's timestamp by 10h30m. Reported cause is timezone handling of a timestamp-without-timezone field across runtimes; **hypothesis/implementation finding to reverify in code**, not permission to patch production or waive freshness.
 - Journal sites may reject automated fetches. A blocked fetch is not proof that the research is false. Record unavailable verification accurately and use permitted authoritative copies.
 - Preserve original DOI and source URLs. A secondary institutional article explaining the same study is not an independent second experiment.
@@ -84,6 +133,8 @@ EV-REG-1.0.0 Preview remains sealed at `ev-reg-1.0.0-preview-certified` → `d8f
 
 ## Production release and operational workflow (OR-4/OR-5)
 
+- **Ignore-build.** A merge to `main` can be canceled by the ignored-build step and leave the public deployment where it is. PR #23 and PR #25 both did that. A green or canceled Vercel check on `main` is not a promote.
+- **Controlled CLI pin.** The application moves when an authorised `vercel` promote from a clean checkout of the intended commit updates `sovereign-ai-executive` and the www / apex aliases. Report A’s pin `dpl_EX2wGq7rEt5Rtv6iB8i6izMDhppD` at `19ff97b7` is that kind of move. Record the deployment id after aliases, not the git branch name. Cron may run after a real promotion; ignore-build does not start that cron’s application code.
 - First establish release commit and current production baseline. Keep the dirty development worktree untouched. Prepare a **fresh clean isolated worktree** at the intended commit; verify no `.env*`, `.next`, `.vercel`, credentials or unrelated files enter upload.
 - Before production deployment, verify TypeScript, focused security/publishing tests, full tests and the **committed** build command in an isolated environment with disposable database and dummy external credentials. Measure build-time DB reads/writes and check for prerendered GET handlers with side effects. Never run a local production build with live secrets.
 - Reconfirm project identity, production deployment, alias targets, release commit, cron window and rollback availability immediately before action.
@@ -111,6 +162,8 @@ EV-REG-1.0.0 Preview remains sealed at `ev-reg-1.0.0-preview-certified` → `d8f
 For each milestone provide: exact scope; verified environment and identity; evidence and test results; article ID/status/fingerprint where relevant; changes made or **no changes made**; unresolved risks; precise GO/NO-GO; one next bounded step. Clearly separate user-reported evidence from direct verification. Stop after reporting. Never imply publication eligibility from stored historical scores.
 
 ## Checkpoint — 2026-11-03 (historical; reverify before acting)
+
+These deployment ids and article counts are **not** the December 2026 pin. Current identity is the Startup check, not this checkpoint.
 
 - Project: `echoes-visions-nextjs-cta`; Vercel project `sovereign-ai-executive`.
 - Reported live production commit `bdf9c1986325a57f770e2e42563c0476066991ab`, deployment `dpl_9HAjCfaVPwwDn7pNJFGu98B3iK4p`, public domains `www.echoesandvisions.com`, `echoesandvisions.com`, `sovereign-ai-executive.vercel.app`.
