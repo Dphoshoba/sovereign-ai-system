@@ -1,7 +1,7 @@
-# Biblical Atlas — Visual Verification Matrix (Phases 01–05)
+# Biblical Atlas — Visual Verification Matrix (Phases 01–06)
 
 **Status legend:** ✅ verified with recorded evidence · ⬜ OUTSTANDING — no evidence exists, not claimed.
-**Rule (EV-ATLAS-04 §14):** screenshots are never marked complete without actual evidence. Browser automation proved unstable (daemon IPC failures) and no editor credentials are available to the agent; therefore **every authenticated visual check below is outstanding** and a reproducible manual procedure follows.
+**Rule (EV-ATLAS-04 §14):** screenshots are never marked complete without actual evidence. Browser automation proved unstable (daemon IPC failures) and no editor credentials are available to the agent; therefore **every authenticated visual check below is outstanding** and a reproducible manual procedure follows. **EV-ATLAS-06 V4-04 makes completing this matrix release-blocking (B4 in `release-blockers.md`).** Phase 06 added no new surfaces — gallery and resources rows below are the final additions.
 
 ## Evidence matrix
 

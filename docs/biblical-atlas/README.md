@@ -15,7 +15,8 @@
 | EV-ATLAS-03 | Interactive timeline and genealogy explorers | **Complete, awaiting review** (see `EV-ATLAS-03-acceptance-report.md`, `timeline-source-register.md`, `genealogy-source-register.md`) |
 | EV-ATLAS-04 (+04A) | Covenant & theological explorers; "Rod of His Strength" epilogue | **Complete, awaiting review** (see `EV-ATLAS-04-acceptance-report.md`, `theological-source-register.md`, `visual-verification-matrix.md`) |
 | EV-ATLAS-05 | Illustration gallery & resource centre | **Complete, awaiting review** (see `EV-ATLAS-05-acceptance-report.md`, `resource-inventory.md`, `artwork-correction-register.md`, `resource-delivery-architecture.md`) |
-| EV-ATLAS-06+ | Consolidated verification / publication workflow | Not started |
+| EV-ATLAS-06 | Comprehensive verification & publication readiness | **Complete, awaiting review — HOLD on release** (see `EV-ATLAS-06-acceptance-report.md`, `master-verification-register.md`, `release-blockers.md`) |
+| EV-ATLAS-07 | Publication workflow / release | Not started |
 
 **Unresolved release dependency (all phases):** the live production deploy runs the BA L2 lineage (`19ff97b7`), which has **diverged** from `origin/main`. The atlas branches build on the BA L2 lineage. Before any atlas release, the divergent lineages must be reconciled under separate authorisation — no phase may merge or deploy until then.
 
@@ -209,5 +210,31 @@ docs/biblical-atlas/                                        — + EV-ATLAS-05.md
 2. Editorial verification pass across chapters, explorers, plates and resources (identity + timestamp per record); assign correction-register reviewers and work the 10 open entries.
 3. Consolidated theological/pastoral review per Phase 06 spec; publication workflow design against the documented delivery architecture.
 4. Resolve the divergent production lineage before any merge/deploy planning.
+
+---
+
+## Phase 06 record (EV-ATLAS-06)
+
+**Branch:** `hermes/ev-atlas-06-comprehensive-verification` from accepted baseline `8b9fbc9d`.
+**Scope:** verification and controlled remediation only — no features. Seven gates V1–V7 consolidated in `master-verification-register.md`; nine new registers/reports; one real defect found and fixed; reviewer assigned to all 10 artwork corrections. **Disposition: HOLD on release** (`release-blockers.md` B1–B9).
+
+### Outcomes that changed code (controlled remediation, §12)
+
+1. **Download-seam bug (found by the new V5 link-integrity test):** Phase-05 download hrefs use resource ids (`res-*`) but `resolveResourceDownload` looked up generated fact keys — every real download would have 404'd for editors. Fixed at the root: resolver walks the registry chain (id → entry → fileId → facts); raw fact keys now rejected; regression pinned.
+2. **Correction-register reviewer assignment** (§7): David George (designated per §5) — assignment explicitly pending confirmation, never approval; statuses remain `open`.
+3. **New machine gates:** KJV versification fixture + `atlas-scripture-audit.test.ts` (11 tests: 300+ structured refs, 200+ prose mentions, genealogy ordering vs snapshots, counts/quotations); `atlas-links.test.ts` (4 tests); `audit_resource_refs.py` (1,015 refs in 13 binaries — 0 invalid).
+
+### Decisions
+
+1. **Verification data lives in docs, not types** — the registers are markdown with machine evidence links; no speculative typed register modules (the code-side registries already enforce the invariants).
+2. **Honest BLOCKED states over manufactured passes** — every credential-dependent or human-judgment item is BLOCKED/Not started with the precise remaining action (`release-blockers.md`).
+3. **Lineage analysis stayed read-only** — merge-tree dry-run predicts a single `vercel.json` cron conflict; strategy documented, nothing merged.
+4. **Build isolation note:** Turbopack rejects symlinked node_modules ("points out of the filesystem root") — production builds must run in the real worktree, not ext4 link-worktrees (vitest tolerates symlinks; turbopack doesn't).
+
+### Requirements for EV-ATLAS-07
+
+1. Work `release-blockers.md` B1–B9 (human decisions, visual matrix, permissions, integration + storage authorisations).
+2. Publication workflow build per Phase 07 spec against `resource-delivery-architecture.md` and the git-based (or approved persisted) approval mechanism.
+3. Epilogue deliverable intake when files exist (import only real bytes + checksum).
 
 **Soli Deo Gloria — To God Alone Be the Glory.**
