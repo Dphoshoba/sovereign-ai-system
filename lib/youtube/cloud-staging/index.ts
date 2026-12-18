@@ -15,3 +15,40 @@ export {
   sha256HexEquals,
   verifyAcceptedMediaSha256,
 } from "./sha256"
+export {
+  SUPABASE_FREE_MAX_FILE_BYTES,
+  YOUTUBE_LONG_TARGET_BYTES,
+  VIDEO_MASTERS_DESIGN_LIMIT_BYTES,
+  SYNTHETIC_OVER_FREE_CAP_BYTES,
+  assertStagingCapacity,
+  supportsYoutubeLongMaster,
+} from "./storage-limits"
+export {
+  probeSupabaseStorageFileSizeLimit,
+  STORAGE_ROUTE_SUPABASE_PRIVATE,
+  STORAGE_ROUTE_R2_PENDING_APPROVAL,
+  type StorageLimitProbeResult,
+  type StorageRouteDecision,
+} from "./storage-limit-probe"
+export {
+  buildPrivateR2OptionProposal,
+  PLANNING_USD_AUD,
+  type R2OptionProposal,
+} from "./r2-option-proposal"
+export {
+  createSyntheticLargeMediaFixture,
+  materialiseOverFreeCapFixture,
+  type SyntheticLargeMediaFixture,
+} from "./synthetic-large-media"
+export {
+  createMockYoutubeProvider,
+  dispatchPreviewYoutubeKind,
+  runPreviewYoutubeStagingDispatch,
+  type PreviewYoutubeStagingDispatchResult,
+  type PreviewDispatchKindResult,
+  type MockYoutubeProvider,
+} from "./preview-dispatch"
+export {
+  cloudMediaObjectKey,
+  isCloudRelativeObjectKey,
+} from "./object-keys"

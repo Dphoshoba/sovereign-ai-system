@@ -9,6 +9,10 @@
 import { sha256Bytes } from "../youtube/cloud-staging/sha256"
 import type { MediaStagingStore } from "../youtube/cloud-staging/types"
 import {
+  cloudMediaObjectKey,
+  isCloudRelativeObjectKey,
+} from "../youtube/cloud-staging/object-keys"
+import {
   claimNextYoutubeUploadJob,
   reconcileInterruptedYoutubeUpload,
   YOUTUBE_UPLOAD_LONG_JOB,
@@ -123,24 +127,10 @@ export type SyntheticLifecycleResult = {
   laptopIndependentPaths: boolean
 }
 
-/** Cloud-relative object keys only — never Windows or laptop absolute paths. */
-export function cloudMediaObjectKey(
-  articleId: string,
-  kind: "long" | "shorts" | "thumb",
-): string {
-  return `youtube-masters/${articleId}/${kind}.bin`
-}
-
-export function isCloudRelativeObjectKey(objectKey: string): boolean {
-  if (!objectKey) return false
-  if (objectKey.includes("\\")) return false
-  if (/^[A-Za-z]:/.test(objectKey)) return false
-  if (objectKey.startsWith("/Users/") || objectKey.startsWith("/home/")) {
-    return false
-  }
-  if (objectKey.startsWith("C:") || objectKey.startsWith("c:")) return false
-  return !objectKey.startsWith("/")
-}
+export {
+  cloudMediaObjectKey,
+  isCloudRelativeObjectKey,
+} from "../youtube/cloud-staging/object-keys"
 
 /**
  * Mocked private+publishAt status payload (no filesystem, no live API).
