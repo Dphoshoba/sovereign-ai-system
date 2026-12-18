@@ -253,9 +253,11 @@ Authoritative Preview facts (do not re-probe as unknown):
 - Preview SQL (Director-supplied): `AiJob.claimedBy` absent, `claimedAt` absent, `AiJob_claimedBy_idx` absent — treat as not present until additive migration GO.
 - Independently approved SHA-256 remains mandatory before provider dispatch (staged self-hash is not approval).
 - Capacity / MIME / cloud-relative key gates run **before** staging. Resumable staging may be **planned** in code; live stage requires separate GO.
-- Migration SQL and bucket creation instructions are prepared on-branch; agents must **not** apply migrations or create buckets from this skill.
+- Migration SQL and bucket creation instructions are prepared on-branch. Under **explicit Director Controlled Preview authorisation**, Preview-only migrate/bucket/synthetic scripts may run only with `EV_PREVIEW_*` credentials (never bare `DATABASE_URL`, never Production). Default: do not apply/create from this skill.
+- Feature flag `PREVIEW_VIDEO_MASTERS_STAGING` defaults **OFF**. Bind secrets only via Apps > App Secrets — never paste into chat.
 
-Activation checklist: `/cursor/stores/bc-981b874d-c1e8-4d64-b551-e458f746e420/docs/ev-ops-08c-activation/activation-checklist.md`.
+Activation checklist: `/cursor/stores/bc-981b874d-c1e8-4d64-b551-e458f746e420/docs/ev-ops-08c-activation/activation-checklist.md`.  
+Controlled Preview package: `/cursor/stores/bc-981b874d-c1e8-4d64-b551-e458f746e420/docs/ev-ops-08c/ev-ops-08c-controlled-preview-acceptance.md`.
 
 ## Maintenance
 

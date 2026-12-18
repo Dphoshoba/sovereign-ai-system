@@ -116,3 +116,28 @@ export {
   type R2HumanActionsChecklist,
   type R2HumanActionItem,
 } from "./r2-human-actions-checklist"
+export {
+  runControlledPreviewPreflight,
+  isPreviewVideoMastersStagingArmed,
+  PREVIEW_VIDEO_MASTERS_STAGING_FLAG,
+  type ControlledPreviewPreflightResult,
+} from "./controlled-preview-preflight"
+export {
+  observeEvPreviewCredentials,
+  loadEvPreviewCredentials,
+  EV_PREVIEW_SECRET_NAMES,
+  EV_PREVIEW_SUPABASE_URL,
+  EV_PREVIEW_SUPABASE_SERVICE_ROLE_KEY,
+  EV_PREVIEW_DATABASE_URL,
+  type EvPreviewCredentialObservation,
+} from "./preview-credentials"
+export {
+  createSupabaseVideoMastersStore,
+  tryCreateArmedPreviewVideoMastersStore,
+  planSupabaseResumableSession,
+  type ResumableSupabaseSessionPlan,
+} from "./supabase-video-masters-store"
+export {
+  runControlledPreviewE2eSimulation,
+  EIGHT_DESTINATION_NAMES,
+} from "./controlled-preview-e2e-sim"
