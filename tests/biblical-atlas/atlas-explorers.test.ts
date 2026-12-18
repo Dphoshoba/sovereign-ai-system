@@ -5,6 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 import GenealogyExplorer from "../../components/biblical-atlas/GenealogyExplorer"
 import TeachingEntryCard from "../../components/biblical-atlas/TeachingEntryCard"
+import ThemeExplorerView from "../../components/biblical-atlas/ThemeExplorerView"
 import TimelineExplorer from "../../components/biblical-atlas/TimelineExplorer"
 import { atlasChapterBlockReason } from "../../lib/biblical-atlas/publication-guard"
 import {
@@ -505,5 +506,23 @@ describe("EV-ATLAS-06R Batch 1 authorial corrections", () => {
     expect(adam.body).toContain("Adam's sonship was created")
     expect(adam.body).toContain("eternal and divine")
     expect(adam.body).toContain("second man is the Lord from heaven")
+  })
+})
+
+describe("R8 approved master illustration (epilogue panorama)", () => {
+  it("renders the approved artwork in the epilogue explorer view with accessible alt text", async () => {
+    const { EPILOGUE_EXPLORER } = await import("../../lib/biblical-atlas/explorer")
+    const { ATLAS_CHAPTERS } = await import("../../lib/biblical-atlas/registry")
+    const html = renderToStaticMarkup(
+      createElement(ThemeExplorerView, {
+        explorer: EPILOGUE_EXPLORER,
+        chapters: ATLAS_CHAPTERS,
+        timelineEvents: ATLAS_TIMELINE,
+      }),
+    )
+    expect(html).toContain("Master illustration")
+    expect(html).toContain("/api/biblical-atlas/artwork/epilogue-panorama-rod-dove_v1.png")
+    expect(html).toContain("three golden chains lettered THE PROMISE, THE OATH and THE ANCHOR")
+    expect(html).toContain("Artwork: approved")
   })
 })

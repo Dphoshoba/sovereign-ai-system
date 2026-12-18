@@ -132,7 +132,7 @@ describe("source provenance", () => {
   })
 
   it("matches every artwork file on disk against its recorded checksum", () => {
-    expect(ATLAS_ARTWORK_INVENTORY).toHaveLength(11)
+    expect(ATLAS_ARTWORK_INVENTORY).toHaveLength(12)
     for (const asset of ATLAS_ARTWORK_INVENTORY) {
       const data = readFileSync(join(root, "content/biblical-atlas/artwork", asset.file))
       expect(createHash("sha256").update(data).digest("hex"), asset.file).toBe(asset.sha256)

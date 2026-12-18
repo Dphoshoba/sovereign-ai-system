@@ -4,6 +4,8 @@
 
 ## What v0 contains (`resource-candidates/v0/epilogue/`, manifest with sha256 per file)
 
+**R8 update (2026-12-18):** the approved master panorama (`epilogue-panorama-rod-dove_v1.png`, sha256 `1d58439bd3919e1b…`) is now **embedded** in all four candidate documents (replacing the artwork placeholders); the manifest records the artwork sha256 alongside the source-module sha256. Documents remain DRAFT — PENDING REVIEW (theological text decisions outstanding); the embedded artwork itself is authorially approved.
+
 | File | Asset-request item | Content |
 |---|---|---|
 | `E11_The_Rod_of_His_Strength_Companion_Study.docx` | R12 | Study-session compilation of the verified in-app epilogue teaching (13 entries + threefold table + safeguards verbatim + scripture lists + provenance). **No study questions invented** — manuscript-derived questions await the author. |

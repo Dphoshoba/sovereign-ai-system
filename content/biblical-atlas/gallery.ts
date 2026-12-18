@@ -37,12 +37,17 @@ function plate(
   scriptures: ScriptureReferenceData[],
   theologicalClassification: AtlasGalleryPlate["theologicalClassification"],
   correctionIds: string[],
+  explorerId: string | null = null,
+  provenance: string = IMPORT_PROVENANCE,
+  editorialStatus: AtlasGalleryPlate["editorialStatus"] = "draft",
+  artworkVerification: AtlasGalleryPlate["artworkVerification"] = "unverified",
 ): AtlasGalleryPlate {
   return {
     file,
     plateId,
     title,
     chapterId,
+    explorerId,
     description,
     format,
     widthPx,
@@ -52,9 +57,9 @@ function plate(
     scriptures,
     theologicalClassification,
     correctionIds,
-    editorialStatus: "draft",
-    artworkVerification: "unverified",
-    provenance: IMPORT_PROVENANCE,
+    editorialStatus,
+    artworkVerification,
+    provenance,
   }
 }
 
@@ -216,6 +221,26 @@ export const ATLAS_GALLERY_PLATES: AtlasGalleryPlate[] = [
     [ref("Hebrews 9:26"), ref("2 Samuel 7:12-16")],
     "illustrative-typology",
     ["corr-perfect-sacrifice-distinction"],
+  ),
+  plate(
+    "epilogue-panorama-rod-dove_v1.png",
+    "atlas-plate-11",
+    "Atlas plate 11 — The Rod of His Strength and the Ark of Salvation",
+    null,
+    "Authorially approved master panorama for the concluding epilogue: Christ enthroned in Heavenly Zion with the rod of royal authority and the majestic dove; the promise, oath and anchor chains (Hebrews 6:17-20); the Ark of Salvation receiving liberated humanity; the consequences of sin within the sea; earthly kings submitting to Christ's sovereign authority. The three chains are an illustrative devotional framework, not a lexical definition.",
+    "png",
+    1670,
+    941,
+    [
+      "Approved master (v1) supplied and accepted by David George on 2026-12-18 (R8 authorial acceptance); no earlier edition exists; original preserved unaltered.",
+    ],
+    [ref("Psalm 110:1-2"), ref("Hebrews 6:17-20"), ref("Genesis 6:14-22")],
+    "illustrative-typology",
+    [],
+    "rod-of-his-strength",
+    "Supplied by David George as the approved master illustration for the epilogue (R8 acceptance, 2026-12-18); sha256 1d58439bd3919e1b… registered in the artwork inventory at intake; integrated unmodified at original resolution.",
+    "approved",
+    "approved",
   ),
 ]
 

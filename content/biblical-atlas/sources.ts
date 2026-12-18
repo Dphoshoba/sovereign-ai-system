@@ -80,6 +80,11 @@ const sources: AtlasSources = {
       "file": "image20.jpg",
       "sha256": "5d9753c157397040da991d9f50d4ba6b8e3b4f0ccc1b910092c3e2359f21b0fc",
       "bytes": 899643
+    },
+    {
+      "file": "epilogue-panorama-rod-dove_v1.png",
+      "sha256": "1d58439bd3919e1be524237d946be73f297bca4c922660dca88c986f8138cdd6",
+      "bytes": 3431525
     }
   ],
   "supportingSourcesPresent": [

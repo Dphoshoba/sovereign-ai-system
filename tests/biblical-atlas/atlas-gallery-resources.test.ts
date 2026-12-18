@@ -14,6 +14,7 @@ import {
   EPILOGUE_RESOURCE_COLLECTION,
 } from "../../content/biblical-atlas/resources"
 import { RESOURCE_FILES, THUMBNAIL_FILES } from "../../content/biblical-atlas/resource-files"
+import { EPILOGUE_EXPLORER, THEME_EXPLORERS } from "../../lib/biblical-atlas/explorer"
 import {
   EPILOGUE_COLLECTION_TITLE,
   RESOURCE_SECTION_ORDER,
@@ -30,7 +31,7 @@ const resourcesRoot = join(root, "content", "biblical-atlas", "resources")
 const artworkRoot = join(root, "content", "biblical-atlas", "artwork")
 
 const chapterIds = new Set(ATLAS_CHAPTERS.map((c) => c.id))
-const views = buildGalleryPlates(ATLAS_CHAPTERS)
+const views = buildGalleryPlates(ATLAS_CHAPTERS, [...THEME_EXPLORERS, EPILOGUE_EXPLORER])
 const resourceViews = buildResourceViews(
   ATLAS_CHAPTERS.map((c) => ({ id: c.id, title: c.title, sequence: c.sequence, slug: c.slug })),
 )
@@ -43,16 +44,16 @@ function sha256(path: string): string {
 }
 
 describe("illustration gallery registry integrity (EV-ATLAS-05 §4)", () => {
-  it("registers exactly the eleven imported plates, joined to the inventory", () => {
-    expect(ATLAS_GALLERY_PLATES).toHaveLength(11)
-    expect(new Set(ATLAS_GALLERY_PLATES.map((p) => p.file)).size).toBe(11)
+  it("registers exactly the imported plates plus approved intake plates, joined to the inventory", () => {
+    expect(ATLAS_GALLERY_PLATES).toHaveLength(12)
+    expect(new Set(ATLAS_GALLERY_PLATES.map((p) => p.file)).size).toBe(12)
     expect(ATLAS_GALLERY_PLATES.map((p) => p.file).sort()).toEqual(
       ATLAS_ARTWORK_INVENTORY.map((a) => a.file).sort(),
     )
   })
 
-  it("joins every plate to a chapter or front-matter record (single source of truth)", () => {
-    expect(views).toHaveLength(11)
+  it("joins every plate to a chapter, front-matter or explorer record (single source of truth)", () => {
+    expect(views).toHaveLength(12)
     const frontMatter = views.filter((v) => v.plateId === null)
     expect(frontMatter).toHaveLength(1)
     expect(frontMatter[0].file).toBe("image1.png")
@@ -61,12 +62,16 @@ describe("illustration gallery registry integrity (EV-ATLAS-05 §4)", () => {
       expect(view.alt.length, view.file).toBeGreaterThan(20)
       expect(["unavailable", "imported", "pending-review", "corrections-required", "verified", "approved"], view.file).toContain(view.artworkState)
       if (view.plateId) {
-        expect(view.chapterSlug, view.file).toBeTruthy()
-        expect(view.chapterTitle!.length, view.file).toBeGreaterThan(3)
+        expect(view.chapterSlug ?? view.explorerId, view.file).toBeTruthy()
+        if (view.chapterSlug) {
+          expect(view.chapterTitle!.length, view.file).toBeGreaterThan(3)
+        }
       }
     }
-    // Plates 01-10 map to chapters 01-10 in order.
-    const plated = views.filter((v) => v.plateId !== null).sort((a, b) => a.plateId!.localeCompare(b.plateId!))
+    // Plates 01-10 map to chapters 01-10 in order (explorer-owned plates excluded).
+    const plated = views
+      .filter((v) => v.plateId !== null && v.chapterSlug !== null)
+      .sort((a, b) => a.plateId!.localeCompare(b.plateId!))
     expect(plated.map((v) => v.chapterSequence)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
   })
 
@@ -82,6 +87,13 @@ describe("illustration gallery registry integrity (EV-ATLAS-05 §4)", () => {
       expect(plate.heightPx, plate.file).toBeGreaterThan(100)
       expect(plate.format, plate.file).toBe(plate.file.endsWith(".png") ? "png" : "jpeg")
       expect(["explicit-scripture", "theological-interpretation", "traditional-interpretation", "illustrative-typology", "practical-application"], plate.file).toContain(plate.theologicalClassification)
+      if (plate.file === "epilogue-panorama-rod-dove_v1.png") {
+        // R8 authorial acceptance (David George, 2026-12-18): the supplied master is registered approved.
+        expect(plate.editorialStatus).toBe("approved")
+        expect(plate.artworkVerification).toBe("approved")
+        expect(plate.provenance).toContain("1d58439bd3919e1b")
+        continue
+      }
       expect(plate.editorialStatus).toBe("draft")
       expect(plate.artworkVerification).toBe("unverified")
       expect(plate.provenance).toContain("aa2a5eda30489a46")
@@ -107,9 +119,9 @@ describe("illustration gallery registry integrity (EV-ATLAS-05 §4)", () => {
   })
 
   it("generated thumbnails exist on disk, are listed, and reuse the protected route", () => {
-    expect(THUMBNAIL_FILES).toHaveLength(11)
+    expect(THUMBNAIL_FILES).toHaveLength(12)
     for (const thumb of THUMBNAIL_FILES) {
-      expect(thumb.file).toMatch(/^thumb_image\d+\.jpg$/)
+      expect(thumb.file).toMatch(/^thumb_(image\d+|[a-z0-9-]+_v\d+)\.jpg$/)
       const path = join(artworkRoot, thumb.file)
       expect(sha256(path), thumb.file).toBe(thumb.sha256)
       expect(thumb.bytes).toBeLessThan(200_000) // §13: listings never load full-resolution art
@@ -120,7 +132,7 @@ describe("illustration gallery registry integrity (EV-ATLAS-05 §4)", () => {
     }
     for (const view of views) {
       expect(view.thumbnailSrc).toBe(`/api/biblical-atlas/artwork/${view.thumbnailSrc.split("/").pop()}`)
-      expect(view.src).toMatch(/^\/api\/biblical-atlas\/artwork\/image/)
+      expect(view.src).toMatch(/^\/api\/biblical-atlas\/artwork\/(image|epilogue-)/)
     }
   })
 })
@@ -314,7 +326,7 @@ describe("gallery and resource-centre markup (EV-ATLAS-05 §5/§8/§12/§14)", (
     expect(html).toContain('<label class="atlas-gallery-filter" for="atlas-gallery-chapter">')
     expect(html).toContain("<select")
     expect(html).toContain('value="front-matter"')
-    expect(html).toContain("Showing 11 of 11 illustrations")
+    expect(html).toContain("Showing 12 of 12 illustrations")
     expect(html).toContain("<dialog")
     expect(html).toContain('aria-haspopup="dialog"')
     expect(html).toContain('loading="lazy"')
@@ -322,8 +334,8 @@ describe("gallery and resource-centre markup (EV-ATLAS-05 §5/§8/§12/§14)", (
     expect(html).toContain("/api/biblical-atlas/artwork/thumb_")
     expect(html).not.toContain('class="atlas-gallery-thumb" src="/api/biblical-atlas/artwork/image')
     // Every image has meaningful alt text; states are text badges.
-    expect((html.match(/<img /g) ?? []).length).toBe(11)
-    expect((html.match(/alt="/g) ?? []).length).toBeGreaterThanOrEqual(11)
+    expect((html.match(/<img /g) ?? []).length).toBe(12)
+    expect((html.match(/alt="/g) ?? []).length).toBeGreaterThanOrEqual(12)
     expect(html).toContain("Artwork: pending-review")
     // Closed dialog present; lightbox controls tested via GalleryLightbox below.
     expect(html).toContain('<dialog class="atlas-lightbox" aria-label="Illustration viewer">')

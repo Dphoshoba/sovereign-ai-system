@@ -275,6 +275,12 @@ const rodOfHisStrength: AtlasThemeExplorer = {
     "tl-17-return-of-christ",
     "tl-18-new-creation",
   ],
+  illustration: {
+    src: "/api/biblical-atlas/artwork/epilogue-panorama-rod-dove_v1.png",
+    alt: "The Rod of His Strength and the Ark of Salvation: Christ enthroned in Heavenly Zion holding the rod of royal authority, the majestic white dove before Him, three golden chains lettered THE PROMISE, THE OATH and THE ANCHOR reaching from a heavenly anchor to the Ark of Salvation, liberated humanity climbing into the ark from a stormy sea, and earthly kings submitting below.",
+    caption: "Approved master panorama for the epilogue (R8 acceptance, David George, 2026-12-18). The three chains are an illustrative devotional framework drawn from Hebrews 6:17-20 — the promise and oath are the two immutable things, and hope is the anchor of the soul.",
+    artworkState: "approved",
+  },
   editorialStatus: "draft",
   scriptureVerification: "unverified",
   provenance: ROD_PROVENANCE,

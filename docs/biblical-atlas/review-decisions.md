@@ -35,3 +35,11 @@ Decisions are recorded **only** from David George's explicit words, with identit
 ## Pending batches
 
 Batch 2 (TR-03, TR-04) · Batch 3 (TR-05, TR-06) · Batch 4 (TR-07, TR-08) · Batch 5 (TR-09, TR-10) · Batch 6 (TR-11–TR-13) · Batch 7 (TR-14) — all AWAITING DECISION; plates 01, 03–10 + front proof await per-item artwork decisions.
+
+## R8 — Master artwork authorial acceptance (2026-12-18)
+
+**Decision:** David George — **APPROVED master illustration for integration**: "The Rod of His Strength and the Ark of Salvation".
+**Supplied file:** `Ark of Salvation_ Three Golden Chains.png` → intaken unmodified as `content/biblical-atlas/artwork/epilogue-panorama-rod-dove_v1.png` · 1670×941 PNG · 3,431,525 bytes · sha256 `1d58439bd3919e1be524237d946be73f297bca4c922660dca88c986f8138cdd6` · thumbnail derivative `thumb_epilogue-panorama-rod-dove_v1.jpg` (420×237, sha256 `d8276f587a8e30266be76eabb7a3aadc44a3d5bfeeb1914e691a2ed9aaa8ca0d`).
+**Agent verification before intake:** visual inspection against the acceptance checklist — all ten identity elements present (Christ enthroned in Zion with rod; prominent white dove; heavenly anchor; chains lettered THE PROMISE / THE OATH / THE ANCHOR; vessel lettered ARK OF SALVATION; liberated humanity entering; sea consequences unlabelled; submitting kings); lettering spelling correct; three chains recorded as illustrative devotional framework (Hebrews 6:17-20), not lexical definition.
+**Registered:** gallery plate 11 (`atlas-plate-11`, explorer-owned via `rod-of-his-strength` illustration record, artworkState `approved`); artwork inventory + thumbnail allowlist entries; epilogue explorer view renders it via the shared IllustrationViewer; R10/R11 candidate drafts regenerated with the artwork embedded (placeholders replaced).
+**Scope (verbatim boundary):** this approval applies specifically to the supplied master illustration. It does not approve other artwork, theological content or production deployment. Plates 02/06 corrected editions, front-matter proof and all theological decisions remain open. Production HOLD unchanged.

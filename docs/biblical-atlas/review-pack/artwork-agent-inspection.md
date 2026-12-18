@@ -17,7 +17,7 @@
 | 08 Kingdom | image18.jpg | ✅ (below) | — | ✅ original | ✅ inspected | ❌ |
 | 09 Paradise | image19.jpg | ✅ (below) | — | ✅ original | ✅ inspected | ❌ |
 | 10 Centre | image20.jpg | ✅ (below) | — | ✅ original | ✅ inspected | ❌ |
-| Panoramic Rod & Dove | — (absent) | ✅ (`panoramic-rod-dove-spec.md`) | ❌ not generated | ❌ | ❌ | ❌ |
+| Panoramic Rod & Dove | epilogue-panorama-rod-dove_v1.png | ✅ | — (supplied, not generated) | ✅ 2026-12-18 (R8) | ✅ inspected (agent, pre-intake) | ✅ David George 2026-12-18 |
 
 No draft artwork has been generated and no artwork imported this milestone; corrected editions remain **new assets only** (originals preserved, checksums unchanged).
 

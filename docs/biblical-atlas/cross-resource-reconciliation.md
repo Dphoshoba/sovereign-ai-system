@@ -59,6 +59,10 @@ Quotation-accuracy/attribution/data-reconciliation fixes from the deep analysis 
 
 **Deferred to reviewer (NOT applied):** B6 normalisation family (dashes, bookless elisions, fulfilment spelling, apostrophes); Jeremiah 31:33 "I" variance; Genesis 17:13 "shall be"; origin-label mismatches (TR-06/TR-12); Bethel heading/body; subtitle asymmetry (TR-10); P-10-2/P-10-3 table cells; TR-13 near-KJV phrasing + chapter disclaimer; Psalm 110:5 tense paraphrase. All itemised in A2 findings + dossier "Cross-area observations".
 
+### R8 master artwork intake (2026-12-18)
+
+Approved master panorama intaken unmodified: `epilogue-panorama-rod-dove_v1.png` (sha256 `1d58439bd3919e1b…`, 3,431,525 B, 1670×941) + thumbnail derivative; registered as gallery plate 11 (explorer-owned, artworkState approved); epilogue explorer + gallery render it; R10/R11/R12/R13 candidate documents regenerated with the artwork embedded (placeholders replaced); master book + workbook usage reserved for the coordinated regeneration (AUTH-002 §2); documentary brief will reference it. Original Downloads file untouched; no other artwork approved by this decision.
+
 ### M04 draft candidate collection v0 (2026-12-18)
 
 Epilogue candidate documents generated deterministically from the verified in-app teaching text (`scripts/atlas/build_candidate_docs.py`; source module sha256 `fc7ec2b477820d37…` in manifest): companion study DOCX (R12), teaching manuscript DOCX (R13), poster draft PDF with artwork placeholder (R10-draft, blocked by R8), presentation draft PPTX 21 slides (R11-draft), approved-changes compilation MD (regeneration input). All watermarked DRAFT — PENDING REVIEW; originals untouched; no study questions invented; read-back verification passed. Coordinated master regeneration remains ONE pass after M09 per AUTH-002 §2. Report: `resource-candidates/COLLECTION-REPORT.md`; checksums: `resource-candidates/v0/epilogue/manifest.json`.

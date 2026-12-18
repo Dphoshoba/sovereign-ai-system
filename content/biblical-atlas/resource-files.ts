@@ -239,5 +239,10 @@ export const THUMBNAIL_FILES: { file: string; sha256: string; bytes: number }[] 
     "file": "thumb_image20.jpg",
     "sha256": "051f12636d43715cf84f352533bd6d209ca26fdebf0e6b57387f30ae48198e64",
     "bytes": 69065
+  },
+  {
+    "file": "thumb_epilogue-panorama-rod-dove_v1.jpg",
+    "sha256": "d8276f587a8e30266be76eabb7a3aadc44a3d5bfeeb1914e691a2ed9aaa8ca0d",
+    "bytes": 53969
   }
 ]

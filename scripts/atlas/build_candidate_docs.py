@@ -19,6 +19,7 @@ from docx import Document
 from docx.shared import Pt
 from fpdf import FPDF
 from pptx import Presentation
+from pptx.slide import Slide
 from pptx.util import Inches
 
 DRAFT = "DRAFT CANDIDATE — PENDING AUTHORIAL REVIEW (EV-ATLAS-FINAL-001 M04). Not final; not approved; not for distribution."
@@ -42,11 +43,17 @@ def scripture_text(refs: list) -> str:
     return "; ".join(out)
 
 
-def entry_doc(doc: Document, data: dict, flow: bool) -> None:
+def entry_doc(doc: Document, data: dict, flow: bool, artwork: Path | None) -> None:
     doc.add_heading(data.get("title", "The Rod of His Strength"), 0)
     sub = doc.add_paragraph()
     sub.add_run("Echoes & Visions Biblical Teaching Atlas — Epilogue (Psalm 110)").italic = True
     stamp(doc)
+    if artwork:
+        doc.add_picture(str(artwork), width=Inches(6.5))
+        cap = doc.add_paragraph()
+        cap.add_run("The Rod of His Strength and the Ark of Salvation — approved master illustration "
+                    "(R8 acceptance, David George, 2026-12-18). The three chains are an illustrative "
+                    "devotional framework (Hebrews 6:17-20).").italic = True
     doc.add_paragraph(f"Generated {date.today().isoformat()} from the verified in-app epilogue explorer "
                       f"(content/biblical-atlas/explorers/rod-of-his-strength.ts). Status: draft/pending-review.")
     if data.get("qualifications"):
@@ -114,7 +121,7 @@ def entry_doc(doc: Document, data: dict, flow: bool) -> None:
         doc.add_paragraph(json.dumps(prov, indent=1) if isinstance(prov, (dict, list)) else str(prov))
 
 
-def poster_pdf(out: Path, data: dict) -> None:
+def poster_pdf(out: Path, data: dict, artwork: Path | None) -> None:
     pdf = FPDF(format="A3")
     # Unicode TTF (em-dashes/ellipsis in the teaching text); DejaVu ships with the OS.
     # ponytail: no italic variant registered — style="I" falls back to regular; add DejaVuSans-Oblique if ever packaged.
@@ -136,10 +143,13 @@ def poster_pdf(out: Path, data: dict) -> None:
     pdf.ln(8)
     pdf.set_draw_color(212, 175, 55)
     pdf.set_line_width(0.8)
-    pdf.rect(30, pdf.get_y(), 237, 150)
-    pdf.set_xy(30, pdf.get_y() + 60)
-    pdf.set_font(F, "I", 14)
-    pdf.cell(237, 10, "[ ARTWORK PLACEHOLDER — panoramic Rod & Dove master artwork (asset request R8) ]", align="C", new_x="LMARGIN", new_y="NEXT")
+    if artwork:
+        pdf.image(str(artwork), x=30, y=pdf.get_y(), w=237)
+    else:
+        pdf.rect(30, pdf.get_y(), 237, 150)
+        pdf.set_xy(30, pdf.get_y() + 60)
+        pdf.set_font(F, "I", 14)
+        pdf.cell(237, 10, "[ ARTWORK PLACEHOLDER — panoramic Rod & Dove master artwork (asset request R8) ]", align="C", new_x="LMARGIN", new_y="NEXT")
     pdf.set_y(190)
     pdf.set_x(pdf.l_margin)
     pdf.set_font(F, "B", 14)
@@ -167,13 +177,13 @@ def poster_pdf(out: Path, data: dict) -> None:
     pdf.output(str(out))
 
 
-def deck_pptx(out: Path, data: dict) -> None:
+def deck_pptx(out: Path, data: dict, artwork: Path | None) -> None:
     prs = Presentation()
     prs.slide_width = Inches(13.333)
     prs.slide_height = Inches(7.5)
     blank = prs.slide_layouts[6]
 
-    def slide() -> object:
+    def slide() -> Slide:
         return prs.slides.add_slide(blank)
 
     def text(sl, top, txt, size=18, bold=False, left=0.6, width=12.1, height=1.2):
@@ -191,8 +201,12 @@ def deck_pptx(out: Path, data: dict) -> None:
     text(s, 3.5, "Psalm 110 — Epilogue of the Echoes & Visions Biblical Teaching Atlas", 20)
     text(s, 6.6, DRAFT, 10)
     s = slide()
-    text(s, 0.4, "[ Artwork placeholder — panoramic Rod & Dove master artwork (asset request R8) ]", 16, True)
-    text(s, 6.6, DRAFT, 10)
+    if artwork:
+        s.shapes.add_picture(str(artwork), Inches(1.5), Inches(1.0), width=Inches(10.3))
+        text(s, 6.3, "The Rod of His Strength and the Ark of Salvation — approved master illustration (R8, 2026-12-18)", 12)
+    else:
+        text(s, 0.4, "[ Artwork placeholder — panoramic Rod & Dove master artwork (asset request R8) ]", 16, True)
+    text(s, 6.9, DRAFT, 10)
     for q in (data.get("qualifications") or [])[:4]:
         s = slide()
         text(s, 0.4, "Interpretive safeguard", 24, True)
@@ -247,17 +261,19 @@ def main() -> None:
     data = json.loads(epilogue_json.read_text(encoding="utf-8"))
     out = repo_root / "docs/biblical-atlas/resource-candidates/v0/epilogue"
     out.mkdir(parents=True, exist_ok=True)
+    artwork = repo_root / "content/biblical-atlas/artwork/epilogue-panorama-rod-dove_v1.png"
+    artwork = artwork if artwork.exists() else None
 
     study = Document()
-    entry_doc(study, data, flow=False)
+    entry_doc(study, data, flow=False, artwork=artwork)
     study.save(out / "E11_The_Rod_of_His_Strength_Companion_Study.docx")
 
     manu = Document()
-    entry_doc(manu, data, flow=True)
+    entry_doc(manu, data, flow=True, artwork=artwork)
     manu.save(out / "E11_The_Rod_of_His_Strength_Teaching_Manuscript.docx")
 
-    poster_pdf(out / "E11_The_Rod_of_His_Strength_poster_DRAFT.pdf", data)
-    deck_pptx(out / "E11_The_Rod_of_His_Strength_presentation_DRAFT.pptx", data)
+    poster_pdf(out / "E11_The_Rod_of_His_Strength_poster_DRAFT.pdf", data, artwork)
+    deck_pptx(out / "E11_The_Rod_of_His_Strength_presentation_DRAFT.pptx", data, artwork)
     approved_changes(out / "approved-changes-compilation.md", repo_root)
 
     manifest = {
@@ -267,6 +283,7 @@ def main() -> None:
             "module": "content/biblical-atlas/explorers/rod-of-his-strength.ts",
             "sha256": sha256(repo_root / "content/biblical-atlas/explorers/rod-of-his-strength.ts"),
         },
+        "artwork": {"file": artwork.name, "sha256": sha256(artwork)} if artwork else None,
         "status": "draft/pending-review — not final, not approved, not distributed",
         "files": [],
     }
