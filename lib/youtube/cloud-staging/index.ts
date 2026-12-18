@@ -31,11 +31,45 @@ export {
 } from "./storage-limits"
 export {
   probeSupabaseStorageFileSizeLimit,
+  buildDirectorCertifiedStorageProbe,
   STORAGE_ROUTE_SUPABASE_PRIVATE,
   STORAGE_ROUTE_R2_PENDING_APPROVAL,
   type StorageLimitProbeResult,
   type StorageRouteDecision,
 } from "./storage-limit-probe"
+export {
+  buildDirectorInfraEvidenceRegister,
+  directorPreferredStorageRoute,
+  DIRECTOR_PREVIEW_GLOBAL_FILE_SIZE_LIMIT_BYTES,
+  DIRECTOR_PREVIEW_PROJECT_REF,
+  DIRECTOR_PREVIEW_AIJOB_CLAIMED_BY_PRESENT,
+  DIRECTOR_PREVIEW_AIJOB_CLAIMED_AT_PRESENT,
+  DIRECTOR_PREVIEW_AIJOB_CLAIMED_BY_IDX_PRESENT,
+  type DirectorInfraEvidenceRegister,
+} from "./director-infra-evidence"
+export {
+  buildVideoMastersBucketConfig,
+  VIDEO_MASTERS_BUCKET_NAME,
+  VIDEO_MASTERS_ALLOWED_MIME_TYPES,
+  type VideoMastersBucketConfig,
+} from "./video-masters-bucket"
+export {
+  gateStagingCapacityAndPolicy,
+  type StagingCapacityGateResult,
+  type StagingCapacityGateFailureCode,
+} from "./staging-capacity-gate"
+export {
+  planResumableMediaStaging,
+  RESUMABLE_STAGING_CHUNK_BYTES,
+  type ResumableStagingPlan,
+  type ResumableStagingPlanResult,
+} from "./resumable-staging-plan"
+export {
+  buildAijobClaimMigrationPacket,
+  PREVIEW_AIJOB_CLAIM_OWNERSHIP_MIGRATION_SQL,
+  AIJOB_CLAIM_MIGRATION_APPLIED,
+  type AijobClaimMigrationPacket,
+} from "./aijob-claim-migration-sql"
 export {
   buildPrivateR2OptionProposal,
   PLANNING_USD_AUD,
@@ -71,6 +105,7 @@ export {
 } from "./preview-isolation"
 export {
   buildPreviewInfraVerifyReport,
+  buildDirectorCertifiedInfraVerifyReport,
   observeRuntimeAccessPresence,
   type PreviewInfraVerifyReport,
   type PreviewInfraVerifyFinding,

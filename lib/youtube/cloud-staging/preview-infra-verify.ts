@@ -6,6 +6,12 @@
  */
 
 import {
+  DIRECTOR_PREVIEW_AIJOB_CLAIMED_AT_PRESENT,
+  DIRECTOR_PREVIEW_AIJOB_CLAIMED_BY_IDX_PRESENT,
+  DIRECTOR_PREVIEW_AIJOB_CLAIMED_BY_PRESENT,
+  DIRECTOR_PREVIEW_GLOBAL_FILE_SIZE_LIMIT_BYTES,
+} from "./director-infra-evidence"
+import {
   APPROVED_PREVIEW_PROJECT_REF,
   PRODUCTION_SUPABASE_PROJECT_REF,
   classifyPreviewIsolation,
@@ -192,14 +198,24 @@ export function buildPreviewInfraVerifyReport(input?: {
       "Provide Preview-only DATABASE_URL (emmzoeeaznhpwevqprkn) via App Secrets for authorised information_schema READ of AiJob claim columns — never Production.",
     )
   }
-  if (!sqlHas) {
+  if (!sqlHas || input?.liveAiJobClaimedByPresent === false) {
     humanActionsRequired.push(
-      "Director GO required before applying AiJob claimedBy/claimedAt/index migration on Preview only (proposal already drafted; not applied).",
+      "Director GO required before applying AiJob claimedBy/claimedAt/index migration on Preview only (exact SQL prepared; not applied).",
     )
   }
-  humanActionsRequired.push(
-    "Accept private Cloudflare R2 as preferred media plane when Supabase Long support remains unproven (approvals stay in Supabase).",
-  )
+
+  const limitVerified =
+    typeof input?.liveGlobalFileSizeLimitBytes === "number" &&
+    input.liveGlobalFileSizeLimitBytes >= 256 * 1024 * 1024
+  if (limitVerified) {
+    humanActionsRequired.push(
+      "Create private Supabase bucket video-masters on Preview only (ACL private, file size ≤256 MB, video MIME allowlist) — NOT created by agents.",
+    )
+  } else {
+    humanActionsRequired.push(
+      "Confirm Preview globalFileSizeLimit ≥256 MB remains in effect, then create private video-masters bucket (R2 deferred).",
+    )
+  }
 
   return {
     previewProjectRef: APPROVED_PREVIEW_PROJECT_REF,
@@ -209,6 +225,28 @@ export function buildPreviewInfraVerifyReport(input?: {
     humanActionsRequired,
     previewActivationReady: "partial_code_only",
   }
+}
+
+/**
+ * Infra verify report seeded with Director-authoritative Preview observations.
+ */
+export function buildDirectorCertifiedInfraVerifyReport(input?: {
+  runtimeHasSupabaseUrl?: boolean
+  runtimeHasServiceRole?: boolean
+  runtimeHasDatabaseUrl?: boolean
+  appSecretsBoundCount?: number
+}): PreviewInfraVerifyReport {
+  return buildPreviewInfraVerifyReport({
+    ...input,
+    liveGlobalFileSizeLimitBytes:
+      DIRECTOR_PREVIEW_GLOBAL_FILE_SIZE_LIMIT_BYTES,
+    liveEntitlementPlan: "Preview globalFileSizeLimit certified 256 MB (Director)",
+    liveAiJobClaimedByPresent: DIRECTOR_PREVIEW_AIJOB_CLAIMED_BY_PRESENT,
+    liveAiJobClaimedAtPresent: DIRECTOR_PREVIEW_AIJOB_CLAIMED_AT_PRESENT,
+    liveAiJobClaimedByIdxPresent: DIRECTOR_PREVIEW_AIJOB_CLAIMED_BY_IDX_PRESENT,
+    prismaDeclaresClaimColumns: true,
+    trackedSqlHasClaimColumns: false,
+  })
 }
 
 /**

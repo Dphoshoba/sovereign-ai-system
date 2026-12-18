@@ -274,15 +274,16 @@ describe("EV-OPS-08C-V2 M3 — Preview infra verify classifiers", () => {
   })
 })
 
-describe("EV-OPS-08C-V2 M4 — R2 human-actions checklist", () => {
-  it("accepts R2 in principle with zero resources and zero spend", () => {
+describe("EV-OPS-08C-V2 M4 — R2 human-actions checklist (deferred after Director update)", () => {
+  it("defers R2; prefers video-masters; zero resources and zero spend", () => {
     const checklist = buildR2HumanActionsChecklist()
     expect(checklist.resourcesCreated).toBe(false)
     expect(checklist.spendIncurredAud).toBe(0)
-    expect(checklist.mediaPlanePreferred).toBe("cloudflare_r2_private")
+    expect(checklist.mediaPlanePreferred).toBe("supabase_private_video_masters")
+    expect(checklist.r2Provisioning).toBe("deferred")
     expect(checklist.controlPlane).toBe("supabase")
     expect(
-      checklist.items.some((i) => i.id === "r2-1-accept-principle"),
+      checklist.items.some((i) => i.id === "r2-0-deferred" || i.id === "r2-1-accept-principle"),
     ).toBe(true)
     expect(checklist.proposalSummary.resourcesCreated).toBe(false)
   })

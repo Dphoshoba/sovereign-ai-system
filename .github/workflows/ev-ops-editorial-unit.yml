@@ -54,6 +54,7 @@ jobs:
             tests/editorial/ev-ops-08c-yt-staging.test.ts \
             tests/editorial/ev-ops-08c-v.test.ts \
             tests/editorial/ev-ops-08c-v2.test.ts \
+            tests/editorial/ev-ops-08c-activation.test.ts \
             tests/editorial/publish-due-articles.test.ts \
             tests/editorial/r4a-unified-publishing.test.ts
 

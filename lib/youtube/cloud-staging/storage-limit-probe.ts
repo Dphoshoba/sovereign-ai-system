@@ -6,6 +6,7 @@
  * historical EntityTooLarge evidence and returns a storage-route decision.
  */
 
+import { DIRECTOR_PREVIEW_GLOBAL_FILE_SIZE_LIMIT_BYTES } from "./director-infra-evidence"
 import {
   SUPABASE_FREE_MAX_FILE_BYTES,
   VIDEO_MASTERS_DESIGN_LIMIT_BYTES,
@@ -96,7 +97,7 @@ export async function probeSupabaseStorageFileSizeLimit(input?: {
     documentedProCapableOfLong: true,
     historicalEntityTooLargeOnLong: true,
     historicalNote:
-      "EV-OPS-05/07R: ~122 479 306 byte Long hit EntityTooLarge on article-images (local-worker-bind). Treat as 50 MB-class effective failure until a live Pro-class global limit ≥122 MB is READ and recorded.",
+      "EV-OPS-05/07R: ~122 479 306 byte Long hit EntityTooLarge on article-images (local-worker-bind). Director Infrastructure Update: Preview globalFileSizeLimit raised to 256 MB — prefer private Supabase video-masters; R2 provisioning deferred.",
   }
 
   const effectiveLimitBytes =
@@ -111,7 +112,7 @@ export async function probeSupabaseStorageFileSizeLimit(input?: {
       longMasterSupported: true,
       chosenRoute: STORAGE_ROUTE_SUPABASE_PRIVATE,
       approvalsRemainInSupabase: true,
-      recommendation: `Live/effective limit ${effectiveLimitBytes} bytes supports Long (${YOUTUBE_LONG_TARGET_BYTES}). Design private Supabase video-masters (limit ≥ ${VIDEO_MASTERS_DESIGN_LIMIT_BYTES}); do not reuse article-images. Approvals stay in Supabase.`,
+      recommendation: `Live/effective limit ${effectiveLimitBytes} bytes supports Long (${YOUTUBE_LONG_TARGET_BYTES}). Primary pathway: private Supabase video-masters (bucket limit ≥ ${VIDEO_MASTERS_DESIGN_LIMIT_BYTES}); do not reuse article-images. R2 provisioning deferred. Approvals stay in Supabase.`,
     }
   }
 
@@ -121,6 +122,16 @@ export async function probeSupabaseStorageFileSizeLimit(input?: {
     longMasterSupported: false,
     chosenRoute: STORAGE_ROUTE_R2_PENDING_APPROVAL,
     approvalsRemainInSupabase: true,
-    recommendation: `Effective limit ${effectiveLimitBytes} bytes cannot stage Long (${YOUTUBE_LONG_TARGET_BYTES}). Prepare private R2 option for Director approval BEFORE creating any R2 resources. Approvals + publishing records stay in Supabase either way. Do not upgrade Supabase from this milestone.`,
+    recommendation: `Effective limit ${effectiveLimitBytes} bytes cannot stage Long (${YOUTUBE_LONG_TARGET_BYTES}). With Director-certified Preview 256 MB, inject liveGlobalFileSizeLimitBytes=${VIDEO_MASTERS_DESIGN_LIMIT_BYTES} (or use buildDirectorCertifiedStorageProbe). R2 remains deferred fallback only. Approvals stay in Supabase.`,
   }
+}
+
+/**
+ * Storage probe using Director-certified Preview globalFileSizeLimit (256 MB).
+ * Prefer this for activation planning after the Director Infrastructure Update.
+ */
+export async function buildDirectorCertifiedStorageProbe(): Promise<StorageLimitProbeResult> {
+  return probeSupabaseStorageFileSizeLimit({
+    liveGlobalFileSizeLimitBytes: DIRECTOR_PREVIEW_GLOBAL_FILE_SIZE_LIMIT_BYTES,
+  })
 }

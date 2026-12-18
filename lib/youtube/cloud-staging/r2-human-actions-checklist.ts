@@ -1,6 +1,6 @@
 /**
- * Consolidated human-actions checklist for private Cloudflare R2
- * (EV-OPS-08C-V2 M4). Proposal / checklist only — no provision, no spend.
+ * Cloudflare R2 checklist — DEFERRED after Director Infrastructure Update.
+ * Primary media plane is private Supabase video-masters. No R2 provision/spend.
  */
 
 import { buildPrivateR2OptionProposal } from "./r2-option-proposal"
@@ -11,102 +11,58 @@ export type R2HumanActionItem = {
   action: string
   requiresSpend: boolean
   createsResource: boolean
-  status: "pending_human" | "accepted_in_principle"
+  status: "deferred" | "accepted_in_principle" | "pending_human"
 }
 
 export type R2HumanActionsChecklist = {
-  status: "accepted_in_principle_pending_provision_go"
+  status: "deferred_r2_prefer_supabase_video_masters"
   resourcesCreated: false
   spendIncurredAud: 0
   controlPlane: "supabase"
-  mediaPlanePreferred: "cloudflare_r2_private"
+  mediaPlanePreferred: "supabase_private_video_masters"
+  r2Provisioning: "deferred"
   items: R2HumanActionItem[]
   proposalSummary: ReturnType<typeof buildPrivateR2OptionProposal>
 }
 
 /**
- * One consolidated checklist for humans. Code does not create R2 resources.
+ * R2 remains documented but deferred. Do not provision.
  */
 export function buildR2HumanActionsChecklist(): R2HumanActionsChecklist {
   const proposal = buildPrivateR2OptionProposal()
   return {
-    status: "accepted_in_principle_pending_provision_go",
+    status: "deferred_r2_prefer_supabase_video_masters",
     resourcesCreated: false,
     spendIncurredAud: 0,
     controlPlane: "supabase",
-    mediaPlanePreferred: "cloudflare_r2_private",
+    mediaPlanePreferred: "supabase_private_video_masters",
+    r2Provisioning: "deferred",
     items: [
+      {
+        id: "r2-0-deferred",
+        owner: "Director",
+        action:
+          "DEFER Cloudflare R2 provisioning. Prefer private Supabase video-masters after Preview globalFileSizeLimit raised to 256 MB.",
+        requiresSpend: false,
+        createsResource: false,
+        status: "deferred",
+      },
       {
         id: "r2-1-accept-principle",
         owner: "Director",
         action:
-          "ACCEPT private Cloudflare R2 in principle as preferred Preview video-storage fallback when Supabase Long support is unproven.",
+          "R2 remains an accepted-in-principle fallback only if video-masters later proves insufficient — separate GO required before any create.",
         requiresSpend: false,
         createsResource: false,
         status: "accepted_in_principle",
-      },
-      {
-        id: "r2-2-account",
-        owner: "Director",
-        action:
-          "Designate Cloudflare account / enable R2 (separate GO before any billing).",
-        requiresSpend: false,
-        createsResource: true,
-        status: "pending_human",
-      },
-      {
-        id: "r2-3-bucket",
-        owner: "Operator",
-        action:
-          "Create private bucket ev-preview-youtube-masters (no public ACL) after GO.",
-        requiresSpend: false,
-        createsResource: true,
-        status: "pending_human",
-      },
-      {
-        id: "r2-4-token",
-        owner: "Operator",
-        action:
-          "Mint least-privilege API token scoped to youtube-masters/ read+write for Preview worker only.",
-        requiresSpend: false,
-        createsResource: true,
-        status: "pending_human",
-      },
-      {
-        id: "r2-5-secrets",
-        owner: "Operator",
-        action:
-          "Bind R2 credentials via Apps > App Secrets / Preview env only — never paste into chat; never reuse Production without separate GO.",
-        requiresSpend: false,
-        createsResource: false,
-        status: "pending_human",
-      },
-      {
-        id: "r2-6-control-plane",
-        owner: "Operator",
-        action:
-          "Keep approvals, AiJob claims, OperationalEvent, and publishing records in Supabase; R2 holds media bytes only.",
-        requiresSpend: false,
-        createsResource: false,
-        status: "pending_human",
-      },
-      {
-        id: "r2-7-adapter",
-        owner: "Operator",
-        action:
-          "Wire MediaStagingStore R2 adapter behind Preview flag (default off) after secrets exist — separate engineering GO.",
-        requiresSpend: false,
-        createsResource: false,
-        status: "pending_human",
       },
       {
         id: "r2-8-no-spend-now",
         owner: "Director",
-        action:
-          "Confirm AUD $0 spend and zero resources created until explicit provision GO.",
+        action: "Confirm AUD $0 spend and zero R2 resources created.",
         requiresSpend: false,
         createsResource: false,
-        status: "accepted_in_principle",
+        status: "deferred",
       },
     ],
     proposalSummary: proposal,

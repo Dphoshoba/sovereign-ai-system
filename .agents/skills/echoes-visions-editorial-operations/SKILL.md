@@ -244,6 +244,19 @@ Optional disposable Preview with dummy secrets after Director GO. Require a real
 
 Store packet: `/cursor/stores/bc-981b874d-c1e8-4d64-b551-e458f746e420/docs/ev-ops-08b/`.
 
+### Preview media plane (Director Infrastructure Update)
+
+Authoritative Preview facts (do not re-probe as unknown):
+
+- Preview Supabase `globalFileSizeLimit` raised to **256 MB** — 50 MB restriction resolved for Long (~122 MB).
+- Prefer **private Supabase `video-masters`** as the primary media pathway. **Defer R2** provisioning (AUD $0; no create).
+- Preview SQL (Director-supplied): `AiJob.claimedBy` absent, `claimedAt` absent, `AiJob_claimedBy_idx` absent — treat as not present until additive migration GO.
+- Independently approved SHA-256 remains mandatory before provider dispatch (staged self-hash is not approval).
+- Capacity / MIME / cloud-relative key gates run **before** staging. Resumable staging may be **planned** in code; live stage requires separate GO.
+- Migration SQL and bucket creation instructions are prepared on-branch; agents must **not** apply migrations or create buckets from this skill.
+
+Activation checklist: `/cursor/stores/bc-981b874d-c1e8-4d64-b551-e458f746e420/docs/ev-ops-08c-activation/activation-checklist.md`.
+
 ## Maintenance
 
 Keep this skill in version control with the application. After each approved milestone, update only the checkpoint and any genuinely reusable process learning, then review the diff and commit **only with explicit approval**. Avoid embedding secrets, private customer data or transient log dumps. If repository agent-discovery conventions differ, add a short pointer from existing `AGENTS.md` or agent instructions rather than duplicating the entire skill. Do not claim every external agent automatically discovers this file; configure each agent's skill path explicitly.
