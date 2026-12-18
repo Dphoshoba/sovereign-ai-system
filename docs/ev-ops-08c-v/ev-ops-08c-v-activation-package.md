@@ -18,4 +18,6 @@
 
 R2 create **or** Supabase live limit READ + video-masters; AiJob ownership migration on Preview; Preview deploy; treat new Actions unit as required evidence; keep Prod/#24 HOLD.
 
+**Tip:** `581326e2`  
+
 Store packet: `/cursor/stores/bc-981b874d-c1e8-4d64-b551-e458f746e420/docs/ev-ops-08c-v/ev-ops-08c-v-activation-package.md`
