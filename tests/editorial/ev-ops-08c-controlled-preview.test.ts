@@ -105,8 +105,11 @@ describe("EV-OPS-08C M4 — adapter flag default OFF + approved SHA", () => {
 
   it("stages via injected client only with approved SHA (flag bypass for test)", async () => {
     const upload = vi.fn(async () => ({ data: { path: "ok" }, error: null }))
-    const download = vi.fn()
-    const list = vi.fn()
+    const download = vi.fn(async () => ({
+      data: null,
+      error: { message: "not found" },
+    }))
+    const list = vi.fn(async () => ({ data: [], error: null }))
     const client = {
       storage: {
         from: () => ({ upload, download, list }),
@@ -148,6 +151,11 @@ describe("EV-OPS-08C M4 — adapter flag default OFF + approved SHA", () => {
     })
     expect(ok.ok).toBe(true)
     expect(upload).toHaveBeenCalledTimes(1)
+    expect(upload.mock.calls[0][2]).toEqual(
+      expect.objectContaining({ upsert: false }),
+    )
+    // Immutable key incorporates approved fingerprint (legacy objectKey ignored).
+    expect(String(upload.mock.calls[0][0])).toContain(sha)
   })
 
   it("resumable session stays planned when flag off", () => {

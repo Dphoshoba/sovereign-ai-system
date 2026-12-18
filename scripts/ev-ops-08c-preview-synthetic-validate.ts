@@ -1,14 +1,20 @@
 /**
- * Synthetic Preview storage validation (EV-OPS-08C M5).
+ * Synthetic Preview storage validation (EV-OPS-08C M5 / R1).
  *
  * Long 122479306 / Shorts 5788664 / tiny thumb — requires EV_PREVIEW_* +
  * PREVIEW_VIDEO_MASTERS_STAGING=1 + existing video-masters bucket.
- * Fail closed without credentials. Cleanup only synthetic keys after evidence.
+ * Fail closed without credentials. Cleanup only synthetic keys for this run.
  * Never prints secrets.
+ *
+ * R1: immutable fingerprint keys, unique test-run id, genuine TUS for long.
  */
 
 import { createHash } from "node:crypto"
-import { cloudMediaObjectKey } from "../lib/youtube/cloud-staging/object-keys"
+import {
+  buildImmutableMediaObjectKey,
+  filterCleanupKeysForTestRun,
+  newSyntheticTestRunId,
+} from "../lib/youtube/cloud-staging/immutable-media-keys"
 import {
   isPreviewVideoMastersStagingArmed,
   runControlledPreviewPreflight,
@@ -17,6 +23,7 @@ import { loadEvPreviewCredentials } from "../lib/youtube/cloud-staging/preview-c
 import { createSupabaseVideoMastersStore } from "../lib/youtube/cloud-staging/supabase-video-masters-store"
 import { YOUTUBE_LONG_TARGET_BYTES } from "../lib/youtube/cloud-staging/storage-limits"
 import { planSupabaseResumableSession } from "../lib/youtube/cloud-staging/supabase-video-masters-store"
+import { MemoryUploadUrlStore } from "../lib/youtube/cloud-staging/tus-resumable-upload"
 
 const SHORTS_BYTES = 5_788_664
 const THUMB_BYTES = 12_345
@@ -44,6 +51,7 @@ function deterministicBytes(seed: string, length: number): Uint8Array {
 
 async function main() {
   const cleanup = !process.argv.includes("--keep")
+  const testRunId = newSyntheticTestRunId()
   const preflight = runControlledPreviewPreflight({
     requireCredentials: true,
   })
@@ -85,9 +93,13 @@ async function main() {
     process.exit(2)
   }
 
+  const tusUrlStore = new MemoryUploadUrlStore()
   const store = createSupabaseVideoMastersStore({
     supabaseUrl: loaded.bundle.supabaseUrl,
     serviceRoleKey: loaded.bundle.serviceRoleKey,
+    tusUrlStore,
+    // Long exceeds 6 MiB → genuine TUS path.
+    forceTus: false,
   })
 
   const long = deterministicBytes("long", YOUTUBE_LONG_TARGET_BYTES)
@@ -97,46 +109,80 @@ async function main() {
   const shortsSha = createHash("sha256").update(shorts).digest("hex")
   const thumbSha = createHash("sha256").update(thumb).digest("hex")
 
-  const longKey = cloudMediaObjectKey(ARTICLE_ID, "long")
-  const shortsKey = cloudMediaObjectKey(ARTICLE_ID, "shorts")
-  const thumbKey = cloudMediaObjectKey(ARTICLE_ID, "thumb")
+  const longKey = buildImmutableMediaObjectKey({
+    articleId: ARTICLE_ID,
+    kind: "long-form",
+    approvedSha256: longSha,
+    contentType: "video/mp4",
+    testRunId,
+  })
+  const shortsKey = buildImmutableMediaObjectKey({
+    articleId: ARTICLE_ID,
+    kind: "shorts",
+    approvedSha256: shortsSha,
+    contentType: "video/mp4",
+    testRunId,
+  })
+  const thumbKey = buildImmutableMediaObjectKey({
+    articleId: ARTICLE_ID,
+    kind: "thumbnail",
+    approvedSha256: thumbSha,
+    contentType: "image/jpeg",
+    testRunId,
+  })
+  if (!longKey.ok || !shortsKey.ok || !thumbKey.ok) {
+    console.error(
+      JSON.stringify({
+        ok: false,
+        code: "invalid_object_key",
+        liveStageExecuted: false,
+      }),
+    )
+    process.exit(1)
+  }
 
   const resumePlan = planSupabaseResumableSession({
-    objectKey: longKey,
+    objectKey: longKey.objectKey,
     approvedSha256: longSha,
     totalBytes: long.byteLength,
   })
 
-  // Interrupt/resume simulation: stage in two conceptual phases (full upload with approved SHA).
-  const longResult = await store.stage({
+  const longResult = await store.stageImmutable({
     articleId: ARTICLE_ID,
     kind: "long-form",
-    objectKey: longKey,
+    objectKey: longKey.objectKey,
     bytes: long,
     expectedSha256: longSha,
     contentType: "video/mp4",
+    testRunId,
+    preferImmutableKey: true,
   })
-  const shortsResult = await store.stage({
+  const shortsResult = await store.stageImmutable({
     articleId: ARTICLE_ID,
     kind: "shorts",
-    objectKey: shortsKey,
+    objectKey: shortsKey.objectKey,
     bytes: shorts,
     expectedSha256: shortsSha,
     contentType: "video/mp4",
+    testRunId,
+    preferImmutableKey: true,
   })
-  const thumbResult = await store.stage({
+  const thumbResult = await store.stageImmutable({
     articleId: ARTICLE_ID,
     kind: "thumbnail",
-    objectKey: thumbKey,
+    objectKey: thumbKey.objectKey,
     bytes: thumb,
     expectedSha256: thumbSha,
     contentType: "image/jpeg",
+    testRunId,
+    preferImmutableKey: true,
   })
 
-  const verifyLong = await store.verify(longKey, longSha)
-  const verifyShorts = await store.verify(shortsKey, shortsSha)
-  const verifyThumb = await store.verify(thumbKey, thumbSha)
+  const verifyLong = await store.verify(longKey.objectKey, longSha)
+  const verifyShorts = await store.verify(shortsKey.objectKey, shortsSha)
+  const verifyThumb = await store.verify(thumbKey.objectKey, thumbSha)
 
+  const keys = [longKey.objectKey, shortsKey.objectKey, thumbKey.objectKey]
   const evidence = {
     ok:
       longResult.ok &&
@@ -146,38 +192,41 @@ async function main() {
       verifyShorts.ok &&
       verifyThumb.ok,
     liveStageExecuted: true as const,
+    testRunId,
+    protocol: "tus" as const,
     sizes: {
       long: YOUTUBE_LONG_TARGET_BYTES,
       shorts: SHORTS_BYTES,
       thumb: THUMB_BYTES,
     },
     resumePlanStatus: resumePlan.status,
+    longResumed:
+      longResult.ok && "resumed" in longResult ? Boolean(longResult.resumed) : false,
+    longResumedFromOffset:
+      longResult.ok && "resumedFromOffset" in longResult
+        ? longResult.resumedFromOffset ?? 0
+        : 0,
     verified: {
       long: verifyLong.ok,
       shorts: verifyShorts.ok,
       thumb: verifyThumb.ok,
     },
-    keys: [longKey, shortsKey, thumbKey],
+    keys,
   }
 
   if (cleanup && evidence.ok) {
-    // Scoped cleanup: only synthetic article keys — no article-images.
-    const { createClient } = await import("@supabase/supabase-js")
-    const client = createClient(
-      loaded.bundle.supabaseUrl,
-      loaded.bundle.serviceRoleKey,
-      { auth: { persistSession: false, autoRefreshToken: false } },
-    )
-    await client.storage.from("video-masters").remove([
-      longKey,
-      shortsKey,
-      thumbKey,
-    ])
+    const owned = filterCleanupKeysForTestRun({
+      candidates: keys,
+      articleId: ARTICLE_ID,
+      testRunId,
+    })
+    await store.removeOwnedKeys(owned)
     console.log(
       JSON.stringify({
         ...evidence,
         syntheticCleanup: true,
-        cleanupScope: ARTICLE_ID,
+        cleanupScope: { articleId: ARTICLE_ID, testRunId },
+        cleanedKeys: owned,
       }),
     )
   } else {

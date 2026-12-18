@@ -28,8 +28,26 @@ export type StageMediaInput = {
 }
 
 export type StageMediaResult =
-  | { ok: true; object: StagedMediaObject }
-  | { ok: false; code: "sha256_mismatch" | "empty_bytes" | "oversized"; detail: string }
+  | {
+      ok: true
+      object: StagedMediaObject
+      /** Existing matching object reused after independent SHA-256 verify. */
+      reused?: boolean
+      /** True only when TUS continued from confirmed offset > 0. */
+      resumed?: boolean
+      resumedFromOffset?: number
+    }
+  | {
+      ok: false
+      code:
+        | "sha256_mismatch"
+        | "empty_bytes"
+        | "oversized"
+        | "object_conflict"
+        | "upload_failed"
+        | "invalid_object_key"
+      detail: string
+    }
 
 export type VerifyStagedResult =
   | { ok: true; object: StagedMediaObject }

@@ -93,6 +93,34 @@ export {
   isCloudRelativeObjectKey,
 } from "./object-keys"
 export {
+  buildImmutableMediaObjectKey,
+  filterCleanupKeysForTestRun,
+  isObjectKeyOwnedByTestRun,
+  mediaKindToKeySegment,
+  newSyntheticTestRunId,
+  type ImmutableMediaKeyResult,
+} from "./immutable-media-keys"
+export {
+  parseProjectRefFromApiUrl,
+  parseProjectRefFromDatabaseUrl,
+  verifyStrictPreviewIdentity,
+  classifyExactProjectRef,
+  type StrictPreviewIdentityResult,
+} from "./preview-project-identity"
+export {
+  runResumableTusStage,
+  createMockTusTransport,
+  createLiveTusTransport,
+  classifyResumption,
+  buildSupabaseTusEndpoint,
+  MemoryUploadUrlStore,
+  SUPABASE_TUS_CHUNK_BYTES,
+  DEFAULT_TUS_RETRY_DELAYS_MS,
+  type ResumableStageResult,
+  type TusResumableTransport,
+  type PersistentUploadUrlStore,
+} from "./tus-resumable-upload"
+export {
   confirmPublishAtMatchesAuthorisedSchedule,
   type PublishAtConfirmResult,
   type PublishAtConfirmFailureCode,

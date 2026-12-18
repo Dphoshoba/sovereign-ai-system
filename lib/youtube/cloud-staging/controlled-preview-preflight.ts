@@ -60,9 +60,21 @@ export function runControlledPreviewPreflight(input?: {
     }
   }
 
+  if (credentials.mixedIdentity) {
+    return {
+      ok: false,
+      code: "production_credential_detected",
+      detail:
+        "EV_PREVIEW_* API and database project refs disagree — mixed identity refuse.",
+      credentials,
+    }
+  }
+
   const isolation = classifyPreviewIsolation({
     observedProjectRef:
-      input?.observedProjectRef ?? APPROVED_PREVIEW_PROJECT_REF,
+      input?.observedProjectRef ??
+      credentials.inferredProjectRef ??
+      APPROVED_PREVIEW_PROJECT_REF,
   })
   if (!isolation.ok) {
     return {
@@ -82,7 +94,7 @@ export function runControlledPreviewPreflight(input?: {
         ok: false,
         code: "missing_preview_credentials",
         detail:
-          "EV_PREVIEW_SUPABASE_URL / EV_PREVIEW_SUPABASE_SERVICE_ROLE_KEY / EV_PREVIEW_DATABASE_URL absent or not Preview-scoped. Bind via Apps > App Secrets (https://cursor.com/dashboard/apps/security/secrets) — never paste into chat. Never use Production or bare DATABASE_URL.",
+          "EV_PREVIEW_SUPABASE_URL / EV_PREVIEW_SUPABASE_SERVICE_ROLE_KEY / EV_PREVIEW_DATABASE_URL absent or not Preview-scoped (strict exact identity). Bind via Apps > App Secrets (https://cursor.com/dashboard/apps/security/secrets) — never paste into chat. Never use Production or bare DATABASE_URL.",
         credentials,
       }
     }
