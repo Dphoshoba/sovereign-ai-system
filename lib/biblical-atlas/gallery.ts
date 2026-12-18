@@ -32,6 +32,7 @@ export type GalleryPlateView = {
   chapterSlug: string | null
   chapterTitle: string | null
   chapterSequence: number | null
+  explorerId: string | null
   versionRelations: string[]
   scriptures: { reference: string; translation: string }[]
   theologicalClassification: string
@@ -51,6 +52,10 @@ export function buildGalleryPlates(
     sequence: number
     illustrations: readonly { src: string; alt: string; caption?: string; artworkState: AtlasArtworkState }[]
   }[],
+  explorers: readonly {
+    id: string
+    illustration?: { src: string; alt: string; caption?: string; artworkState: AtlasArtworkState }
+  }[] = [],
 ): GalleryPlateView[] {
   return ATLAS_GALLERY_PLATES.map((plate) => {
     const inventory = ATLAS_ARTWORK_INVENTORY.find((asset) => asset.file === plate.file)
@@ -63,7 +68,16 @@ export function buildGalleryPlates(
     let chapterTitle: string | null = null
     let chapterSequence: number | null = null
 
-    if (plate.chapterId === null) {
+    if (plate.explorerId) {
+      const explorer = explorers.find((e) => e.id === plate.explorerId)
+      const illustration = explorer?.illustration
+      if (!illustration || !illustration.src.endsWith(`/${plate.file}`)) {
+        throw new Error(`Explorer ${plate.explorerId} has no illustration record for ${plate.file}`)
+      }
+      caption = illustration.caption ?? illustration.alt
+      alt = illustration.alt
+      artworkState = illustration.artworkState
+    } else if (plate.chapterId === null) {
       const front = ATLAS_FRONT_MATTER.frontArtwork.find((art) => art.file === plate.file)
       if (!front) throw new Error(`Front-matter plate ${plate.file} has no frontArtwork record`)
       caption = front.caption
@@ -100,6 +114,7 @@ export function buildGalleryPlates(
       chapterSlug,
       chapterTitle,
       chapterSequence,
+      explorerId: plate.explorerId ?? null,
       versionRelations: plate.versionRelations,
       scriptures: plate.scriptures,
       theologicalClassification: plate.theologicalClassification,

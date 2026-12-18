@@ -4,6 +4,7 @@ import type { AtlasThemeExplorer } from "../../lib/biblical-atlas/types"
 import AnchorVeilDiagram from "./AnchorVeilDiagram"
 import ChapterPractice from "./ChapterPractice"
 import ComparisonTable from "./ComparisonTable"
+import IllustrationViewer from "./IllustrationViewer"
 import ProgressionDiagram from "./ProgressionDiagram"
 import RodOfStrengthDiagram from "./RodOfStrengthDiagram"
 import ScriptureReference from "./ScriptureReference"
@@ -20,8 +21,8 @@ export default function ThemeExplorerView({
   timelineEvents,
 }: {
   explorer: AtlasThemeExplorer
-  chapters: { id: string; slug: string; title: string; sequence: number }[]
-  timelineEvents: { id: string; title: string }[]
+  chapters: readonly { id: string; slug: string; title: string; sequence: number }[]
+  timelineEvents: readonly { id: string; title: string }[]
 }) {
   const resolveChapters = (ids: string[]) =>
     ids.map((id) => chapters.find((c) => c.id === id)).filter((c) => c !== undefined)
@@ -36,6 +37,13 @@ export default function ThemeExplorerView({
       <p className="atlas-christ-focus" role="note">
         <strong>Christ at the centre:</strong> {explorer.christFocus}
       </p>
+
+      {explorer.illustration ? (
+        <section className="atlas-section" aria-labelledby={`${explorer.id}-illustration`}>
+          <h2 id={`${explorer.id}-illustration`}>Master illustration</h2>
+          <IllustrationViewer illustration={explorer.illustration} />
+        </section>
+      ) : null}
 
       <section className="atlas-section" aria-labelledby={`${explorer.id}-qualifications`}>
         <h2 id={`${explorer.id}-qualifications`}>Theological safeguards</h2>

@@ -363,6 +363,8 @@ export type AtlasThemeExplorer = {
   qualifications: string[]
   relatedChapterIds: string[]
   relatedTimelineEventIds: string[]
+  /** Optional explorer-level master illustration (epilogue panorama), joined by the gallery like chapter illustrations. */
+  illustration?: AtlasIllustration
   editorialStatus: "draft"
   scriptureVerification: "unverified"
   provenance: string
@@ -409,6 +411,8 @@ export type AtlasGalleryPlate = {
   title: string
   /** Canonical chapter id, or null for front-matter plates. */
   chapterId: string | null
+  /** Explorer id owning the illustration record, when the plate is explorer artwork (epilogue panorama). */
+  explorerId?: string | null
   description: string
   format: "png" | "jpeg"
   widthPx: number
@@ -421,8 +425,8 @@ export type AtlasGalleryPlate = {
   theologicalClassification: ContentClassification
   /** Known artwork issues; ids into ATLAS_ARTWORK_CORRECTIONS. */
   correctionIds: string[]
-  editorialStatus: "draft"
-  artworkVerification: "unverified"
+  editorialStatus: "draft" | "approved"
+  artworkVerification: "unverified" | "approved"
   provenance: string
 }
 

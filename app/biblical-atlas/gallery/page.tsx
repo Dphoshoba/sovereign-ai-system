@@ -1,11 +1,12 @@
 import AtlasNav from "../../../components/biblical-atlas/AtlasNav"
 import GalleryExplorer from "../../../components/biblical-atlas/GalleryExplorer"
 import { buildGalleryPlates } from "../../../lib/biblical-atlas/gallery"
+import { EPILOGUE_EXPLORER, THEME_EXPLORERS } from "../../../lib/biblical-atlas/explorer"
 import { ATLAS_CHAPTERS } from "../../../lib/biblical-atlas/registry"
 
 /** Illustration gallery (EV-ATLAS-05 §5) — editor-gated via the atlas layout. */
 export default function GalleryPage() {
-  const plates = buildGalleryPlates(ATLAS_CHAPTERS)
+  const plates = buildGalleryPlates(ATLAS_CHAPTERS, [...THEME_EXPLORERS, EPILOGUE_EXPLORER])
 
   return (
     <>
