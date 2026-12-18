@@ -16,6 +16,12 @@ export {
   verifyAcceptedMediaSha256,
 } from "./sha256"
 export {
+  requireApprovedMediaSha256,
+  gateApprovedMediaFingerprint,
+  type ApprovedMediaFingerprintResult,
+  type ApprovedMediaFingerprintFailureCode,
+} from "./approved-media-fingerprint"
+export {
   SUPABASE_FREE_MAX_FILE_BYTES,
   YOUTUBE_LONG_TARGET_BYTES,
   VIDEO_MASTERS_DESIGN_LIMIT_BYTES,
@@ -63,3 +69,15 @@ export {
   classifyPreviewIsolation,
   type PreviewIsolationResult,
 } from "./preview-isolation"
+export {
+  buildPreviewInfraVerifyReport,
+  observeRuntimeAccessPresence,
+  type PreviewInfraVerifyReport,
+  type PreviewInfraVerifyFinding,
+  type PreviewAccessBlockerCode,
+} from "./preview-infra-verify"
+export {
+  buildR2HumanActionsChecklist,
+  type R2HumanActionsChecklist,
+  type R2HumanActionItem,
+} from "./r2-human-actions-checklist"

@@ -155,12 +155,16 @@ describe("EV-OPS-08C-YT cloud dispatch (mocked YouTube)", () => {
       bytes: shorts.bytes,
       expectedSha256: shorts.sha256,
     })
-    return store
+    return {
+      store,
+      longSha: long.sha256,
+      shortsSha: shorts.sha256,
+    }
   }
 
   it("runs without laptop paths; Long and Shorts independently schedule when on-time", async () => {
     const articleId = "art-yt-dispatch-1"
-    const store = await stagePair(articleId)
+    const { store, longSha, shortsSha } = await stagePair(articleId)
     const scheduledFor = "2026-12-20T20:30:00.000Z"
     const now = new Date("2026-12-19T10:00:00.000Z")
 
@@ -171,6 +175,8 @@ describe("EV-OPS-08C-YT cloud dispatch (mocked YouTube)", () => {
       scheduledFor,
       now,
       preferPrivatePublishAt: true,
+      expectedLongSha256: longSha,
+      expectedShortsSha256: shortsSha,
     })
 
     expect(result.providerLive).toBe(false)
@@ -212,7 +218,7 @@ describe("EV-OPS-08C-YT cloud dispatch (mocked YouTube)", () => {
 
   it("retry does not duplicate when video id already present", async () => {
     const articleId = "art-yt-dup"
-    const store = await stagePair(articleId)
+    const { store, longSha } = await stagePair(articleId)
     const first = await runPreviewYoutubeStagingDispatch({
       articleId,
       staging: store,
@@ -220,6 +226,7 @@ describe("EV-OPS-08C-YT cloud dispatch (mocked YouTube)", () => {
       now: new Date("2026-12-19T10:00:00.000Z"),
       preferPrivatePublishAt: true,
       dispatchShorts: false,
+      expectedLongSha256: longSha,
     })
     const videoId = first.long?.publication.videoId
     expect(videoId).toBeTruthy()
@@ -232,6 +239,7 @@ describe("EV-OPS-08C-YT cloud dispatch (mocked YouTube)", () => {
       now: new Date("2026-12-19T11:00:00.000Z"),
       preferPrivatePublishAt: true,
       dispatchShorts: false,
+      expectedLongSha256: longSha,
     })
     expect(retry.long?.duplicateSkipped).toBe(true)
     expect(retry.long?.publication.status).toBe("blocked_duplicate")
@@ -241,7 +249,7 @@ describe("EV-OPS-08C-YT cloud dispatch (mocked YouTube)", () => {
 
   it("late job keeps video private, does not mark scheduled, raises Director alert", async () => {
     const articleId = "art-yt-late"
-    const store = await stagePair(articleId)
+    const { store, longSha } = await stagePair(articleId)
     const scheduledFor = "2026-12-17T20:30:00.000Z"
     const now = new Date("2026-12-18T08:00:00.000Z")
 
@@ -252,6 +260,7 @@ describe("EV-OPS-08C-YT cloud dispatch (mocked YouTube)", () => {
       now,
       preferPrivatePublishAt: true,
       dispatchShorts: false,
+      expectedLongSha256: longSha,
     })
 
     expect(result.long?.publication.status).toBe("private_only")
@@ -263,7 +272,7 @@ describe("EV-OPS-08C-YT cloud dispatch (mocked YouTube)", () => {
 
   it("schedule record stays separate from confirmed publication", async () => {
     const articleId = "art-yt-sep"
-    const store = await stagePair(articleId)
+    const { store, longSha } = await stagePair(articleId)
     const result = await runPreviewYoutubeStagingDispatch({
       articleId,
       staging: store,
@@ -271,6 +280,7 @@ describe("EV-OPS-08C-YT cloud dispatch (mocked YouTube)", () => {
       now: new Date("2026-12-19T10:00:00.000Z"),
       preferPrivatePublishAt: true,
       dispatchShorts: false,
+      expectedLongSha256: longSha,
     })
     expect(result.long?.schedule.status).toBe("scheduled")
     expect(result.long?.publication.status).toBe("scheduled_pending_public")
@@ -279,7 +289,7 @@ describe("EV-OPS-08C-YT cloud dispatch (mocked YouTube)", () => {
 
   it("ambiguous prior submit blocks blind retry (no second provider insert)", async () => {
     const articleId = "art-yt-amb"
-    const store = await stagePair(articleId)
+    const { store, longSha } = await stagePair(articleId)
     const result = await dispatchPreviewYoutubeKind({
       kind: "long-form",
       articleId,
@@ -288,6 +298,7 @@ describe("EV-OPS-08C-YT cloud dispatch (mocked YouTube)", () => {
       post: {},
       scheduledFor: "2026-12-20T20:30:00.000Z",
       now: new Date("2026-12-19T10:00:00.000Z"),
+      expectedSha256: longSha,
       priorAttempt: {
         submittedToProvider: true,
         interrupted: true,

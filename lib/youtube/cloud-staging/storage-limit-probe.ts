@@ -66,7 +66,7 @@ export async function probeSupabaseStorageFileSizeLimit(input?: {
   const key = env.SUPABASE_SERVICE_ROLE_KEY || ""
   const credentialsPresent = Boolean(url.trim() && key.trim())
 
-  let liveLimit =
+  const liveLimit =
     typeof input?.liveGlobalFileSizeLimitBytes === "number"
       ? input.liveGlobalFileSizeLimitBytes
       : null

@@ -15,6 +15,10 @@ import {
   type YouTubeUploadIdentity,
 } from "../recovery/duplicate-guards"
 import { toVideosInsertStatusWithPublishAt } from "../publish-at-strategy"
+import {
+  gateApprovedMediaFingerprint,
+  type ApprovedMediaFingerprintFailureCode,
+} from "./approved-media-fingerprint"
 import { cloudMediaObjectKey, isCloudRelativeObjectKey } from "./object-keys"
 import { confirmPublishAtMatchesAuthorisedSchedule } from "./publish-at-confirm"
 import type { MediaStagingStore } from "./types"
@@ -74,6 +78,9 @@ export type DirectorAlert = {
     | "late_job_kept_private"
     | "publish_at_rejected"
     | "media_hash_rejected"
+    | "missing_approved_sha256"
+    | "malformed_approved_sha256"
+    | "approved_sha256_mismatch"
   kind: YoutubeKind
   message: string
   boundScheduledFor: string
@@ -101,6 +108,8 @@ export type PreviewDispatchKindResult = {
     | "inconsistent_publish_at"
     | "unexpected_publish_at"
     | null
+  /** Set when independently approved media fingerprint gate fails. */
+  approvedHashRejectCode?: ApprovedMediaFingerprintFailureCode | null
 }
 
 export type PreviewYoutubeStagingDispatchResult = {
@@ -181,6 +190,7 @@ function emptyKindResult(
     directorAlert: null,
     providerCalled: false,
     publishAtRejectCode: null,
+    approvedHashRejectCode: null,
     ...extras,
   }
 }
@@ -199,8 +209,11 @@ export async function dispatchPreviewYoutubeKind(input: {
   scheduledFor: Date | string
   now: Date
   preferPrivatePublishAt?: boolean
-  /** Bound accepted media SHA-256; when set, must match staged object before dispatch. */
-  expectedSha256?: string
+  /**
+   * Independently approved media SHA-256 (required). Staged self-hash is never
+   * treated as approval — missing/malformed/mismatched blocks with zero provider calls.
+   */
+  expectedSha256?: string | null
   /** Prior attempt receipt for retry / reconcile path. */
   priorAttempt?: {
     submittedToProvider: boolean
@@ -304,8 +317,39 @@ export async function dispatchPreviewYoutubeKind(input: {
     })
   }
 
-  const expectedSha = input.expectedSha256 ?? staged.sha256
-  const hashCheck = await input.staging.verify(objectKey, expectedSha)
+  // M2: independently approved fingerprint required — never fall back to staged.sha256.
+  const approvedGate = gateApprovedMediaFingerprint({
+    approvedSha256: input.expectedSha256,
+    stagedSha256: staged.sha256,
+  })
+  if (!approvedGate.ok) {
+    const alertCode =
+      approvedGate.code === "missing_approved_sha256"
+        ? "missing_approved_sha256"
+        : approvedGate.code === "malformed_approved_sha256"
+          ? "malformed_approved_sha256"
+          : "approved_sha256_mismatch"
+    return emptyKindResult(input.kind, objectKey, {
+      cloudRelative: true,
+      staged: true,
+      hashVerified: false,
+      sha256: staged.sha256,
+      byteLength: staged.byteLength,
+      approvedHashRejectCode: approvedGate.code,
+      directorAlert: {
+        code: alertCode,
+        kind: input.kind,
+        message: `Approved media fingerprint gate failed before dispatch (${approvedGate.code}): ${approvedGate.detail}`,
+        boundScheduledFor: new Date(input.scheduledFor).toISOString(),
+        observedAt: input.now.toISOString(),
+      },
+    })
+  }
+
+  const hashCheck = await input.staging.verify(
+    objectKey,
+    approvedGate.approvedSha256,
+  )
   if (!hashCheck.ok) {
     return emptyKindResult(input.kind, objectKey, {
       cloudRelative: true,
@@ -313,6 +357,7 @@ export async function dispatchPreviewYoutubeKind(input: {
       hashVerified: false,
       sha256: staged.sha256,
       byteLength: staged.byteLength,
+      approvedHashRejectCode: "approved_sha256_mismatch",
       directorAlert: {
         code: "media_hash_rejected",
         kind: input.kind,
@@ -421,8 +466,10 @@ export async function runPreviewYoutubeStagingDispatch(input: {
   preferPrivatePublishAt?: boolean
   dispatchLong?: boolean
   dispatchShorts?: boolean
-  expectedLongSha256?: string
-  expectedShortsSha256?: string
+  /** Independently approved Long SHA-256 — required when dispatchLong. */
+  expectedLongSha256?: string | null
+  /** Independently approved Shorts SHA-256 — required when dispatchShorts. */
+  expectedShortsSha256?: string | null
   priorLongAttempt?: {
     submittedToProvider: boolean
     interrupted?: boolean

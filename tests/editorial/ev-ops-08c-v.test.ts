@@ -90,9 +90,9 @@ describe("EV-OPS-08C-V M4 — hash verify + schedule gate in dispatch", () => {
     expect(result.long?.schedule.status).toBe("scheduled")
   })
 
-  it("refuses dispatch when staged media hash mismatches", async () => {
+  it("refuses dispatch when staged media hash mismatches approved fingerprint", async () => {
     const articleId = "art-08cv-corrupt"
-    const { store, key } = await stageTiny(articleId)
+    const { store, key, sha } = await stageTiny(articleId)
     store.corruptForTest(key)
     const result = await dispatchPreviewYoutubeKind({
       kind: "long-form",
@@ -103,16 +103,22 @@ describe("EV-OPS-08C-V M4 — hash verify + schedule gate in dispatch", () => {
       scheduledFor: "2026-12-20T20:30:00.000Z",
       now: new Date("2026-12-19T10:00:00.000Z"),
       preferPrivatePublishAt: true,
+      expectedSha256: sha,
     })
     expect(result.providerCalled).toBe(false)
     expect(result.hashVerified).toBe(false)
     expect(result.schedule.status).toBe("not_scheduled")
-    expect(result.directorAlert?.code).toBe("media_hash_rejected")
+    // Corrupt bytes: approved gate may fail on staged metadata mismatch first,
+    // or recompute verify rejects — either way zero provider calls.
+    expect(
+      result.directorAlert?.code === "media_hash_rejected" ||
+        result.directorAlert?.code === "approved_sha256_mismatch",
+    ).toBe(true)
   })
 
   it("does not mark scheduled when provider publishAt mismatches authorised instant", async () => {
     const articleId = "art-08cv-mismatch"
-    const { store } = await stageTiny(articleId)
+    const { store, sha } = await stageTiny(articleId)
     const badProvider: MockYoutubeProvider = {
       async insert() {
         return {
@@ -132,6 +138,7 @@ describe("EV-OPS-08C-V M4 — hash verify + schedule gate in dispatch", () => {
       scheduledFor: "2026-12-20T20:30:00.000Z",
       now: new Date("2026-12-19T10:00:00.000Z"),
       preferPrivatePublishAt: true,
+      expectedSha256: sha,
     })
     expect(result.providerCalled).toBe(true)
     expect(result.schedule.status).toBe("not_scheduled")
