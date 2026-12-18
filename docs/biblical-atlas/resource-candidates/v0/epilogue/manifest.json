@@ -1,0 +1,36 @@
+{
+  "generatedUtc": "2026-12-18",
+  "generator": "scripts/atlas/build_candidate_docs.py",
+  "source": {
+    "module": "content/biblical-atlas/explorers/rod-of-his-strength.ts",
+    "sha256": "fc7ec2b477820d373dfc3d5470b4fa69499f8473f312ab300102f6f117247cf6"
+  },
+  "status": "draft/pending-review \u2014 not final, not approved, not distributed",
+  "files": [
+    {
+      "file": "E11_The_Rod_of_His_Strength_Companion_Study.docx",
+      "bytes": 42025,
+      "sha256": "d8e7694c7ea53ca8aa4ed1ecb4e3af798819cdb58be998620a156552f949dd08"
+    },
+    {
+      "file": "E11_The_Rod_of_His_Strength_Teaching_Manuscript.docx",
+      "bytes": 41945,
+      "sha256": "af286e6ebb291592a4ecdb41ff5de5fac5302ac12d30110c0c1938df39f8d187"
+    },
+    {
+      "file": "E11_The_Rod_of_His_Strength_poster_DRAFT.pdf",
+      "bytes": 42903,
+      "sha256": "0d0aeb37b2d3ec634232a0adb0b9e48955bab7984e970ef22332b205a371f276"
+    },
+    {
+      "file": "E11_The_Rod_of_His_Strength_presentation_DRAFT.pptx",
+      "bytes": 55781,
+      "sha256": "26b820bde94aa508e572a011d610d369860ed0aefd968da3970ec4b8f067972d"
+    },
+    {
+      "file": "approved-changes-compilation.md",
+      "bytes": 3410,
+      "sha256": "49c49cf6c9ab46a5145a8e1e4bf03a6a7deecb577c10565d4c876957f8613c27"
+    }
+  ]
+}
