@@ -16,6 +16,7 @@ import {
 } from "../recovery/duplicate-guards"
 import { toVideosInsertStatusWithPublishAt } from "../publish-at-strategy"
 import { cloudMediaObjectKey, isCloudRelativeObjectKey } from "./object-keys"
+import { confirmPublishAtMatchesAuthorisedSchedule } from "./publish-at-confirm"
 import type { MediaStagingStore } from "./types"
 import { reconcileInterruptedYoutubeUpload } from "../cloud-jobs/reconcile"
 import type { YoutubeUploadJobKind } from "../cloud-jobs/kinds"
@@ -69,7 +70,10 @@ export type PublicationRecord = {
 }
 
 export type DirectorAlert = {
-  code: "late_job_kept_private"
+  code:
+    | "late_job_kept_private"
+    | "publish_at_rejected"
+    | "media_hash_rejected"
   kind: YoutubeKind
   message: string
   boundScheduledFor: string
@@ -82,6 +86,8 @@ export type PreviewDispatchKindResult = {
   cloudRelative: boolean
   laptopPathRejected: boolean
   staged: boolean
+  /** True when staged SHA-256 re-verified immediately before provider call. */
+  hashVerified: boolean
   sha256: string | null
   byteLength: number | null
   schedule: ScheduleRecord
@@ -89,6 +95,12 @@ export type PreviewDispatchKindResult = {
   duplicateSkipped: boolean
   directorAlert: DirectorAlert | null
   providerCalled: boolean
+  /** Set when provider publishAt failed exact authorised match. */
+  publishAtRejectCode?:
+    | "missing_approved_publish_at"
+    | "inconsistent_publish_at"
+    | "unexpected_publish_at"
+    | null
 }
 
 export type PreviewYoutubeStagingDispatchResult = {
@@ -156,6 +168,7 @@ function emptyKindResult(
     cloudRelative: isCloudRelativeObjectKey(objectKey),
     laptopPathRejected: false,
     staged: false,
+    hashVerified: false,
     sha256: null,
     byteLength: null,
     schedule: {
@@ -167,6 +180,7 @@ function emptyKindResult(
     duplicateSkipped: false,
     directorAlert: null,
     providerCalled: false,
+    publishAtRejectCode: null,
     ...extras,
   }
 }
@@ -185,6 +199,8 @@ export async function dispatchPreviewYoutubeKind(input: {
   scheduledFor: Date | string
   now: Date
   preferPrivatePublishAt?: boolean
+  /** Bound accepted media SHA-256; when set, must match staged object before dispatch. */
+  expectedSha256?: string
   /** Prior attempt receipt for retry / reconcile path. */
   priorAttempt?: {
     submittedToProvider: boolean
@@ -288,6 +304,25 @@ export async function dispatchPreviewYoutubeKind(input: {
     })
   }
 
+  const expectedSha = input.expectedSha256 ?? staged.sha256
+  const hashCheck = await input.staging.verify(objectKey, expectedSha)
+  if (!hashCheck.ok) {
+    return emptyKindResult(input.kind, objectKey, {
+      cloudRelative: true,
+      staged: true,
+      hashVerified: false,
+      sha256: staged.sha256,
+      byteLength: staged.byteLength,
+      directorAlert: {
+        code: "media_hash_rejected",
+        kind: input.kind,
+        message: `Accepted media hash verification failed before dispatch (${hashCheck.code}): ${hashCheck.detail}`,
+        boundScheduledFor: new Date(input.scheduledFor).toISOString(),
+        observedAt: input.now.toISOString(),
+      },
+    })
+  }
+
   const prefer = input.preferPrivatePublishAt !== false
   const bound = new Date(input.scheduledFor)
   const late = bound.getTime() <= input.now.getTime()
@@ -311,37 +346,49 @@ export async function dispatchPreviewYoutubeKind(input: {
     now: input.now,
   })
 
-  // Mark scheduled ONLY after provider returns approved time.
-  const schedule: ScheduleRecord =
-    inserted.schedulingAccepted && inserted.approvedPublishAt
-      ? {
-          status: "scheduled",
-          approvedPublishAt: inserted.approvedPublishAt,
-          requestedPublishAt,
-        }
-      : {
-          status: "not_scheduled",
-          approvedPublishAt: null,
-          requestedPublishAt,
-        }
+  // Mark scheduled ONLY when provider-confirmed publishAt exactly matches
+  // the authorised scheduled instant. Missing / inconsistent / unexpected → refuse.
+  const confirm = confirmPublishAtMatchesAuthorisedSchedule({
+    authorisedScheduledFor: bound,
+    providerApprovedPublishAt: inserted.approvedPublishAt,
+  })
+
+  const schedule: ScheduleRecord = confirm.ok
+    ? {
+        status: "scheduled",
+        approvedPublishAt: confirm.approvedPublishAt,
+        requestedPublishAt,
+      }
+    : {
+        status: "not_scheduled",
+        approvedPublishAt: null,
+        requestedPublishAt,
+      }
 
   // Publication confirmation is separate from schedule acceptance.
   const publication: PublicationRecord = {
-    status: inserted.schedulingAccepted
-      ? "scheduled_pending_public"
-      : "private_only",
+    status: confirm.ok ? "scheduled_pending_public" : "private_only",
     videoId: inserted.videoId,
   }
 
-  const directorAlert: DirectorAlert | null = late
-    ? {
-        code: "late_job_kept_private",
-        kind: input.kind,
-        message: `Late cloud job for ${input.kind} after bound ${bound.toISOString()}: video remains private; schedule not marked; Director alert.`,
-        boundScheduledFor: bound.toISOString(),
-        observedAt: input.now.toISOString(),
-      }
-    : null
+  let directorAlert: DirectorAlert | null = null
+  if (late) {
+    directorAlert = {
+      code: "late_job_kept_private",
+      kind: input.kind,
+      message: `Late cloud job for ${input.kind} after bound ${bound.toISOString()}: video remains private; schedule not marked; Director alert.`,
+      boundScheduledFor: bound.toISOString(),
+      observedAt: input.now.toISOString(),
+    }
+  } else if (!confirm.ok) {
+    directorAlert = {
+      code: "publish_at_rejected",
+      kind: input.kind,
+      message: `Provider publishAt rejected (${confirm.code}): ${confirm.detail}`,
+      boundScheduledFor: bound.toISOString(),
+      observedAt: input.now.toISOString(),
+    }
+  }
 
   return {
     kind: input.kind,
@@ -349,6 +396,7 @@ export async function dispatchPreviewYoutubeKind(input: {
     cloudRelative: true,
     laptopPathRejected: false,
     staged: true,
+    hashVerified: true,
     sha256: staged.sha256,
     byteLength: staged.byteLength,
     schedule,
@@ -356,6 +404,7 @@ export async function dispatchPreviewYoutubeKind(input: {
     duplicateSkipped: false,
     directorAlert,
     providerCalled: true,
+    publishAtRejectCode: confirm.ok ? null : confirm.code,
   }
 }
 
@@ -372,6 +421,8 @@ export async function runPreviewYoutubeStagingDispatch(input: {
   preferPrivatePublishAt?: boolean
   dispatchLong?: boolean
   dispatchShorts?: boolean
+  expectedLongSha256?: string
+  expectedShortsSha256?: string
   priorLongAttempt?: {
     submittedToProvider: boolean
     interrupted?: boolean
@@ -402,6 +453,7 @@ export async function runPreviewYoutubeStagingDispatch(input: {
         scheduledFor: input.scheduledFor,
         now: input.now,
         preferPrivatePublishAt: input.preferPrivatePublishAt,
+        expectedSha256: input.expectedLongSha256,
         priorAttempt: input.priorLongAttempt,
       })
     : null
@@ -416,6 +468,7 @@ export async function runPreviewYoutubeStagingDispatch(input: {
         scheduledFor: input.scheduledFor,
         now: input.now,
         preferPrivatePublishAt: input.preferPrivatePublishAt,
+        expectedSha256: input.expectedShortsSha256,
         priorAttempt: input.priorShortsAttempt,
       })
     : null
