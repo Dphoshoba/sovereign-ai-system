@@ -1,0 +1,60 @@
+# Final Release & Rollback Plan — EV-ATLAS-FINAL-001 M10 (PREPARED, NOT AUTHORISED)
+
+**Status:** production HOLD. Every step below executes ONLY after David George's explicit M10 GO decision. Nothing here is self-authorising.
+
+## Preconditions (all must be true at GO time)
+
+1. M09 acceptance package decisions signed (Batch 1 confirmation; 14 area decisions; artwork E.2/E.4/E.5; permissions F.1; scope G).
+2. Coordinated regeneration (§8) complete: master book, workbook, posters, presentations, epilogue resources regenerated in ONE pass; rendered files verified; checksums/manifests refreshed; verification gates re-run green.
+3. Cambridge UP position resolved for the chosen territories (permission granted, or verse-saturated PDF distribution excluded from scope).
+4. M06 authenticated walkthrough signed off against the final tree.
+5. Blockers B1–B12 dispositions current in `release-blockers.md`; B12 re-verified on production-grade CI (the 17 known failures are environmental on this box — the exact-name comparison evidence: `m09-baseline-comparison.md`).
+
+## Integration (authorised step — exact recipe)
+
+```bash
+# WSL, in the phase worktree; dev server stopped first
+git fetch origin
+git checkout hermes/ev-atlas-06r-batch-01-corrections
+git merge origin/main            # behind 12 (ops-monitor commits), ahead 661+
+# EXPECT exactly one conflict: UU vercel.json  (re-rehearsed at M09: confirmed)
+```
+
+**Sanctioned `vercel.json` union** (verified against `origin/main@297352d2`):
+
+```json
+{
+  "crons": [
+    { "path": "/api/cron/run-pipeline", "schedule": "0 0 * * *" },
+    { "path": "/api/cron/publish-scheduled", "schedule": "*/15 * * * *" }
+  ],
+  "ignoreCommand": "node scripts/vercel-ignore-build.mjs"
+}
+```
+
+- `scripts/vercel-ignore-build.mjs` arrives with their side (confirmed present on origin/main — EV-OPS-02 helper).
+- Do NOT touch production databases, scheduled tasks beyond this file, social connectors or publishing workflows.
+- After merge: full gates re-run (atlas suite, tsc, eslint, production build via the systemd-run cgroup escape, anonymous probes) BEFORE any push.
+
+## Release
+
+1. Push branch + PR (human opens/approves the PR; agent never self-merges to main).
+2. Tag on the merged commit (pattern: `v2.1-ev-atlas-rc<N+1>` → final `v2.1`), pushed only at GO.
+3. Vercel deploy proceeds via the normal pipeline (ignoreCommand intact — docs-only pushes still skip builds).
+4. Post-deploy smoke: atlas routes editor-gated (anonymous 307/404), public routes unaffected, crons registered (Vercel dashboard — David).
+
+## Rollback
+
+- **Deploy level:** Vercel → instant rollback to the previous production deployment (David, dashboard).
+- **Code level:** `git revert -m 1 <merge-commit>` on main + redeploy; atlas content is additive — reverting removes atlas surfaces without touching other features.
+- **Data level:** none — this release runs no migrations and writes no production data (static content + editor-gated routes). If any future step needs a migration, it gets its own plan before GO.
+- **Artwork level:** originals never overwritten; any corrected edition is a new file — rollback = re-point the registry entry (single content module).
+
+## Abort criteria (stop and re-HOLD)
+
+- Merge produces any conflict beyond `vercel.json`.
+- Gates fail on the merged tree.
+- Cambridge UP position unresolved for in-scope territories.
+- Any anonymous probe returns 200 on an atlas route (fail-closed breach).
+
+Soli Deo Gloria.

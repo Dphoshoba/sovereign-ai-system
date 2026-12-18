@@ -1,0 +1,253 @@
+{
+ "note": "M09 \u00a76 evidence: mentions != quoted verses. quotedFull = entire normalized KJV verse text present; quotedSubstantial = >=12 consecutive KJV words present (heuristic, declared). Render-scan PDFs have no extractable text \u2014 quote counts n/a (0), mentions from pdf-inspection-evidence.json stand.",
+ "kjvSource": "api.getbible.net v2 KJV (cached /tmp/kjv-cache)",
+ "results": [
+  {
+   "file": "From_Creation_to_Eternity_Revised_Master.docx",
+   "mentions": 217,
+   "distinctVerses": 318,
+   "quotedFullVerses": 1,
+   "quotedSubstantialVerses": 1,
+   "quotedVerseList": [
+    "Psalms 115:1",
+    "Romans 11:36"
+   ],
+   "textExtractable": true
+  },
+  {
+   "file": "From_Creation_to_Eternity_Workbook.docx",
+   "mentions": 88,
+   "distinctVerses": 145,
+   "quotedFullVerses": 0,
+   "quotedSubstantialVerses": 0,
+   "quotedVerseList": [],
+   "textExtractable": true
+  },
+  {
+   "file": "From_Creation_to_Eternity_Teaching_Series.pptx",
+   "mentions": 355,
+   "distinctVerses": 308,
+   "quotedFullVerses": 0,
+   "quotedSubstantialVerses": 0,
+   "quotedVerseList": [],
+   "textExtractable": true
+  },
+  {
+   "file": "presentations/01_The_Master_Timeline.pptx",
+   "mentions": 24,
+   "distinctVerses": 37,
+   "quotedFullVerses": 0,
+   "quotedSubstantialVerses": 0,
+   "quotedVerseList": [],
+   "textExtractable": true
+  },
+  {
+   "file": "presentations/02_The_Promised_Seed.pptx",
+   "mentions": 47,
+   "distinctVerses": 72,
+   "quotedFullVerses": 0,
+   "quotedSubstantialVerses": 0,
+   "quotedVerseList": [],
+   "textExtractable": true
+  },
+  {
+   "file": "presentations/03_The_Covenants_of_God.pptx",
+   "mentions": 43,
+   "distinctVerses": 42,
+   "quotedFullVerses": 0,
+   "quotedSubstantialVerses": 0,
+   "quotedVerseList": [],
+   "textExtractable": true
+  },
+  {
+   "file": "presentations/04_The_Blood.pptx",
+   "mentions": 58,
+   "distinctVerses": 33,
+   "quotedFullVerses": 0,
+   "quotedSubstantialVerses": 0,
+   "quotedVerseList": [],
+   "textExtractable": true
+  },
+  {
+   "file": "presentations/05_The_Priesthood.pptx",
+   "mentions": 35,
+   "distinctVerses": 34,
+   "quotedFullVerses": 0,
+   "quotedSubstantialVerses": 0,
+   "quotedVerseList": [],
+   "textExtractable": true
+  },
+  {
+   "file": "presentations/06_The_Dwelling_of_God.pptx",
+   "mentions": 40,
+   "distinctVerses": 35,
+   "quotedFullVerses": 0,
+   "quotedSubstantialVerses": 0,
+   "quotedVerseList": [],
+   "textExtractable": true
+  },
+  {
+   "file": "presentations/07_Salvation.pptx",
+   "mentions": 28,
+   "distinctVerses": 38,
+   "quotedFullVerses": 0,
+   "quotedSubstantialVerses": 0,
+   "quotedVerseList": [],
+   "textExtractable": true
+  },
+  {
+   "file": "presentations/08_The_Kingdom.pptx",
+   "mentions": 33,
+   "distinctVerses": 28,
+   "quotedFullVerses": 0,
+   "quotedSubstantialVerses": 0,
+   "quotedVerseList": [],
+   "textExtractable": true
+  },
+  {
+   "file": "presentations/09_Paradise_Lost_to_Paradise_Restored.pptx",
+   "mentions": 25,
+   "distinctVerses": 6,
+   "quotedFullVerses": 0,
+   "quotedSubstantialVerses": 0,
+   "quotedVerseList": [],
+   "textExtractable": true
+  },
+  {
+   "file": "presentations/10_Jesus_Christ_The_Centre.pptx",
+   "mentions": 22,
+   "distinctVerses": 34,
+   "quotedFullVerses": 0,
+   "quotedSubstantialVerses": 0,
+   "quotedVerseList": [],
+   "textExtractable": true
+  },
+  {
+   "file": "Echoes_and_Visions_Teaching_Atlas.pdf",
+   "mentions": 28,
+   "distinctVerses": 57,
+   "quotedFullVerses": 0,
+   "quotedSubstantialVerses": 0,
+   "quotedVerseList": [],
+   "textExtractable": true
+  },
+  {
+   "file": "From_Creation_to_Eternity_Revised_Master.pdf",
+   "mentions": 216,
+   "distinctVerses": 318,
+   "quotedFullVerses": 1,
+   "quotedSubstantialVerses": 1,
+   "quotedVerseList": [
+    "Psalms 115:1",
+    "Romans 11:36"
+   ],
+   "textExtractable": true
+  },
+  {
+   "file": "From_Creation_to_Eternity_Workbook.pdf",
+   "mentions": 88,
+   "distinctVerses": 145,
+   "quotedFullVerses": 0,
+   "quotedSubstantialVerses": 0,
+   "quotedVerseList": [],
+   "textExtractable": true
+  },
+  {
+   "file": "posters/01_The_Master_Timeline.pdf",
+   "mentions": 3,
+   "distinctVerses": 8,
+   "quotedFullVerses": 0,
+   "quotedSubstantialVerses": 0,
+   "quotedVerseList": [],
+   "textExtractable": true
+  },
+  {
+   "file": "posters/02_The_Promised_Seed.pdf",
+   "mentions": 5,
+   "distinctVerses": 26,
+   "quotedFullVerses": 0,
+   "quotedSubstantialVerses": 0,
+   "quotedVerseList": [],
+   "textExtractable": true
+  },
+  {
+   "file": "posters/03_The_Covenants_of_God.pdf",
+   "mentions": 2,
+   "distinctVerses": 5,
+   "quotedFullVerses": 0,
+   "quotedSubstantialVerses": 0,
+   "quotedVerseList": [],
+   "textExtractable": true
+  },
+  {
+   "file": "posters/04_The_Blood.pdf",
+   "mentions": 3,
+   "distinctVerses": 3,
+   "quotedFullVerses": 0,
+   "quotedSubstantialVerses": 0,
+   "quotedVerseList": [],
+   "textExtractable": true
+  },
+  {
+   "file": "posters/05_The_Priesthood.pdf",
+   "mentions": 1,
+   "distinctVerses": 2,
+   "quotedFullVerses": 0,
+   "quotedSubstantialVerses": 0,
+   "quotedVerseList": [],
+   "textExtractable": true
+  },
+  {
+   "file": "posters/06_The_Dwelling_of_God.pdf",
+   "mentions": 3,
+   "distinctVerses": 6,
+   "quotedFullVerses": 0,
+   "quotedSubstantialVerses": 0,
+   "quotedVerseList": [],
+   "textExtractable": true
+  },
+  {
+   "file": "posters/07_Salvation.pdf",
+   "mentions": 3,
+   "distinctVerses": 7,
+   "quotedFullVerses": 0,
+   "quotedSubstantialVerses": 0,
+   "quotedVerseList": [],
+   "textExtractable": true
+  },
+  {
+   "file": "posters/08_The_Kingdom_of_God.pdf",
+   "mentions": 2,
+   "distinctVerses": 3,
+   "quotedFullVerses": 0,
+   "quotedSubstantialVerses": 0,
+   "quotedVerseList": [],
+   "textExtractable": true
+  },
+  {
+   "file": "posters/09_Paradise_Lost_to_Paradise_Restored.pdf",
+   "mentions": 1,
+   "distinctVerses": 1,
+   "quotedFullVerses": 0,
+   "quotedSubstantialVerses": 0,
+   "quotedVerseList": [],
+   "textExtractable": true
+  },
+  {
+   "file": "posters/10_Jesus_Christ.pdf",
+   "mentions": 5,
+   "distinctVerses": 4,
+   "quotedFullVerses": 0,
+   "quotedSubstantialVerses": 0,
+   "quotedVerseList": [],
+   "textExtractable": true
+  }
+ ],
+ "totals": {
+  "mentions": 1375,
+  "distinctVerses": 1715,
+  "quotedFull": 2,
+  "quotedSubstantial": 2,
+  "distinctQuotedVersesAllPublications": 2
+ }
+}

@@ -7,7 +7,7 @@
 | Gate | Result | Evidence |
 |---|---|---|
 | Atlas test suite | **153/153 passed** (152 baseline + R8 render test) | this report's commit; `tests/biblical-atlas/` |
-| Full-repo suite | **4,562 passed / 17 failed (11 files)** | failing population = blocker B12 exactly (credential-dependent, missing media fixtures, slow-FS route-auth timeouts); **zero atlas failures**; per-file baseline list was never recorded at 06R — match is by count + category |
+| Full-repo suite | **4,562 passed / 17 failed (11 files)** | failing population = blocker B12 exactly (credential-dependent, missing media fixtures, slow-FS route-auth timeouts); **zero atlas failures**; superseded by exact-name baseline reproduction at M09 — see `m09-baseline-comparison.md` (12 exact-name shared failures, zero regressions attributable, flaky periphery demonstrated by isolation re-runs) |
 | Clean-protocol type-check | **tsc --noEmit exit 0** (dev server stopped, `.next/dev/types` quarantined) | `/tmp/tsc-r8.txt` |
 | Scoped ESLint | **exit 0** (raw binary, atlas surfaces + candidate generator) | `/tmp/eslint-r8.txt` |
 | Production build | **exit 0** — Turbopack compile 6.4 min, TypeScript stage, static generation complete | `/tmp/m08-build3.log` (`BUILD_EXIT=0`); run under `systemd-run --user --scope` (unit `ev-atlas-m08-build`) after two worker-cgroup OOM kills (dmesg: `oom-kill … hermes-worker-proc_*.scope`) |

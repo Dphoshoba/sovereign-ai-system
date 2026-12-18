@@ -2,6 +2,8 @@
 
 **One session against the stable release candidate** (tag from `release-candidate-report.md`). Prerequisites: David's credentials entered **by David in the browser** (never via chat/agent); dev or preview server running the tagged candidate; this document open beside the browser. Agent role during the session: observe, record evidence, never type credentials.
 
+**Exact preview URL (M09):** `http://localhost:3111` — dev server running the `v2.1-ev-atlas-rc1` tree (WSL port reaches the Windows browser via localhost). Sign-in: `http://localhost:3111/login`. Key pages: `/biblical-atlas` (hub) · `/biblical-atlas/gallery` (12 plates incl. approved plate 11) · `/biblical-atlas/explore/rod-of-his-strength` (epilogue, R8 master illustration) · `/biblical-atlas/master-timeline` · genealogies/covenants/resources pages. A condensed 12-step numbered session is embedded in the M09 acceptance package (Section H).
+
 ## A. Authenticated full-render evidence (closes M01 remainder)
 
 | # | Step | Expected | ✓ |
