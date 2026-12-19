@@ -239,17 +239,20 @@ via the contents list; sign each decision block (or reply in chat quoting the se
         rows = "".join(
             f"<tr><td>{r['file']}</td><td>{r['mentions']}</td><td>{r['distinctVerses']}</td>"
             f"<td>{r['quotedFullVerses']}</td><td>{r['quotedSubstantialVerses']}</td>"
-            f"<td>{r.get('quotedPartialVerses', 0)}</td></tr>"
+            f"<td>{r.get('quotedPartialVerses', 0)}</td>"
+            f"<td>{'—' if r.get('quotedProportionPct') is None else str(r['quotedProportionPct']) + '%'}</td></tr>"
             for r in data["results"])
         t = data["totals"]
         add(f"""
 <table><thead><tr><th>Publication</th><th>Mentions</th><th>Distinct verses cited</th>
-<th>Quoted in full</th><th>Quoted substantially (≥12 words)</th><th>Quoted partially (6–11 words)</th></tr></thead>
+<th>Quoted in full</th><th>Quoted substantially (≥12 words)</th><th>Quoted partially (6–11 words)</th>
+<th>Quoted-Scripture proportion of the work</th></tr></thead>
 <tbody>{rows}</tbody></table>
 <p><strong>Totals:</strong> {t['mentions']} mentions · {t['distinctVerses']} distinct verses cited ·
 {t['quotedFull']} quoted in full · {t['quotedSubstantial']} quoted substantially ·
 {t.get('quotedPartial', 0)} quoted partially ·
 <strong>{t['distinctQuotedVersesAllPublications']} distinct quoted verses (any tier) across all publications.</strong>
+Proportion column = KJV words of that work's distinct quoted verses ÷ that work's total words (the CUP 25%-of-own-work metric, per publication — FINAL-002 §5).
 Scope includes the regenerated epilogue candidate documents (<code>candidates/…</code>), artwork lettering
 transcriptions, and PPTX speaker notes. Method: {data['note']}</p>""")
     else:

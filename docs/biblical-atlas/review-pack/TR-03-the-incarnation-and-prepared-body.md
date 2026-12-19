@@ -1,9 +1,11 @@
 # TR-03 — The incarnation and prepared body
 **Review identifier:** TR-03 · **Decision owner:** David George (designated authorial reviewer — assignment pending explicit confirmation) · **Status:** AWAITING DECISION
-**Content version:** draft/unverified (all records) · **Content checksum (sha256/16 of the serialized teaching units below):** `54ff7e38a67c2fda`
-**Source file checksums:** `content/biblical-atlas/chapters/jesus-christ-the-centre.ts`=`6eb4552378d416fd…`
+**Content version:** draft/unverified (all records) · **Content checksum (sha256/16 of the serialized teaching units below):** `80a2d3b63882d256`
+**Source file checksums:** `content/biblical-atlas/chapters/jesus-christ-the-centre.ts`=`82f65eeb9f27e069…`
 ## Foundational Scripture (as implemented)
-- (see unit-level references below)
+- Luke 1:35 (KJV)
+- John 1:1-14 (KJV)
+- Hebrews 10:5-10 (KJV)
 > Keyword-filtered subset of chapter 10 plus any matching sections elsewhere; review the full chapter for context.
 
 ## Actual implemented teaching text (verbatim from the content modules)
@@ -11,9 +13,9 @@
 
 *chapter 10 · teaching section*
 
-The promised Seed, Son of David and Son of Man, entered history in the prepared body. Truly divine and truly human, He revealed the Father and obeyed where Adam disobeyed. The incarnation is the foundation of His representative and sacrificial work.
+The promised Seed, Son of David and Son of Man, entered history in the prepared body. He was conceived by the Holy Ghost and born of the virgin Mary (Luke 1:35; Isaiah 7:14; Matthew 1:22–23); the eternal Word was made flesh, and dwelt among us (John 1:1, 14). Truly divine and truly human, He revealed the Father and obeyed where Adam disobeyed (Romans 5:12–21). The body was prepared for offering: ‘Lo, I come to do thy will, O God’ — by the which will we are sanctified by the offering of the body of Jesus Christ once for all (Hebrews 10:5–10). The incarnation is the foundation of His representative and sacrificial work. Scripture supplies no chromosome count or genetic mechanism; no genetic assertion is to be taught as biblical or scientific fact.
 
-_Scripture:_ —
+_Scripture:_ Luke 1:35 (KJV); John 1:1-14 (KJV); Hebrews 10:5-10 (KJV)
 ## Manuscript excerpt (supporting context — master docx `aa2a5eda30489a46…`)
 **"prepared body"**:
 

@@ -12,22 +12,22 @@
 
 ## Status board
 
-| Area | Batch | Pack checksum | Review state |
+| Area | Batch | Pack checksum (post-FINAL-002 regeneration) | Review state |
 |---|---|---|---|
-| TR-01 The Promised Seed | 1 | `391e481fe88adc10` | CORRECTED (AUTH-001/002) — **awaiting final confirmation of F01 passages** |
-| TR-02 Matthew & Luke genealogies | 1 | `43d67ed069a09fb5` | CORRECTED (AUTH-001/002) — **awaiting final confirmation of F01 passages** |
-| TR-03 Incarnation & prepared body | 2 | `54ff7e38a67c2fda` | PREPARED — awaiting decision |
-| TR-04 The five principal covenants | 2 | `fd4fc133aa0fbaa9` | PREPARED — awaiting decision |
-| TR-05 Former sacrifices & Christ's perfect sacrifice | 3 | `51ee0e5cb1c432e4` | PREPARED — awaiting decision |
-| TR-06 Christ's everlasting priesthood | 3 | `2dc0d20d6d88a2f9` | PREPARED — awaiting decision |
-| TR-07 The promise and oath | 4 | `0f95b460a21b8999` | PREPARED — awaiting decision |
-| TR-08 The anchor within the heavenly veil | 4 | `9a6be80ef2b5a96e` | PREPARED — awaiting decision |
-| TR-09 The dwelling of God | 5 | `d766767e6174ba14` | PREPARED — awaiting decision |
-| TR-10 The ark of salvation | 5 | `f2ea4b835e360659` | PREPARED — awaiting decision |
-| TR-11 God's unchanging sovereignty | 6 | `b2dfacfc5d5a7450` | PREPARED — awaiting decision |
-| TR-12 Present & future Kingdom realities | 6 | `16aa51f417fcc164` | PREPARED — awaiting decision |
-| TR-13 Paradise restored | 7 | `4d0eed7330aba61d` | PREPARED — awaiting decision |
-| TR-14 The Rod of His Strength (epilogue) | 7 | `6b04bf78404a58e8` | PREPARED — awaiting decision |
+| TR-01 The Promised Seed | 1 | `cc665a159981d7fe` | **CONFIRMED** (FINAL-002 B.2; checksum moved on the §2 fulfilment spelling standardisation — F01 passages unchanged) |
+| TR-02 Matthew & Luke genealogies | 1 | `43d67ed069a09fb5` | **CONFIRMED** (FINAL-002 B.3; checksum unchanged) |
+| TR-03 Incarnation & prepared body | 2 | `80a2d3b63882d256` | REFINEMENT IMPLEMENTED (FINAL-002 §1) — verified by gates + pins; area-text approval follows |
+| TR-04 The five principal covenants | 2 | `03e0f1056a94b56d` | REFINEMENT IMPLEMENTED (FINAL-002 §1) — verified by gates + pins; area-text approval follows |
+| TR-05 Former sacrifices & Christ's perfect sacrifice | 3 | `b01b45421c904067` | REFINEMENT IMPLEMENTED (FINAL-002 §1) — verified by gates + pins; area-text approval follows |
+| TR-06 Christ's everlasting priesthood | 3 | `4a041c9ecfe55f7f` | REFINEMENT IMPLEMENTED (FINAL-002 §1) — verified by gates + pins; area-text approval follows |
+| TR-07 The promise and oath | 4 | `e01beae121ced8a5` | REFINEMENT IMPLEMENTED (FINAL-002 §1) — verified by gates + pins; area-text approval follows |
+| TR-08 The anchor within the heavenly veil | 4 | `5c2570ea19ff66fa` | REFINEMENT IMPLEMENTED (FINAL-002 §1) — verified by gates + pins; area-text approval follows |
+| TR-09 The dwelling of God | 5 | `a418994652459ad5` | REFINEMENT IMPLEMENTED (FINAL-002 §1) — verified by gates + pins; area-text approval follows |
+| TR-10 The ark of salvation | 5 | `36480124123441c3` | REFINEMENT IMPLEMENTED (FINAL-002 §1) — verified by gates + pins; area-text approval follows |
+| TR-11 God's unchanging sovereignty | 6 | `b2dfacfc5d5a7450` | REFINEMENT IMPLEMENTED (FINAL-002 §1; unit checksum unmoved — the gloss pin lives in the TR-14 module text) |
+| TR-12 Present & future Kingdom realities | 6 | `56c3ff786836b1fc` | REFINEMENT IMPLEMENTED (FINAL-002 §1) — verified by gates + pins; area-text approval follows |
+| TR-13 Paradise restored | 7 | `be40bd6abd59fb6d` | REFINEMENT IMPLEMENTED (FINAL-002 §1) — verified by gates + pins; area-text approval follows |
+| TR-14 The Rod of His Strength (epilogue) | 7 | `7f33a608cf92a598` | REFINEMENT IMPLEMENTED (FINAL-002 §1) — verified by gates + pins; area-text approval follows |
 
 ## Per-area summaries
 

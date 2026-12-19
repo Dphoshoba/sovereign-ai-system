@@ -1,7 +1,7 @@
 # TR-08 — The anchor within the heavenly veil
 **Review identifier:** TR-08 · **Decision owner:** David George (designated authorial reviewer — assignment pending explicit confirmation) · **Status:** AWAITING DECISION
-**Content version:** draft/unverified (all records) · **Content checksum (sha256/16 of the serialized teaching units below):** `9a6be80ef2b5a96e`
-**Source file checksums:** `content/biblical-atlas/explorers/priesthood.ts`=`3d543d5ee02cef73…`
+**Content version:** draft/unverified (all records) · **Content checksum (sha256/16 of the serialized teaching units below):** `5c2570ea19ff66fa`
+**Source file checksums:** `content/biblical-atlas/explorers/priesthood.ts`=`2400d37b7fe56e21…`
 ## Foundational Scripture (as implemented)
 - Hebrews 6:13-20 (KJV)
 - Hebrews 7:20-22 (KJV)
@@ -18,7 +18,7 @@
 
 *explorer priesthood · entry priesthood-two-oaths · classification: **theological-interpretation** · origin: manuscript*
 
-Hebrews 6:13-18 concerns God's promise and oath to Abraham — two immutable things giving strong consolation to those who flee for refuge. Hebrews 7:20-22 concerns the priestly appointment oath: 'The Lord sware and will not repent, Thou art a priest for ever after the order of Melchisedec.' These related passages should not be confused: the Abrahamic oath grounds the anchor of hope; the priestly oath grounds Christ's unchangeable priesthood, of which He is also the Surety (Hebrews 7:22).
+Hebrews 6:13-18 concerns God's promise and oath to Abraham — two immutable things giving strong consolation to those who flee for refuge; the oath itself was sworn by the Lord in Genesis 22:16-18 ('By myself have I sworn'). Hebrews 7:20-22 concerns the priestly appointment oath: 'The Lord sware and will not repent, Thou art a priest for ever after the order of Melchisedec.' (Hebrews 7:21's quotation-form; Psalm 110:4 in its own KJV wording reads 'The LORD hath sworn, and will not repent'.) These related passages should not be confused: the Abrahamic oath grounds the anchor of hope; the priestly oath grounds Christ's unchangeable priesthood, of which He is also the Surety (Hebrews 7:22). (Refined at authorial review EV-ATLAS-FINAL-002 §1 TR-07, 2026-12-19.)
 
 _Scripture:_ Hebrews 6:13-20 (KJV); Hebrews 7:20-22 (KJV); Psalm 110:4 (KJV); Genesis 22:16-18 (KJV)
 
@@ -28,7 +28,7 @@ _Scripture:_ Hebrews 6:13-20 (KJV); Hebrews 7:20-22 (KJV); Psalm 110:4 (KJV); Ge
 
 *explorer priesthood · entry priesthood-within-the-veil · classification: **explicit-scripture** · origin: manuscript*
 
-Christ entered heaven itself to appear in God's presence for us (Hebrews 9:24). The anchor of the soul belongs within the heavenly veil — 'which hope we have as an anchor of the soul, both sure and stedfast, and which entereth into that within the veil; whither the forerunner is for us entered, even Jesus' (Hebrews 6:19-20) — not in the sea of human distress. The teaching diagram above places the anchor inside the veil; the visual is symbolic.
+Christ entered heaven itself to appear in God's presence for us (Hebrews 9:24). The anchor of the soul belongs within the heavenly veil — 'which hope we have as an anchor of the soul, both sure and stedfast, and which entereth into that within the veil; whither the forerunner is for us entered, even Jesus, made an high priest for ever after the order of Melchisedec' (Hebrews 6:19-20) — not in the sea of human distress. The teaching diagram above places the anchor inside the veil; the visual is symbolic. (Quotation completed at authorial review EV-ATLAS-FINAL-002 §1 TR-08, 2026-12-19.)
 
 _Scripture:_ Hebrews 6:18-20 (KJV); Hebrews 9:24 (KJV); Leviticus 16:2 (KJV); Leviticus 16:12-15 (KJV)
 ## Manuscript excerpt (supporting context — master docx `aa2a5eda30489a46…`)
@@ -42,19 +42,6 @@ _Scripture:_ Hebrews 6:18-20 (KJV); Hebrews 9:24 (KJV); Leviticus 16:2 (KJV); Le
 > First, God writes His laws upon the heart: obedience is not merely external conformity. Second, He establishes relationship: He is their God and they are His people. Third, knowledge of God becomes a defining covenant privilege. Fourth, He promises mercy and no further remembrance of sins. These provisions are secured by Christ, not by the merit of the worshipper. The promise and oath in Hebrews 6 give strong consolation, while the priestly oath in Hebrews 7 establishes Christ’s enduring priesthood. These related passages should not be confused.
 > Chapter-specific discussion
 > How do the four provisions relate to one another?
-
-**"anchor"**:
-
-> Jesus descended from Judah, not Levi (Hebrews 7:14). His priesthood is after the order of Melchizedek, established by divine oath and the power of an endless life. The change of priesthood entails a change of law (Hebrews 7:12). “Judahic” describes His tribal descent, not the formal name of His priestly order.
-> Within the veil
-> Christ entered heaven itself to appear in God’s presence for us (Hebrews 9:24). The anchor of the soul belongs within the heavenly veil, not in the sea of human distress. God’s promise and oath secure hope; Jesus is the Forerunner (Hebrews 6:18–20).
-> Finished sacrifice, continuing ministry
-> The former priests stood daily offering sacrifices. Christ offered one sacrifice for sins and sat down (Hebrews 10:11–14). His sacrifice is not repeated, yet He ever lives to intercede (Hebrews 7:25). Believers approach the throne of grace for mercy and help (Hebrews 4:14–16).
-> A royal priesthood
-> Believers offer spiritual sacrifices through Jesus Christ (1 Peter 2:5,9). Worship, thanksgiving, generosity and obedient service are responses to redemption, not payments for forgiveness.
-> The priest who lives forever
-> Further reading: Psalm 110:4; Hebrews 7:11–28; 10:11–14
-> Aaron’s priesthood depended on descent and succession; death prevented individual priests from continuing indefinitely. Jesus com
 
 **"anchor"**:
 
@@ -75,6 +62,18 @@ _Scripture:_ Hebrews 6:18-20 (KJV); Hebrews 9:24 (KJV); Leviticus 16:2 (KJV); Le
 > God is omnipresent (Psalm 139), yet Scripture describes particular manifestations of His presence. Eden portrays fellowship disrupted by sin. The guarded entrance anticipates, as a teaching parallel, the question of access to God.
 > Bethel and the patriarchs
 > Jacob encountered God at Bethel and called it the house of God (Genesis 28:10–22). Jesus’ reference to angels ascending and descending upon the Son of Man (John 1:51) directs attention to Himself as the meeting point of heaven and earth.
+
+**"anchor"**:
+
+> First Peter 3:18–22 explicitly connects Noah’s deliverance with baptism and Christ’s resurrection. Calling Christ the Ark of Salvation is an illustrative analogy, not a formal biblical title. The Ark preserved mortal life; Christ gives eternal life. The analogy does not promise immunity from earthly suffering.
+> The anchor of hope
+> Picture a vessel representing refuge in Christ amid a sea depicting sin and its consequences. Its anchor is secured within the heavenly veil, where Jesus has entered. The promise and oath of God undergird this hope. Hebrews 6:18–20 supplies the controlling image.
+> The fullness of salvation
+> Redemption, forgiveness, justification, reconciliation, regeneration, sanctification and glorification describe complementary dimensions of salvation. Grace through faith is the basis; good works are its fruit (Ephesians 2:8–10). The resurrection of the body remains a future hope (Romans 8:23).
+> From darkness to inheritance
+> God delivers believers from the power of darkness into the kingdom of His dear Son (Colossians 1:13–14). Christ’s continuing intercession sustains hope, and the inheritance is reserved in heaven (1 Peter 1:3–5).
+> Refuge, resurrection and inheritance
+> Further reading: Genesis 9:8–17; 1 Peter 3:18–22; Romans 8:18–25
 ## Existing editorial flags
 - corr-anchor-within-veil open — plate 05 must show the anchor ENTIRELY within the veil; a caption does not correct an image (V4 rule).
 ## Related artwork

@@ -1,7 +1,7 @@
 # TR-04 — The five principal covenants
 **Review identifier:** TR-04 · **Decision owner:** David George (designated authorial reviewer — assignment pending explicit confirmation) · **Status:** AWAITING DECISION
-**Content version:** draft/unverified (all records) · **Content checksum (sha256/16 of the serialized teaching units below):** `fd4fc133aa0fbaa9`
-**Source file checksums:** `content/biblical-atlas/chapters/covenants-of-god.ts`=`1fae563eb68ed03f…` · `lib/biblical-atlas/explorer.ts`=`ac6675b58e129e48…`
+**Content version:** draft/unverified (all records) · **Content checksum (sha256/16 of the serialized teaching units below):** `03e0f1056a94b56d`
+**Source file checksums:** `content/biblical-atlas/chapters/covenants-of-god.ts`=`45182e5a9f62eb29…` · `lib/biblical-atlas/explorer.ts`=`ac6675b58e129e48…`
 ## Foundational Scripture (as implemented)
 - Jeremiah 31:31–34 (KJV)
 - Hebrews 8:6–13 (KJV)
@@ -74,7 +74,7 @@ _Scripture:_ —
 
 *chapter 3 · teaching section*
 
-The promise of a house, throne and kingdom in 2 Samuel 7 has an immediate historical setting in Solomon and its ultimate Christian fulfillment in Jesus, whose reign has no end (Luke 1:32–33).
+The promise of a house, throne and kingdom in 2 Samuel 7 has an immediate historical setting in Solomon and its ultimate Christian fulfilment in Jesus, whose reign has no end (Luke 1:32–33).
 
 _Scripture:_ —
 
@@ -165,7 +165,7 @@ Parties: God and Abraham, extending to his seed (Genesis 12:1-3; 15:18; 17:7).
 Promises: A great nation and a great name (Genesis 12:2); The land (Genesis 15:18); Blessing for all nations through his seed (Genesis 12:3; 22:18); An explicit divine oath (Genesis 22:16-18; Hebrews 6:13)
 Obligations: Circumcision for Abraham's household as the covenant sign (Genesis 17:9-14); righteousness was counted through faith before that obligation (Genesis 15:6; Romans 4:9-12).
 Mediator: None recorded — God binds Himself by oath (Hebrews 6:13).
-Sign: Circumcision, explicitly established: 'my covenant in your flesh' (Genesis 17:11-13).
+Sign: Circumcision, explicitly established: 'my covenant shall be in your flesh' (Genesis 17:11-13).
 Sacrificial provision: The divided animals of Genesis 15:9-17, where God alone passes between the pieces; on Moriah the ram provided as the substitute (Genesis 22:13) — a ram, not a lamb.
 Relation to preceding: Narrows the promised-Seed line from Shem to Abraham's family (theological interpretation; the manuscript's progression treats it as the promise covenant).
 Relation to Christ: Paul identifies the promised Seed with Christ (Galatians 3:16) and explains that the later Law does not annul the earlier promise (Galatians 3:17) — explicit apostolic teaching.
@@ -218,11 +218,11 @@ Promised by Jeremiah to Israel in the shadow of exile — 'Behold, the days come
 Parties: Jeremiah's original context: the house of Israel and the house of Judah (Jeremiah 31:31). New Testament application extends participation to Gentiles by faith, grafted in (Romans 11:17-24; Ephesians 2:11-22) — without erasing Israel, for 'God hath not cast away his people' (Romans 11:1-2).
 Promises: Transformation — God's laws written on hearts (Hebrews 8:10); Relationship — 'I will be to them a God, and they shall be to me a people' (Hebrews 8:10); Revelation — 'all shall know me' (Hebrews 8:11); Forgiveness — sins and iniquities remembered no more (Hebrews 8:12)
 Obligations: Received rather than earned: a covenant of grace secured by Christ, not by the merit of the worshipper; faith and obedience flow from the transformed heart (Hebrews 8:10; Ephesians 2:8-10 — theological interpretation).
-Mediator: Christ is the Mediator and Surety (Hebrews 8:6; 7:22; 9:15; 12:24) — the explicit New Testament statement.
+Mediator: Christ is the Mediator and Surety (Hebrews 8:6; Hebrews 7:22; Hebrews 9:15; Hebrews 12:24) — the explicit New Testament statement.
 Sign: None formally designated in Scripture. The Lord's Supper remembers Christ's death rather than repeating His sacrifice (Luke 22:19; 1 Corinthians 11:23-26); Scripture does not label it a covenant sign, so none is invented here.
 Sacrificial provision: Christ's one offering of Himself obtains eternal redemption (Hebrews 9:11-15, 26; 10:10-14); the cup is 'the new testament in my blood' (Luke 22:20).
 Relation to preceding: Hebrews 8:13 concerns the former Mosaic covenant growing old — not cancellation of every earlier divine promise; the promise and oath of the Abrahamic covenant remain (Hebrews 6:13-18).
-Relation to Christ: He is simultaneously Mediator, Surety, sacrifice and everlasting High Priest of this covenant (Hebrews 7:22-25; 8:6; 9:15).
+Relation to Christ: He is simultaneously Mediator, Surety, sacrifice and everlasting High Priest of this covenant (Hebrews 7:22-25; Hebrews 8:6; Hebrews 9:15).
 
 _Scripture:_ Jeremiah 31:31-34 (KJV); Hebrews 8:6-13 (KJV); Hebrews 9:11-15 (KJV); Hebrews 10:10-18 (KJV); Luke 22:20 (KJV); 1 Corinthians 11:23-26 (KJV); Romans 11:1-2 (KJV); Romans 11:17-29 (KJV); Ephesians 2:11-22 (KJV)
 
@@ -298,7 +298,7 @@ _Scripture:_ —
     "reference": "Hebrews 8:10",
     "translation": "KJV"
    },
-   "note": "Jeremiah 31:33: 'I will be their God, and they shall be my people.' Covenant relationship is established by God Himself."
+   "note": "Jeremiah 31:33: '…and will be their God, and they shall be my people.' Covenant relationship is established by God Himself. (Quotation per the five collated KJV witnesses; the subject is carried from the preceding clause, 'I will put my law in their inward parts'. Corrected at authorial review EV-ATLAS-FINAL-002 §1 TR-04, 2026-12-19.)"
   },
   {
    "label": "Revelation — all shall know Him",
@@ -343,38 +343,28 @@ _Scripture:_ —
 
 **"covenant"**:
 
-> This reconstructed teaching manuscript preserves the earlier editorial edition and integrates revised atlas artwork. It is not a verbatim compilation of the original conversation. Captions identify remaining interpretive and lettering issues; they take precedence over the artwork. Independent verification of every quotation and reference, final pastoral review and print preflight remain outstanding.
-> Contents
-> 01 The Master Timeline
-> 02 The Promised Seed
-> 03 The Covenants of God
-> 04 The Blood
-> 05 The Priesthood
-> 06 The Dwelling of God
-> 07 Salvation
-> 08 The Kingdom
-> 09 Paradise Lost to Paradise Restored
-> 10 Jesus Christ — The Centre
-> 01 The Master Timeline
-> The eternal purpose of God
-> Foundational reading: Ephesians 1:4–10; Genesis 1–3; Revelation 21–22
-> Before creation
-> Redemption is not an improvised response to the fall. Ephesians 1:4–10 locates God’s purpose in Christ before the foundation of the world. The unfolding of history reveals that purpose progressively. The eternal Word precedes the created order (John 1:1–3).
-> Creation, fall and promise
-> Humanity was created in God’s image for fellowship and stewardship (Genesis 1:26–28). Disobedience brought alienation and death (Romans 5:12). Genesis 3:15 is traditionally understood by Christians as the first announcement of the coming victory over the serpent.
-> The unfolding history
-> Creation → Fall → Promise → Noah → Abraham → Israel → Exodus → Law → David → Prophets → Incarnation → Cross and resurrection → Ascension → Pentecost and Church → Return of Christ → New creation. These are selected theological milestones rather than a complete dated chronology.
+> Moses mediated the Sinai covenant; Aaron and his descendants served as priests. The Law reveals sin and establishes a holy order of worship. Its repeated sacrifices could not perfect the conscience or take away sins (Hebrews 10:1–4).
+> David and kingship
+> The promise of a house, throne and kingdom in 2 Samuel 7 has an immediate historical setting in Solomon and its ultimate Christian fulfillment in Jesus, whose reign has no end (Luke 1:32–33).
+> The New Covenant
+> Jeremiah 31:31–34 and Hebrews 8:10–12 reveal four provisions: inward transformation, relationship with God, knowledge of God and forgiveness. Christ is the Mediator and Surety (Hebrews 8:6; 7:22). Hebrews 8:13 concerns the former Mosaic covenant, not cancellation of every earlier divine promise.
+> Two immutable things
+> God’s promise and oath provide strong consolation to those who flee for refuge (Hebrews 6:13–20). The anchor of hope enters within the veil, where Jesus has entered as Forerunner. The Lord’s Supper remembers Christ’s death, rather than repeating His sacrifice (1 Corinthians 11:23–26).
+> The four provisions of the New Covenant
+> Further reading: Jeremiah 31:31–34; Hebrews 8:6–13; 9:15
+> First, God writes His laws upon the heart: obedience is not merely external conformity. Second, He establishes relationship: He is their God and they are His people. Third, knowledge of God becomes a defining covenant privilege. Fourth, He promises mercy and no further remembrance of sins. These provisions are secured by Christ, not by the merit of the worshipper. The promise and oath in Hebrews 6 give strong consolation, while the priestly oath in Hebrews 7 establishes Christ’s enduring priesthood. These related passages should not be confused.
 
 **"covenant"**:
 
-> Creation → Fall → Promise → Noah → Abraham → Israel → Exodus → Law → David → Prophets → Incarnation → Cross and resurrection → Ascension → Pentecost and Church → Return of Christ → New creation. These are selected theological milestones rather than a complete dated chronology.
-> The seven threads
-> The promised Seed identifies the Redeemer; the covenants reveal the promises; the blood reveals the price; the priesthood reveals the Mediator; the dwelling reveals fellowship; salvation reveals deliverance; the kingdom reveals the reign. Each finds its centre in Jesus Christ.
-> Shadow and substance
-> Hebrews 10:1–18 distinguishes the repeated sacrifices of the Law from the effective offering of Christ. The cross and resurrection are the decisive redemptive events; the return of Christ brings the promised consummation.
-> The eternal purpose and the fullness of time
-> Further reading: Ephesians 3:11; 2 Timothy 1:9; Galatians 4:4–5
-> The promise precedes the Law, and the Law precedes the manifestation of the Son. The fullness of time is not merely a date on a chart: it is the appointed arrival of the Redeemer. The patriarchs received promises; the prophets anticipated their fulfillment; the apostles proclaimed the crucified and risen Christ. The Church now witnesses to Him while awaiting His appearing. This progression teaches us to read each passage in its own historical setting and in relation to the whole biblical witness.
+> Abel’s offering by faith (Hebrews 11:4) is distinct from his own blood crying from the ground (Genesis 4:10). Christ’s blood speaks better things (Hebrews 12:24). Noah sacrificed after deliverance. Abraham offered the ram provided in place of Isaac (Genesis 22:13), not a lamb.
+> Passover and covenant
+> The blood of the Passover lamb marked the houses of Israel (Exodus 12). Paul identifies Christ as our Passover (1 Corinthians 5:7). Moses sprinkled covenant blood in Exodus 24; Christ identified the cup with the New Covenant in His blood (Luke 22:20).
+> The annual covering
+> Leviticus 16 describes the Day of Atonement, including the slain goat and the goat sent away. Hebrews 10:3–4 explains the annual remembrance of sins and the inability of animal blood to take them away. The former administration provided appointed ceremonial purification, not the final removal of sin. Not every offering involved blood; Leviticus 5:11–13 provides a flour exception.
+> The perfect sacrifice
+> Christ appeared to put away sin by the sacrifice of Himself (Hebrews 9:26). His offering is once for all, cleansing the conscience and obtaining eternal redemption. The teaching distinction between covering and taking away sins is central; the Hebrew term kaphar has a wider semantic range, and Romans 5:11 uses “atonement” in the KJV for reconciliation.
+> Seven provisions
+> Forgiveness (Ephesians 1:7); justification (Romans 5:9); cleansing (1 John 1:7); reconciliation (Colossians 1:20–22); sanctification (Hebrews 13:12); access (Hebrews 10:19–22); eternal redemption (Hebrews 9:12). Hebrews 9:15 also connects Christ’s death with redemption of transgressions under the first covenant.
 ## Existing editorial flags
 - Manuscript title variance: resources use 'The Kingdom' for chapter 08 (B6 decision pending).
 - Elided continuation reference 'Hebrews 8:6–13; 9:15' preserved as written (B6 normalisation pending).

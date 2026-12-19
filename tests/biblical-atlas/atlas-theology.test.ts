@@ -483,3 +483,91 @@ describe("shared rendering and draft protection (Phase 04)", () => {
     expect(route).toContain("notFound()")
   })
 })
+
+describe("EV-ATLAS-FINAL-002 §1 authorised refinements (TR-03…TR-14)", () => {
+  const explorerJson = (id: string) => JSON.stringify(getThemeExplorer(id))
+  const chapterJson = (id: string) => JSON.stringify(ATLAS_CHAPTERS.find((c) => c.id === id))
+
+  it("TR-03 restores incarnation mechanism, Word-made-flesh and prepared-body purpose; genetic prohibition retained", () => {
+    const j = chapterJson("ev-atlas-10-jesus-christ-the-centre")
+    expect(j).toContain("conceived by the Holy Ghost and born of the virgin Mary")
+    expect(j).toContain("the eternal Word was made flesh, and dwelt among us")
+    expect(j).toContain("The body was prepared for offering")
+    expect(j).toContain("Scripture supplies no chromosome count or genetic mechanism")
+  })
+
+  it("TR-04 corrects quotation variants against the selected KJV edition", () => {
+    const abrahamic = ATLAS_COVENANTS.find((c) => c.name.includes("Abrahamic"))
+    expect(abrahamic?.sign).toContain("my covenant shall be in your flesh")
+    const prov = JSON.stringify(NEW_COVENANT_PROVISIONS)
+    expect(prov).toContain("…and will be their God, and they shall be my people")
+    expect(prov).toContain("five collated KJV witnesses")
+  })
+
+  it("TR-05 reclassifies the shadow/substance table as theological interpretation", () => {
+    const blood = getThemeExplorer("blood")
+    const table = blood?.comparisonTables.find((t) => t.title.startsWith("Shadow and substance"))
+    expect(table?.classification).toBe("theological-interpretation")
+  })
+
+  it("TR-06 strengthens King-and-Priest presentation; descent vs order distinguished", () => {
+    const j = explorerJson("priesthood")
+    expect(j).toContain("he shall sit and rule upon his throne; and he shall be a priest upon his throne")
+    expect(j).toContain("Zechariah 6:13")
+    expect(j).toContain("not the formal name of His priestly order")
+    expect(j).toContain("they were not suffered to continue by reason of death")
+  })
+
+  it("TR-07 preserves promise/oath vs priestly-oath distinction; Surety identified", () => {
+    const j = explorerJson("priesthood")
+    expect(j).toContain("By myself have I sworn")
+    expect(j).toContain("Genesis 22:16-18")
+    expect(j).toContain("of which He is also the Surety (Hebrews 7:22)")
+  })
+
+  it("TR-08 completes the Hebrews 6:19-20 quotation (Forerunner; anchor within the veil)", () => {
+    const j = explorerJson("priesthood")
+    expect(j).toContain("even Jesus, made an high priest for ever after the order of Melchisedec")
+    expect(j).toContain("not in the sea of human distress")
+  })
+
+  it("TR-09 clarifies Abraham's and Jacob's Bethel associations", () => {
+    const j = explorerJson("dwelling")
+    expect(j).toContain("Abraham built an altar between Bethel and Hai")
+    expect(j).toContain("Genesis 12:8")
+    expect(j).toContain("Jacob encountered God at Bethel")
+  })
+
+  it("TR-10 separates conflated Scripture statements in the ark typology", () => {
+    const j = explorerJson("salvation")
+    expect(j).toContain("Kept by the power of God through faith unto salvation (1 Peter 1:5); eternal life, never perishing (John 10:28)")
+    expect(j).toContain("who have fled for refuge to lay hold upon the hope set before us")
+    expect(j).toContain("An inheritance incorruptible, and undefiled, and that fadeth not away, reserved in heaven for you")
+  })
+
+  it("TR-11 preserves sovereignty-never-lost teaching with interpretive gloss labelled", () => {
+    const j = explorerJson("rod-of-his-strength")
+    expect(j).toContain("the kingdom is delivered up, not lost (the atlas's interpretive gloss on 1 Corinthians 15:24, 28)")
+  })
+
+  it("TR-12 corrects the millennial-enumeration provenance label", () => {
+    const j = explorerJson("kingdom")
+    expect(j).toContain("editorial expansion (EV-ATLAS-04 §10), not manuscript text")
+  })
+
+  it("TR-13 applies marriage and celestial-light safeguards consistently (explorer + chapter mirror)", () => {
+    const ex = explorerJson("paradise")
+    expect(ex).toContain("an illustrative theological connection, not a claim that Eden's marriage is a formal prophecy")
+    expect(ex).toContain("for the glory of God did lighten it, and the Lamb is the light thereof")
+    const ch = chapterJson("ev-atlas-09-paradise-restored")
+    expect(ch).toContain("an illustrative theological connection, not a claim that Eden's marriage is a formal prophecy")
+    expect(ch).toContain("warrant: Revelation 21:22")
+  })
+
+  it("TR-14 completes Psalm 110:1-7 exposition (incl. v7) and attributes Titus 2:14 correctly", () => {
+    const j = explorerJson("rod-of-his-strength")
+    expect(j).toContain("He shall drink of the brook in the way: therefore shall he lift up the head")
+    expect(j).toContain("Psalm 110:5-7")
+    expect(j).toContain("Christ gave Himself for us, that He might redeem us from all iniquity")
+  })
+})

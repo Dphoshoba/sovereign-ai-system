@@ -1,7 +1,7 @@
 # TR-09 — The dwelling of God
 **Review identifier:** TR-09 · **Decision owner:** David George (designated authorial reviewer — assignment pending explicit confirmation) · **Status:** AWAITING DECISION
-**Content version:** draft/unverified (all records) · **Content checksum (sha256/16 of the serialized teaching units below):** `d766767e6174ba14`
-**Source file checksums:** `content/biblical-atlas/chapters/dwelling-of-god.ts`=`072a559af82441a1…` · `content/biblical-atlas/explorers/dwelling.ts`=`ec48bbf5e5950dfe…`
+**Content version:** draft/unverified (all records) · **Content checksum (sha256/16 of the serialized teaching units below):** `a418994652459ad5`
+**Source file checksums:** `content/biblical-atlas/chapters/dwelling-of-god.ts`=`072a559af82441a1…` · `content/biblical-atlas/explorers/dwelling.ts`=`a6f401aeeab703e7…`
 ## Foundational Scripture (as implemented)
 - Exodus 25:8 (KJV)
 - 40:34–38 (KJV)
@@ -122,7 +122,7 @@ _Scripture:_ Genesis 2:8-17 (KJV); Genesis 3:1-24 (KJV)
 
 *explorer dwelling · entry dwelling-bethel · classification: **explicit-scripture** · origin: manuscript*
 
-Jacob encountered God at Bethel and called it the house of God (Genesis 28:10-22). Jesus' reference to angels ascending and descending upon the Son of Man (John 1:51) directs attention to Himself as the meeting point of heaven and earth.
+Abraham built an altar between Bethel and Hai and called upon the name of the LORD (Genesis 12:8); Jacob encountered God at Bethel and called it the house of God (Genesis 28:10-22). Jesus' reference to angels ascending and descending upon the Son of Man (John 1:51) directs attention to Himself as the meeting point of heaven and earth. (Abraham clause added at authorial review EV-ATLAS-FINAL-002 §1 TR-09, 2026-12-19.)
 
 _Scripture:_ Genesis 28:10-22 (KJV); John 1:51 (KJV); Genesis 12:6-8 (KJV)
 

@@ -61,7 +61,7 @@ const priesthood: AtlasThemeExplorer = {
       origin: "manuscript",
       relatedChapterIds: ["ev-atlas-05-priesthood"],
       relatedTimelineEventIds: [],
-      provenance: "Master manuscript chapter 05, section 'Melchizedek'.",
+      provenance: "Master manuscript chapter 05, section 'Melchizedek'; the inline citation '(Genesis 14:18-20)' was added editorially — origin-label clarification per EV-ATLAS-FINAL-002 §2 (manuscript text plus recorded additions).",
     },
     {
       id: "priesthood-aaron-and-levi",
@@ -73,7 +73,7 @@ const priesthood: AtlasThemeExplorer = {
       origin: "manuscript",
       relatedChapterIds: ["ev-atlas-05-priesthood", "ev-atlas-03-covenants-of-god"],
       relatedTimelineEventIds: ["tl-09-moses-law"],
-      provenance: "Master manuscript chapter 05, section 'Aaron and Levi'; mediator/high-priest distinction per EV-ATLAS-01 §6 item 4.",
+      provenance: "Master manuscript chapter 05, section 'Aaron and Levi'; the closing sentence ('Moses mediated…never merged') is a governance addition per EV-ATLAS-01 §6 item 4, not manuscript text — origin-label clarification per EV-ATLAS-FINAL-002 §2.",
     },
     {
       id: "priesthood-judah-order",
@@ -85,7 +85,7 @@ const priesthood: AtlasThemeExplorer = {
       origin: "manuscript",
       relatedChapterIds: ["ev-atlas-05-priesthood"],
       relatedTimelineEventIds: ["tl-15-ascension-priesthood"],
-      provenance: "Master manuscript chapter 05, section 'Judah and the eternal order'; EV-ATLAS-04 §7 safeguard.",
+      provenance: "Master manuscript chapter 05, section 'Judah and the eternal order'; EV-ATLAS-04 §7 safeguard clause; King-and-Priest union sentences (Zechariah 6:13; Genesis 14:18; Psalm 110:1, 4) added at authorial review EV-ATLAS-FINAL-002 §1 TR-06 — manuscript text plus recorded additions (§2 origin-label clarification).",
     },
     {
       id: "priesthood-two-oaths",

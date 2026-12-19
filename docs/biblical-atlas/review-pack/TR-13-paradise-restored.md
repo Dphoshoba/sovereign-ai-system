@@ -1,7 +1,7 @@
 # TR-13 — Paradise restored
 **Review identifier:** TR-13 · **Decision owner:** David George (designated authorial reviewer — assignment pending explicit confirmation) · **Status:** AWAITING DECISION
-**Content version:** draft/unverified (all records) · **Content checksum (sha256/16 of the serialized teaching units below):** `4d0eed7330aba61d`
-**Source file checksums:** `content/biblical-atlas/chapters/paradise-restored.ts`=`ae033bf8fd583dab…` · `content/biblical-atlas/explorers/paradise.ts`=`0798e3de0b867ac9…`
+**Content version:** draft/unverified (all records) · **Content checksum (sha256/16 of the serialized teaching units below):** `be40bd6abd59fb6d`
+**Source file checksums:** `content/biblical-atlas/chapters/paradise-restored.ts`=`d32b4c4178fcba26…` · `content/biblical-atlas/explorers/paradise.ts`=`19e6fc54e72441c1…`
 ## Foundational Scripture (as implemented)
 - Genesis 1–3 (KJV)
 - Revelation 19–22 (KJV)
@@ -50,7 +50,7 @@ _Scripture:_ —
 
 *chapter 9 · teaching section*
 
-The marriage of Adam and Eve introduces human companionship; Revelation 19 celebrates the marriage of the Lamb. The redeemed reign forever (Revelation 22:5), fulfilling the hope of righteous stewardship under God.
+The marriage of Adam and Eve introduces human companionship; Revelation 19 celebrates the marriage of the Lamb — an illustrative theological connection, not a claim that Eden's marriage is a formal prophecy. The redeemed reign forever (Revelation 22:5), fulfilling the hope of righteous stewardship under God.
 
 _Scripture:_ —
 
@@ -70,7 +70,7 @@ _Scripture:_ —
 
 *chapter 9 · teaching section*
 
-God dwells with His people, wipes away tears and makes all things new (Revelation 21:3–5). The final city exceeds a simple return to Eden: the Lamb is central, the redeemed see God’s face, and fellowship is everlasting.
+God dwells with His people, wipes away tears and makes all things new (Revelation 21:3–5). The final city exceeds a simple return to Eden (the atlas’s interpretive comparison; warrant: Revelation 21:22): the Lamb is central, the redeemed see God’s face, and fellowship is everlasting.
 
 _Scripture:_ —
 
@@ -110,7 +110,7 @@ _Scripture:_ Genesis 1:3-5 (KJV); Revelation 21:23 (KJV); Revelation 22:1-2 (KJV
 
 *explorer paradise · entry paradise-marriage-and-dominion · classification: **illustrative-typology** · origin: manuscript*
 
-The marriage of Adam and Eve introduces human companionship; Revelation 19 celebrates the marriage of the Lamb — an illustrative theological connection, not a claim that Eden's marriage is a formal prophecy. The redeemed reign forever (Revelation 22:5), fulfilling the hope of righteous stewardship under God.
+The marriage of Adam and Eve introduces human companionship; Revelation 19 celebrates the marriage of the Lamb — an illustrative theological connection, not a claim that Eden's marriage is a formal prophecy. The redeemed reign forever (Revelation 22:5), fulfilling the hope of righteous stewardship under God. (Disclaimer mirrored to the chapter module at authorial review EV-ATLAS-FINAL-002 §1 TR-13, 2026-12-19.)
 
 _Scripture:_ Genesis 2:24 (KJV); Revelation 19:7 (KJV); Revelation 21:2 (KJV); Revelation 22:5 (KJV)
 
@@ -130,7 +130,7 @@ _Scripture:_ Genesis 3:1-19 (KJV); Revelation 20:2 (KJV); Revelation 20:10 (KJV)
 
 *explorer paradise · entry paradise-presence-restored · classification: **explicit-scripture** · origin: manuscript*
 
-God dwells with His people, wipes away tears and makes all things new (Revelation 21:3-5). The final city exceeds a simple return to Eden: the Lamb is central, the redeemed see God's face, and fellowship is everlasting (Revelation 22:3-4).
+God dwells with His people, wipes away all tears and makes all things new (Revelation 21:3-5). The final city exceeds a simple return to Eden (the atlas's interpretive comparison; warrant: Revelation 21:22 — 'And I saw no temple therein: for the Lord God Almighty and the Lamb are the temple of it'): the Lamb is central, the redeemed see God's face, and fellowship is everlasting (Revelation 22:3-4).
 
 _Scripture:_ Revelation 21:3-5 (KJV); Revelation 22:3-4 (KJV); Revelation 21:22 (KJV)
 
@@ -141,7 +141,7 @@ _Scripture:_ Revelation 21:3-5 (KJV); Revelation 22:3-4 (KJV); Revelation 21:22 
 *explorer paradise · comparison table · classification: **theological-interpretation***
 
 1. Creation | Heavens and earth created (Genesis 1:1; 2:1) | New heaven and new earth (Revelation 21:1) | Explicit textual parallel
-2. Light | Light called forth on day one (Genesis 1:3-5) | The city has no need of the sun or moon; the glory of God lightens it, and the Lamb is its light (Revelation 21:23; 22:5) | Explicit textual parallel
+2. Light | Light called forth on day one (Genesis 1:3-5) | The city has no need of the sun or moon: 'for the glory of God did lighten it, and the Lamb is the light thereof' (Revelation 21:23; 22:5) | Explicit textual parallel
 3. Dominion | Dominion entrusted to humanity (Genesis 1:26-28) | The redeemed reign for ever and ever (Revelation 22:5) | Explicit textual parallel
 4. Tree of life | In the midst of the garden; access guarded after the fall (Genesis 2:9; 3:22-24) | On either side of the river; leaves for the healing of the nations; access restored (Revelation 22:2, 14) | Explicit textual parallel
 5. River | A river went out of Eden (Genesis 2:10) | A pure river of water of life (Revelation 22:1) | Explicit textual parallel

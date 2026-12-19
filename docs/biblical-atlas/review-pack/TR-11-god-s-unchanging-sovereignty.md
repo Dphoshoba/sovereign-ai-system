@@ -1,7 +1,7 @@
 # TR-11 — God's unchanging sovereignty
 **Review identifier:** TR-11 · **Decision owner:** David George (designated authorial reviewer — assignment pending explicit confirmation) · **Status:** AWAITING DECISION
 **Content version:** draft/unverified (all records) · **Content checksum (sha256/16 of the serialized teaching units below):** `b2dfacfc5d5a7450`
-**Source file checksums:** `content/biblical-atlas/chapters/kingdom-of-god.ts`=`ffa6925c74e17e20…` · `content/biblical-atlas/explorers/kingdom.ts`=`b3399c5a0e5254e2…`
+**Source file checksums:** `content/biblical-atlas/chapters/kingdom-of-god.ts`=`ffa6925c74e17e20…` · `content/biblical-atlas/explorers/kingdom.ts`=`a420e33897a6047f…`
 ## Foundational Scripture (as implemented)
 - Matthew 12:28 (KJV)
 - 28:18–20 (KJV)

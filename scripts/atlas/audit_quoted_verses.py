@@ -183,6 +183,16 @@ def main() -> int:
                     quoted_sub.add(triple)
                 elif hit6:
                     quoted_part.add(triple)
+        quoted = quoted_full | quoted_sub | quoted_part
+        doc_words = len(text.split()) if text.strip() else 0
+        # §5: quoted-Scripture proportion against THIS work (the CUP 25% metric),
+        # not against Bible totals: sum of KJV words of distinct quoted verses / doc words.
+        quoted_words = 0
+        for triple in quoted:
+            book, ch, v = triple
+            vtext = book_cache.get(ALIASES.get(book, book), {}).get(ch, {}).get(v)
+            if vtext:
+                quoted_words += len(normalize(vtext).split())
         results.append({
             "file": name,
             "mentions": mentions,
@@ -190,6 +200,9 @@ def main() -> int:
             "quotedFullVerses": len(quoted_full),
             "quotedSubstantialVerses": len(quoted_sub),
             "quotedPartialVerses": len(quoted_part),
+            "docWords": doc_words,
+            "quotedScriptureWords": quoted_words,
+            "quotedProportionPct": round(100.0 * quoted_words / doc_words, 3) if doc_words else None,
             "quotedVerseList": sorted(f"{b} {c}:{v}" for b, c, v in quoted_full | quoted_sub),
             "partialVerseList": sorted(f"{b} {c}:{v}" for b, c, v in quoted_part),
             "textExtractable": bool(text.strip()),

@@ -59,6 +59,29 @@ Quotation-accuracy/attribution/data-reconciliation fixes from the deep analysis 
 
 **Deferred to reviewer (NOT applied):** B6 normalisation family (dashes, bookless elisions, fulfilment spelling, apostrophes); Jeremiah 31:33 "I" variance; Genesis 17:13 "shall be"; origin-label mismatches (TR-06/TR-12); Bethel heading/body; subtitle asymmetry (TR-10); P-10-2/P-10-3 table cells; TR-13 near-KJV phrasing + chapter disclaimer; Psalm 110:5 tense paraphrase. All itemised in A2 findings + dossier "Cross-area observations".
 
+### EV-ATLAS-FINAL-002 implementation ledger (2026-12-19)
+
+Authorisations recorded in `review-decisions.md`; directive archived in `EV-ATLAS-FINAL-002.md`. Per-area implementation (§1 refinements — all authored as authorial-review modifications, pinned by regression tests in `atlas-theology.test.ts` "EV-ATLAS-FINAL-002 §1" block, packs regenerated with fresh checksums in the dossier):
+
+| Area | Implemented change (module) |
+|---|---|
+| TR-03 | Restored conception by the Holy Ghost + virgin birth (Luke 1:35; Isaiah 7:14; Matthew 1:22-23), eternal Word made flesh (John 1:1, 14), prepared-body purpose with Hebrews 10:5-10 quotation; genetic-claims prohibition retained verbatim (`jesus-christ-the-centre.ts` "The promised Son") |
+| TR-04 | Quotation variants corrected to the collated KJV edition: "my covenant **shall be** in your flesh" (Genesis 17:11-13); Jeremiah 31:33 note now "…and will be their God" per the five collated witnesses with the carried-subject explanation; five covenants + Eden context untouched (`covenants.ts`) |
+| TR-05 | Shadow/substance comparison table reclassified explicit-scripture → **theological-interpretation** ("covering" is atlas vocabulary); covering-vs-removal distinction preserved (`blood.ts`) |
+| TR-06 | King-and-everlasting-Priest presentation strengthened (Zechariah 6:13 quotation; Genesis 14:18; Hebrews 7:1-3; Psalm 110:1, 4); tribal descent vs priestly order distinction kept; intercession row now cites Hebrews 7:23 (`priesthood.ts`) |
+| TR-07 | Promise/oath vs priestly-appointment-oath distinction preserved and sharpened (Genesis 22:16-18 "By myself have I sworn"; Psalm 110:4 KJV wording note); Surety of the better covenant identified (Hebrews 7:22) (`priesthood.ts`) |
+| TR-08 | Hebrews 6:19-20 quotation completed through "…even Jesus, made an high priest for ever after the order of Melchisedec"; Forerunner + anchor-within-veil preserved (`priesthood.ts`) |
+| TR-09 | Abraham's Bethel association added (Genesis 12:8 altar between Bethel and Hai) alongside Jacob's (Genesis 28:10-22); eight-stage progression untouched (`dwelling.ts`) |
+| TR-10 | Conflated statements separated: 1 Peter 1:5 (kept through faith) distinguished from John 10:28 (never perishing); Hebrews 6:18 and 1 Peter 1:4 now quoted verbatim with quotation marks; ark-as-illustration of refuge in Christ preserved (`salvation.ts`) |
+| TR-11 | "Delivered up, not lost" now explicitly labelled the atlas's interpretive gloss on 1 Corinthians 15:24, 28; sovereignty-never-lost teaching preserved (`rod-of-his-strength.ts` consummation text) |
+| TR-12 | Present/future distinction preserved; millennial-enumeration provenance corrected — "editorial expansion (EV-ATLAS-04 §10), not manuscript text" (`kingdom.ts`) |
+| TR-13 | Marriage safeguard mirrored to the chapter module ("illustrative theological connection, not a formal prophecy"); celestial-light safeguard: Revelation 21:23 quoted verbatim + "exceeds a simple return to Eden" labelled interpretive with Revelation 21:22 warrant (`paradise.ts`, `paradise-restored.ts`) |
+| TR-14 | Psalm 110 exposition completed through verse 7 ("He shall drink of the brook in the way…") with illustrative-reading label; Psalm 110:5-6 KJV syntax restored; Titus 2:14 attributed to Christ's self-giving with the Spirit's present ministry distinguished; scriptures array 110:5-6 → 110:5-7; past/present/future framework + Spirit-as-divine-Person safeguards untouched (`rod-of-his-strength.ts`) |
+
+§2 editorial standardisation (same pass): **fulfillment→fulfilment ×4** (covenants-of-god, master-timeline, promised-seed, the-blood — teaching prose, not quotations; zero US spellings remain in content modules); **ambiguous references:** full-corpus scan found zero unqualified chapter:verse references remaining (the Hebrews 7:22/8:6/9:15/12:24 cases were qualified in the TR-04/06/07 edits); **display titles:** verified already standardised (registry titles, slug-based routes untouched); **origin labels:** TR-12 provenance corrected (above) + three priesthood entries' provenance strings now explicitly separate manuscript text from governance/authorial additions (TR-06 findings item 2); **TR-04/TR-12 manuscript-comparison gaps RESOLVED:** extractor root cause was the `[:4]` hit budget starved by front-matter matches — replaced with even-spacing sampling across the document + expanded keywords; TR-04 now surfaces Sinai-covenant and Abel chapter text, TR-12 the kingdom-consummation and sovereignty chapters (`manuscript-excerpts.json` regenerated).
+
+KJV spelling inside direct quotations untouched throughout. All 14 packs regenerated (checksums in the dossier status board).
+
 ### R8 master artwork intake (2026-12-18)
 
 Approved master panorama intaken unmodified: `epilogue-panorama-rod-dove_v1.png` (sha256 `1d58439bd3919e1b…`, 3,431,525 B, 1670×941) + thumbnail derivative; registered as gallery plate 11 (explorer-owned, artworkState approved); epilogue explorer + gallery render it; R10/R11/R12/R13 candidate documents regenerated with the artwork embedded (placeholders replaced); master book + workbook usage reserved for the coordinated regeneration (AUTH-002 §2); documentary brief will reference it. Original Downloads file untouched; no other artwork approved by this decision.

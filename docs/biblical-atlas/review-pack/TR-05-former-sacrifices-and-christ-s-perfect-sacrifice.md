@@ -1,7 +1,7 @@
 # TR-05 — Former sacrifices and Christ's perfect sacrifice
 **Review identifier:** TR-05 · **Decision owner:** David George (designated authorial reviewer — assignment pending explicit confirmation) · **Status:** AWAITING DECISION
-**Content version:** draft/unverified (all records) · **Content checksum (sha256/16 of the serialized teaching units below):** `51ee0e5cb1c432e4`
-**Source file checksums:** `content/biblical-atlas/chapters/the-blood.ts`=`9ca6bc2901c14a89…` · `content/biblical-atlas/explorers/blood.ts`=`cd96da5ee430d606…`
+**Content version:** draft/unverified (all records) · **Content checksum (sha256/16 of the serialized teaching units below):** `b01b45421c904067`
+**Source file checksums:** `content/biblical-atlas/chapters/the-blood.ts`=`2ff315eb7ae48b4b…` · `content/biblical-atlas/explorers/blood.ts`=`62faab511aa3d535…`
 ## Foundational Scripture (as implemented)
 - Leviticus 16 (KJV)
 - Hebrews 9:11–15 (KJV)
@@ -94,7 +94,7 @@ _Scripture:_ —
 
 *chapter 4 · teaching section*
 
-The annual Day of Atonement displayed both the seriousness of sin and the limitations of the former sacrificial administration. The slain goat and the goat sent away belong to the appointed ritual. Hebrews explains that repeated offerings could not make worshippers perfect. Christ, however, offered Himself through the eternal Spirit, cleansing the conscience for service to the living God. His death also redeems transgressions under the first covenant. The contrast is therefore not between a careless God in the past and a merciful God now, but between an appointed shadow and its effective fulfillment.
+The annual Day of Atonement displayed both the seriousness of sin and the limitations of the former sacrificial administration. The slain goat and the goat sent away belong to the appointed ritual. Hebrews explains that repeated offerings could not make worshippers perfect. Christ, however, offered Himself through the eternal Spirit, cleansing the conscience for service to the living God. His death also redeems transgressions under the first covenant. The contrast is therefore not between a careless God in the past and a merciful God now, but between an appointed shadow and its effective fulfilment.
 
 _Scripture:_ Leviticus 16 (KJV); Hebrews 9:11–15 (KJV); 10:1–18 (KJV)
 
@@ -182,7 +182,7 @@ _Scripture:_ Romans 5:11 (KJV); Leviticus 17:11 (KJV); Hebrews 10:4 (KJV)
 
 ### Shadow and substance — the former sacrifices and Christ's offering
 
-*explorer blood · comparison table · classification: **explicit-scripture***
+*explorer blood · comparison table · classification: **theological-interpretation***
 
 Frequency | Repeated daily and annually (Hebrews 10:11; 9:25) | Once for all (Hebrews 10:10-12)
 Efficacy | Could not take away sins (Hebrews 10:4) | Puts away sin by the sacrifice of Himself (Hebrews 9:26)
@@ -291,17 +291,6 @@ _Scripture:_ —
 
 **"blood"**:
 
-> Creation → Fall → Promise → Noah → Abraham → Israel → Exodus → Law → David → Prophets → Incarnation → Cross and resurrection → Ascension → Pentecost and Church → Return of Christ → New creation. These are selected theological milestones rather than a complete dated chronology.
-> The seven threads
-> The promised Seed identifies the Redeemer; the covenants reveal the promises; the blood reveals the price; the priesthood reveals the Mediator; the dwelling reveals fellowship; salvation reveals deliverance; the kingdom reveals the reign. Each finds its centre in Jesus Christ.
-> Shadow and substance
-> Hebrews 10:1–18 distinguishes the repeated sacrifices of the Law from the effective offering of Christ. The cross and resurrection are the decisive redemptive events; the return of Christ brings the promised consummation.
-> The eternal purpose and the fullness of time
-> Further reading: Ephesians 3:11; 2 Timothy 1:9; Galatians 4:4–5
-> The promise precedes the Law, and the Law precedes the manifestation of the Son. The fullness of time is not merely a date on a chart: it is the appointed arrival of the Redeemer. The patriarchs received promises; the prophets anticipated their fulfillment; the apostles proclaimed the crucified and risen Christ. The Church now witnesses to Him while awaiting His appearing. This progression teaches us to read each passage in its own historical setting and in relation to the whole biblical witness.
-
-**"blood"**:
-
 > Read the foundational passages in context. Identify the explicit biblical teaching and distinguish it from illustrative parallels. How does this chapter reveal Christ? What response of faith, worship or obedience does it call for?
 > Scripture reading resource: https://www.biblegateway.com/
 > Further teaching: https://www.echoesandvisions.com/
@@ -314,6 +303,18 @@ _Scripture:_ —
 > Abel’s offering by faith (Hebrews 11:4) is distinct from his own blood crying from the ground (Genesis 4:10). Christ’s blood speaks better things (Hebrews 12:24). Noah sacrificed after deliverance. Abraham offered the ram provided in place of Isaac (Genesis 22:13), not a lamb.
 > Passover and covenant
 > The blood of the Passover lamb marked the houses of Israel (Exodus 12). Paul identifies Christ as our Passover (1 Corinthians 5:7). Moses sprinkled covenant blood in Exodus 24; Christ identified the cup with the New Covenant in His blood (Luke 22:20).
+> The annual covering
+> Leviticus 16 describes the Day of Atonement, including the slain goat and the goat sent away. Hebrews 10:3–4 explains the annual remembrance of sins and the inability of animal blood to take them away. The former administration provided appointed ceremonial purification, not the final removal of sin. Not every offering involved blood; Leviticus 5:11–13 provides a flour exception.
+
+**"blood"**:
+
+> Abel’s offering by faith (Hebrews 11:4) is distinct from his own blood crying from the ground (Genesis 4:10). Christ’s blood speaks better things (Hebrews 12:24). Noah sacrificed after deliverance. Abraham offered the ram provided in place of Isaac (Genesis 22:13), not a lamb.
+> Passover and covenant
+> The blood of the Passover lamb marked the houses of Israel (Exodus 12). Paul identifies Christ as our Passover (1 Corinthians 5:7). Moses sprinkled covenant blood in Exodus 24; Christ identified the cup with the New Covenant in His blood (Luke 22:20).
+> The annual covering
+> Leviticus 16 describes the Day of Atonement, including the slain goat and the goat sent away. Hebrews 10:3–4 explains the annual remembrance of sins and the inability of animal blood to take them away. The former administration provided appointed ceremonial purification, not the final removal of sin. Not every offering involved blood; Leviticus 5:11–13 provides a flour exception.
+> The perfect sacrifice
+> Christ appeared to put away sin by the sacrifice of Himself (Hebrews 9:26). His offering is once for all, cleansing the conscience and obtaining eternal redemption. The teaching distinction between covering and taking away sins is central; the Hebrew term kaphar has a wider semantic range, and Romans 5:11 uses “atonement” in the KJV for reconciliation.
 ## Existing editorial flags
 - Plate 10 correction open: corr-perfect-sacrifice-distinction (no visual equation of repeated and perfect sacrifice).
 - kaphar's wider semantic range noted; 'could not take away sins' (Hebrews 9–10) kept explicit.

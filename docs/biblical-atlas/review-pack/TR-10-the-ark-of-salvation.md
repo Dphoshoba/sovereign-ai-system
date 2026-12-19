@@ -1,7 +1,7 @@
 # TR-10 — The Ark of Salvation
 **Review identifier:** TR-10 · **Decision owner:** David George (designated authorial reviewer — assignment pending explicit confirmation) · **Status:** AWAITING DECISION
-**Content version:** draft/unverified (all records) · **Content checksum (sha256/16 of the serialized teaching units below):** `f2ea4b835e360659`
-**Source file checksums:** `content/biblical-atlas/chapters/salvation.ts`=`44e257ccac999efc…` · `content/biblical-atlas/explorers/salvation.ts`=`381a4ef9f6dec754…`
+**Content version:** draft/unverified (all records) · **Content checksum (sha256/16 of the serialized teaching units below):** `36480124123441c3`
+**Source file checksums:** `content/biblical-atlas/chapters/salvation.ts`=`44e257ccac999efc…` · `content/biblical-atlas/explorers/salvation.ts`=`1410c246560f5a09…`
 ## Foundational Scripture (as implemented)
 - Genesis 9:8–17 (KJV)
 - 1 Peter 3:18–22 (KJV)
@@ -169,10 +169,10 @@ Sin and its consequences | The earth was filled with violence; the flood came (G
 Divine warning | God's longsuffering waited while the ark was preparing (1 Peter 3:20) | The gospel warns and calls while the day of salvation lasts (2 Corinthians 6:2; Hebrews 3:7-8)
 Grace | 'Noah found grace in the eyes of the LORD' (Genesis 6:8) | By grace are ye saved through faith (Ephesians 2:8)
 Faith | Noah moved with fear and obeyed (Hebrews 11:7) | Faith in Christ receives salvation (Romans 3:22; Ephesians 2:8)
-Refuge | One ark of refuge; God shut him in (Genesis 7:16) | We have fled for refuge to lay hold upon the hope set before us (Hebrews 6:18)
-Preservation | Eight souls preserved through water — mortal life preserved (1 Peter 3:20) | Kept by the power of God unto eternal life (1 Peter 1:3-5; John 10:28)
+Refuge | One ark of refuge; God shut him in (Genesis 7:16) | '…who have fled for refuge to lay hold upon the hope set before us' (Hebrews 6:18)
+Preservation | Eight souls preserved through water — mortal life preserved (1 Peter 3:20) | Kept by the power of God through faith unto salvation (1 Peter 1:5); eternal life, never perishing (John 10:28)
 Redemption | Deliverance from the flood's judgment | Redemption through His blood, the forgiveness of sins (Ephesians 1:7)
-Eternal inheritance | An inherited earth renewed after judgment (Genesis 8:11-12) | An inheritance incorruptible, reserved in heaven (1 Peter 1:4)
+Eternal inheritance | An inherited earth renewed after judgment (Genesis 8:11-12) | 'An inheritance incorruptible, and undefiled, and that fadeth not away, reserved in heaven for you' (1 Peter 1:4)
 
 _Scripture:_ —
 ## Manuscript excerpt (supporting context — master docx `aa2a5eda30489a46…`)
@@ -202,17 +202,6 @@ _Scripture:_ —
 
 **"salvation"**:
 
-> Creation → Fall → Promise → Noah → Abraham → Israel → Exodus → Law → David → Prophets → Incarnation → Cross and resurrection → Ascension → Pentecost and Church → Return of Christ → New creation. These are selected theological milestones rather than a complete dated chronology.
-> The seven threads
-> The promised Seed identifies the Redeemer; the covenants reveal the promises; the blood reveals the price; the priesthood reveals the Mediator; the dwelling reveals fellowship; salvation reveals deliverance; the kingdom reveals the reign. Each finds its centre in Jesus Christ.
-> Shadow and substance
-> Hebrews 10:1–18 distinguishes the repeated sacrifices of the Law from the effective offering of Christ. The cross and resurrection are the decisive redemptive events; the return of Christ brings the promised consummation.
-> The eternal purpose and the fullness of time
-> Further reading: Ephesians 3:11; 2 Timothy 1:9; Galatians 4:4–5
-> The promise precedes the Law, and the Law precedes the manifestation of the Son. The fullness of time is not merely a date on a chart: it is the appointed arrival of the Redeemer. The patriarchs received promises; the prophets anticipated their fulfillment; the apostles proclaimed the crucified and risen Christ. The Church now witnesses to Him while awaiting His appearing. This progression teaches us to read each passage in its own historical setting and in relation to the whole biblical witness.
-
-**"salvation"**:
-
 > Read the foundational passages in context. Identify the explicit biblical teaching and distinguish it from illustrative parallels. How does this chapter reveal Christ? What response of faith, worship or obedience does it call for?
 > Scripture reading resource: https://www.biblegateway.com/
 > Further teaching: https://www.echoesandvisions.com/
@@ -225,6 +214,19 @@ _Scripture:_ —
 > Noah found grace, received divine instruction and obeyed by faith (Genesis 6; Hebrews 11:7). God shut him in the Ark. Eight souls were preserved through the flood. Noah’s altar followed deliverance, and the covenant promised preservation of earthly life.
 > The greater refuge
 > First Peter 3:18–22 explicitly connects Noah’s deliverance with baptism and Christ’s resurrection. Calling Christ the Ark of Salvation is an illustrative analogy, not a formal biblical title. The Ark preserved mortal life; Christ gives eternal life. The analogy does not promise immunity from earthly suffering.
+
+**"salvation"**:
+
+> First Peter 3:18–22 explicitly connects Noah’s deliverance with baptism and Christ’s resurrection. Calling Christ the Ark of Salvation is an illustrative analogy, not a formal biblical title. The Ark preserved mortal life; Christ gives eternal life. The analogy does not promise immunity from earthly suffering.
+> The anchor of hope
+> Picture a vessel representing refuge in Christ amid a sea depicting sin and its consequences. Its anchor is secured within the heavenly veil, where Jesus has entered. The promise and oath of God undergird this hope. Hebrews 6:18–20 supplies the controlling image.
+> The fullness of salvation
+> Redemption, forgiveness, justification, reconciliation, regeneration, sanctification and glorification describe complementary dimensions of salvation. Grace through faith is the basis; good works are its fruit (Ephesians 2:8–10). The resurrection of the body remains a future hope (Romans 8:23).
+> From darkness to inheritance
+> God delivers believers from the power of darkness into the kingdom of His dear Son (Colossians 1:13–14). Christ’s continuing intercession sustains hope, and the inheritance is reserved in heaven (1 Peter 1:3–5).
+> Refuge, resurrection and inheritance
+> Further reading: Genesis 9:8–17; 1 Peter 3:18–22; Romans 8:18–25
+> Noah’s deliverance was followed by worship and a covenant of preservation. Yet the flood did not remove the sinful condition of humanity. Christ’s salvation reaches deeper: forgiveness addresses guilt, regeneration brings new life, sanctification transforms conduct, and resurrection brings the redemption of the body. The believer may encounter storms, grief and suffering while remaining anchored in hope. The promise is not that every storm disappears, but that the risen Forerunner has entered God’s presence.
 ## Existing editorial flags
 - 'Ark of Salvation' is an illustrative analogy, never an explicit biblical title; no immunity-from-suffering claim.
 ## Related artwork

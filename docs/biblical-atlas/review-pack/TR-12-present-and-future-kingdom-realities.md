@@ -1,7 +1,7 @@
 # TR-12 — Present and future Kingdom realities
 **Review identifier:** TR-12 · **Decision owner:** David George (designated authorial reviewer — assignment pending explicit confirmation) · **Status:** AWAITING DECISION
-**Content version:** draft/unverified (all records) · **Content checksum (sha256/16 of the serialized teaching units below):** `16aa51f417fcc164`
-**Source file checksums:** `content/biblical-atlas/explorers/kingdom.ts`=`b3399c5a0e5254e2…` · `content/biblical-atlas/explorers/rod-of-his-strength.ts`=`fc7ec2b477820d37…`
+**Content version:** draft/unverified (all records) · **Content checksum (sha256/16 of the serialized teaching units below):** `56c3ff786836b1fc`
+**Source file checksums:** `content/biblical-atlas/explorers/kingdom.ts`=`a420e33897a6047f…` · `content/biblical-atlas/explorers/rod-of-his-strength.ts`=`8400b7fa03299f4c…`
 ## Foundational Scripture (as implemented)
 - Acts 2:29-36 (KJV)
 - Matthew 28:18 (KJV)
@@ -83,7 +83,7 @@ _Scripture:_ Psalm 110:1 (KJV); 1 Corinthians 15:24-26 (KJV); Matthew 12:28 (KJV
 
 *explorer rod-of-his-strength · entry rod-consummation · classification: **explicit-scripture** · origin: newly-developed*
 
-'The last enemy that shall be destroyed is death' (1 Corinthians 15:26). When all things are subdued, the Son Himself becomes subject to the Father, 'that God may be all in all' (1 Corinthians 15:28). Death and hell are cast into the lake of fire (Revelation 20:14); God dwells with men, wipes away all tears, and makes all things new (Revelation 21:3-5). Christ shall appear the second time without sin unto salvation (Hebrews 9:28) — the kingdom is delivered up, not lost, and the Redeemer is worshipped for ever (Revelation 5:12-13).
+'The last enemy that shall be destroyed is death' (1 Corinthians 15:26). When all things are subdued, the Son Himself becomes subject to the Father, 'that God may be all in all' (1 Corinthians 15:28). Death and hell are cast into the lake of fire (Revelation 20:14); God dwells with men, wipes away all tears, and makes all things new (Revelation 21:3-5). Christ shall appear the second time without sin unto salvation (Hebrews 9:28) — the kingdom is delivered up, not lost (the atlas's interpretive gloss on 1 Corinthians 15:24, 28) — and the Redeemer is worshipped for ever (Revelation 5:12-13).
 
 _Scripture:_ 1 Corinthians 15:24-28 (KJV); Revelation 20:14 (KJV); Revelation 21:3-5 (KJV); Hebrews 9:28 (KJV); Revelation 5:12-13 (KJV)
 
@@ -125,28 +125,28 @@ _Scripture:_ —
 
 **"kingdom"**:
 
-> Creation → Fall → Promise → Noah → Abraham → Israel → Exodus → Law → David → Prophets → Incarnation → Cross and resurrection → Ascension → Pentecost and Church → Return of Christ → New creation. These are selected theological milestones rather than a complete dated chronology.
-> The seven threads
-> The promised Seed identifies the Redeemer; the covenants reveal the promises; the blood reveals the price; the priesthood reveals the Mediator; the dwelling reveals fellowship; salvation reveals deliverance; the kingdom reveals the reign. Each finds its centre in Jesus Christ.
-> Shadow and substance
-> Hebrews 10:1–18 distinguishes the repeated sacrifices of the Law from the effective offering of Christ. The cross and resurrection are the decisive redemptive events; the return of Christ brings the promised consummation.
-> The eternal purpose and the fullness of time
-> Further reading: Ephesians 3:11; 2 Timothy 1:9; Galatians 4:4–5
-> The promise precedes the Law, and the Law precedes the manifestation of the Son. The fullness of time is not merely a date on a chart: it is the appointed arrival of the Redeemer. The patriarchs received promises; the prophets anticipated their fulfillment; the apostles proclaimed the crucified and risen Christ. The Church now witnesses to Him while awaiting His appearing. This progression teaches us to read each passage in its own historical setting and in relation to the whole biblical witness.
+> God’s sovereignty was never lost (Psalm 103:19). Adam received delegated dominion and responsibility. The fall corrupted humanity’s exercise of that stewardship. Scripture describes Satan’s limited influence, but does not explicitly teach that Adam legally transferred ownership of the earth to him.
+> The royal promise
+> Melchizedek unites kingship and priesthood in the biblical pattern. Abraham received promises involving kings; Israel was called a kingdom of priests (Exodus 19:6). David’s covenant establishes the hope of an everlasting throne, fulfilled in Christ.
+> The kingdom revealed
+> Jesus proclaimed the kingdom and demonstrated its authority through teaching, healing, deliverance and forgiveness. Matthew 12:28 identifies His casting out demons by the Spirit as evidence of the kingdom’s arrival. His kingdom is not derived from this world (John 18:36).
+> The enthroned Christ
+> The resurrection and ascension reveal Jesus as exalted Lord (Acts 2:29–36). All authority belongs to Him (Matthew 28:18). Believers already belong to His kingdom, yet pray for its fullness to come (Matthew 6:10).
+> The coming consummation
+> Christ will return, evil will be judged and death will be defeated (1 Corinthians 15:24–28; Revelation 19–22). Christian traditions differ on the sequence of the millennium. The central certainty is Christ’s everlasting reign and the final victory of God.
 
 **"kingdom"**:
 
-> Moses and preparation
-> Moses mediated the Sinai covenant; Aaron and his descendants served as priests. The Law reveals sin and establishes a holy order of worship. Its repeated sacrifices could not perfect the conscience or take away sins (Hebrews 10:1–4).
-> David and kingship
-> The promise of a house, throne and kingdom in 2 Samuel 7 has an immediate historical setting in Solomon and its ultimate Christian fulfillment in Jesus, whose reign has no end (Luke 1:32–33).
-> The New Covenant
-> Jeremiah 31:31–34 and Hebrews 8:10–12 reveal four provisions: inward transformation, relationship with God, knowledge of God and forgiveness. Christ is the Mediator and Surety (Hebrews 8:6; 7:22). Hebrews 8:13 concerns the former Mosaic covenant, not cancellation of every earlier divine promise.
-> Two immutable things
-> God’s promise and oath provide strong consolation to those who flee for refuge (Hebrews 6:13–20). The anchor of hope enters within the veil, where Jesus has entered as Forerunner. The Lord’s Supper remembers Christ’s death, rather than repeating His sacrifice (1 Corinthians 11:23–26).
-> The four provisions of the New Covenant
-> Further reading: Jeremiah 31:31–34; Hebrews 8:6–13; 9:15
-> First, God writes His laws upon
+> Jesus proclaimed the kingdom and demonstrated its authority through teaching, healing, deliverance and forgiveness. Matthew 12:28 identifies His casting out demons by the Spirit as evidence of the kingdom’s arrival. His kingdom is not derived from this world (John 18:36).
+> The enthroned Christ
+> The resurrection and ascension reveal Jesus as exalted Lord (Acts 2:29–36). All authority belongs to Him (Matthew 28:18). Believers already belong to His kingdom, yet pray for its fullness to come (Matthew 6:10).
+> The coming consummation
+> Christ will return, evil will be judged and death will be defeated (1 Corinthians 15:24–28; Revelation 19–22). Christian traditions differ on the sequence of the millennium. The central certainty is Christ’s everlasting reign and the final victory of God.
+> Kingdom living
+> Righteousness, peace and joy in the Holy Ghost characterise the kingdom (Romans 14:17). Kingdom citizenship calls for faithful stewardship, mercy, holiness and witness, not a guarantee of earthly prosperity or partisan power.
+> The kingdom already revealed and still awaited
+> Further reading: Matthew 12:28; 28:18–20; Romans 14:17; 1 Corinthians 15:24–28
+> The kingdom is revealed in the person and works of Jesus. His authority over evil, His teaching and His resurrection announce the reign of God. Believers are transferred into the kingdom of the beloved Son, yet still pray for God’s will to be done on earth. Kingdom ethics therefore concern righteousness, mercy, faithful witness and obedience rather than political domination. The final defeat of death is still awaited; the certainty of Christ’s reign does not depend on agreement about every detail of the millennial sequence.
 ## Existing editorial flags
 - Revelation 20 positions presented as differing interpretations — none universally established (machine-pinned).
 ## Related artwork

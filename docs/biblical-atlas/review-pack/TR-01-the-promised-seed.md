@@ -1,7 +1,7 @@
 # TR-01 — The promised Seed
 **Review identifier:** TR-01 · **Decision owner:** David George (designated authorial reviewer — assignment pending explicit confirmation) · **Status:** AWAITING DECISION
-**Content version:** draft/unverified (all records) · **Content checksum (sha256/16 of the serialized teaching units below):** `391e481fe88adc10`
-**Source file checksums:** `content/biblical-atlas/chapters/promised-seed.ts`=`9d1f926eebadc0fc…` · `content/biblical-atlas/genealogies/milestones.ts`=`cf2d48bee3b0aa21…`
+**Content version:** draft/unverified (all records) · **Content checksum (sha256/16 of the serialized teaching units below):** `cc665a159981d7fe`
+**Source file checksums:** `content/biblical-atlas/chapters/promised-seed.ts`=`1641435fb07b74c2…` · `content/biblical-atlas/genealogies/milestones.ts`=`cf2d48bee3b0aa21…`
 ## Foundational Scripture (as implemented)
 - Genesis 38 (KJV)
 - Ruth 4:13–22 (KJV)
@@ -64,7 +64,7 @@ _Scripture:_ —
 
 *chapter 2 · teaching section*
 
-Isaiah 7:14 and Matthew 1:22–23; Micah 5:2 and Matthew 2:5–6; Isaiah 53 and Acts 8:32–35; Psalm 110 and Hebrews 7 reveal complementary dimensions of the Messiah. Distinguish direct New Testament fulfillment from devotional parallels.
+Isaiah 7:14 and Matthew 1:22–23; Micah 5:2 and Matthew 2:5–6; Isaiah 53 and Acts 8:32–35; Psalm 110 and Hebrews 7 reveal complementary dimensions of the Messiah. Distinguish direct New Testament fulfilment from devotional parallels.
 
 _Scripture:_ —
 

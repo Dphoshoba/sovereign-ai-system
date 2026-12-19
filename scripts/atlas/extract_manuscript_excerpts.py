@@ -26,7 +26,7 @@ AREA_KEYWORDS = {
     "TR-01": ["promised seed"],
     "TR-02": ["genealogy", "generations"],
     "TR-03": ["prepared body", "virgin"],
-    "TR-04": ["covenant"],
+    "TR-04": ["covenant", "Abrahamic", "Jeremiah 31"],
     "TR-05": ["blood", "sacrifice"],
     "TR-06": ["priesthood", "Melchizedek"],
     "TR-07": ["oath"],
@@ -34,7 +34,7 @@ AREA_KEYWORDS = {
     "TR-09": ["dwelling", "tabernacle"],
     "TR-10": ["salvation"],
     "TR-11": ["sovereign"],
-    "TR-12": ["kingdom"],
+    "TR-12": ["kingdom", "consummation", "millennium"],
     "TR-13": ["paradise restored", "New Jerusalem", "paradise"],
     "TR-14": ["rod of his strength", "Psalm 110"],
 }
@@ -55,7 +55,11 @@ def main() -> int:
     for area, keywords in AREA_KEYWORDS.items():
         excerpts = []
         for kw in keywords:
-            for m in list(re.finditer(re.escape(kw), text, re.I))[:4]:
+            hits = list(re.finditer(re.escape(kw), text, re.I))
+            # Sample hits evenly across the document — a plain [:4] budget lets
+            # front-matter matches starve chapter bodies (TR-04/TR-12 gap, FINAL-002 §2).
+            step = max(1, len(hits) // 4)
+            for m in hits[::step][:4]:
                 start = max(0, m.start() - WINDOW // 3)
                 # snap to paragraph boundaries where possible
                 start = text.rfind("\n", 0, start) + 1
