@@ -1,0 +1,140 @@
+{
+ "generated": "2026-12-20",
+ "stamp": "REGENERATED EDITION v1 \u2014 EV-ATLAS-FINAL-002 \u00a74 coordinated pass (2026-12-20) \u2014 PENDING AUTHORIAL ACCEPTANCE. Originals preserved unchanged; corrected artwork editions v2 embedded.",
+ "files": {
+  "digital-atlas-verification.md": {
+   "sha256": "4239b6176871c2fdac6d33c93d1cebdf27f3ada887edbe98c0bba2f32b70ce38",
+   "bytes": 574
+  },
+  "epilogue-cinematic-poster-v1.pdf": {
+   "sha256": "c065c99ee9abe188b4a2b5268f7fa27471b95e90bc46264f4423191a97069381",
+   "bytes": 693674
+  },
+  "epilogue-companion-study-v1.docx": {
+   "sha256": "9dd5daffc833d9b5e2deac036f7a132afa149e528e9a2db478cabf1413363f29",
+   "bytes": 709199
+  },
+  "epilogue-presentation-v1.pptx": {
+   "sha256": "555d7ec3437efd980aadcf3e7de5b577871389b3e9e7829d53cc53bdf73d7684",
+   "bytes": 737572
+  },
+  "epilogue-teaching-manuscript-v1.docx": {
+   "sha256": "1e34c774efe7ecbb96e11da09bf2e7769076e342424b08763a966a0efc6ba9e3",
+   "bytes": 40556
+  },
+  "master-manuscript-revised-v1.docx": {
+   "sha256": "ddc8eef751122154d30b5b7f4d9223cc6efbde1eff78ed713550cda8e5a327d5",
+   "bytes": 8411368
+  },
+  "master-manuscript-revised-v1.pdf": {
+   "sha256": "9a68ab639483b42750f3339a7d35ee8868c4f37cf5b42ec0038deacd95399c54",
+   "bytes": 7793453
+  },
+  "master-presentation-revised-v1.pptx": {
+   "sha256": "6884cd92a92b12977e20641a4dd7c199cc236d9a9158c27677647702e5613386",
+   "bytes": 252467
+  },
+  "posters/chapter-01-master-timeline-v1.pdf": {
+   "sha256": "efe1b6e926047e1f1e43303f8b36b4a24b01d35515328e67043ff4fc4b45c7b8",
+   "bytes": 835374
+  },
+  "posters/chapter-02-promised-seed-v1.pdf": {
+   "sha256": "4acd50c0804551275dac8e7fcdc0ee1c40db0a71314472c463705db36510070e",
+   "bytes": 675265
+  },
+  "posters/chapter-03-covenants-of-god-v1.pdf": {
+   "sha256": "2bd51f6ea2943e52d30a0b842d0e89ab5aec98b0ade226537cbb4a30186a7d91",
+   "bytes": 685093
+  },
+  "posters/chapter-04-the-blood-v1.pdf": {
+   "sha256": "7bf8904812cc52917172fd560197a0e29b9b2855394521a4ebc0f99ee870dfe7",
+   "bytes": 734569
+  },
+  "posters/chapter-05-priesthood-v1.pdf": {
+   "sha256": "52b5361d24c4fd3411e9fce350eb09dee84d43211e11a3179285ddab31281485",
+   "bytes": 682855
+  },
+  "posters/chapter-06-dwelling-of-god-v1.pdf": {
+   "sha256": "2704f7731e49f446c0f4875d13420e661fdc06db546130176a10855c66ee93f6",
+   "bytes": 774295
+  },
+  "posters/chapter-07-salvation-v1.pdf": {
+   "sha256": "5073171f725338a7b687da265e270c46bb40f89c57904d3cbab4b40aac0d8bab",
+   "bytes": 674335
+  },
+  "posters/chapter-08-kingdom-of-god-v1.pdf": {
+   "sha256": "3f29f6ae949372ffd550ef86552d35a554e51b67ab3ee986862ada95069cbf93",
+   "bytes": 989891
+  },
+  "posters/chapter-09-paradise-restored-v1.pdf": {
+   "sha256": "944bc18aaae141df43eb1bfa4fbbcfbb00138ba66b6b1b6c3f87561411a5f33b",
+   "bytes": 979892
+  },
+  "posters/chapter-10-jesus-christ-the-centre-v1.pdf": {
+   "sha256": "4ae6d4cc2467d352fdc6c9392167f4977573d9c8e6d09a25a4c3158ea2de37da",
+   "bytes": 925090
+  },
+  "presentations/chapter-01-master-timeline-v1.pptx": {
+   "sha256": "d5301aeaed00140e8bd8098fb16f2d399f2e2907192f19245686fe8c3bdef37b",
+   "bytes": 863895
+  },
+  "presentations/chapter-02-promised-seed-v1.pptx": {
+   "sha256": "377724dbb9dc8a5c4988870d57b4fff90f2e771d256d685ffe31f68182a3cb38",
+   "bytes": 709744
+  },
+  "presentations/chapter-03-covenants-of-god-v1.pptx": {
+   "sha256": "1e227c4290fd8b2b682dc04e24ecb7647bfc403d186cd9e28a993b0a36f5b6bf",
+   "bytes": 716527
+  },
+  "presentations/chapter-04-the-blood-v1.pptx": {
+   "sha256": "82cb7faaed50ebc601e2eb28b9da22f9aff88a28065b35ac97dc39769eda74da",
+   "bytes": 768028
+  },
+  "presentations/chapter-05-priesthood-v1.pptx": {
+   "sha256": "c49f7d2d1ad5bf6727b19aa6faa043afe3aa578e8887f89e2ae5c2c4b3a88b8a",
+   "bytes": 713960
+  },
+  "presentations/chapter-06-dwelling-of-god-v1.pptx": {
+   "sha256": "578d53da32f9d5962f92d4031b679c6c32f0aa80a9c85b69efc71ece74a8bfca",
+   "bytes": 803923
+  },
+  "presentations/chapter-07-salvation-v1.pptx": {
+   "sha256": "a4ce425ba96861f7cd8ab4292b88589dc26a1f44f4a3c47cb65ec85d37b92a9f",
+   "bytes": 706318
+  },
+  "presentations/chapter-08-kingdom-of-god-v1.pptx": {
+   "sha256": "6ee492b7b034b47a37f07cefc406c320324eb2de45e8c8d724cee9a14886c2da",
+   "bytes": 1019668
+  },
+  "presentations/chapter-09-paradise-restored-v1.pptx": {
+   "sha256": "dd16456329816314f49495a5a1607a70f48842f4835c5020f607bbf6a318f369",
+   "bytes": 1008501
+  },
+  "presentations/chapter-10-jesus-christ-the-centre-v1.pptx": {
+   "sha256": "b16ecdb2c8e402e42acb297d9de5b8e1b32b90686781184bf2e3f6ae6de46bf4",
+   "bytes": 956394
+  },
+  "scripture-index-v1.json": {
+   "sha256": "8ddb1bdc55f7e3d98f7fd92304c7a871f92eaf57c584409138cc28a9b871692a",
+   "bytes": 22764
+  },
+  "scripture-index-v1.md": {
+   "sha256": "326ea776a84b689840cc2dc57a56e2d6ab400d620d3783a2370c94852e0e61e0",
+   "bytes": 20775
+  },
+  "teaching-workbook-revised-v1.docx": {
+   "sha256": "b8154a582b4deeb0773f626dea231c35dbc1dc75f6119f4e3bb75bdd25b30ee8",
+   "bytes": 38472
+  },
+  "teaching-workbook-revised-v1.pdf": {
+   "sha256": "deecefec51aa4e25fd1d9857cff78c056598738fae9baac52ce74440194ecc10",
+   "bytes": 44050
+  },
+  "master-collection-v1.zip": {
+   "sha256": "5a61555fcdf5bb63a00035634226290f67625d91b72da35e72c2ba4fe1269f11",
+   "bytes": 34658562
+  }
+ },
+ "masterPresentationSlides": 94,
+ "distinctScriptureReferences": 225
+}

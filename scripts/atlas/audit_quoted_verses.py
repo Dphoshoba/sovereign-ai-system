@@ -122,6 +122,20 @@ def main() -> int:
             elif f.suffix == ".pdf":
                 text = " ".join((p.extract_text() or "") for p in PdfReader(str(f)).pages)
                 docs.append((f"candidates/{f.name}", text))
+    # FINAL-002 §5: proportions against each ACTUAL final publication — include the
+    # regenerated master collection v1 (text-native PDFs; zip excluded, contents covered).
+    regen = REPO / "docs/biblical-atlas/regenerated-collection/v1"
+    if regen.exists():
+        for f in sorted(regen.rglob("*")):
+            if not f.is_file():
+                continue
+            rel = f"regen/{f.relative_to(regen)}"
+            if f.suffix == ".docx":
+                docs.append((rel, docx_text(f)))
+            elif f.suffix == ".pptx":
+                docs.append((rel, pptx_text(f)))
+            elif f.suffix == ".pdf":
+                docs.append((rel, " ".join((p.extract_text() or "") for p in PdfReader(str(f)).pages)))
     lettering = []
     for md in ("artwork-agent-inspection.md", "artwork-inspection.md"):
         p = REPO / "docs/biblical-atlas/review-pack" / md

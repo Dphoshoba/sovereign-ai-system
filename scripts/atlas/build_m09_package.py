@@ -123,7 +123,9 @@ via the contents list; sign each decision block (or reply in chat quoting the se
 <li><a href="#g">G — Release-scope options (Option A recommended)</a></li>
 <li><a href="#h">H — Authenticated walkthrough instructions (M06)</a></li>
 <li><a href="#i">I — Engineering verification summary (M08 + baseline reproduction)</a></li>
+<li><a href="#j">J — Regenerated master collection v1 (FINAL-002 §4) — accept?</a></li>
 <li><a href="#k">K — Decision summary sheet</a></li>
+<li><a href="#m10">L — M10 recommendation (evidence-backed GO/HOLD)</a></li>
 </ol>
 """)
 
@@ -220,6 +222,26 @@ via the contents list; sign each decision block (or reply in chat quoting the se
     add(md_html(DOCS / "asset-intake-manifest.md"))
     add("<h3>E.8 — Full inspection record &amp; five-state board</h3>")
     add(md_html(PACK / "artwork-agent-inspection.md"))
+    add("<h3>E.9 — Consolidated artwork judgement items (ONE review, per your intake authorisation §3)</h3>")
+    add("""<p>All five corrected editions were agent-inspected at full resolution against the approved
+specifications and intaken under governance (checksums in the intake record above; originals and the R8 master
+preserved unchanged). <strong>Substantive items requiring your authorial judgement — nothing else is outstanding:</strong></p>
+<ol>
+<li><strong>Plate 02 (image12_v2):</strong> the Luke-maternal-line note reads “a traditional interpretation, not explicit
+Scripture” — the spec sentence (“Luke nowhere names Mary as Heli’s daughter nor uses ‘son-in-law’”) is shortened.
+Substance preserved; accept shortened wording or request the full sentence in a v3?</li>
+<li><strong>Plate 05 (image15_v2):</strong> the chain is drawn reaching outward through the veil opening; the anchor itself
+is unambiguously within the veil and captioned “The Anchor Within the Veil (Hebrews 6:19–20)”. Accept as the
+hope-connection reaching outward, or require full chain containment?</li>
+<li><strong>Plate 06 (image16_v2):</strong> 1 Kings 8:27 is quoted from the negation (“Heaven and the heaven of heavens
+cannot contain thee”) — the opening clause (“But will God indeed dwell on the earth?”) is omitted. Accept, or
+require the fuller quotation in a v3?</li>
+<li><strong>Plate 07 (image17_v2):</strong> cosmetic only — the single chain meets the anchor’s lower shank rather than the
+top ring (disclosed in the supplier manifest; no doctrinal effect). Accept as artistic licence?</li>
+</ol>
+<p><strong>E.5 front matter:</strong> the full-resolution inspection is complete (PASS — zero spelling/reference errors;
+five covenants per TR-04). Acceptance is ready for your signature below.</p>""")
+    add(decision("e9", "E.9 Consolidated artwork judgement items (accept all four as delivered / specify v3 corrections)"))
 
     # ---------- F: permissions ----------
     add('<h2 id="f">F — Scripture permissions: mentions vs quoted verses</h2>')
@@ -330,25 +352,86 @@ release-candidate tree; Windows browser reaches WSL via localhost). Sign in at
     cmp_file = DOCS / "m09-baseline-comparison.md"
     add(md_html(cmp_file))
 
+    # ---------- J: regenerated collection ----------
+    add('<h2 id="j">J — Regenerated master collection v1 (FINAL-002 §4 coordinated pass)</h2>')
+    gen_manifest = REPO / "docs/biblical-atlas/regenerated-collection/v1/MANIFEST.json"
+    if gen_manifest.exists():
+        gm = json.loads(gen_manifest.read_text())
+        fam = [
+            ("1. Revised master manuscript — DOCX + PDF", ["master-manuscript-revised-v1.docx", "master-manuscript-revised-v1.pdf"]),
+            ("2. Teaching workbook — DOCX + PDF", ["teaching-workbook-revised-v1.docx", "teaching-workbook-revised-v1.pdf"]),
+            ("3. Ten chapter teaching posters", sorted(f for f in gm["files"] if f.startswith("posters/"))),
+            ("4. Ten individual chapter presentations", sorted(f for f in gm["files"] if f.startswith("presentations/"))),
+            ("5. Master presentation with speaker notes", ["master-presentation-revised-v1.pptx"]),
+            ("6. Complete digital teaching atlas", ["digital-atlas-verification.md"]),
+            ("7. Epilogue companion study + teaching manuscript", ["epilogue-companion-study-v1.docx", "epilogue-teaching-manuscript-v1.docx"]),
+            ("8. Epilogue cinematic poster + dedicated presentation", ["epilogue-cinematic-poster-v1.pdf", "epilogue-presentation-v1.pptx"]),
+            ("9. Integrated Scripture index", ["scripture-index-v1.md", "scripture-index-v1.json"]),
+            ("10. Consolidated downloadable master collection", ["master-collection-v1.zip", "MANIFEST.json"]),
+        ]
+        add(f"<p>Single coordinated pass (one generator run over the verified in-app content dump, corrected "
+            f"artwork v2 + approved R8 master embedded where applicable). Master presentation slides: "
+            f"<strong>{gm.get('masterPresentationSlides')}</strong> (content-driven; the historical 108-slide count "
+            f"belonged to the imported original deck — the regenerated deck carries every FINAL-002-refined "
+            f"section with speaker notes). Distinct Scripture references indexed: "
+            f"<strong>{gm.get('distinctScriptureReferences')}</strong>. Every file watermarked "
+            f"“REGENERATED EDITION v1 — PENDING AUTHORIAL ACCEPTANCE”; the imported originals in "
+            f"<code>content/biblical-atlas/resources/</code> are untouched.</p>")
+        rows = []
+        for label, files in fam:
+            cells = "".join(
+                f"<tr><td><code>{f}</code></td><td>{gm['files'][f]['bytes']:,}</td>"
+                f"<td><code>{gm['files'][f]['sha256'][:16]}…</code></td></tr>"
+                for f in files if f in gm["files"])
+            rows.append(f"<tr><th colspan=\"3\">{label}</th></tr>{cells}")
+        add("<table><thead><tr><th>File</th><th>Bytes</th><th>sha256 (full values in MANIFEST.json)</th></tr></thead>"
+            "<tbody>" + "".join(rows) + "</tbody></table>")
+        add("<p><strong>Post-regeneration permissions re-audit:</strong> the quoted-verse audit (Section F) covers "
+            "regenerated documents; per-work proportions of the regenerated collection are reported there.</p>")
+    else:
+        add('<p class="pending">Regeneration not yet executed at package build time.</p>')
+    add(decision("j", "J — Regenerated master collection v1 (accept / specify corrections)"))
+
     # ---------- K: decision summary ----------
     add('<h2 id="k">K — Decision summary sheet</h2>')
-    add("""<table><thead><tr><th>Id</th><th>Decision</th><th>Section</th><th>Your disposition</th></tr></thead><tbody>
-<tr><td>B.2</td><td>TR-01 final confirmation</td><td><a href="#b1">B.2</a></td><td>&nbsp;</td></tr>
-<tr><td>B.3</td><td>TR-02 final confirmation</td><td><a href="#b2">B.3</a></td><td>&nbsp;</td></tr>
+    add("""<table><thead><tr><th>Id</th><th>Decision</th><th>Section</th><th>Status / your disposition</th></tr></thead><tbody>
+<tr><td>B.2</td><td>TR-01 final confirmation</td><td><a href="#b1">B.2</a></td><td><strong>DECIDED — CONFIRMED (FINAL-002)</strong></td></tr>
+<tr><td>B.3</td><td>TR-02 final confirmation</td><td><a href="#b2">B.3</a></td><td><strong>DECIDED — CONFIRMED (FINAL-002)</strong></td></tr>
 """ + "".join(
-        f'<tr><td>C.{i-2}</td><td>{title} area decision</td><td><a href="#c{i}">C.{i-2}</a></td><td>&nbsp;</td></tr>\n'
+        f'<tr><td>C.{i-2}</td><td>{title} area decision</td><td><a href="#c{i}">C.{i-2}</a></td><td>refinement IMPLEMENTED + pinned (FINAL-002 §1) — <strong>your acceptance of the implemented text</strong>:&nbsp;</td></tr>\n'
         for i, (_, title) in enumerate(trs, 3)) + """
-<tr><td>D</td><td>Objective-corrections ledger ratification</td><td><a href="#d">D</a></td><td>&nbsp;</td></tr>
-<tr><td>E.2</td><td>Plate 02 correction spec (MANDATORY artwork)</td><td><a href="#e2">E.2</a></td><td>&nbsp;</td></tr>
-<tr><td>E.4</td><td>Plate 06 correction spec (MANDATORY artwork)</td><td><a href="#e4">E.4</a></td><td>&nbsp;</td></tr>
-<tr><td>E.5</td><td>Front-matter proof</td><td><a href="#e5">E.5</a></td><td>&nbsp;</td></tr>
-<tr><td>E.6</td><td>Optional artwork variants</td><td><a href="#e6">E.6</a></td><td>&nbsp;</td></tr>
-<tr><td>F.1</td><td>Cambridge UP request — authorise sending?</td><td><a href="#f1">F.1</a></td><td>&nbsp;</td></tr>
-<tr><td>G</td><td>Release scope (Option A recommended)</td><td><a href="#g">G</a></td><td>&nbsp;</td></tr>
-<tr><td>H</td><td>Walkthrough outcome</td><td><a href="#h">H</a></td><td>&nbsp;</td></tr>
+<tr><td>D</td><td>Objective-corrections ledger ratification</td><td><a href="#d">D</a></td><td><strong>DECIDED — RATIFIED (FINAL-002)</strong></td></tr>
+<tr><td>E.2</td><td>Plate 02 correction spec</td><td><a href="#e2">E.2</a></td><td><strong>DECIDED — APPROVED (FINAL-002); corrected edition intaken + inspected</strong></td></tr>
+<tr><td>E.4</td><td>Plate 06 correction spec</td><td><a href="#e4">E.4</a></td><td><strong>DECIDED — APPROVED (FINAL-002); corrected edition intaken + inspected</strong></td></tr>
+<tr><td>E.5</td><td>Front-matter proof</td><td><a href="#e5">E.5</a></td><td>inspection PASS — <strong>your acceptance</strong>:&nbsp;</td></tr>
+<tr><td>E.6</td><td>Substantive/aesthetic classification</td><td><a href="#e6">E.6</a></td><td><strong>DECIDED (FINAL-002 policy); classification recorded</strong></td></tr>
+<tr><td>E.9</td><td>Consolidated artwork judgement items (4 deviations)</td><td><a href="#e9">E.9</a></td><td>&nbsp;</td></tr>
+<tr><td>F.1</td><td>Cambridge UP request — authorise sending? + non-commercial confirmation + distribution details; 25%-indeterminate-zone resolution for the four epilogue documents</td><td><a href="#f1">F.1</a></td><td>&nbsp;</td></tr>
+<tr><td>G</td><td>Release scope</td><td><a href="#g">G</a></td><td><strong>DECIDED — OPTION A ADOPTED (FINAL-002)</strong></td></tr>
+<tr><td>H</td><td>Walkthrough outcome</td><td><a href="#h">H</a></td><td>awaiting your credential session:&nbsp;</td></tr>
+<tr><td>J</td><td>Regenerated master collection v1 — accept?</td><td><a href="#j">J</a></td><td>&nbsp;</td></tr>
+<tr><td>L</td><td>M10 GO/HOLD</td><td><a href="#m10">L</a></td><td>&nbsp;</td></tr>
 </tbody></table>
 <p class="hold">Soli Deo Gloria — To God Alone Be the Glory. Production HOLD remains until the M10 GO decision.</p>
 """)
+
+    # ---------- L: M10 recommendation ----------
+    add('<h2 id="m10">L — M10 recommendation (evidence-backed)</h2>')
+    add("""<p><strong>Recommendation: CONDITIONAL GO for M10</strong> (final publication integration), conditional on:
+(a) your E.5/E.9/J acceptances above; (b) the F.1 permissions posture (registered works are within the Cambridge UP
+no-permission guidelines on the audited bounds; the four epilogue documents sit in the 25%-indeterminate zone and
+need your chosen resolution); (c) your authenticated walkthrough (Section H).</p>
+<p><strong>Evidence base:</strong> atlas suite 165/165 with 12 FINAL-002 regression pins · tsc 0 · eslint 0 ·
+production build exit 0 (systemd-scope recipe, release-candidate-report.md) · exact-name baseline reproduction vs
+06R with zero attributable regressions (m09-baseline-comparison.md) · integration rehearsal at current HEAD: exactly
+one predicted conflict (<code>vercel.json</code>, union recipe in final-release-runbook.md; ignoreCommand confirmed on
+origin/main) · corrected artwork intaken under governance with verified checksums; originals + R8 preserved ·
+fail-closed artwork/resource routes re-probed (307/404 anonymous) · storage 56.5 MiB + regenerated collection
+(Section J) · Scripture index regenerated with every reference KJV-translated and range-validated by the audit.</p>
+<p><strong>Remaining human gates (not engineering):</strong> E.5 acceptance, E.9 deviation judgements, J collection
+acceptance, F.1 decision + distribution details, walkthrough session, M10 GO. Production integration, deployment,
+provisioning and any external correspondence remain unexecuted pending your explicit authorisation (FINAL-002 §7).</p>""")
+    add(decision("m10", "L — M10 (GO conditional on the above / HOLD)"))
 
     html = ("<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\">"
             "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
