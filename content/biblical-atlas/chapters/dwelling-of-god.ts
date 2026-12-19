@@ -86,10 +86,10 @@ const chapter: AtlasChapterContent = {
   illustrations: [
     {
       plate: "Atlas plate 06",
-      src: "/api/biblical-atlas/artwork/image16.jpg",
-      alt: "Atlas plate 06 — revised artwork, editorial proof. Author-selected Image 1. Solomon’s Temple was a fixed earthly sanctuary, not a permanent or eternal dwelling.",
-      caption: "Atlas plate 06 — revised artwork, editorial proof. Author-selected Image 1. Solomon’s Temple was a fixed earthly sanctuary, not a permanent or eternal dwelling.",
-      artworkState: "pending-review",
+      src: "/api/biblical-atlas/artwork/image16_v2.png",
+      alt: "Atlas plate 06 — corrected edition v2 (intake 2026-12-19 from EV_Atlas_Corrected_Artwork_Candidates.zip; 'a fixed earthly sanctuary' heading with 1 Kings 8:27; eight-stage progression retained). Original image16.jpg preserved, superseded.",
+      caption: "Atlas plate 06 — corrected edition v2 (intake 2026-12-19 from EV_Atlas_Corrected_Artwork_Candidates.zip; 'a fixed earthly sanctuary' heading with 1 Kings 8:27; eight-stage progression retained). Original image16.jpg preserved, superseded.",
+      artworkState: "approved",
     },
   ],
   discussionQuestions: [

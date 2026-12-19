@@ -21,6 +21,7 @@ function entry(
   plateFile: string,
   requiredCorrection: string,
   source: string,
+  verificationStatus: AtlasArtworkCorrection["verificationStatus"] = "open",
 ): AtlasArtworkCorrection {
   // Thumbnails derive from the plate, so they share its correction state.
   const thumb = `thumb_${plateFile.replace(/\.(png|jpg)$/, "")}.jpg`
@@ -30,10 +31,15 @@ function entry(
     assetFiles: [plateFile, thumb],
     requiredCorrection,
     responsibleReviewer: DESIGNATED_REVIEWER,
-    verificationStatus: "open",
+    verificationStatus,
     source,
   }
 }
+
+/** Corrections closed by the 2026-12-19 corrected-edition intake (FINAL-002 §3):
+ * corrected editions v2 intaken, agent-inspected at full resolution against the
+ * approved specifications, accepted by David George; originals preserved. */
+const INTAKE_VERIFIED = "verified" as const
 
 export const ATLAS_ARTWORK_CORRECTIONS: AtlasArtworkCorrection[] = [
   entry(
@@ -42,6 +48,7 @@ export const ATLAS_ARTWORK_CORRECTIONS: AtlasArtworkCorrection[] = [
     "image12.jpg",
     "Remove the genetic statements from the corrected edition — they are unverified and must not be taught as biblical or scientific facts. AUTHORIAL DECISION (David George, EV-ATLAS-06R Batch 1, 2026-12-17): CORRECTED EDITION REQUIRED. Corrected-edition requirements: remove unsupported genetic claims; label the maternal-line interpretation appropriately; include Mary in the selected milestone presentation; verify all embedded Scripture references; maintain high-contrast lettering. Original asset preserved unchanged; corrected edition is a NEW asset with an explicit supersedes relationship.",
     "EV-ATLAS-01 §6.2; EV-ATLAS-02 import flag 2; plate 02 caption; EV-ATLAS-06R §3 decision.",
+    INTAKE_VERIFIED,
   ),
   entry(
     "corr-luke-traditional-reading",
@@ -49,6 +56,7 @@ export const ATLAS_ARTWORK_CORRECTIONS: AtlasArtworkCorrection[] = [
     "image12.jpg",
     "Label the maternal-line (Mary) reading of Luke 3 as traditional interpretation, not explicit Scripture. AUTHORIAL DECISION (David George, EV-ATLAS-06R Batch 1, 2026-12-17): CORRECTED EDITION REQUIRED — see corr-chromosome-claims for the consolidated corrected-edition requirements.",
     "EV-ATLAS-01 §6.3; plate 02 caption; EV-ATLAS-06R §3 decision.",
+    INTAKE_VERIFIED,
   ),
   entry(
     "corr-moses-aaron-offices",
@@ -56,6 +64,7 @@ export const ATLAS_ARTWORK_CORRECTIONS: AtlasArtworkCorrection[] = [
     "image13.jpg",
     "Lettering/visuals must show Moses as covenant mediator and Aaron as high priest — distinct offices.",
     "EV-ATLAS-01 §6.4; plate 03 caption.",
+    INTAKE_VERIFIED,
   ),
   entry(
     "corr-ram-not-lamb",
@@ -70,6 +79,7 @@ export const ATLAS_ARTWORK_CORRECTIONS: AtlasArtworkCorrection[] = [
     "image15.jpg",
     "Hebrews 6:19-20 places the anchor within the veil; the visual must show full containment (symbolic).",
     "EV-ATLAS-01 §6.6; EV-ATLAS-04 §7; plate 05 caption.",
+    INTAKE_VERIFIED,
   ),
   entry(
     "corr-temple-fixed-sanctuary",
@@ -77,6 +87,7 @@ export const ATLAS_ARTWORK_CORRECTIONS: AtlasArtworkCorrection[] = [
     "image16.jpg",
     "Never depict the Temple as a permanent or eternal dwelling of God (1 Kings 8:27).",
     "Plate 06 caption; EV-ATLAS-04 §8.",
+    INTAKE_VERIFIED,
   ),
   entry(
     "corr-sovereignty-never-lost",

@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto"
-import { readFileSync } from "node:fs"
+import { readdirSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
@@ -84,12 +84,16 @@ describe("manuscript import completeness", () => {
       expect(plate.plate, chapter.slug).toMatch(/^Atlas plate \d{2}$/)
       expect(plate.caption?.length, chapter.slug).toBeGreaterThan(20)
       expect(plate.alt, chapter.slug).toBeTruthy()
-      expect(["imported", "pending-review", "corrections-required"], chapter.slug).toContain(plate.artworkState)
+      expect(["imported", "pending-review", "corrections-required", "approved"], chapter.slug).toContain(plate.artworkState)
       // Unverified plates are served only through the authenticated route.
       expect(plate.src, chapter.slug).toMatch(/^\/api\/biblical-atlas\/artwork\/[\w.-]+$/)
     }
-    // The chromosome-claim plate is flagged corrections-required (EV-ATLAS-02 §6).
-    expect(getChapterBySlug("promised-seed")?.illustrations[0].artworkState).toBe("corrections-required")
+    // FINAL-002 §3 intake (2026-12-19): the chromosome-claim plate is served as the
+    // inspected + accepted corrected edition; the original stays in the inventory.
+    const seed = getChapterBySlug("promised-seed")?.illustrations[0]
+    expect(seed?.artworkState).toBe("approved")
+    expect(seed?.src).toBe("/api/biblical-atlas/artwork/image12_v2.png")
+    expect(ATLAS_ARTWORK_INVENTORY.some((a) => a.file === "image12.jpg")).toBe(true)
   })
 
   it("preserves manuscript progressions and records absent structures honestly", () => {
@@ -132,7 +136,11 @@ describe("source provenance", () => {
   })
 
   it("matches every artwork file on disk against its recorded checksum", () => {
-    expect(ATLAS_ARTWORK_INVENTORY).toHaveLength(12)
+    // Disk-driven: the inventory must cover exactly the non-thumbnail artwork files.
+    const onDisk = readdirSync(join(root, "content/biblical-atlas/artwork"))
+      .filter((f) => !f.startsWith("thumb_"))
+      .sort()
+    expect(ATLAS_ARTWORK_INVENTORY.map((a) => a.file).sort()).toEqual(onDisk)
     for (const asset of ATLAS_ARTWORK_INVENTORY) {
       const data = readFileSync(join(root, "content/biblical-atlas/artwork", asset.file))
       expect(createHash("sha256").update(data).digest("hex"), asset.file).toBe(asset.sha256)
@@ -246,9 +254,9 @@ describe("chapter rendering", () => {
   it("renders plates with state badge and caption, flagged while unverified", () => {
     const plate = getChapterBySlug("promised-seed")!.illustrations[0]
     const html = renderToStaticMarkup(createElement(IllustrationViewer, { illustration: plate }))
-    expect(html).toContain("Artwork: corrections-required")
-    expect(html).toContain("not for public exposure until verified")
-    expect(html).toContain('src="/api/biblical-atlas/artwork/image12.jpg"')
+    expect(html).toContain("Artwork: approved")
+    expect(html).not.toContain("not for public exposure until verified")
+    expect(html).toContain('src="/api/biblical-atlas/artwork/image12_v2.png"')
     expect(html).toContain("alt=")
   })
 

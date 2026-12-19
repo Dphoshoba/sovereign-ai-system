@@ -152,10 +152,10 @@ const chapter: AtlasChapterContent = {
   illustrations: [
     {
       plate: "Atlas plate 02",
-      src: "/api/biblical-atlas/artwork/image12.jpg",
-      alt: "Atlas plate 02 — revised artwork, editorial proof. Luke names Joseph and Heli; the maternal-line reading is traditional. The genetic statements in this proof are unverified and must not be taught as biblical or scientific facts.",
-      caption: "Atlas plate 02 — revised artwork, editorial proof. Luke names Joseph and Heli; the maternal-line reading is traditional. The genetic statements in this proof are unverified and must not be taught as biblical or scientific facts.",
-      artworkState: "corrections-required",
+      src: "/api/biblical-atlas/artwork/image12_v2.png",
+      alt: "Atlas plate 02 — corrected edition v2 (intake 2026-12-19 from EV_Atlas_Corrected_Artwork_Candidates.zip; chromosome panel removed; Luke maternal-line reading labelled traditional interpretation; eleven approved milestones shown as selected). Original image12.jpg preserved, superseded.",
+      caption: "Atlas plate 02 — corrected edition v2 (intake 2026-12-19 from EV_Atlas_Corrected_Artwork_Candidates.zip; chromosome panel removed; Luke maternal-line reading labelled traditional interpretation; eleven approved milestones shown as selected). Original image12.jpg preserved, superseded.",
+      artworkState: "approved",
     },
   ],
   discussionQuestions: [

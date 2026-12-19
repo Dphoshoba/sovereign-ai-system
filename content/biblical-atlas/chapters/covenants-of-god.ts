@@ -90,10 +90,10 @@ const chapter: AtlasChapterContent = {
   illustrations: [
     {
       plate: "Atlas plate 03",
-      src: "/api/biblical-atlas/artwork/image13.jpg",
-      alt: "Atlas plate 03 — revised artwork, editorial proof. Eden is an introductory theological framework; the five major covenants follow. Moses mediated Sinai; Aaron served as high priest. The explicit oath to Abraham is in Genesis 22:16–18; Christ is Surety in Hebrews 7:22.",
-      caption: "Atlas plate 03 — revised artwork, editorial proof. Eden is an introductory theological framework; the five major covenants follow. Moses mediated Sinai; Aaron served as high priest. The explicit oath to Abraham is in Genesis 22:16–18; Christ is Surety in Hebrews 7:22.",
-      artworkState: "pending-review",
+      src: "/api/biblical-atlas/artwork/image13_v2.png",
+      alt: "Atlas plate 03 — corrected edition v2 (intake 2026-12-19 from EV_Atlas_Corrected_Artwork_Candidates.zip; Eden presented as context beside the five principal covenants). Original image13.jpg preserved, superseded.",
+      caption: "Atlas plate 03 — corrected edition v2 (intake 2026-12-19 from EV_Atlas_Corrected_Artwork_Candidates.zip; Eden presented as context beside the five principal covenants). Original image13.jpg preserved, superseded.",
+      artworkState: "approved",
     },
   ],
   discussionQuestions: [

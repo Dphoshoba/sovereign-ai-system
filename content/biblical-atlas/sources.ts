@@ -85,6 +85,31 @@ const sources: AtlasSources = {
       "file": "epilogue-panorama-rod-dove_v1.png",
       "sha256": "1d58439bd3919e1be524237d946be73f297bca4c922660dca88c986f8138cdd6",
       "bytes": 3431525
+    },
+    {
+      "file": "image12_v2.png",
+      "sha256": "746c739921d29083ba8eb18d23fbf2cd150c4470b79e7ac41dd79a2b9ce69518",
+      "bytes": 2943885
+    },
+    {
+      "file": "image13_v2.png",
+      "sha256": "debcc9871fd69fd907ebcb6e396cdaa75d6d37a48ca1889453c1b3e0c1cba250",
+      "bytes": 3229325
+    },
+    {
+      "file": "image15_v2.png",
+      "sha256": "f1f426fc66e742baf65c2a9daff98086154f997dbb8d3157ddda2ee9399ac32d",
+      "bytes": 3215392
+    },
+    {
+      "file": "image16_v2.png",
+      "sha256": "76f570a89aa23dbfc35cfd3fffd3dcdb1e99be8e76639679df9552cfb5bda9e1",
+      "bytes": 3261362
+    },
+    {
+      "file": "image17_v2.png",
+      "sha256": "ec281ef7df5e9d06d6474dc2c94e29a8b5de6e1da5ef77972c2d3d6141dd1285",
+      "bytes": 3306923
     }
   ],
   "supportingSourcesPresent": [

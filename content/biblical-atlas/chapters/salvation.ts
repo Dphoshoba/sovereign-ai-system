@@ -78,10 +78,10 @@ const chapter: AtlasChapterContent = {
   illustrations: [
     {
       plate: "Atlas plate 07",
-      src: "/api/biblical-atlas/artwork/image17.jpg",
-      alt: "Atlas plate 07 — revised artwork, editorial proof. Revised salvation illustration. Christ as the Ark is a teaching analogy; the anchor belongs within the heavenly veil. Salvation does not guarantee freedom from present suffering.",
-      caption: "Atlas plate 07 — revised artwork, editorial proof. Revised salvation illustration. Christ as the Ark is a teaching analogy; the anchor belongs within the heavenly veil. Salvation does not guarantee freedom from present suffering.",
-      artworkState: "pending-review",
+      src: "/api/biblical-atlas/artwork/image17_v2.png",
+      alt: "Atlas plate 07 — corrected edition v2 (intake 2026-12-19 from EV_Atlas_Corrected_Artwork_Candidates.zip; explicit label: 'Ark of Salvation is an illustrative analogy, not a formal biblical title for Christ'). Original image17.jpg preserved, superseded.",
+      caption: "Atlas plate 07 — corrected edition v2 (intake 2026-12-19 from EV_Atlas_Corrected_Artwork_Candidates.zip; explicit label: 'Ark of Salvation is an illustrative analogy, not a formal biblical title for Christ'). Original image17.jpg preserved, superseded.",
+      artworkState: "approved",
     },
   ],
   discussionQuestions: [

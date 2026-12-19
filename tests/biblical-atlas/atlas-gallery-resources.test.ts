@@ -47,9 +47,16 @@ describe("illustration gallery registry integrity (EV-ATLAS-05 §4)", () => {
   it("registers exactly the imported plates plus approved intake plates, joined to the inventory", () => {
     expect(ATLAS_GALLERY_PLATES).toHaveLength(12)
     expect(new Set(ATLAS_GALLERY_PLATES.map((p) => p.file)).size).toBe(12)
-    expect(ATLAS_GALLERY_PLATES.map((p) => p.file).sort()).toEqual(
-      ATLAS_ARTWORK_INVENTORY.map((a) => a.file).sort(),
-    )
+    // The gallery serves the current editions (five corrected v2 + unchanged
+    // originals + front matter + R8 master); the inventory additionally preserves
+    // the five superseded originals (FINAL-002 §3: originals never overwritten).
+    const superseded = ["image12.jpg", "image13.jpg", "image15.jpg", "image16.jpg", "image17.jpg"]
+    for (const file of ATLAS_GALLERY_PLATES.map((p) => p.file)) {
+      expect(ATLAS_ARTWORK_INVENTORY.some((a) => a.file === file), file).toBe(true)
+    }
+    expect(
+      [...ATLAS_GALLERY_PLATES.map((p) => p.file), ...superseded].sort(),
+    ).toEqual(ATLAS_ARTWORK_INVENTORY.map((a) => a.file).sort())
   })
 
   it("joins every plate to a chapter, front-matter or explorer record (single source of truth)", () => {
@@ -94,6 +101,13 @@ describe("illustration gallery registry integrity (EV-ATLAS-05 §4)", () => {
         expect(plate.provenance).toContain("1d58439bd3919e1b")
         continue
       }
+      if (plate.file.endsWith("_v2.png")) {
+        // FINAL-002 §3 intake (2026-12-19): corrected editions inspected + accepted.
+        expect(plate.editorialStatus, plate.file).toBe("approved")
+        expect(plate.artworkVerification, plate.file).toBe("approved")
+        expect(plate.provenance, plate.file).toContain("EV_Atlas_Corrected_Artwork_Candidates.zip")
+        continue
+      }
       expect(plate.editorialStatus).toBe("draft")
       expect(plate.artworkVerification).toBe("unverified")
       expect(plate.provenance).toContain("aa2a5eda30489a46")
@@ -119,7 +133,7 @@ describe("illustration gallery registry integrity (EV-ATLAS-05 §4)", () => {
   })
 
   it("generated thumbnails exist on disk, are listed, and reuse the protected route", () => {
-    expect(THUMBNAIL_FILES).toHaveLength(12)
+    expect(THUMBNAIL_FILES).toHaveLength(17)
     for (const thumb of THUMBNAIL_FILES) {
       expect(thumb.file).toMatch(/^thumb_(image\d+|[a-z0-9-]+_v\d+)\.jpg$/)
       const path = join(artworkRoot, thumb.file)
@@ -158,20 +172,34 @@ describe("artwork correction register (EV-ATLAS-05 §6)", () => {
   })
 
   it("assigns the designated reviewer and approves nothing automatically", () => {
+    // Corrections closed by the 2026-12-19 corrected-edition intake (FINAL-002 §3):
+    // verified only through inspected + accepted corrected editions, never automatically.
+    const intakeVerified = new Set([
+      "corr-chromosome-claims",
+      "corr-luke-traditional-reading",
+      "corr-moses-aaron-offices",
+      "corr-anchor-within-veil",
+      "corr-temple-fixed-sanctuary",
+    ])
     for (const correction of ATLAS_ARTWORK_CORRECTIONS) {
       expect(correction.responsibleReviewer, correction.id).toContain("David George")
       expect(correction.responsibleReviewer, correction.id).toContain("confirmed by EV-ATLAS-06R-AUTH-001")
       expect(correction.responsibleReviewer, correction.id).toContain("not approval")
-      expect(correction.verificationStatus, correction.id).toBe("open")
+      expect(correction.verificationStatus, correction.id).toBe(
+        intakeVerified.has(correction.id) ? "verified" : "open",
+      )
     }
-    // Plates with open corrections are never verified/approved.
+    // Plates with OPEN corrections are never verified/approved.
     for (const plate of ATLAS_GALLERY_PLATES) {
       if (plate.correctionIds.length > 0) {
         for (const id of plate.correctionIds) {
           expect(ATLAS_ARTWORK_CORRECTIONS.some((c) => c.id === id), id).toBe(true)
         }
-        const view = views.find((v) => v.file === plate.file)!
-        expect(["verified", "approved"], plate.file).not.toContain(view.artworkState)
+        const openIds = plate.correctionIds.filter((id) => !intakeVerified.has(id))
+        if (openIds.length > 0) {
+          const view = views.find((v) => v.file === plate.file)!
+          expect(["verified", "approved"], plate.file).not.toContain(view.artworkState)
+        }
       }
     }
   })

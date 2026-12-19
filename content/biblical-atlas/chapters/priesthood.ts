@@ -78,10 +78,10 @@ const chapter: AtlasChapterContent = {
   illustrations: [
     {
       plate: "Atlas plate 05",
-      src: "/api/biblical-atlas/artwork/image15.jpg",
-      alt: "Atlas plate 05 — revised artwork, editorial proof. Revised anchor illustration. Hebrews 6:19–20 places the anchor within the veil; the visual is symbolic.",
-      caption: "Atlas plate 05 — revised artwork, editorial proof. Revised anchor illustration. Hebrews 6:19–20 places the anchor within the veil; the visual is symbolic.",
-      artworkState: "pending-review",
+      src: "/api/biblical-atlas/artwork/image15_v2.png",
+      alt: "Atlas plate 05 — corrected edition v2 (intake 2026-12-19 from EV_Atlas_Corrected_Artwork_Candidates.zip; anchor depicted within the veil with 'King and Everlasting High Priest' lettering). Original image15.jpg preserved, superseded.",
+      caption: "Atlas plate 05 — corrected edition v2 (intake 2026-12-19 from EV_Atlas_Corrected_Artwork_Candidates.zip; anchor depicted within the veil with 'King and Everlasting High Priest' lettering). Original image15.jpg preserved, superseded.",
+      artworkState: "approved",
     },
   ],
   discussionQuestions: [
