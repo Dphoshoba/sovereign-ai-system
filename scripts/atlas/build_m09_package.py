@@ -223,10 +223,12 @@ via the contents list; sign each decision block (or reply in chat quoting the se
         "(Psalms 115:1 and Romans 11:36, both in the master book; partial 6–11-word phrases: master book 12, teaching "
         "series deck 11, workbook 2, everything else ≤2). The <strong>regenerated epilogue candidate documents quote more</strong> "
         "(study/manuscript: 5 full + 6 substantial + 24 partial each) and the artwork lettering quotes essentially nothing "
-        "(1 partial). Across everything, <strong>47 distinct verses at any tier</strong> — far below the Cambridge UP "
-        "no-permission guidelines (≤500 quoted verses, &lt;25% of each work, acknowledgement included), so a written "
-        "permission request appears <strong>not required</strong> for non-commercial distribution with the acknowledgement "
-        "sentence — the earlier “workbook likely exceeds 25%” reading is withdrawn as based on the mentions conflation. "
+        "(1 partial). Across everything, <strong>47 distinct verses at any tier</strong>. Per-work quoted proportions "
+        "(FINAL-002 §5 metric, lower–upper bounds): all thirteen registered works ≤ 5.7% — comfortably within the "
+        "Cambridge UP no-permission guidelines (≤500 quoted verses, &lt;25% of each work, acknowledgement included); "
+        "the <strong>four epilogue candidate documents straddle the 25% line between bounds</strong> (≈12–13% lower, "
+        "≈30–37% upper) — an indeterminate zone flagged below. The earlier “workbook likely exceeds 25%” reading "
+        "stands withdrawn (its actual bounds: 0.6–2.1%). "
         "<strong>Your decision (F.1):</strong> (a) rely on the guideline + ship the acknowledgement, or "
         "(b) send the courtesy/confirmation request anyway (recommended if any commercial use, print run, or "
         "territorial doubt exists), and (c) confirm non-commercial purpose. Commercial distribution requires "
@@ -240,19 +242,36 @@ via the contents list; sign each decision block (or reply in chat quoting the se
             f"<tr><td>{r['file']}</td><td>{r['mentions']}</td><td>{r['distinctVerses']}</td>"
             f"<td>{r['quotedFullVerses']}</td><td>{r['quotedSubstantialVerses']}</td>"
             f"<td>{r.get('quotedPartialVerses', 0)}</td>"
-            f"<td>{'—' if r.get('quotedProportionPct') is None else str(r['quotedProportionPct']) + '%'}</td></tr>"
+            f"<td>{'—' if r.get('quotedProportionPct') is None else str(r.get('quotedProportionLowerBoundPct')) + '–' + str(r['quotedProportionPct']) + '%'}</td></tr>"
             for r in data["results"])
         t = data["totals"]
+        over25 = [r["file"] for r in data["results"]
+                  if r.get("quotedProportionLowerBoundPct") is not None and r["quotedProportionLowerBoundPct"] >= 25]
+        straddle = [r["file"] for r in data["results"]
+                    if r.get("quotedProportionLowerBoundPct") is not None
+                    and r["quotedProportionLowerBoundPct"] < 25 <= (r.get("quotedProportionPct") or 0)]
+        over_note = ("<p class=\"pending\">25%-GUIDELINE EXCEEDED even at the conservative lower bound: "
+                     + ", ".join(f"<code>{f}</code>" for f in over25) + ".</p>") if over25 else ""
+        straddle_note = ("<p class=\"pending\">25%-GUIDELINE INDETERMINATE ZONE: for "
+                         + ", ".join(f"<code>{f}</code>" for f in straddle)
+                         + " the true quoted proportion lies between the bounds and the 25% line falls inside that "
+                         "range (lower bound counts only matched windows; upper bound counts whole verses). These are "
+                         "DRAFT candidates — per FINAL-002 §5 permission must NOT be inferred from counts: options at "
+                         "the §8 coordinated regeneration are exact per-work measurement of the final texts, reduced "
+                         "quotation density, expanded own teaching text, written permission, or UK-distribution "
+                         "exclusion. Flagged for the F.1 decision.</p>") if straddle else ""
         add(f"""
 <table><thead><tr><th>Publication</th><th>Mentions</th><th>Distinct verses cited</th>
 <th>Quoted in full</th><th>Quoted substantially (≥12 words)</th><th>Quoted partially (6–11 words)</th>
-<th>Quoted-Scripture proportion of the work</th></tr></thead>
+<th>Quoted proportion of the work (lower–upper bound)</th></tr></thead>
 <tbody>{rows}</tbody></table>
+{over_note}{straddle_note}
 <p><strong>Totals:</strong> {t['mentions']} mentions · {t['distinctVerses']} distinct verses cited ·
 {t['quotedFull']} quoted in full · {t['quotedSubstantial']} quoted substantially ·
 {t.get('quotedPartial', 0)} quoted partially ·
 <strong>{t['distinctQuotedVersesAllPublications']} distinct quoted verses (any tier) across all publications.</strong>
-Proportion column = KJV words of that work's distinct quoted verses ÷ that work's total words (the CUP 25%-of-own-work metric, per publication — FINAL-002 §5).
+Proportion = KJV words quoted ÷ that work's total words (the CUP 25%-of-own-work metric, per publication — FINAL-002 §5);
+upper bound counts whole verses for every match, lower bound counts only the matched windows (full verse / 12 / 6 words).
 Scope includes the regenerated epilogue candidate documents (<code>candidates/…</code>), artwork lettering
 transcriptions, and PPTX speaker notes. Method: {data['note']}</p>""")
     else:

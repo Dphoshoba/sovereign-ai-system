@@ -17,16 +17,18 @@ Local branch `rehearsal/ev-atlas-m07-merge` (created, merged `--no-commit`, insp
 - **Sanctioned resolution recipe (manual union, never blind):** keep the `crons` array with BOTH entries (`run-pipeline` daily + `publish-scheduled` */15) AND add their `ignoreCommand` key. Resulting file must satisfy both intents; verify `scripts/vercel-ignore-build.mjs` exists post-merge (it arrives with their side) before accepting.
 - No other file requires intervention; no `.gitattributes`/lockfile conflicts observed.
 
-## Storage brief (refreshed; replaces stale 39 MiB single number)
+## Storage brief (refreshed 2026-12-19 post-R8/FINAL-002; replaces stale 39 MiB single number)
 
-| Surface | Size |
+| Path | Size |
 |---|---|
 | `content/biblical-atlas/resources/` (books, workbook, posters, decks, zips) | 24.6 MiB |
-| `content/biblical-atlas/artwork/` (11 plates) | 14.4 MiB |
-| `docs/biblical-atlas/resource-candidates/` (draft v0) | 0.2 MiB |
-| **Atlas content total** | **39.2 MiB** |
+| `content/biblical-atlas/artwork/` (12 plates incl. R8 master 3.3 MiB + 12 thumbnails) | 17.7 MiB |
+| `docs/biblical-atlas/resource-candidates/` (draft v0, R8 artwork embedded ×4 documents) | 14.2 MiB |
+| **Atlas content total** | **56.5 MiB** |
 
-Serving posture unchanged: resources served from repo/public surface per existing route governance; no storage provisioning performed or needed for the candidate. Corrected editions (R1–R7) and R8/R9 artwork will add ≈ 1–2 MiB per plate at import time.
+Serving posture unchanged: resources served from repo/public surface per existing route governance; no storage provisioning performed or needed for the candidate. Corrected editions (R1–R7) and R9 artwork will add ≈ 1–3.5 MiB per plate at import time; the §4 coordinated regeneration will add the regenerated master collection (estimate: comparable to the current resources dir, ≈ 25 MiB, if the 10-family set is regenerated as new versioned files alongside originals — originals are never overwritten).
+
+**Integration rehearsal refresh (2026-12-19, HEAD `8ebe0840`):** divergence ahead 665 / behind 12 (origin/main still `297352d2`); isolated rehearsal merge → still exactly one conflict (`vercel.json`, UU) — union recipe unchanged (`final-release-runbook.md`); aborted + branch deleted, tree clean. Anonymous probes re-verified: gallery 307 → /login, artwork route 404 (fail-closed).
 
 ## Outstanding for integration day (human-authorised)
 

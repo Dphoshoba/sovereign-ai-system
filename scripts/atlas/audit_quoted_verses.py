@@ -152,6 +152,7 @@ def main() -> int:
         quoted_full: set = set()
         quoted_sub: set = set()
         quoted_part: set = set()
+        lb_words: dict = {}  # triple -> lower-bound quoted words (matched window)
         if text.strip() and distinct:
             words_cache = {}
             for triple in sorted(distinct):
@@ -164,6 +165,7 @@ def main() -> int:
                 nv = " ".join(normalize(vtext).split())
                 if len(nv) >= 3 and nv in text:
                     quoted_full.add(triple)
+                    lb_words[triple] = len(nv.split())
                     continue
                 words = words_cache[triple] = nv.split()
                 # substantial: >=12 consecutive KJV words; partial: >=6 (declared heuristic tiers)
@@ -181,18 +183,22 @@ def main() -> int:
                         break
                 if hit12:
                     quoted_sub.add(triple)
+                    lb_words[triple] = 12
                 elif hit6:
                     quoted_part.add(triple)
+                    lb_words[triple] = 6
         quoted = quoted_full | quoted_sub | quoted_part
         doc_words = len(text.split()) if text.strip() else 0
         # §5: quoted-Scripture proportion against THIS work (the CUP 25% metric),
-        # not against Bible totals: sum of KJV words of distinct quoted verses / doc words.
+        # not against Bible totals. Upper bound = full KJV verse words per distinct
+        # quoted verse; lower bound = actual matched-window words (full verse / 12 / 6).
         quoted_words = 0
         for triple in quoted:
             book, ch, v = triple
             vtext = book_cache.get(ALIASES.get(book, book), {}).get(ch, {}).get(v)
             if vtext:
                 quoted_words += len(normalize(vtext).split())
+        lb_total = sum(lb_words.values())
         results.append({
             "file": name,
             "mentions": mentions,
@@ -203,6 +209,7 @@ def main() -> int:
             "docWords": doc_words,
             "quotedScriptureWords": quoted_words,
             "quotedProportionPct": round(100.0 * quoted_words / doc_words, 3) if doc_words else None,
+            "quotedProportionLowerBoundPct": round(100.0 * lb_total / doc_words, 3) if doc_words else None,
             "quotedVerseList": sorted(f"{b} {c}:{v}" for b, c, v in quoted_full | quoted_sub),
             "partialVerseList": sorted(f"{b} {c}:{v}" for b, c, v in quoted_part),
             "textExtractable": bool(text.strip()),

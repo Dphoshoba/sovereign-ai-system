@@ -12,6 +12,7 @@
    "docWords": 5552,
    "quotedScriptureWords": 312,
    "quotedProportionPct": 5.62,
+   "quotedProportionLowerBoundPct": 1.855,
    "quotedVerseList": [
     "Psalms 115:1",
     "Romans 11:36"
@@ -42,6 +43,7 @@
    "docWords": 2074,
    "quotedScriptureWords": 44,
    "quotedProportionPct": 2.122,
+   "quotedProportionLowerBoundPct": 0.579,
    "quotedVerseList": [],
    "partialVerseList": [
     "Genesis 14:18",
@@ -59,6 +61,7 @@
    "docWords": 12681,
    "quotedScriptureWords": 247,
    "quotedProportionPct": 1.948,
+   "quotedProportionLowerBoundPct": 0.52,
    "quotedVerseList": [],
    "partialVerseList": [
     "Colossians 1:13",
@@ -85,6 +88,7 @@
    "docWords": 1123,
    "quotedScriptureWords": 26,
    "quotedProportionPct": 2.315,
+   "quotedProportionLowerBoundPct": 0.534,
    "quotedVerseList": [],
    "partialVerseList": [
     "Ephesians 1:4"
@@ -101,6 +105,7 @@
    "docWords": 1393,
    "quotedScriptureWords": 0,
    "quotedProportionPct": 0.0,
+   "quotedProportionLowerBoundPct": 0.0,
    "quotedVerseList": [],
    "partialVerseList": [],
    "textExtractable": true
@@ -115,6 +120,7 @@
    "docWords": 1298,
    "quotedScriptureWords": 0,
    "quotedProportionPct": 0.0,
+   "quotedProportionLowerBoundPct": 0.0,
    "quotedVerseList": [],
    "partialVerseList": [],
    "textExtractable": true
@@ -129,6 +135,7 @@
    "docWords": 1407,
    "quotedScriptureWords": 54,
    "quotedProportionPct": 3.838,
+   "quotedProportionLowerBoundPct": 0.853,
    "quotedVerseList": [],
    "partialVerseList": [
     "Hebrews 9:26",
@@ -146,6 +153,7 @@
    "docWords": 1301,
    "quotedScriptureWords": 39,
    "quotedProportionPct": 2.998,
+   "quotedProportionLowerBoundPct": 0.922,
    "quotedVerseList": [],
    "partialVerseList": [
     "Genesis 14:18",
@@ -163,6 +171,7 @@
    "docWords": 1288,
    "quotedScriptureWords": 64,
    "quotedProportionPct": 4.969,
+   "quotedProportionLowerBoundPct": 1.398,
    "quotedVerseList": [],
    "partialVerseList": [
     "Ephesians 2:22",
@@ -181,6 +190,7 @@
    "docWords": 1264,
    "quotedScriptureWords": 20,
    "quotedProportionPct": 1.582,
+   "quotedProportionLowerBoundPct": 0.475,
    "quotedVerseList": [],
    "partialVerseList": [
     "Colossians 1:13"
@@ -197,6 +207,7 @@
    "docWords": 1269,
    "quotedScriptureWords": 20,
    "quotedProportionPct": 1.576,
+   "quotedProportionLowerBoundPct": 0.473,
    "quotedVerseList": [],
    "partialVerseList": [
     "Romans 14:17"
@@ -213,6 +224,7 @@
    "docWords": 1115,
    "quotedScriptureWords": 0,
    "quotedProportionPct": 0.0,
+   "quotedProportionLowerBoundPct": 0.0,
    "quotedVerseList": [],
    "partialVerseList": [],
    "textExtractable": true
@@ -227,6 +239,7 @@
    "docWords": 1223,
    "quotedScriptureWords": 24,
    "quotedProportionPct": 1.962,
+   "quotedProportionLowerBoundPct": 0.491,
    "quotedVerseList": [],
    "partialVerseList": [
     "John 1:29"
@@ -243,6 +256,7 @@
    "docWords": 1686,
    "quotedScriptureWords": 0,
    "quotedProportionPct": 0.0,
+   "quotedProportionLowerBoundPct": 0.0,
    "quotedVerseList": [],
    "partialVerseList": [],
    "textExtractable": true
@@ -257,6 +271,7 @@
    "docWords": 5621,
    "quotedScriptureWords": 312,
    "quotedProportionPct": 5.551,
+   "quotedProportionLowerBoundPct": 1.832,
    "quotedVerseList": [
     "Psalms 115:1",
     "Romans 11:36"
@@ -287,6 +302,7 @@
    "docWords": 2250,
    "quotedScriptureWords": 44,
    "quotedProportionPct": 1.956,
+   "quotedProportionLowerBoundPct": 0.533,
    "quotedVerseList": [],
    "partialVerseList": [
     "Genesis 14:18",
@@ -304,6 +320,7 @@
    "docWords": 149,
    "quotedScriptureWords": 0,
    "quotedProportionPct": 0.0,
+   "quotedProportionLowerBoundPct": 0.0,
    "quotedVerseList": [],
    "partialVerseList": [],
    "textExtractable": true
@@ -318,6 +335,7 @@
    "docWords": 170,
    "quotedScriptureWords": 0,
    "quotedProportionPct": 0.0,
+   "quotedProportionLowerBoundPct": 0.0,
    "quotedVerseList": [],
    "partialVerseList": [],
    "textExtractable": true
@@ -332,6 +350,7 @@
    "docWords": 170,
    "quotedScriptureWords": 0,
    "quotedProportionPct": 0.0,
+   "quotedProportionLowerBoundPct": 0.0,
    "quotedVerseList": [],
    "partialVerseList": [],
    "textExtractable": true
@@ -346,6 +365,7 @@
    "docWords": 174,
    "quotedScriptureWords": 0,
    "quotedProportionPct": 0.0,
+   "quotedProportionLowerBoundPct": 0.0,
    "quotedVerseList": [],
    "partialVerseList": [],
    "textExtractable": true
@@ -360,6 +380,7 @@
    "docWords": 165,
    "quotedScriptureWords": 0,
    "quotedProportionPct": 0.0,
+   "quotedProportionLowerBoundPct": 0.0,
    "quotedVerseList": [],
    "partialVerseList": [],
    "textExtractable": true
@@ -374,6 +395,7 @@
    "docWords": 159,
    "quotedScriptureWords": 0,
    "quotedProportionPct": 0.0,
+   "quotedProportionLowerBoundPct": 0.0,
    "quotedVerseList": [],
    "partialVerseList": [],
    "textExtractable": true
@@ -388,6 +410,7 @@
    "docWords": 174,
    "quotedScriptureWords": 0,
    "quotedProportionPct": 0.0,
+   "quotedProportionLowerBoundPct": 0.0,
    "quotedVerseList": [],
    "partialVerseList": [],
    "textExtractable": true
@@ -402,6 +425,7 @@
    "docWords": 166,
    "quotedScriptureWords": 0,
    "quotedProportionPct": 0.0,
+   "quotedProportionLowerBoundPct": 0.0,
    "quotedVerseList": [],
    "partialVerseList": [],
    "textExtractable": true
@@ -416,6 +440,7 @@
    "docWords": 190,
    "quotedScriptureWords": 0,
    "quotedProportionPct": 0.0,
+   "quotedProportionLowerBoundPct": 0.0,
    "quotedVerseList": [],
    "partialVerseList": [],
    "textExtractable": true
@@ -430,6 +455,7 @@
    "docWords": 169,
    "quotedScriptureWords": 0,
    "quotedProportionPct": 0.0,
+   "quotedProportionLowerBoundPct": 0.0,
    "quotedVerseList": [],
    "partialVerseList": [],
    "textExtractable": true
@@ -444,6 +470,7 @@
    "docWords": 2493,
    "quotedScriptureWords": 846,
    "quotedProportionPct": 33.935,
+   "quotedProportionLowerBoundPct": 11.873,
    "quotedVerseList": [
     "1 Corinthians 15:25",
     "1 Corinthians 15:26",
@@ -495,6 +522,7 @@
    "docWords": 2350,
    "quotedScriptureWords": 846,
    "quotedProportionPct": 36.0,
+   "quotedProportionLowerBoundPct": 12.596,
    "quotedVerseList": [
     "1 Corinthians 15:25",
     "1 Corinthians 15:26",
@@ -546,6 +574,7 @@
    "docWords": 423,
    "quotedScriptureWords": 126,
    "quotedProportionPct": 29.787,
+   "quotedProportionLowerBoundPct": 5.674,
    "quotedVerseList": [],
    "partialVerseList": [
     "Hebrews 12:2",
@@ -565,6 +594,7 @@
    "docWords": 2177,
    "quotedScriptureWords": 804,
    "quotedProportionPct": 36.932,
+   "quotedProportionLowerBoundPct": 13.045,
    "quotedVerseList": [
     "1 Corinthians 15:25",
     "1 Corinthians 15:26",
@@ -614,6 +644,7 @@
    "docWords": 4115,
    "quotedScriptureWords": 42,
    "quotedProportionPct": 1.021,
+   "quotedProportionLowerBoundPct": 0.146,
    "quotedVerseList": [],
    "partialVerseList": [
     "Genesis 22:13"
