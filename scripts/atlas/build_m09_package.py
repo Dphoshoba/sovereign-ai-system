@@ -218,33 +218,40 @@ via the contents list; sign each decision block (or reply in chat quoting the se
         "<em>reference mentions</em> (each occurrence of a citation like “John 3:16”), <strong>not</strong> quoted "
         "verses. The audit below counts, per publication: mentions, distinct verses cited, verses quoted in full "
         "(entire normalized KJV text present) and verses quoted substantially (≥12 consecutive KJV words).</p>"
-        "<p><strong>Finding (decision-relevant):</strong> the registered works are citation-dense but "
-        "quotation-poor — across the entire collection only <strong>2 verses are actually quoted</strong> "
-        "(Psalms 115:1 and Romans 11:36, both in the master book); the workbook, atlas, posters and presentations "
-        "quote <strong>none</strong>. This is far below the Cambridge UP no-permission guidelines (≤500 quoted "
-        "verses, &lt;25% of each work, acknowledgement included), so a written permission request appears "
-        "<strong>not required</strong> for non-commercial distribution with the acknowledgement sentence — "
-        "the earlier “workbook likely exceeds 25%” reading is withdrawn as based on the mentions conflation. "
+        "<p><strong>Finding (decision-relevant, extended audit):</strong> the registered works are citation-dense but "
+        "quotation-poor — in the 13 registered resources only <strong>2 verses are quoted in full or substantially</strong> "
+        "(Psalms 115:1 and Romans 11:36, both in the master book; partial 6–11-word phrases: master book 12, teaching "
+        "series deck 11, workbook 2, everything else ≤2). The <strong>regenerated epilogue candidate documents quote more</strong> "
+        "(study/manuscript: 5 full + 6 substantial + 24 partial each) and the artwork lettering quotes essentially nothing "
+        "(1 partial). Across everything, <strong>47 distinct verses at any tier</strong> — far below the Cambridge UP "
+        "no-permission guidelines (≤500 quoted verses, &lt;25% of each work, acknowledgement included), so a written "
+        "permission request appears <strong>not required</strong> for non-commercial distribution with the acknowledgement "
+        "sentence — the earlier “workbook likely exceeds 25%” reading is withdrawn as based on the mentions conflation. "
         "<strong>Your decision (F.1):</strong> (a) rely on the guideline + ship the acknowledgement, or "
         "(b) send the courtesy/confirmation request anyway (recommended if any commercial use, print run, or "
         "territorial doubt exists), and (c) confirm non-commercial purpose. Commercial distribution requires "
-        "written permission regardless of quantity.</p>")
+        "written permission regardless of quantity. Reconfirm quantities after the §8 coordinated regeneration "
+        "(re-run one command: <code>scripts/atlas/audit_quoted_verses.py</code>) and re-verify the live CUP page "
+        "before publication.</p>")
     qv = PACK / "quoted-verse-evidence.json"
     if qv.exists():
         data = json.loads(qv.read_text())
         rows = "".join(
             f"<tr><td>{r['file']}</td><td>{r['mentions']}</td><td>{r['distinctVerses']}</td>"
-            f"<td>{r['quotedFullVerses']}</td><td>{r['quotedSubstantialVerses']}</td></tr>"
+            f"<td>{r['quotedFullVerses']}</td><td>{r['quotedSubstantialVerses']}</td>"
+            f"<td>{r.get('quotedPartialVerses', 0)}</td></tr>"
             for r in data["results"])
         t = data["totals"]
         add(f"""
 <table><thead><tr><th>Publication</th><th>Mentions</th><th>Distinct verses cited</th>
-<th>Quoted in full</th><th>Quoted substantially (≥12 words)</th></tr></thead>
+<th>Quoted in full</th><th>Quoted substantially (≥12 words)</th><th>Quoted partially (6–11 words)</th></tr></thead>
 <tbody>{rows}</tbody></table>
 <p><strong>Totals:</strong> {t['mentions']} mentions · {t['distinctVerses']} distinct verses cited ·
 {t['quotedFull']} quoted in full · {t['quotedSubstantial']} quoted substantially ·
-<strong>{t['distinctQuotedVersesAllPublications']} distinct quoted verses across all publications.</strong>
-Method: {data['note']}</p>""")
+{t.get('quotedPartial', 0)} quoted partially ·
+<strong>{t['distinctQuotedVersesAllPublications']} distinct quoted verses (any tier) across all publications.</strong>
+Scope includes the regenerated epilogue candidate documents (<code>candidates/…</code>), artwork lettering
+transcriptions, and PPTX speaker notes. Method: {data['note']}</p>""")
     else:
         add('<p class="pending">PENDING — quoted-verse audit still running; this section fills on regeneration.</p>')
     add("<h3>F.1 — Cambridge University Press permission request (COMPLETE DRAFT — not sent)</h3>")

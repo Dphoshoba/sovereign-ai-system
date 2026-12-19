@@ -111,9 +111,28 @@ def main() -> int:
         else:
             docs.append((str(f.relative_to(RES)), ""))  # render-scan PDF: mentions from prior audit stay, quote check n/a
 
+    # M09-acceptance §4 extension: regenerated candidate resources + artwork lettering transcriptions.
+    cand = REPO / "docs/biblical-atlas/resource-candidates/v0/epilogue"
+    if cand.exists():
+        for f in sorted(cand.iterdir()):
+            if f.suffix == ".docx":
+                docs.append((f"candidates/{f.name}", docx_text(f)))
+            elif f.suffix == ".pptx":
+                docs.append((f"candidates/{f.name}", pptx_text(f)))
+            elif f.suffix == ".pdf":
+                text = " ".join((p.extract_text() or "") for p in PdfReader(str(f)).pages)
+                docs.append((f"candidates/{f.name}", text))
+    lettering = []
+    for md in ("artwork-agent-inspection.md", "artwork-inspection.md"):
+        p = REPO / "docs/biblical-atlas/review-pack" / md
+        if p.exists():
+            lettering.append(p.read_text(encoding="utf-8"))
+    if lettering:
+        docs.append(("artwork-lettering-transcriptions.md", "\n".join(lettering)))
+
     book_cache: dict = {}
     results = []
-    totals = {"mentions": 0, "distinctVerses": 0, "quotedFull": 0, "quotedSubstantial": 0}
+    totals = {"mentions": 0, "distinctVerses": 0, "quotedFull": 0, "quotedSubstantial": 0, "quotedPartial": 0}
     all_quoted: set = set()
     for name, raw in docs:
         # ponytail: collapse ALL whitespace runs — verse side is split/join'd, doc side must match exactly
@@ -132,6 +151,7 @@ def main() -> int:
                 distinct.add((book, ch, str(v)))
         quoted_full: set = set()
         quoted_sub: set = set()
+        quoted_part: set = set()
         if text.strip() and distinct:
             words_cache = {}
             for triple in sorted(distinct):
@@ -146,30 +166,45 @@ def main() -> int:
                     quoted_full.add(triple)
                     continue
                 words = words_cache[triple] = nv.split()
-                if len(words) >= 12:
-                    for i in range(len(words) - 11):
-                        if " ".join(words[i:i + 12]) in text:
-                            quoted_sub.add(triple)
-                            break
+                # substantial: >=12 consecutive KJV words; partial: >=6 (declared heuristic tiers)
+                hit12 = hit6 = False
+                for i in range(len(words) - 5):
+                    w6 = " ".join(words[i:i + 6])
+                    if not hit6 and w6 in text:
+                        hit6 = True
+                    if len(words) >= 12 and not hit12:
+                        for j in range(len(words) - 11):
+                            if " ".join(words[j:j + 12]) in text:
+                                hit12 = True
+                                break
+                    if hit6 and (hit12 or len(words) < 12):
+                        break
+                if hit12:
+                    quoted_sub.add(triple)
+                elif hit6:
+                    quoted_part.add(triple)
         results.append({
             "file": name,
             "mentions": mentions,
             "distinctVerses": len(distinct),
             "quotedFullVerses": len(quoted_full),
             "quotedSubstantialVerses": len(quoted_sub),
+            "quotedPartialVerses": len(quoted_part),
             "quotedVerseList": sorted(f"{b} {c}:{v}" for b, c, v in quoted_full | quoted_sub),
+            "partialVerseList": sorted(f"{b} {c}:{v}" for b, c, v in quoted_part),
             "textExtractable": bool(text.strip()),
         })
         totals["mentions"] += mentions
         totals["distinctVerses"] += len(distinct)
         totals["quotedFull"] += len(quoted_full)
         totals["quotedSubstantial"] += len(quoted_sub)
-        all_quoted |= {(b, c, v) for b, c, v in quoted_full | quoted_sub}
+        totals["quotedPartial"] += len(quoted_part)
+        all_quoted |= {(b, c, v) for b, c, v in quoted_full | quoted_sub | quoted_part}
         print(f"{name}: {mentions} mentions, {len(distinct)} distinct verses, "
-              f"{len(quoted_full)} quoted full, {len(quoted_sub)} quoted substantial", flush=True)
+              f"{len(quoted_full)} full, {len(quoted_sub)} substantial, {len(quoted_part)} partial", flush=True)
 
     OUT.write_text(json.dumps({
-        "note": "M09 §6 evidence: mentions != quoted verses. quotedFull = entire normalized KJV verse text present; quotedSubstantial = >=12 consecutive KJV words present (heuristic, declared). Render-scan PDFs have no extractable text — quote counts n/a (0), mentions from pdf-inspection-evidence.json stand.",
+        "note": "M09 §6 evidence, extended per M09-prep-acceptance §4: scope now includes regenerated candidate resources (candidates/*) and artwork lettering transcriptions. mentions != quoted verses. Tiers (declared heuristics): quotedFull = entire normalized KJV verse text present; quotedSubstantial = >=12 consecutive KJV words; quotedPartial = 6-11 consecutive KJV words. Render-scan PDFs have no extractable text — quote counts n/a (0), mentions from pdf-inspection-evidence.json stand. PPTX extraction includes speaker notes (notesSlides).",
         "kjvSource": "api.getbible.net v2 KJV (cached /tmp/kjv-cache)",
         "results": results,
         "totals": {**totals, "distinctQuotedVersesAllPublications": len(all_quoted)},

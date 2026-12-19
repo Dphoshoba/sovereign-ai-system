@@ -1,5 +1,5 @@
 {
- "note": "M09 \u00a76 evidence: mentions != quoted verses. quotedFull = entire normalized KJV verse text present; quotedSubstantial = >=12 consecutive KJV words present (heuristic, declared). Render-scan PDFs have no extractable text \u2014 quote counts n/a (0), mentions from pdf-inspection-evidence.json stand.",
+ "note": "M09 \u00a76 evidence, extended per M09-prep-acceptance \u00a74: scope now includes regenerated candidate resources (candidates/*) and artwork lettering transcriptions. mentions != quoted verses. Tiers (declared heuristics): quotedFull = entire normalized KJV verse text present; quotedSubstantial = >=12 consecutive KJV words; quotedPartial = 6-11 consecutive KJV words. Render-scan PDFs have no extractable text \u2014 quote counts n/a (0), mentions from pdf-inspection-evidence.json stand. PPTX extraction includes speaker notes (notesSlides).",
  "kjvSource": "api.getbible.net v2 KJV (cached /tmp/kjv-cache)",
  "results": [
   {
@@ -8,9 +8,24 @@
    "distinctVerses": 318,
    "quotedFullVerses": 1,
    "quotedSubstantialVerses": 1,
+   "quotedPartialVerses": 12,
    "quotedVerseList": [
     "Psalms 115:1",
     "Romans 11:36"
+   ],
+   "partialVerseList": [
+    "Colossians 1:13",
+    "Ephesians 1:4",
+    "Ephesians 2:22",
+    "Genesis 14:18",
+    "Hebrews 12:24",
+    "Hebrews 7:16",
+    "Hebrews 9:26",
+    "John 1:29",
+    "John 1:51",
+    "Revelation 21:22",
+    "Romans 14:17",
+    "Romans 6:23"
    ],
    "textExtractable": true
   },
@@ -20,7 +35,12 @@
    "distinctVerses": 145,
    "quotedFullVerses": 0,
    "quotedSubstantialVerses": 0,
+   "quotedPartialVerses": 2,
    "quotedVerseList": [],
+   "partialVerseList": [
+    "Genesis 14:18",
+    "John 1:29"
+   ],
    "textExtractable": true
   },
   {
@@ -29,7 +49,21 @@
    "distinctVerses": 308,
    "quotedFullVerses": 0,
    "quotedSubstantialVerses": 0,
+   "quotedPartialVerses": 11,
    "quotedVerseList": [],
+   "partialVerseList": [
+    "Colossians 1:13",
+    "Ephesians 1:4",
+    "Ephesians 2:22",
+    "Genesis 14:18",
+    "Hebrews 7:16",
+    "Hebrews 9:26",
+    "John 1:29",
+    "John 1:51",
+    "Revelation 21:22",
+    "Romans 14:17",
+    "Romans 6:23"
+   ],
    "textExtractable": true
   },
   {
@@ -38,7 +72,11 @@
    "distinctVerses": 37,
    "quotedFullVerses": 0,
    "quotedSubstantialVerses": 0,
+   "quotedPartialVerses": 1,
    "quotedVerseList": [],
+   "partialVerseList": [
+    "Ephesians 1:4"
+   ],
    "textExtractable": true
   },
   {
@@ -47,7 +85,9 @@
    "distinctVerses": 72,
    "quotedFullVerses": 0,
    "quotedSubstantialVerses": 0,
+   "quotedPartialVerses": 0,
    "quotedVerseList": [],
+   "partialVerseList": [],
    "textExtractable": true
   },
   {
@@ -56,7 +96,9 @@
    "distinctVerses": 42,
    "quotedFullVerses": 0,
    "quotedSubstantialVerses": 0,
+   "quotedPartialVerses": 0,
    "quotedVerseList": [],
+   "partialVerseList": [],
    "textExtractable": true
   },
   {
@@ -65,7 +107,12 @@
    "distinctVerses": 33,
    "quotedFullVerses": 0,
    "quotedSubstantialVerses": 0,
+   "quotedPartialVerses": 2,
    "quotedVerseList": [],
+   "partialVerseList": [
+    "Hebrews 9:26",
+    "Romans 6:23"
+   ],
    "textExtractable": true
   },
   {
@@ -74,7 +121,12 @@
    "distinctVerses": 34,
    "quotedFullVerses": 0,
    "quotedSubstantialVerses": 0,
+   "quotedPartialVerses": 2,
    "quotedVerseList": [],
+   "partialVerseList": [
+    "Genesis 14:18",
+    "Hebrews 7:16"
+   ],
    "textExtractable": true
   },
   {
@@ -83,7 +135,13 @@
    "distinctVerses": 35,
    "quotedFullVerses": 0,
    "quotedSubstantialVerses": 0,
+   "quotedPartialVerses": 3,
    "quotedVerseList": [],
+   "partialVerseList": [
+    "Ephesians 2:22",
+    "John 1:51",
+    "Revelation 21:22"
+   ],
    "textExtractable": true
   },
   {
@@ -92,7 +150,11 @@
    "distinctVerses": 38,
    "quotedFullVerses": 0,
    "quotedSubstantialVerses": 0,
+   "quotedPartialVerses": 1,
    "quotedVerseList": [],
+   "partialVerseList": [
+    "Colossians 1:13"
+   ],
    "textExtractable": true
   },
   {
@@ -101,7 +163,11 @@
    "distinctVerses": 28,
    "quotedFullVerses": 0,
    "quotedSubstantialVerses": 0,
+   "quotedPartialVerses": 1,
    "quotedVerseList": [],
+   "partialVerseList": [
+    "Romans 14:17"
+   ],
    "textExtractable": true
   },
   {
@@ -110,7 +176,9 @@
    "distinctVerses": 6,
    "quotedFullVerses": 0,
    "quotedSubstantialVerses": 0,
+   "quotedPartialVerses": 0,
    "quotedVerseList": [],
+   "partialVerseList": [],
    "textExtractable": true
   },
   {
@@ -119,7 +187,11 @@
    "distinctVerses": 34,
    "quotedFullVerses": 0,
    "quotedSubstantialVerses": 0,
+   "quotedPartialVerses": 1,
    "quotedVerseList": [],
+   "partialVerseList": [
+    "John 1:29"
+   ],
    "textExtractable": true
   },
   {
@@ -128,7 +200,9 @@
    "distinctVerses": 57,
    "quotedFullVerses": 0,
    "quotedSubstantialVerses": 0,
+   "quotedPartialVerses": 0,
    "quotedVerseList": [],
+   "partialVerseList": [],
    "textExtractable": true
   },
   {
@@ -137,9 +211,24 @@
    "distinctVerses": 318,
    "quotedFullVerses": 1,
    "quotedSubstantialVerses": 1,
+   "quotedPartialVerses": 12,
    "quotedVerseList": [
     "Psalms 115:1",
     "Romans 11:36"
+   ],
+   "partialVerseList": [
+    "Colossians 1:13",
+    "Ephesians 1:4",
+    "Ephesians 2:22",
+    "Genesis 14:18",
+    "Hebrews 12:24",
+    "Hebrews 7:16",
+    "Hebrews 9:26",
+    "John 1:29",
+    "John 1:51",
+    "Revelation 21:22",
+    "Romans 14:17",
+    "Romans 6:23"
    ],
    "textExtractable": true
   },
@@ -149,7 +238,12 @@
    "distinctVerses": 145,
    "quotedFullVerses": 0,
    "quotedSubstantialVerses": 0,
+   "quotedPartialVerses": 2,
    "quotedVerseList": [],
+   "partialVerseList": [
+    "Genesis 14:18",
+    "John 1:29"
+   ],
    "textExtractable": true
   },
   {
@@ -158,7 +252,9 @@
    "distinctVerses": 8,
    "quotedFullVerses": 0,
    "quotedSubstantialVerses": 0,
+   "quotedPartialVerses": 0,
    "quotedVerseList": [],
+   "partialVerseList": [],
    "textExtractable": true
   },
   {
@@ -167,7 +263,9 @@
    "distinctVerses": 26,
    "quotedFullVerses": 0,
    "quotedSubstantialVerses": 0,
+   "quotedPartialVerses": 0,
    "quotedVerseList": [],
+   "partialVerseList": [],
    "textExtractable": true
   },
   {
@@ -176,7 +274,9 @@
    "distinctVerses": 5,
    "quotedFullVerses": 0,
    "quotedSubstantialVerses": 0,
+   "quotedPartialVerses": 0,
    "quotedVerseList": [],
+   "partialVerseList": [],
    "textExtractable": true
   },
   {
@@ -185,7 +285,9 @@
    "distinctVerses": 3,
    "quotedFullVerses": 0,
    "quotedSubstantialVerses": 0,
+   "quotedPartialVerses": 0,
    "quotedVerseList": [],
+   "partialVerseList": [],
    "textExtractable": true
   },
   {
@@ -194,7 +296,9 @@
    "distinctVerses": 2,
    "quotedFullVerses": 0,
    "quotedSubstantialVerses": 0,
+   "quotedPartialVerses": 0,
    "quotedVerseList": [],
+   "partialVerseList": [],
    "textExtractable": true
   },
   {
@@ -203,7 +307,9 @@
    "distinctVerses": 6,
    "quotedFullVerses": 0,
    "quotedSubstantialVerses": 0,
+   "quotedPartialVerses": 0,
    "quotedVerseList": [],
+   "partialVerseList": [],
    "textExtractable": true
   },
   {
@@ -212,7 +318,9 @@
    "distinctVerses": 7,
    "quotedFullVerses": 0,
    "quotedSubstantialVerses": 0,
+   "quotedPartialVerses": 0,
    "quotedVerseList": [],
+   "partialVerseList": [],
    "textExtractable": true
   },
   {
@@ -221,7 +329,9 @@
    "distinctVerses": 3,
    "quotedFullVerses": 0,
    "quotedSubstantialVerses": 0,
+   "quotedPartialVerses": 0,
    "quotedVerseList": [],
+   "partialVerseList": [],
    "textExtractable": true
   },
   {
@@ -230,7 +340,9 @@
    "distinctVerses": 1,
    "quotedFullVerses": 0,
    "quotedSubstantialVerses": 0,
+   "quotedPartialVerses": 0,
    "quotedVerseList": [],
+   "partialVerseList": [],
    "textExtractable": true
   },
   {
@@ -239,15 +351,189 @@
    "distinctVerses": 4,
    "quotedFullVerses": 0,
    "quotedSubstantialVerses": 0,
+   "quotedPartialVerses": 0,
    "quotedVerseList": [],
+   "partialVerseList": [],
+   "textExtractable": true
+  },
+  {
+   "file": "candidates/E11_The_Rod_of_His_Strength_Companion_Study.docx",
+   "mentions": 153,
+   "distinctVerses": 107,
+   "quotedFullVerses": 5,
+   "quotedSubstantialVerses": 6,
+   "quotedPartialVerses": 24,
+   "quotedVerseList": [
+    "1 Corinthians 15:25",
+    "1 Corinthians 15:26",
+    "Acts 2:33",
+    "Hebrews 12:22",
+    "Hebrews 6:18",
+    "Hebrews 7:21",
+    "Hebrews 7:25",
+    "Psalms 110:1",
+    "Psalms 110:2",
+    "Psalms 110:3",
+    "Psalms 110:4"
+   ],
+   "partialVerseList": [
+    "1 Corinthians 15:28",
+    "1 Peter 2:5",
+    "2 Corinthians 10:4",
+    "Acts 2:32",
+    "Acts 2:34",
+    "Acts 2:36",
+    "Colossians 1:13",
+    "Colossians 1:14",
+    "Ephesians 1:21",
+    "Ephesians 1:22",
+    "Hebrews 12:2",
+    "Hebrews 12:24",
+    "Hebrews 1:13",
+    "Hebrews 6:20",
+    "Hebrews 8:1",
+    "Hebrews 9:26",
+    "Hebrews 9:28",
+    "Joel 2:28",
+    "Matthew 22:44",
+    "Psalms 110:5",
+    "Psalms 2:2",
+    "Psalms 2:4",
+    "Revelation 1:5",
+    "Revelation 20:14"
+   ],
+   "textExtractable": true
+  },
+  {
+   "file": "candidates/E11_The_Rod_of_His_Strength_Teaching_Manuscript.docx",
+   "mentions": 153,
+   "distinctVerses": 107,
+   "quotedFullVerses": 5,
+   "quotedSubstantialVerses": 6,
+   "quotedPartialVerses": 24,
+   "quotedVerseList": [
+    "1 Corinthians 15:25",
+    "1 Corinthians 15:26",
+    "Acts 2:33",
+    "Hebrews 12:22",
+    "Hebrews 6:18",
+    "Hebrews 7:21",
+    "Hebrews 7:25",
+    "Psalms 110:1",
+    "Psalms 110:2",
+    "Psalms 110:3",
+    "Psalms 110:4"
+   ],
+   "partialVerseList": [
+    "1 Corinthians 15:28",
+    "1 Peter 2:5",
+    "2 Corinthians 10:4",
+    "Acts 2:32",
+    "Acts 2:34",
+    "Acts 2:36",
+    "Colossians 1:13",
+    "Colossians 1:14",
+    "Ephesians 1:21",
+    "Ephesians 1:22",
+    "Hebrews 12:2",
+    "Hebrews 12:24",
+    "Hebrews 1:13",
+    "Hebrews 6:20",
+    "Hebrews 8:1",
+    "Hebrews 9:26",
+    "Hebrews 9:28",
+    "Joel 2:28",
+    "Matthew 22:44",
+    "Psalms 110:5",
+    "Psalms 2:2",
+    "Psalms 2:4",
+    "Revelation 1:5",
+    "Revelation 20:14"
+   ],
+   "textExtractable": true
+  },
+  {
+   "file": "candidates/E11_The_Rod_of_His_Strength_poster_DRAFT.pdf",
+   "mentions": 65,
+   "distinctVerses": 96,
+   "quotedFullVerses": 0,
+   "quotedSubstantialVerses": 0,
+   "quotedPartialVerses": 4,
+   "quotedVerseList": [],
+   "partialVerseList": [
+    "Hebrews 12:2",
+    "Hebrews 7:25",
+    "Hebrews 9:26",
+    "Hebrews 9:28"
+   ],
+   "textExtractable": true
+  },
+  {
+   "file": "candidates/E11_The_Rod_of_His_Strength_presentation_DRAFT.pptx",
+   "mentions": 123,
+   "distinctVerses": 96,
+   "quotedFullVerses": 5,
+   "quotedSubstantialVerses": 6,
+   "quotedPartialVerses": 22,
+   "quotedVerseList": [
+    "1 Corinthians 15:25",
+    "1 Corinthians 15:26",
+    "Acts 2:33",
+    "Hebrews 12:22",
+    "Hebrews 6:18",
+    "Hebrews 7:21",
+    "Hebrews 7:25",
+    "Psalms 110:1",
+    "Psalms 110:2",
+    "Psalms 110:3",
+    "Psalms 110:4"
+   ],
+   "partialVerseList": [
+    "1 Corinthians 15:28",
+    "1 Peter 2:5",
+    "2 Corinthians 10:4",
+    "Acts 2:32",
+    "Acts 2:34",
+    "Acts 2:36",
+    "Colossians 1:13",
+    "Colossians 1:14",
+    "Ephesians 1:21",
+    "Ephesians 1:22",
+    "Hebrews 12:2",
+    "Hebrews 12:24",
+    "Hebrews 6:20",
+    "Hebrews 8:1",
+    "Hebrews 9:26",
+    "Hebrews 9:28",
+    "Joel 2:28",
+    "Psalms 110:5",
+    "Psalms 2:2",
+    "Psalms 2:4",
+    "Revelation 1:5",
+    "Revelation 20:14"
+   ],
+   "textExtractable": true
+  },
+  {
+   "file": "artwork-lettering-transcriptions.md",
+   "mentions": 28,
+   "distinctVerses": 32,
+   "quotedFullVerses": 0,
+   "quotedSubstantialVerses": 0,
+   "quotedPartialVerses": 1,
+   "quotedVerseList": [],
+   "partialVerseList": [
+    "Genesis 22:13"
+   ],
    "textExtractable": true
   }
  ],
  "totals": {
-  "mentions": 1375,
-  "distinctVerses": 1715,
-  "quotedFull": 2,
-  "quotedSubstantial": 2,
-  "distinctQuotedVersesAllPublications": 2
+  "mentions": 1897,
+  "distinctVerses": 2153,
+  "quotedFull": 17,
+  "quotedSubstantial": 20,
+  "quotedPartial": 125,
+  "distinctQuotedVersesAllPublications": 47
  }
 }
