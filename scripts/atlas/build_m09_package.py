@@ -195,17 +195,26 @@ via the contents list; sign each decision block (or reply in chat quoting the se
     add(md_html(PACK / "artwork-correction-specs.md"))
     add(decision("e4", "E.4 Plate 06 correction specification (approve spec / amend)"))
     add("<h3>E.5 — Front-matter proof decision</h3>")
+    add("<p><strong>Agent full-resolution inspection (2026-12-19): PASS</strong> — zero spelling errors, zero invalid "
+        "references across the 16 panels, five-covenant box, seven-theme table (30+ references transcribed and "
+        "range-verified), takeaways and footer bands; lettering sharp at full resolution. Five covenants shown — "
+        "consistent with the TR-04 decision. <strong>Your approval is still required (E.5 retained pending your "
+        "acceptance).</strong></p>")
     add(figure(ART / "thumb_image1.jpg", "Front-matter proof — original timeline artwork (image1.png, full resolution preserved)", thumb=True))
     add(figure(ART / "thumb_image2.jpg", "Atlas plate 01 — The Master Timeline (image2.png, full resolution preserved)", thumb=True))
     add("<p>Decision required: accept the front-matter proof as-is, or specify corrections.</p>")
     add(decision("e5", "E.5 Front-matter proof"))
     add("<h3>E.6 — OPTIONAL creative enhancements (not release dependencies)</h3>")
-    add("<p>Conditional items recorded at inspection. None of these blocks release; each is an optional variant. "
-        "They become mandatory only if you designate them so (justification recorded per item).</p>")
-    add(figure(ART / "thumb_image13.jpg", "Plate 03 — The Covenants of God (optional: six-covenant panel incl. Edenic vs approved five + Eden context)", thumb=True))
-    add(figure(ART / "thumb_image15.jpg", "Plate 05 — The Priesthood (optional: chain passes through the veil opening; lettering \u201cHigh Priest\u201d only)", thumb=True))
-    add(figure(ART / "thumb_image17.jpg", "Plate 07 — Salvation (optional: explicit \u201cillustrative\u201d label)", thumb=True))
-    add(figure(ART / "thumb_image20.jpg", "Plate 10 — Jesus Christ, The Centre (optional items per inspection record)", thumb=True))
+    add("<p><strong>Classification per FINAL-002 §3 (2026-12-19):</strong> SUBSTANTIVE (resolve before public "
+        "distribution — corrected editions as new files): plates 02, 06 (specs approved), 03 (six-covenant panel vs "
+        "approved five), 05 (chain through the veil opening), 07 (missing “illustrative” label). PURELY AESTHETIC "
+        "(deferred, not release dependencies): plate 10 lettering polish, R9 alternative cinematic renditions "
+        "(the approved R8 master is not deferred), stylistic refresh of plates 04/08/09. The thumbnails below are the "
+        "deferred/aesthetic items; the substantive items' originals and specs are in E.2–E.4 and the intake manifest.</p>")
+    add(figure(ART / "thumb_image13.jpg", "Plate 03 — The Covenants of God (SUBSTANTIVE: six-covenant panel incl. Edenic vs approved five + Eden context; corrected edition required before distribution)", thumb=True))
+    add(figure(ART / "thumb_image15.jpg", "Plate 05 — The Priesthood (SUBSTANTIVE: chain passes through the veil opening; lettering “High Priest” only; corrected edition required before distribution)", thumb=True))
+    add(figure(ART / "thumb_image17.jpg", "Plate 07 — Salvation (SUBSTANTIVE: add explicit “illustrative” label; corrected edition required before distribution)", thumb=True))
+    add(figure(ART / "thumb_image20.jpg", "Plate 10 — Jesus Christ, The Centre (AESTHETIC deferred: conditional lettering polish only)", thumb=True))
     add(decision("e6", "E.6 Optional artwork variants (accept as optional / designate mandatory / order variants)"))
     add("<h3>E.7 — Remaining artwork dependencies (intake manifest)</h3>")
     add(md_html(DOCS / "asset-intake-manifest.md"))

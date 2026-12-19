@@ -21,6 +21,21 @@
 
 No draft artwork has been generated and no artwork imported this milestone; corrected editions remain **new assets only** (originals preserved, checksums unchanged).
 
+## Front-matter full-resolution inspection (E.5 evidence, 2026-12-19)
+
+Inspected `image1.png` at full resolution (whole-image + four zoomed crops). Findings: title block ("FROM CREATION TO ETERNITY / The Master Timeline of God's Redemptive Plan") correct; 16 numbered panels (Creation → Eternity) legible; era band correct; "KEY COVENANTS IN GOD'S PLAN" shows the **five** approved covenants (Noahic, Abrahamic, Mosaic, Davidic, New) — consistent with the TR-04 decision (Eden context only); "SEVEN GREAT THEMES" table transcribed in full — every reference valid (Gen 3:15; Gen 9; Gen 12; Gen 49; 2 Sam 7; Gal 3:16; Gen 12,15,17; Exod 19–24; Heb 8; Gen 4; Exod 12; Lev; Lev 16; Heb 9–10; Gen 14; Ps 110; Exod 28; Heb 5–10; Gen 3:8; Exod 25–40; 1 Kgs 6; John 1:14; 1 Cor 3:16; Rev 21; Gen 6–9; Rom 5:8–9; Heb 7:25; Gen 1:26–28; Matt 28:18; Rev 11:15; Rev 22:5); "KEY TAKEAWAYS" five bullets correct (Eph 1:9–10; Gal 3:16; Heb 8; Col 1:13–14; Rev 21:1–5); redemptive-flow band and footer bands correct. **Zero spelling errors, zero invalid references, lettering sharp at full resolution.** Agent verdict: front matter is fit for approval; **approval remains David's decision (E.5 retained pending his acceptance)**.
+
+## E.6 classification — substantive vs purely aesthetic (FINAL-002 §3, 2026-12-19)
+
+**Substantive — must be resolved before public distribution** (corrected editions, new files only):
+- Plate 02 (image12): chromosome panel + unlabelled maternal line + 9-person milestone row vs approved 11 (spec approved E.2).
+- Plate 06 (image16): heading "God's Permanent Dwelling in Israel" + missing 1 Kings 8:27 (spec approved E.4).
+- Plate 03 (image13): six-covenant panel incl. Edenic vs approved five covenants + Eden context — doctrinal inconsistency with the TR-04 decision.
+- Plate 05 (image15): chain passing through the veil opening — risks depicting the anchor outside the veil (TR-08 boundary).
+- Plate 07 (image17): no explicit "illustrative" label on typological imagery (misreading safeguard).
+
+**Purely aesthetic — deferred (not release dependencies):** plate 10 conditional lettering polish; R9 alternative cinematic renditions (the approved R8 master is NOT deferred); any stylistic refresh of plates 04/08/09 (satisfied in proof).
+
 ## Per-plate findings
 
 **Front matter (image1.png).** Title/subtitle/series lettering clean; 16-panel timeline + Key Covenants + Seven Great Themes + Key Takeaways + Redemptive Flow; references transcribed (Gen 1–2 … Rev 21–22; covenant blocks Gen 12:1–3/15:1–6/17:1–8/22:15–18; Exod 19–24/Lev 17:11/Deut 6:4–9; 2 Sam 7:12–16/Ps 89:3–4/Isa 9:6–7/Jer 23:5–6; Jer 31:31–34/Ezek 36:25–27/Luke 22:14–20/Heb 8:6–13). High contrast (gold-on-navy, dark-on-cream); dense small body text — print-size check recommended. No spelling defects found. **Decision remains David's deferred visual acceptance.**
