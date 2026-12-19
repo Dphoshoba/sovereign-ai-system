@@ -36,8 +36,24 @@ const chapter: AtlasChapterContent = {
     },
     {
       heading: "The promised Son",
-      body: "The promised Seed, Son of David and Son of Man, entered history in the prepared body. Truly divine and truly human, He revealed the Father and obeyed where Adam disobeyed. The incarnation is the foundation of His representative and sacrificial work.",
-      furtherReading: [],
+      // Refinement at authorial review (EV-ATLAS-FINAL-002 §1 TR-03, David George, 2026-12-19):
+      // explicit teaching on conception by the Holy Ghost, the eternal Word becoming flesh and the
+      // purpose of the prepared body restored; genetic-claims prohibition retained.
+      body: "The promised Seed, Son of David and Son of Man, entered history in the prepared body. He was conceived by the Holy Ghost and born of the virgin Mary (Luke 1:35; Isaiah 7:14; Matthew 1:22–23); the eternal Word was made flesh, and dwelt among us (John 1:1, 14). Truly divine and truly human, He revealed the Father and obeyed where Adam disobeyed (Romans 5:12–21). The body was prepared for offering: ‘Lo, I come to do thy will, O God’ — by the which will we are sanctified by the offering of the body of Jesus Christ once for all (Hebrews 10:5–10). The incarnation is the foundation of His representative and sacrificial work. Scripture supplies no chromosome count or genetic mechanism; no genetic assertion is to be taught as biblical or scientific fact.",
+      furtherReading: [
+        {
+          "reference": "Luke 1:35",
+          "translation": "KJV"
+        },
+        {
+          "reference": "John 1:1-14",
+          "translation": "KJV"
+        },
+        {
+          "reference": "Hebrews 10:5-10",
+          "translation": "KJV"
+        }
+      ],
     },
     {
       heading: "The Lamb and Mediator",

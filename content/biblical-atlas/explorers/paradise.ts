@@ -41,7 +41,7 @@ const paradise: AtlasThemeExplorer = {
       headers: ["Parallel", "Genesis", "Revelation", "Kind"],
       rows: [
         ["1. Creation", "Heavens and earth created (Genesis 1:1; 2:1)", "New heaven and new earth (Revelation 21:1)", "Explicit textual parallel"],
-        ["2. Light", "Light called forth on day one (Genesis 1:3-5)", "The city has no need of the sun or moon; the glory of God lightens it, and the Lamb is its light (Revelation 21:23; 22:5)", "Explicit textual parallel"],
+        ["2. Light", "Light called forth on day one (Genesis 1:3-5)", "The city has no need of the sun or moon: 'for the glory of God did lighten it, and the Lamb is the light thereof' (Revelation 21:23; 22:5)", "Explicit textual parallel"],
         ["3. Dominion", "Dominion entrusted to humanity (Genesis 1:26-28)", "The redeemed reign for ever and ever (Revelation 22:5)", "Explicit textual parallel"],
         ["4. Tree of life", "In the midst of the garden; access guarded after the fall (Genesis 2:9; 3:22-24)", "On either side of the river; leaves for the healing of the nations; access restored (Revelation 22:2, 14)", "Explicit textual parallel"],
         ["5. River", "A river went out of Eden (Genesis 2:10)", "A pure river of water of life (Revelation 22:1)", "Explicit textual parallel"],
@@ -83,7 +83,7 @@ const paradise: AtlasThemeExplorer = {
       id: "paradise-marriage-and-dominion",
       heading: "Marriage and dominion",
       body:
-        "The marriage of Adam and Eve introduces human companionship; Revelation 19 celebrates the marriage of the Lamb — an illustrative theological connection, not a claim that Eden's marriage is a formal prophecy. The redeemed reign forever (Revelation 22:5), fulfilling the hope of righteous stewardship under God.",
+        "The marriage of Adam and Eve introduces human companionship; Revelation 19 celebrates the marriage of the Lamb — an illustrative theological connection, not a claim that Eden's marriage is a formal prophecy. The redeemed reign forever (Revelation 22:5), fulfilling the hope of righteous stewardship under God. (Disclaimer mirrored to the chapter module at authorial review EV-ATLAS-FINAL-002 §1 TR-13, 2026-12-19.)",
       scriptures: [ref("Genesis 2:24"), ref("Revelation 19:7"), ref("Revelation 21:2"), ref("Revelation 22:5")],
       classification: "illustrative-typology",
       origin: "manuscript",
@@ -107,7 +107,7 @@ const paradise: AtlasThemeExplorer = {
       id: "paradise-presence-restored",
       heading: "The presence restored",
       body:
-        "God dwells with His people, wipes away tears and makes all things new (Revelation 21:3-5). The final city exceeds a simple return to Eden: the Lamb is central, the redeemed see God's face, and fellowship is everlasting (Revelation 22:3-4).",
+        "God dwells with His people, wipes away all tears and makes all things new (Revelation 21:3-5). The final city exceeds a simple return to Eden (the atlas's interpretive comparison; warrant: Revelation 21:22 — 'And I saw no temple therein: for the Lord God Almighty and the Lamb are the temple of it'): the Lamb is central, the redeemed see God's face, and fellowship is everlasting (Revelation 22:3-4).",
       scriptures: [ref("Revelation 21:3-5"), ref("Revelation 22:3-4"), ref("Revelation 21:22")],
       classification: "explicit-scripture",
       origin: "manuscript",

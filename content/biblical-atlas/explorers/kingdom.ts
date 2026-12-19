@@ -109,7 +109,7 @@ const kingdom: AtlasThemeExplorer = {
       origin: "manuscript",
       relatedChapterIds: ["ev-atlas-08-kingdom-of-god", "ev-atlas-09-paradise-restored"],
       relatedTimelineEventIds: ["tl-17-return-of-christ", "tl-18-new-creation"],
-      provenance: "Master manuscript chapter 08, section 'The coming consummation'; EV-ATLAS-04 §10 (Revelation 20 interpretations identified).",
+      provenance: "Master manuscript chapter 08, section 'The coming consummation'; the enumeration of differing millennial interpretations is an editorial expansion (EV-ATLAS-04 §10), not manuscript text — origin label clarified at authorial review EV-ATLAS-FINAL-002 §1 TR-12 / §2, 2026-12-19.",
     },
     {
       id: "kingdom-living",

@@ -45,6 +45,7 @@ const rodOfHisStrength: AtlasThemeExplorer = {
         "Priest for ever — intercession continues (Psalm 110:4)",
         "The Spirit applies redemption, delivering from darkness (Acts 2:33; Colossians 1:13-14)",
         "Kings and nations under His sovereign authority (Psalm 110:5-6; Revelation 1:5)",
+        "The King drinks of the brook in the way, therefore lifts up the head (Psalm 110:7)",
         "Enemies progressively subdued (1 Corinthians 15:25)",
         "Death destroyed; the kingdom delivered up to the Father (1 Corinthians 15:24-28)",
       ],
@@ -199,7 +200,7 @@ const rodOfHisStrength: AtlasThemeExplorer = {
       id: "rod-willing-people",
       heading: "The willing people in the day of His power",
       body:
-        "'Thy people shall be willing in the day of thy power, in the beauties of holiness' (Psalm 110:3). The rod's rule produces willing hearts, not conscripts: the Spirit's work makes a people zealous of good works (Titus 2:14), offering spiritual sacrifices acceptable to God by Jesus Christ (1 Peter 2:5). Participation in Christ's mission is by witness, service and the gospel — 'the weapons of our warfare are not carnal' (2 Corinthians 10:3-4). The atlas never teaches that Christians are commissioned to conquer nations through coercion.",
+        "'Thy people shall be willing in the day of thy power, in the beauties of holiness' (Psalm 110:3). The rod's rule produces willing hearts, not conscripts: Christ gave Himself for us, that He might redeem us from all iniquity, and purify unto Himself a peculiar people, zealous of good works (Titus 2:14); the Spirit's present ministry applies that finished work, so believers offer up spiritual sacrifices acceptable to God by Jesus Christ (1 Peter 2:5). Participation in Christ's mission is by witness, service and the gospel — 'the weapons of our warfare are not carnal' (2 Corinthians 10:3-4). The atlas never teaches that Christians are commissioned to conquer nations through coercion. (Titus 2:14 attributed to Christ's self-giving at authorial review EV-ATLAS-FINAL-002 §1 TR-14, 2026-12-19.)",
       scriptures: [ref("Psalm 110:3"), ref("2 Corinthians 10:3-4"), ref("Titus 2:14"), ref("1 Peter 2:5"), ref("Acts 1:8")],
       classification: "explicit-scripture",
       origin: "newly-developed",
@@ -211,8 +212,8 @@ const rodOfHisStrength: AtlasThemeExplorer = {
       id: "rod-nations-and-kings",
       heading: "Sovereign authority over nations and earthly kings",
       body:
-        "The kings of the earth set themselves against the LORD and His Anointed; He that sitteth in the heavens laughs, yet has He set His King upon His holy hill of Zion, and the Son is given the nations for an inheritance (Psalm 2:2-8). At His right hand He strikes through kings in the day of His wrath and judges among the heathen (Psalm 110:5-6). Jesus Christ is 'the prince of the kings of the earth' (Revelation 1:5); every throne exists under His sovereign authority, whether acknowledged or not.",
-      scriptures: [ref("Psalm 2:1-9"), ref("Psalm 110:5-6"), ref("Revelation 1:5"), ref("Daniel 2:44")],
+        "The kings of the earth set themselves against the LORD and His Anointed; He that sitteth in the heavens laughs, yet has He set His King upon His holy hill of Zion, and the Son is given the nations for an inheritance (Psalm 2:2-8). 'The Lord at thy right hand shall strike through kings in the day of his wrath. He shall judge among the heathen' (Psalm 110:5-6). The psalm completes its portrait of the King: 'He shall drink of the brook in the way: therefore shall he lift up the head' (Psalm 110:7) — refreshment in the way of humiliation before the exaltation, read by the atlas as an illustrative picture of the humbled-then-crowned Messiah, not a lexical definition. Jesus Christ is 'the prince of the kings of the earth' (Revelation 1:5); every throne exists under His sovereign authority, whether acknowledged or not. (Psalm 110:5-7 exposition completed and KJV syntax restored at authorial review EV-ATLAS-FINAL-002 §1 TR-14, 2026-12-19.)",
+      scriptures: [ref("Psalm 2:1-9"), ref("Psalm 110:5-7"), ref("Revelation 1:5"), ref("Daniel 2:44")],
       classification: "explicit-scripture",
       origin: "newly-developed",
       relatedChapterIds: ["ev-atlas-08-kingdom-of-god"],
@@ -235,7 +236,7 @@ const rodOfHisStrength: AtlasThemeExplorer = {
       id: "rod-consummation",
       heading: "The final destruction of death and the consummation of the Kingdom",
       body:
-        "'The last enemy that shall be destroyed is death' (1 Corinthians 15:26). When all things are subdued, the Son Himself becomes subject to the Father, 'that God may be all in all' (1 Corinthians 15:28). Death and hell are cast into the lake of fire (Revelation 20:14); God dwells with men, wipes away all tears, and makes all things new (Revelation 21:3-5). Christ shall appear the second time without sin unto salvation (Hebrews 9:28) — the kingdom is delivered up, not lost, and the Redeemer is worshipped for ever (Revelation 5:12-13).",
+        "'The last enemy that shall be destroyed is death' (1 Corinthians 15:26). When all things are subdued, the Son Himself becomes subject to the Father, 'that God may be all in all' (1 Corinthians 15:28). Death and hell are cast into the lake of fire (Revelation 20:14); God dwells with men, wipes away all tears, and makes all things new (Revelation 21:3-5). Christ shall appear the second time without sin unto salvation (Hebrews 9:28) — the kingdom is delivered up, not lost (the atlas's interpretive gloss on 1 Corinthians 15:24, 28) — and the Redeemer is worshipped for ever (Revelation 5:12-13).",
       scriptures: [ref("1 Corinthians 15:24-28"), ref("Revelation 20:14"), ref("Revelation 21:3-5"), ref("Hebrews 9:28"), ref("Revelation 5:12-13")],
       classification: "explicit-scripture",
       origin: "newly-developed",

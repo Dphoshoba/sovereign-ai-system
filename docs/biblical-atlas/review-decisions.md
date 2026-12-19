@@ -36,6 +36,28 @@ Decisions are recorded **only** from David George's explicit words, with identit
 
 Batch 2 (TR-03, TR-04) · Batch 3 (TR-05, TR-06) · Batch 4 (TR-07, TR-08) · Batch 5 (TR-09, TR-10) · Batch 6 (TR-11–TR-13) · Batch 7 (TR-14) — all AWAITING DECISION; plates 01, 03–10 + front proof await per-item artwork decisions.
 
+## EV-ATLAS-FINAL-002 — M09 authorial decisions (David George, 2026-12-19)
+
+Directive archived verbatim: `EV-ATLAS-FINAL-002.md`. Baseline `v2.1-ev-atlas-rc1` @ `94e0c6a2`. Decisions recorded from the directive's explicit words:
+
+| Item | Decision |
+|---|---|
+| B.2 TR-01 | **CONFIRMED** — AUTH-002 TR01-F01 wording |
+| B.3 TR-02 | **CONFIRMED** — AUTH-002 TR02-F01 wording |
+| A dossier | **ACCEPTED** as basis for final reconciliation |
+| D ledger | **RATIFIED** — implemented objective corrections |
+| C.1–C.12 (TR-03…TR-14) | **REFINEMENTS AUTHORISED** per the directive's twelve area-specific instructions (implemented under FINAL-002 §1; see ledger rows FINAL2-F…) |
+| E.2 Plate 02 spec | **APPROVED** (spec only — corrected edition NOT approved until actual file inspected + accepted) |
+| E.4 Plate 06 spec | **APPROVED** (same boundary) |
+| E.5 Front matter | **RETAINED PENDING** full-resolution inspection |
+| E.6 Optional variants | Substantive inconsistencies: resolve before public distribution; purely aesthetic: deferred |
+| F.1 Permissions | Reconciled per §5: proportions against each final publication; verify current CUP terms; **no inference of permission from counts**; correspondence still requires specific authority + confirmed distribution details — NOT sent |
+| G scope | **OPTION A ADOPTED** — complete Biblical Teaching Platform incl. epilogue + available essential resources; documentary + optional cinematic variants deferred to separate media milestone; scope register to be updated |
+| §2 standardisation | **AUTHORISED** — Aus/British English in original teaching; KJV spelling preserved in quotations; ambiguous refs fully qualified; display titles/punctuation/typography standardised without breaking routes; manuscript-origin labels corrected; TR-04/TR-12 comparison gaps resolved |
+| §4 regeneration | Authorised as ONE coordinated pass (10 deliverable classes) after remaining editorial + artwork dependencies satisfied |
+
+**Boundaries preserved:** R8 master panorama unchanged (incl. the three identifiable chains connected to the ship); originals never overwritten, corrected editions registered separately with checksums + provenance; no replacement artwork approved until its actual file is inspected and accepted; production HOLD until separately lifted; no deployment/provisioning without explicit authorisation.
+
 ## R8 — Master artwork authorial acceptance (2026-12-18)
 
 **Decision:** David George — **APPROVED master illustration for integration**: "The Rod of His Strength and the Ark of Salvation".
@@ -43,3 +65,17 @@ Batch 2 (TR-03, TR-04) · Batch 3 (TR-05, TR-06) · Batch 4 (TR-07, TR-08) · Ba
 **Agent verification before intake:** visual inspection against the acceptance checklist — all ten identity elements present (Christ enthroned in Zion with rod; prominent white dove; heavenly anchor; chains lettered THE PROMISE / THE OATH / THE ANCHOR; vessel lettered ARK OF SALVATION; liberated humanity entering; sea consequences unlabelled; submitting kings); lettering spelling correct; three chains recorded as illustrative devotional framework (Hebrews 6:17-20), not lexical definition.
 **Registered:** gallery plate 11 (`atlas-plate-11`, explorer-owned via `rod-of-his-strength` illustration record, artworkState `approved`); artwork inventory + thumbnail allowlist entries; epilogue explorer view renders it via the shared IllustrationViewer; R10/R11 candidate drafts regenerated with the artwork embedded (placeholders replaced).
 **Scope (verbatim boundary):** this approval applies specifically to the supplied master illustration. It does not approve other artwork, theological content or production deployment. Plates 02/06 corrected editions, front-matter proof and all theological decisions remain open. Production HOLD unchanged.
+
+## EV-ATLAS-FINAL-002 — M09 authorial decisions (2026-12-19)
+
+**Decision:** David George — directive archived verbatim in `EV-ATLAS-FINAL-002.md`. Summary of record:
+
+- **Batch 1 final confirmation GRANTED:** B.2 (AUTH-002 TR01-F01) and B.3 (AUTH-002 TR02-F01) wording confirmed. Batch 1 moves from "implemented, awaiting final confirmation" to **CONFIRMED** (stage 4 of 5; publication eligibility still gated by M10).
+- **A (dossier) accepted; D (M02 objective corrections) ratified.**
+- **TR-03…TR-14 refinements AUTHORISED** per the twelve per-area directives (§1). Authorisation to implement — area-text approval follows implementation + verification (five-stage discipline).
+- **Editorial standardisation authorised (§2):** Australian/British English in original teaching; KJV spelling preserved inside quotations; ambiguous references fully qualified; display titles/punctuation/typography standardised without breaking routes; manuscript-origin labels corrected where material was subsequently developed; TR-04/TR-12 manuscript-comparison evidence gaps to be resolved.
+- **Artwork (§3):** E.2 + E.4 correction specifications APPROVED; E.5 front matter RETAINED PENDING full-resolution inspection; E.6 substantive inconsistencies resolved before public distribution, aesthetic variants deferred; R8 master preserved unchanged; corrected editions registered separately with checksums + provenance; **no replacement artwork approved until its actual file is inspected and accepted**.
+- **Release scope (§6): OPTION A ADOPTED** — complete Biblical Teaching Platform incl. epilogue + available essential resources; documentary production + purely optional cinematic variants deferred to a separate media milestone; scope register to be updated.
+- **Permissions (§5):** reconcile assessment + draft; proportions against each actual final publication (not Bible totals); verify current CUP terms; written clarification where required — but **external correspondence still requires specific authority + confirmed distribution details; permission must not be inferred from quotation counts**.
+- **Regeneration (§4):** ONE coordinated regeneration (10 deliverable families) after remaining editorial + artwork dependencies satisfied.
+- **Verification (§7) / autonomous execution (§8) / final report (§9)** as directed. Production HOLD remains until separately lifted.

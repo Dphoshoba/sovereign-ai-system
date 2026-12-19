@@ -1,5 +1,9 @@
 # Release Scope Options (EV-ATLAS-06R §12)
 
+> **ADOPTED — OPTION A (EV-ATLAS-FINAL-002 §6, David George, 2026-12-19):** the complete Biblical Teaching Platform, including the epilogue and its available essential teaching resources. Documentary production and purely optional cinematic variants are deferred to a separate media milestone.
+>
+> **Register refresh (2026-12-19), per FINAL-002 §6:** the option text below was written pre-R8 and is updated by these facts — (1) the Rod & Dove cinematic artwork is **supplied and authorially approved** (R8 master panorama `epilogue-panorama-rod-dove_v1.png`, gallery plate 11; the deferred "cinematic variant" row now refers only to any FUTURE alternative renditions, not the approved master); (2) epilogue candidate documents **exist** (companion study + teaching manuscript DOCX, poster + presentation DRAFTS with the approved artwork embedded — `resource-candidates/v0/epilogue/`, checksummed manifest); (3) the gallery carries 12 plates (11 imported + approved plate 11); (4) plates 02/06 correction specifications are APPROVED (FINAL-002 §3) with corrected edition files still outstanding — they remain a pre-distribution dependency; (5) front matter approval retained pending full-resolution inspection.
+
 **For authorial consideration — recommendation, not approval.** Nothing here changes any record state; all content remains draft/unverified until the B1–B9 decisions are recorded.
 
 ## Option A — Complete teaching platform (RECOMMENDED for consideration)

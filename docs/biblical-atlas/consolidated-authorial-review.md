@@ -62,12 +62,19 @@
 3. **Manuscript evidence gaps**: TR-04 (front-matter-only excerpts), TR-12 (ch01-only), TR-13 ch09 (fixed this pass) — extraction keywords can be extended on direction.
 4. Every objective fix above is recorded in the cumulative ledger (`cross-resource-reconciliation.md`) with its analysis-file provenance; importer/generator divergence headers updated where generated files were touched.
 
-## Decision fields (all empty — awaiting David George)
+## Decision fields — COMPLETED by EV-ATLAS-FINAL-002 (David George, 2026-12-19)
 
-For each area TR-03…TR-14 (full text in A1 pack, analysis in A2):
+Recorded from the FINAL-002 directive (archived verbatim in `EV-ATLAS-FINAL-002.md`):
 
-> **TR-__ :** ☐ APPROVE ☐ CORRECT (specify) ☐ DEFER — Reviewer identity: ________ Date/timestamp: ________ Notes: ________
-
-Batch 1 (TR-01/TR-02) confirmation fields remain in `review-decisions.md` / batch-01 report addendum 2.
+- **A — Dossier:** ACCEPTED as the basis for final reconciliation.
+- **B.2 (TR-01):** AUTH-002 TR01-F01 wording CONFIRMED (final).
+- **B.3 (TR-02):** AUTH-002 TR02-F01 wording CONFIRMED (final).
+- **D — Objective corrections:** RATIFIED.
+- **TR-03 … TR-14:** refinements AUTHORISED per the per-area directives in FINAL-002 §1 (each area's authorised scope is quoted in the implementation ledger — `cross-resource-reconciliation.md` FINAL-002 section). Implementation status per area is tracked in the master tracker; approval of the AREA TEXT follows implementation + verification, not this authorisation.
+- **E.2 / E.4:** Plate 02 + Plate 06 correction specifications APPROVED (corrected editions remain outstanding; no replacement artwork approved until its actual file is inspected and accepted).
+- **E.5:** Front-matter approval RETAINED PENDING full-resolution inspection.
+- **E.6:** Substantive artwork inconsistencies to be resolved before public distribution; purely aesthetic variants deferred.
+- **G — Release scope:** OPTION A ADOPTED (complete Biblical Teaching Platform incl. epilogue + available essential resources; documentary + optional cinematic variants deferred to a separate media milestone).
+- **F.1 — Permissions:** NOT a send-authorisation: written clarification may be sought where required, but external correspondence still requires specific authority + confirmed distribution details; permission must not be inferred from quotation counts.
 
 **Soli Deo Gloria — To God Alone Be the Glory.**

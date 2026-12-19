@@ -33,7 +33,7 @@ const chapter: AtlasChapterContent = {
     },
     {
       heading: "Marriage and dominion",
-      body: "The marriage of Adam and Eve introduces human companionship; Revelation 19 celebrates the marriage of the Lamb. The redeemed reign forever (Revelation 22:5), fulfilling the hope of righteous stewardship under God.",
+      body: "The marriage of Adam and Eve introduces human companionship; Revelation 19 celebrates the marriage of the Lamb — an illustrative theological connection, not a claim that Eden's marriage is a formal prophecy. The redeemed reign forever (Revelation 22:5), fulfilling the hope of righteous stewardship under God.",
       furtherReading: [],
     },
     {
@@ -43,7 +43,7 @@ const chapter: AtlasChapterContent = {
     },
     {
       heading: "The presence restored",
-      body: "God dwells with His people, wipes away tears and makes all things new (Revelation 21:3–5). The final city exceeds a simple return to Eden: the Lamb is central, the redeemed see God’s face, and fellowship is everlasting.",
+      body: "God dwells with His people, wipes away tears and makes all things new (Revelation 21:3–5). The final city exceeds a simple return to Eden (the atlas’s interpretive comparison; warrant: Revelation 21:22): the Lamb is central, the redeemed see God’s face, and fellowship is everlasting.",
       furtherReading: [],
     },
     {

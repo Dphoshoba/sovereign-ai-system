@@ -36,7 +36,10 @@ const blood: AtlasThemeExplorer = {
   comparisonTables: [
     {
       title: "Shadow and substance — the former sacrifices and Christ's offering",
-      classification: "explicit-scripture",
+      // Reclassified at authorial review (EV-ATLAS-FINAL-002 §1 TR-05, 2026-12-19): the table
+      // summarises a Hebrews 9–10 framework and one cell ("covering") is atlas teaching vocabulary,
+      // so the honest classification is theological interpretation, not explicit Scripture.
+      classification: "theological-interpretation",
       headers: ["Aspect", "Former sacrifices (shadow)", "Christ's sacrifice (substance)"],
       rows: [
         ["Frequency", "Repeated daily and annually (Hebrews 10:11; 9:25)", "Once for all (Hebrews 10:10-12)"],

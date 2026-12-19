@@ -64,7 +64,7 @@ const dwelling: AtlasThemeExplorer = {
       id: "dwelling-bethel",
       heading: "Bethel and the patriarchs",
       body:
-        "Jacob encountered God at Bethel and called it the house of God (Genesis 28:10-22). Jesus' reference to angels ascending and descending upon the Son of Man (John 1:51) directs attention to Himself as the meeting point of heaven and earth.",
+        "Abraham built an altar between Bethel and Hai and called upon the name of the LORD (Genesis 12:8); Jacob encountered God at Bethel and called it the house of God (Genesis 28:10-22). Jesus' reference to angels ascending and descending upon the Son of Man (John 1:51) directs attention to Himself as the meeting point of heaven and earth. (Abraham clause added at authorial review EV-ATLAS-FINAL-002 §1 TR-09, 2026-12-19.)",
       scriptures: [ref("Genesis 28:10-22"), ref("John 1:51"), ref("Genesis 12:6-8")],
       classification: "explicit-scripture",
       origin: "manuscript",
