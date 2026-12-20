@@ -485,7 +485,9 @@ export type AtlasTeachingResource = {
   availability: AtlasResourceAvailability
   /** Required when availability is "missing"/"superseded": says when/why. */
   note?: string
-  editorialStatus: "draft"
+  /** Authorial approval state (decision registers); distinct from publication
+   * authorisation, which `publicationEligible` alone governs. */
+  editorialStatus: "draft" | "approved"
   publicationEligible: false
 }
 

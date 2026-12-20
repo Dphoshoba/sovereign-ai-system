@@ -113,6 +113,14 @@ describe("illustration gallery registry integrity (EV-ATLAS-05 §4)", () => {
         }
         continue
       }
+      if (plate.file === "image1.png") {
+        // E.5 front-matter acceptance (FINAL-005 §2, David George 2026-12-21);
+        // register entry corr-front-lettering-review closed — verified.
+        expect(plate.editorialStatus).toBe("approved")
+        expect(plate.artworkVerification).toBe("approved")
+        expect(plate.provenance).toContain("aa2a5eda30489a46")
+        continue
+      }
       expect(plate.editorialStatus).toBe("draft")
       expect(plate.artworkVerification).toBe("unverified")
       expect(plate.provenance).toContain("aa2a5eda30489a46")
@@ -177,14 +185,16 @@ describe("artwork correction register (EV-ATLAS-05 §6)", () => {
   })
 
   it("assigns the designated reviewer and approves nothing automatically", () => {
-    // Corrections closed by the 2026-12-19 corrected-edition intake (FINAL-002 §3):
-    // verified only through inspected + accepted corrected editions, never automatically.
+    // Corrections closed by recorded authorial decisions only, never automatically:
+    // 2026-12-19 corrected-edition intake (FINAL-002 §3), 2026-12-20 plate 06 v3
+    // (FINAL-006 §1) and E.5 front-matter acceptance (FINAL-005 §2).
     const intakeVerified = new Set([
       "corr-chromosome-claims",
       "corr-luke-traditional-reading",
       "corr-moses-aaron-offices",
       "corr-anchor-within-veil",
       "corr-temple-fixed-sanctuary",
+      "corr-front-lettering-review",
     ])
     for (const correction of ATLAS_ARTWORK_CORRECTIONS) {
       expect(correction.responsibleReviewer, correction.id).toContain("David George")
@@ -218,7 +228,12 @@ describe("teaching resource registry (EV-ATLAS-05 §7)", () => {
     for (const resource of all) {
       expect(RESOURCE_SECTION_ORDER, resource.id).toContain(resource.category)
       expect(["missing", "imported", "pending-review", "approved", "superseded"], resource.id).toContain(resource.availability)
-      expect(resource.editorialStatus, resource.id).toBe("draft")
+      // Authorial approval recorded for supplied/approved resources; missing
+      // deliverables honestly stay draft. Publication authorisation is NEVER
+      // granted here — publicationEligible stays false under the HOLD.
+      expect(resource.editorialStatus, resource.id).toBe(
+        resource.availability === "missing" ? "draft" : "approved",
+      )
       expect(resource.publicationEligible, resource.id).toBe(false)
       expect(resource.provenance.length, resource.id).toBeGreaterThan(20)
       if (resource.availability === "missing") {

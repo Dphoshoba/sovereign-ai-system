@@ -147,6 +147,23 @@
   color: var(--atlas-dark-text);
 }
 
+/* Hub epilogue entry (FINAL-009 §3) — prominent card reusing the chapter-card identity */
+.atlas-epilogue-entry {
+  display: block;
+  margin: 0 0 14px;
+}
+.atlas-epilogue-card {
+  border-top-color: var(--atlas-gold);
+}
+.atlas-epilogue-thumb {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid rgba(17, 24, 39, 0.18);
+  margin: 10px 0;
+}
+
 /* Resources */
 .atlas-resource-list {
   list-style: none;

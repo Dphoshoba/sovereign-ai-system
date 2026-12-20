@@ -27,9 +27,10 @@ export default function CovenantsPage() {
 
       <main className="atlas-main">
         <div className="atlas-draft-banner" role="status">
-          <strong>Draft — not publicly available.</strong> All covenant content
-          is newly developed from the cited Scriptures and the master
-          manuscript, unverified and awaiting human editorial review.
+          <strong>Author-approved — not publicly available.</strong> Covenant content
+          is reconciled against the cited Scriptures and the master manuscript and
+          accepted with the C.1–C.12 confirmations (incl. the corrected shared
+          Hebrews 7:22 wording). Publication authorisation withheld (production HOLD).
         </div>
 
         <section className="atlas-section" aria-labelledby="covenants-eden-heading">

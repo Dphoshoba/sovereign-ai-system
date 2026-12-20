@@ -26,10 +26,12 @@ export default function AtlasGenealogiesPage() {
 
       <main className="atlas-main">
         <div className="atlas-draft-banner" role="status">
-          <strong>Draft — not publicly available.</strong> Genealogy datasets
-          are draft and unverified. Matthew traces the Davidic line through
-          Solomon; Luke through Nathan. The maternal-line reading of Luke is a
-          traditional interpretation, not an explicit statement of the text.
+          <strong>Author-approved — not publicly available.</strong> Genealogy
+          datasets reconciled and accepted with the C.1–C.12 confirmations. Matthew
+          traces the Davidic line through Solomon; Luke through Nathan — the
+          maternal-line reading of Luke is labelled as a traditional
+          interpretation, not an explicit statement of the text. Publication
+          authorisation withheld (production HOLD).
         </div>
 
         <GenealogyExplorer

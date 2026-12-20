@@ -14,7 +14,7 @@ export default function ChapterCard({ chapter }: { chapter: AtlasChapter }) {
       href={`/biblical-atlas/${chapter.slug}`}
       className="atlas-card-link"
       aria-label={`Chapter ${chapter.sequence}: ${chapter.title} — ${
-        isDraft ? "draft, editorial preview only" : "available"
+        isDraft ? "editorial preview, artwork verification open" : "author-approved, publication under hold"
       }`}
     >
       <article className="atlas-card">
@@ -28,9 +28,9 @@ export default function ChapterCard({ chapter }: { chapter: AtlasChapter }) {
         <p className="atlas-card-status">
           {isDraft
             ? chapter.teachingSections.length > 0
-              ? "Draft — imported, awaiting review"
+              ? "Editorial preview — artwork verification open"
               : "Draft — awaiting manuscript"
-            : "Available"}
+            : "Author-approved — publication under HOLD"}
         </p>
       </article>
     </Link>

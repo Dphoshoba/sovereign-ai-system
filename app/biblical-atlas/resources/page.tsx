@@ -31,9 +31,12 @@ export default function ResourcesPage() {
 
       <main className="atlas-main">
         <div className="atlas-draft-banner" role="status">
-          <strong>Draft — not publicly available.</strong> No resource is
-          publication-eligible; downloads require editor authentication.
-          Missing deliverables are marked unavailable — nothing is fabricated.
+          <strong>Author-approved — not publicly available; publication under HOLD.</strong>{" "}
+          Resources are checksum-verified; downloads require editor authentication
+          and no resource is publication-eligible until M10 authorisation.
+          Reconciled regenerated editions are recorded honestly per entry —
+          missing deliverables are marked unavailable; nothing is fabricated or
+          advertised that protected delivery does not serve.
         </div>
         <ResourceExplorer
           resources={buildResourceViews(chapters)}

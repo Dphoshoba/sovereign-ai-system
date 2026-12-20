@@ -114,7 +114,8 @@ export const ATLAS_ARTWORK_CORRECTIONS: AtlasArtworkCorrection[] = [
     "corr-front-lettering-review",
     "Front-matter timeline artwork pending final lettering and theological review.",
     "image1.png",
-    "Complete final lettering pass and theological review before any publication use.",
-    "EV-ATLAS-02 import flag 3; front-matter caption.",
+    "Complete final lettering pass and theological review before any publication use. CLOSED — E.5 front-matter acceptance recorded by David George on the documented full-resolution inspection (FINAL-005 §2, 2026-12-21); proof preserved unaltered.",
+    "EV-ATLAS-02 import flag 3; front-matter caption; E.5 acceptance (review-decisions.md FINAL-005).",
+    INTAKE_VERIFIED,
   ),
 ]

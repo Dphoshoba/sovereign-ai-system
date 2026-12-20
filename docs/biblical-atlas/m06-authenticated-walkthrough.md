@@ -47,6 +47,8 @@ Spot pages: hub, one chapter (02), genealogy explorer, epilogue explorer, galler
 
 ## E. Sign-off fields
 
+**Session evidence log (2026-12-21, FINAL-009):** author authenticated on the candidate preview and confirmed the hub renders on desktop (author screenshots); navigation-integration entry (A0) live in the admin nav; hub/timeline/genealogies/covenants/explore/resources banners and chapter-card badges reconciled to the decision registers (authorial approval recorded; publication authorisation withheld — HOLD); hub epilogue entry (R8 card → Rod of His Strength explorer + Ark of Salvation link) added and pinned; anonymous fail-closed probes re-verified (307/307/404); download integrity at rest re-verified (artwork 18/18, resources 6/6, regenerated collection 33/33 sha256). Remaining in-session items: B responsive matrix, B2 accessibility pass, C non-editor denial (second account), D live download hash comparison during an authenticated session, E formal sign-off.
+
 > Walkthrough date/time: ________ Candidate: post-reconciliation HEAD ________ Browser/OS: ________
 > A: ☐ pass ☐ fail · B: ☐ pass ☐ fail · B2: ☐ pass ☐ fail · C: ☐ pass ☐ fail · D: ☐ pass ☐ fail
 > Findings (blockers first): ________

@@ -21,9 +21,10 @@ export default function ExploreHubPage() {
 
       <main className="atlas-main">
         <div className="atlas-draft-banner" role="status">
-          <strong>Draft — not publicly available.</strong> All explorer content
-          is newly developed or manuscript-derived editorial material,
-          unverified and awaiting human editorial review.
+          <strong>Author-approved — not publicly available.</strong> Explorer content
+          is reconciled (TR-01–TR-14 dispositions implemented and pinned) and
+          accepted with the C.1–C.12 confirmations. Publication authorisation
+          withheld (production HOLD).
         </div>
 
         <section className="atlas-section" aria-labelledby="explore-themes-heading">

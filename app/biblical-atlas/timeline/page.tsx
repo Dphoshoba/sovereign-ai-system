@@ -18,9 +18,10 @@ export default function AtlasTimelinePage() {
 
       <main className="atlas-main">
         <div className="atlas-draft-banner" role="status">
-          <strong>Draft — not publicly available.</strong> Every event is newly
-          developed editorial content from the cited Scriptures, unverified and
-          awaiting human editorial review.
+          <strong>Author-approved — not publicly available.</strong> Timeline content
+          is reconciled against the master manuscript and accepted with the C.1–C.12
+          theological confirmations; Scripture references machine-verified (0 invalid).
+          Publication authorisation withheld (production HOLD).
         </div>
 
         <TimelineExplorer

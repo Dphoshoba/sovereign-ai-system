@@ -22,6 +22,11 @@ import {
   searchPersons,
 } from "../../lib/biblical-atlas/explorer"
 import { ATLAS_CHAPTERS } from "../../lib/biblical-atlas/registry"
+import {
+  ATLAS_INTERACTIVE_TOOLS,
+  ATLAS_TEACHING_RESOURCES,
+  EPILOGUE_RESOURCE_COLLECTION,
+} from "../../content/biblical-atlas/resources"
 import type { AtlasGenealogyList } from "../../lib/biblical-atlas/types"
 
 const root = process.cwd()
@@ -391,10 +396,20 @@ describe("EV-ATLAS-06R Batch 1 authorial corrections", () => {
   const chapterTwo = ATLAS_CHAPTERS.find((c) => c.slug === "promised-seed")!
 
   it("keeps publication fail-closed after the corrections (AUTH-001 §6)", () => {
-    // Authorisation to implement ≠ approval ≠ publication eligibility.
-    expect(atlasChapterBlockReason(chapterTwo)).not.toBeNull()
-    expect(atlasChapterBlockReason(chapterTwo)).toMatch(/human editorial approval/)
-    expect(chapterTwo.review.editorial.status).not.toBe("approved")
+    // Authorial acceptance (C.1–C.12, FINAL-005 §1) ≠ publication authorisation
+    // (withheld — production HOLD). The chapter guard now records the acceptance:
+    expect(chapterTwo.review.editorial.status).toBe("approved")
+    expect(chapterTwo.review.editorial.approvedBy).toBe("David George")
+    // ...but no resource gains publication eligibility from it:
+    for (const resource of [
+      ...ATLAS_TEACHING_RESOURCES,
+      ...ATLAS_INTERACTIVE_TOOLS,
+      ...EPILOGUE_RESOURCE_COLLECTION.resources,
+    ]) {
+      expect(resource.publicationEligible, resource.id).toBe(false)
+    }
+    // Dataset-level curation literals stay conservative (internal flags, not
+    // rendered labels; the rendered banners carry the reconciled wording):
     expect(GENEALOGY_MILESTONES.editorialStatus).toBe("draft")
     expect(GENEALOGY_MILESTONES.scriptureVerification).toBe("unverified")
     for (const entry of GENEALOGY_COMPARISON_TEACHING) {

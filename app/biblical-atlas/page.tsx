@@ -1,3 +1,4 @@
+import Link from "next/link"
 import AtlasNav from "../../components/biblical-atlas/AtlasNav"
 import ChapterCard from "../../components/biblical-atlas/ChapterCard"
 import IllustrationViewer from "../../components/biblical-atlas/IllustrationViewer"
@@ -19,7 +20,8 @@ export default function BiblicalAtlasPage() {
         <h1>{ATLAS_COLLECTION}</h1>
         <p className="atlas-hero-note">{ATLAS_FRONT_MATTER.subtitleLine}</p>
         <p className="atlas-hero-status" role="status">
-          Protected editorial preview &mdash; all ten chapters are drafts
+          Protected editorial preview &mdash; teaching content author-approved
+          (C.1&ndash;C.12); publication authorisation withheld (production HOLD)
           (content v{ATLAS_CONTENT_VERSION}, imported from the master manuscript)
         </p>
       </header>
@@ -75,6 +77,38 @@ export default function BiblicalAtlasPage() {
 
         <section className="atlas-section" aria-labelledby="atlas-epilogue-heading">
           <h2 id="atlas-epilogue-heading">Epilogue &mdash; To the Glory of His Name</h2>
+          <Link
+            className="atlas-card-link atlas-epilogue-entry"
+            href="/biblical-atlas/explore/rod-of-his-strength"
+            aria-label="Open the Rod of His Strength epilogue explorer with the approved R8 master panorama"
+          >
+            <article className="atlas-card atlas-epilogue-card">
+              <h3 className="atlas-card-title">The Rod of His Strength</h3>
+              <p className="atlas-card-subtitle">
+                From Heavenly Zion to the nations of the earth &mdash; the epilogue explorer
+                with the approved R8 master panorama (plate 11).
+              </p>
+              {/* eslint-disable-next-line @next/next/no-img-element -- protected artwork route, not a static import */}
+              <img
+                className="atlas-epilogue-thumb"
+                src="/api/biblical-atlas/artwork/thumb_epilogue-panorama-rod-dove_v1.jpg"
+                alt="R8 master panorama: the rod of His strength, the dove of the Spirit and the anchor within the veil."
+                width={480}
+                height={270}
+                loading="lazy"
+              />
+              <p className="atlas-card-status">Author-approved (R8/E.9 decisions) &mdash; publication under HOLD</p>
+            </article>
+          </Link>
+          <p className="atlas-body">
+            <Link className="atlas-focus" href="/biblical-atlas/explore/rod-of-his-strength">
+              Rod of His Strength explorer
+            </Link>{" "}
+            &middot;{" "}
+            <Link className="atlas-focus" href="/biblical-atlas/explore/salvation">
+              Ark of Salvation explorer
+            </Link>
+          </p>
           {ATLAS_FRONT_MATTER.epilogue.map((line) => (
             <p key={line} className="atlas-body">
               {line}

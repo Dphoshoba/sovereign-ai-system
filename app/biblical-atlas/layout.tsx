@@ -15,9 +15,10 @@ export default async function BiblicalAtlasLayout({
 }: {
   children: React.ReactNode
 }) {
-  // ponytail: whole-atlas editor gate while every chapter is draft (Phase 01);
-  // in EV-ATLAS-02+, keep this for previews but let approved chapters render
-  // publicly via isAtlasChapterPubliclyAvailable() in the route.
+  // ponytail: whole-atlas editor gate — kept until M10 publication authorisation
+  // (production HOLD). Chapters now carry authorial approval (C.1–C.12) and
+  // atlasChapterBlockReason() reflects per-chapter artwork verification; public
+  // exposure remains a separate M10 decision, never implied by these states.
   const supabase = await createSupabaseServerClient()
   const {
     data: { user },

@@ -14,12 +14,12 @@ const frontMatter: AtlasFrontMatter = {
     "To the Almighty God, whose wisdom, love, mercy and eternal purpose are revealed throughout the Holy Scriptures. To Jesus Christ, the promised Seed, the Lamb of God, the Mediator of the New Covenant, our everlasting High Priest and the King of kings. To the Holy Spirit, who illuminates the Scriptures and guides us into truth. May every page lead generations into a deeper knowledge of our Lord Jesus Christ.",
     "Not unto us, O LORD, not unto us, but unto thy name give glory. — Psalm 115:1 (KJV)"
   ],
-  "editorialNote": "This reconstructed teaching manuscript preserves the earlier editorial edition and integrates revised atlas artwork. It is not a verbatim compilation of the original conversation. Captions identify remaining interpretive and lettering issues; they take precedence over the artwork. Independent verification of every quotation and reference, final pastoral review and print preflight remain outstanding.",
+  "editorialNote": "This reconstructed teaching manuscript preserves the earlier editorial edition and integrates revised atlas artwork. It is not a verbatim compilation of the original conversation. Captions identify remaining interpretive and lettering issues; they take precedence over the artwork. Independent verification of every quotation and reference is complete (machine audit: every reference KJV, range-validated, 0 invalid) and the teaching content carries authorial acceptance (C.1–C.12, FINAL-005); print preflight and publication authorisation remain outstanding (production HOLD).",
   "frontArtwork": [
     {
       "file": "image1.png",
-      "caption": "Original timeline artwork — proof, pending final lettering and theological review.",
-      "artworkState": "pending-review"
+      "caption": "Original timeline artwork — front-matter proof; E.5 front-matter acceptance recorded on the documented full-resolution inspection (FINAL-005 §2, David George 2026-12-21).",
+      "artworkState": "approved"
     }
   ],
   "epilogue": [

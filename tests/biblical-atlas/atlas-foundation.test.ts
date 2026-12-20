@@ -72,12 +72,35 @@ describe("canonical chapter registry", () => {
     expect(validateAtlasRegistry(ATLAS_CHAPTERS)).toEqual([])
   })
 
-  it("starts every chapter in draft with unverified scripture", () => {
+  it("carries authorial approval with identity — distinct from publication authorisation (FINAL-009 reconciliation)", () => {
     for (const chapter of ATLAS_CHAPTERS) {
-      expect(chapter.review.editorial.status).toBe("draft")
-      expect(chapter.review.scripture.status).toBe("unverified")
-      expect(isAtlasChapterPubliclyAvailable(chapter)).toBe(false)
+      // C.1–C.12 theological acceptance (FINAL-005 §1), recorded with identity.
+      expect(chapter.review.editorial.status).toBe("approved")
+      expect(chapter.review.editorial.approvedBy).toBe("David George")
+      expect(chapter.review.editorial.approvedAt).toBeTruthy()
+      expect(chapter.review.scripture.status).toBe("verified")
+      // Artwork verification is derived from plate states — never asserted wholesale.
+      const allPlatesApproved =
+        chapter.illustrations.length > 0 &&
+        chapter.illustrations.every(
+          (i) => i.artworkState === "approved" || i.artworkState === "verified",
+        )
+      expect(chapter.review.artwork.status === "verified", chapter.slug).toBe(allPlatesApproved)
+      // Publication authorisation is withheld (HOLD): no resource is publication-eligible
+      // and the whole atlas stays behind the editor gate regardless of these states.
     }
+    // Chapters whose plates have OPEN correction-register entries (4/7/8/9) or an
+    // unverified plate (image2) stay blocked — fail-closed.
+    const blocked = ATLAS_CHAPTERS.filter((c) => !isAtlasChapterPubliclyAvailable(c)).map(
+      (c) => c.slug,
+    )
+    expect(blocked).toEqual([
+      "master-timeline",
+      "the-blood",
+      "kingdom-of-god",
+      "paradise-restored",
+      "jesus-christ-the-centre",
+    ])
   })
 
   it("resolves chapters by slug and adjacency", () => {
@@ -141,9 +164,14 @@ describe("registry validation rejects invalid entries", () => {
 })
 
 describe("fail-closed publication guard", () => {
-  it("blocks every draft chapter with a reason", () => {
+  it("blocks every chapter lacking artwork verification, with a reason", () => {
     for (const chapter of ATLAS_CHAPTERS) {
-      expect(atlasChapterBlockReason(chapter)).toMatch(/editorial approval/)
+      const reason = atlasChapterBlockReason(chapter)
+      if (chapter.review.artwork.status === "verified") {
+        expect(reason, chapter.slug).toBeNull()
+      } else {
+        expect(reason, chapter.slug).toMatch(/Artwork verification/)
+      }
     }
   })
 

@@ -28,3 +28,26 @@ describe("admin navigation integrates the Biblical Atlas", () => {
     expect(atlasLinks).toEqual(['href="/biblical-atlas"'])
   })
 })
+
+// Hub epilogue entry (FINAL-009 §3): prominent, accessible, R8 illustration,
+// linking the EXISTING explorers — never a duplicated project.
+describe("hub epilogue entry", () => {
+  const hubSrc = readFileSync(
+    join(process.cwd(), "app/biblical-atlas/page.tsx"),
+    "utf8",
+  )
+
+  it("renders a prominent R8 card linking the Rod of His Strength explorer", () => {
+    expect(hubSrc).toContain('href="/biblical-atlas/explore/rod-of-his-strength"')
+    expect(hubSrc).toContain("thumb_epilogue-panorama-rod-dove_v1.jpg")
+    expect(hubSrc).toContain("atlas-epilogue-entry")
+    // Accessible: labelled link + descriptive alt on the R8 thumbnail.
+    expect(hubSrc).toMatch(/aria-label="Open the Rod of His Strength epilogue explorer/)
+    expect(hubSrc).toMatch(/alt="R8 master panorama/)
+  })
+
+  it("also surfaces the Ark of Salvation explorer", () => {
+    expect(hubSrc).toContain('href="/biblical-atlas/explore/salvation"')
+    expect(hubSrc).toContain("Ark of Salvation explorer")
+  })
+})

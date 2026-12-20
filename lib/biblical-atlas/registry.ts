@@ -99,10 +99,38 @@ function chapter(
     resources: [],
     externalResources: content.externalResources,
     review: {
-      editorial: { status: "draft", approvedBy: null, approvedAt: null, note: null },
-      scripture: { status: "unverified", verifiedBy: null, verifiedAt: null },
-      // Artwork imported as editorial proofs: never "verified" by import alone (EV-ATLAS-02 §6).
-      artwork: { status: "unverified", verifiedBy: null, verifiedAt: null },
+      // Authorial acceptance reconciled against the decision registers (FINAL-005/006):
+      // C.1–C.12 theological acceptance confirmed by David George 2026-12-20.
+      // Authorial approval is distinct from publication authorisation — the latter
+      // is withheld (production HOLD) and encoded by the route guards, not here.
+      editorial: {
+        status: "approved",
+        approvedBy: "David George",
+        approvedAt: "2026-12-20",
+        note: "C.1–C.12 confirmed (FINAL-005 §1) with the shared Hebrews 7:22 wording corrected and pinned; TR-01–TR-14 dispositions implemented (FINAL-002 §1). Authorial approval only — publication authorisation separate and withheld (HOLD).",
+      },
+      scripture: {
+        status: "verified",
+        verifiedBy:
+          "Machine V1 audit (scripture-verification-register.md — every reference KJV-translated and range-validated, 0 invalid across 3,778 mentions) + authorial confirmation C.1–C.12 (FINAL-005 §1)",
+        verifiedAt: "2026-12-20",
+      },
+      // Artwork verification is derived from the plate states, never asserted
+      // wholesale: import alone never verifies (EV-ATLAS-02 §6), and plates with
+      // open correction-register entries stay unverified (fail-closed).
+      artwork:
+        content.illustrations.length > 0 &&
+        content.illustrations.every(
+          (illustration) =>
+            illustration.artworkState === "approved" || illustration.artworkState === "verified",
+        )
+          ? {
+              status: "verified",
+              verifiedBy:
+                "David George — E.2/E.4/E.5/E.9 artwork decisions (FINAL-002 §3, FINAL-005 §2–3, FINAL-006 §1); corrected editions intaken under governance with checksums",
+              verifiedAt: "2026-12-21",
+            }
+          : { status: "unverified", verifiedBy: null, verifiedAt: null },
     },
     contentVersion: ATLAS_CONTENT_VERSION,
     provenance: provenanceFor(content),
@@ -135,7 +163,7 @@ export const ATLAS_RESOURCE_MANIFEST: readonly AtlasResource[] = [
     kind: "printable",
     href: "/biblical-atlas/resources#res-poster-01",
     status: "available",
-    note: "Poster proof imported (draft — editor-only download); lettering corrections remain open in the artwork correction register.",
+    note: "Original imported poster (editor-only download, checksum-verified); front-matter lettering correction closed (E.5 accepted FINAL-005 §2). Reconciled regenerated edition ships in regenerated collection v1 (J, conditionally accepted). Publication under HOLD.",
   },
   {
     id: "atlas-study-guide",
@@ -143,7 +171,7 @@ export const ATLAS_RESOURCE_MANIFEST: readonly AtlasResource[] = [
     kind: "document",
     href: "/biblical-atlas/resources#res-workbook-pdf",
     status: "available",
-    note: "Companion workbook imported (docx + pdf, draft — editor-only download); awaiting editorial review.",
+    note: "Companion workbook (docx + pdf, editor-only download); author-approved (C.1–C.12 / J conditional acceptance) — publication authorisation withheld (HOLD).",
   },
   {
     id: "atlas-scripture-index",
@@ -151,7 +179,7 @@ export const ATLAS_RESOURCE_MANIFEST: readonly AtlasResource[] = [
     kind: "reference",
     href: null,
     status: "unavailable",
-    note: "Manuscript index imported as text; standalone download awaits scripture verification.",
+    note: "Scripture verification complete (every reference KJV, range-validated — 0 invalid across 3,778 mentions); the regenerated 225-distinct-reference index ships inside regenerated collection v1 (MANIFEST.json, J conditionally accepted). No standalone protected download is served yet — not advertised as available.",
   },
 ]
 

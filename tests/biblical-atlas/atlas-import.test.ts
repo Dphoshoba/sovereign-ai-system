@@ -119,7 +119,7 @@ describe("manuscript import completeness", () => {
     expect(ATLAS_FRONT_MATTER.epilogue.length).toBeGreaterThanOrEqual(3)
     expect(ATLAS_FRONT_MATTER.scriptureIndex).toHaveLength(10)
     expect(ATLAS_FRONT_MATTER.frontArtwork).toHaveLength(1)
-    expect(ATLAS_FRONT_MATTER.frontArtwork[0].artworkState).toBe("pending-review")
+    expect(ATLAS_FRONT_MATTER.frontArtwork[0].artworkState).toBe("approved") // E.5 accepted FINAL-005 §2
   })
 })
 
@@ -166,18 +166,32 @@ describe("scripture references", () => {
 })
 
 describe("draft and artwork protection", () => {
-  it("keeps every imported chapter blocked from public access", () => {
+  it("keeps every chapter lacking complete verification blocked from public access", () => {
     for (const chapter of ATLAS_CHAPTERS) {
-      expect(isAtlasChapterPubliclyAvailable(chapter), chapter.slug).toBe(false)
-      expect(atlasChapterBlockReason(chapter)).toMatch(/editorial approval/)
+      const reason = atlasChapterBlockReason(chapter)
+      if (chapter.review.artwork.status !== "verified") {
+        expect(reason, chapter.slug).toMatch(/Artwork verification/)
+        expect(isAtlasChapterPubliclyAvailable(chapter), chapter.slug).toBe(false)
+      } else {
+        // Author-approved chapters pass the chapter guard; public exposure still
+        // requires M10 publication authorisation (editor gate + HOLD) — the guard
+        // is a capability check, never an authorisation.
+        expect(reason, chapter.slug).toBeNull()
+      }
     }
   })
 
   it("walks the full editorial state transition chain to publishable", () => {
     const chapter = getChapterBySlug("the-blood")!
-    expect(atlasChapterBlockReason(chapter)).toMatch(/editorial approval/)
+    // Real chapter: authorial approval recorded; artwork open (register entry 4).
+    expect(atlasChapterBlockReason(chapter)).toMatch(/Artwork verification/)
 
-    const inReview = structuredClone(chapter)
+    // The guard chain still demands every stage — walk it from a drafted clone.
+    const draft = structuredClone(chapter)
+    draft.review.editorial = { status: "draft", approvedBy: null, approvedAt: null, note: null }
+    expect(atlasChapterBlockReason(draft)).toMatch(/editorial approval/)
+
+    const inReview = structuredClone(draft)
     inReview.review.editorial.status = "in-review"
     expect(atlasChapterBlockReason(inReview)).toMatch(/editorial approval/)
 
@@ -188,6 +202,7 @@ describe("draft and artwork protection", () => {
       approvedAt: "2026-12-16T00:00:00.000Z",
       note: null,
     }
+    approved.review.scripture = { status: "unverified", verifiedBy: null, verifiedAt: null }
     expect(atlasChapterBlockReason(approved)).toMatch(/Scripture verification/)
 
     const scriptureVerified = structuredClone(approved)
@@ -227,7 +242,7 @@ describe("chapter rendering", () => {
       createElement(ChapterCard, { chapter: ATLAS_CHAPTERS[0] }),
     )
     expect(html).toContain("The Master Timeline")
-    expect(html).toContain("Draft — imported, awaiting review")
+    expect(html).toContain("Editorial preview — artwork verification open")
     expect(html).toContain('href="/biblical-atlas/master-timeline"')
   })
 
