@@ -477,12 +477,17 @@ governance with checksums; predecessors + R8 preserved (R8 re-verified unchanged
 measurements on every final publication · integration rehearsal + fail-closed probes + storage refreshed at the
 final candidate (Section I / m07 document) · production build against the final candidate (release-candidate
 report addendum).</p>
-<p><strong>Remaining human gates (not engineering):</strong> F.1 resolution + distribution details, walkthrough
-session, J acceptance, plate 06 residual judgement, M10 GO. Production integration, deployment, provisioning and
-any external correspondence remain unexecuted pending your explicit authorisation (FINAL-002 §7 / FINAL-005).</p>""")
+<p><strong>Remaining human gates (not engineering) — narrowed by FINAL-010 §6 to:</strong> the consolidated visual
+correction-sheet decision (closes B3; unblocks chapters 01/04/08/09/10), the hybrid product-allocation confirmation,
+the five-item CUP confirmation + submission authorisation (and CUP's response), the in-session walkthrough items
+(B/B2/C/D/E), and the single M10 GO. F.1 resolved by exact measurements; J conditional acceptance recorded; plate 06
+residual judgement closed by FINAL-006 §1. Production integration, deployment, provisioning and any external
+correspondence remain unexecuted pending your explicit authorisation.</p>""")
     add(decision("m10", "L — M10 (GO conditional on the above / HOLD)"))
-    add("<h3>L.1 — Consolidated M10 decision report (FINAL-006 §8)</h3>")
+    add("<h3>L.1 — Consolidated M10 decision report (FINAL-010 closure)</h3>")
     add(md_html(DOCS / "m10-decision-report.md"))
+    add("<h3>L.2 — Consolidated visual correction sheet, chapters 01/04/08/09/10 (FINAL-010 §1–2)</h3>")
+    add(md_html(DOCS / "artwork-correction-sheet-final.md"))
 
     html = ("<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\">"
             "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
