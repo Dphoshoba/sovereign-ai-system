@@ -1,64 +1,105 @@
-# CONSOLIDATED DRAFT — Cambridge University Press KJV Permission Request (FINAL-006 §5)
+# CONSOLIDATED DRAFT — Cambridge University Press KJV Permission Application (FINAL-008: hybrid publishing model)
 
-**STATUS: DRAFT ONLY — NOT SENT. External correspondence requires David George's confirmation of the distribution model + explicit submission authorisation (FINAL-006 §5). A permissions assessment does not constitute granted permission; nothing here assumes permission.**
+**STATUS: COMPLETED DRAFT — NOT SENT. Submission to permissions@cambridge.org requires David George's explicit authorisation after the ONE final confirmation request below is answered (FINAL-008 §7–§8). No print quantities, retail prices, distribution estimates or business contact details are invented — outstanding fields are marked ⬜ and consolidated in §OUTSTANDING.**
 
-**Addressee:** Permissions Department, Cambridge University Press, University Printing House, Shaftesbury Road, Cambridge CB2 8BS, UK (permissions@cambridge.org; web form: cambridge.org "Bibles Request Form — Permissions").
-**Subject works:** Echoes & Visions Biblical Teaching Atlas — *From Creation to Eternity* publication family (all formats, all territories — one consolidated request).
+**Addressee:** Permissions Department, Cambridge University Press, University Printing House, Shaftesbury Road, Cambridge CB2 8BS, UK — permissions@cambridge.org (web form: cambridge.org "Bibles Request Form — Permissions").
+**Applicant:** David George, Echoes & Visions Biblical Teaching Series (programme owner and author).
+**Subject works:** *From Creation to Eternity* publication family — Echoes & Visions Biblical Teaching Atlas.
 
-## Applicable KJV conditions — VERIFIED against the live CUP page (2026-12-21, `cambridge.org/bibles/about/rights-and-permissions/rights-and-permissions-kjv`; corroborated by CUP "Bibles rights and permissions" page and third-party guides incl. Yale Law Library note; earlier 403/503 outage resolved)
+## Publishing model (authorised 2026-12-21, FINAL-008)
 
-1. **Territorial scope:** rights in the Authorized Version **in the United Kingdom** are vested in the Crown and administered by the Crown's patentee, Cambridge University Press (England, Wales, Northern Ireland; Scotland has its own Bible Board). **Outside the UK the KJV is public domain** — the 500-verse/25% conditions do not apply extraterritorially. **The 25% threshold is therefore NOT universally applicable — it binds UK-jurisdiction reproduction only.**
-2. **Free allowance (UK):** reproduction by any means of up to **500 verses** for **liturgical and non-commercial educational use**, provided the verses quoted neither amount to a **complete book** of the Bible nor represent **25 per cent or more of the total text of the work in which they are quoted**, with the acknowledgement: *"Scripture quotations from The Authorized (King James) Version. Rights in the Authorized Version in the United Kingdom are vested in the Crown. Reproduced by permission of the Crown's patentee, Cambridge University Press."*
-3. **Non-sale media relaxation:** for materials not made available for sale (church bulletins, orders of service, **posters, presentation materials**, similar media) a complete copyright notice is not required — the initials **KJV** at the end of the quotation suffice. (This relaxes the notice form, not the 500-verse/25%/complete-book caps.)
-4. **Commercial use:** anything exceeding the guidelines, *including but not limited to reproduction in commercial publications*, must be directed to the Permissions Department **and approved in writing** — commercial distribution requires written permission regardless of quantity.
+**Hybrid:** free online biblical education (authenticated interactive web atlas + free teaching resources) alongside **paid premium publications** (print/digital sales). Because the model includes commercial reproduction, **written permission is required regardless of quotation quantity** (CUP conditions, verified live 2026-12-21); this application therefore covers BOTH non-commercial educational and commercial uses in one request. Per-work free/paid allocation: ⬜ outstanding (David to confirm).
 
-## Position of this publication family under the verified conditions
+## Applicable KJV conditions — VERIFIED against the live CUP page (2026-12-21, cambridge.org "Rights and Permissions: KJV")
 
-| Check | Result |
-|---|---|
-| ≤500 quoted verses per work | ✓ — collection-wide distinct quoted verses at any tier: 47 (audit) / ≤62 exact-run verses per work (`review-pack/exact-quotation-measurements.json`) |
-| No complete book of the Bible reproduced | ✓ — the fullest quotation is Psalm 110:1–7 (a complete chapter of the Psalms book, verbatim, authorially mandated and preserved per FINAL-006 §4; Psalms as a book is not reproduced) |
-| <25% of the work's total text | ✓ master manuscript 9.559% · workbook 0.529% · master presentation 8.952% · epilogue poster 7.285% · epilogue companion study 24.723% (narrow margin). **✗ two works exceed: epilogue teaching manuscript 28.420%, epilogue presentation 27.354%** |
-| Acknowledgement included | ✓ — acknowledgement sentence ships in the works' front matter + web surfaces; KJV-initials form used on posters/presentation lettering per condition 3 |
-| Non-commercial educational purpose | **[David to confirm — determines whether the free allowance applies at all]** |
+1. UK rights in the Authorized Version are vested in the Crown, administered by the Crown's patentee, Cambridge University Press (England/Wales/Northern Ireland; Scotland: its own Bible Board). **Outside the UK the KJV is public domain** — worldwide clearance is sought for completeness and for UK-jurisdiction copies distributed internationally.
+2. Free allowance (UK, non-commercial educational only): ≤500 verses, not a complete book of the Bible, <25% of the work's total text, with the prescribed acknowledgement: *"Scripture quotations from The Authorized (King James) Version. Rights in the Authorized Version in the United Kingdom are vested in the Crown. Reproduced by permission of the Crown's patentee, Cambridge University Press."*
+3. Non-sale media (bulletins, orders of service, posters, presentation materials): "KJV" initials at the quotation end suffice in place of the full notice (notice form only — the caps still bind).
+4. **Commercial publications: written permission required regardless of quantity** → this application.
 
-**Consequence under the verified conditions:** all works except the two exceeding documents fall within the UK free allowance (non-commercial educational). For the **epilogue teaching manuscript (28.420%)** and **epilogue presentation (27.354%)**, UK-jurisdiction distribution requires **written permission** (or UK exclusion). The Psalm 110:1–7 exposition will NOT be diluted to meet the percentage (FINAL-006 §4) — hence this consolidated request. Non-UK distribution of all works is unaffected (public domain).
+## Quotation quantities (machine-audited; exact word-level measurement, `review-pack/exact-quotation-measurements.json`; method: greedy longest-run exact match ≥5 words against the KJV, runs never cross verse boundaries)
 
-## Form data (exact final-work measurements, 2026-12-21)
+**KJV source information:** King James Version, 1769 Blayney standardised orthography (British spelling preserved inside quotations); text collated against the getbible.net v2 whole-Bible KJV index; every Scripture reference in the collection range-validated against KJV versification (0 invalid references across 3,778 citation mentions).
 
-| Field | Value |
-|---|---|
-| Work title(s) | *From Creation to Eternity* family: revised master manuscript (DOCX/PDF); teaching workbook (DOCX/PDF); ten chapter teaching posters (A3 PDF); ten chapter presentations + 113-slide master presentation (PPTX); epilogue — companion study (DOCX), teaching manuscript (DOCX), cinematic poster (PDF), presentation (PPTX); consolidated master collection (ZIP); interactive web atlas (on-screen KJV display) |
-| Translation quoted | King James Version (1769 Blayney orthography), throughout |
-| Quotation quantity | 47 distinct quoted verses collection-wide at any audit tier; per-work exact quoted words: manuscript 651/6,810; workbook 5/945; master presentation 1,286/14,365; companion study 402/1,626; teaching manuscript 430/1,513; epilogue presentation 793/2,899; poster 11/151 |
-| % of quoted work | Exact word-level measurements above (`exact-quotation-measurements.json`; method: greedy longest-run exact KJV match ≥5 words) |
-| Formats | Print PDF (posters, book, workbook), digital download (PDF, DOCX, PPTX, ZIP), web application (interactive atlas with on-screen KJV text) |
-| Purpose | Non-commercial biblical teaching/education **[David to confirm: non-commercial vs commercial — commercial distribution requires written permission regardless of quantity]** |
-| Territories | **[David to complete — the request as drafted seeks worldwide coverage; only UK-jurisdiction reproduction engages the Crown rights]** |
-| Print run / Price / UK distribution scale | **[David to complete]** |
-| Publisher/imprint | Echoes & Visions Biblical Teaching Series |
-| Requested by | David George (programme owner and authorial reviewer) |
+| Final publication | Exact quoted words / total words | Exact % | Distinct quoted verses | 25% cap |
+|---|---|---|---|---|
+| *From Creation to Eternity — Revised Master* manuscript (book, DOCX/PDF) | 651 / 6,810 | **9.559%** | 62 | within |
+| Teaching Workbook (DOCX/PDF) | 5 / 945 | **0.529%** | 1 | within |
+| Master presentation (113-slide PPTX) | 1,286 / 14,365 | **8.952%** | 62 | within |
+| Epilogue companion study (DOCX) | 402 / 1,626 | **24.723%** | 36 | within (narrow) |
+| **Epilogue teaching manuscript (DOCX) — quotation-dense** | 430 / 1,513 | **28.420%** | 38 | **EXCEEDS** |
+| **Epilogue presentation (PPTX) — quotation-dense** | 793 / 2,899 | **27.354%** | 36 | **EXCEEDS** |
+| Epilogue cinematic poster (PDF) | 11 / 151 | **7.285%** | 2 | within |
+| Interactive web atlas (on-screen teaching text) | short inline quotations within teaching prose (M02/M05 audits) | — | — | within |
 
-## Draft cover letter (consolidated — all formats, all territories)
+- **Collection-wide union of distinct quoted verses: 63** (≪ 500-verse cap). Registered-collection audit tiers: 59 full-verse + 72 substantial + 314 partial quotations; artwork lettering: 1 partial.
+- **The two quotation-dense Psalm 110 epilogue publications are included EXPLICITLY** (FINAL-008 §4): the epilogue teaching manuscript (28.420%) and epilogue presentation (27.354%) exceed the 25% condition because their subject is the verbatim text of **Psalm 110:1–7 — one complete psalm (chapter) quoted in full within a dedicated exposition; the book of Psalms is not reproduced**. The complete approved exposition is authorially mandated and preserved; it will not be diluted to meet a percentage threshold (FINAL-006 §4, FINAL-008 §5).
+- No complete book of the Bible is reproduced in any work.
+
+## Formats and territories (FINAL-008 §3 — all intended formats)
+
+| Format | Works | Distribution |
+|---|---|---|
+| Interactive web application (on-screen display) | Biblical Teaching Atlas hub, 10 chapters, 7 theme explorers, gallery (12 plates), master timeline, epilogue | Free online biblical education, editor-gated surfaces |
+| Digital downloads (PDF, DOCX, PPTX, ZIP collection) | master manuscript, workbook, 10 chapter posters (A3 PDF), 10 chapter presentations + master presentation, epilogue set (study/manuscript/poster/presentation), consolidated 33-file collection | Free and/or paid ⬜ (allocation outstanding) |
+| Print | master manuscript (book), teaching workbook, poster set ⬜ print run outstanding | Paid premium ⬜ |
+| Presentation/teaching use | PPTX decks projected in teaching settings; church-use posters/bulletins | Non-commercial educational |
+| Territories | **Worldwide clearance sought** (UK-jurisdiction reproduction engages the Crown rights; non-UK included for completeness) | — |
+
+**Resource inventory reference:** `docs/biblical-atlas/resource-inventory.md` (registered originals) and `docs/biblical-atlas/regenerated-collection/v1/MANIFEST.json` (final 33-file collection, sha256 per file). Artwork: 12 original plates + 5 corrected v2 editions + 1 v3 final edition + R8 panorama, all preserved; plate lettering contains 1 partial quotation (KJV initials form).
+
+## Acknowledgement and copyright-notice matrix (FINAL-008 §6 — every publication format)
+
+| Format / surface | Notice to carry | Placement |
+|---|---|---|
+| Print book (master manuscript) | **Full CUP acknowledgement:** "Scripture quotations from The Authorized (King James) Version. Rights in the Authorized Version in the United Kingdom are vested in the Crown. Reproduced by permission of the Crown's patentee, Cambridge University Press." | Copyright page |
+| Print workbook | Full CUP acknowledgement | Copyright page |
+| PDF downloads (manuscript, workbook, epilogue study/manuscript) | Full CUP acknowledgement | Front-matter copyright block |
+| DOCX downloads | Full CUP acknowledgement | Front-matter copyright block |
+| PPTX presentations (chapters, master, epilogue) | Full CUP acknowledgement on the title/notes master; "KJV" initials at quotation ends on content slides | Title slide + speaker-notes master |
+| Posters (A3 PDF, print, church display) | "KJV" initials at each quotation end (non-sale media provision); full acknowledgement in the poster footer where space allows | Quotation lettering + footer |
+| Cinematic poster (epilogue) | "KJV" initials at quotation end | Panel lettering |
+| Interactive web atlas | Full CUP acknowledgement | Site front matter / about surface + resources page |
+| Consolidated ZIP collection | Full CUP acknowledgement in the collection front-matter documents + MANIFEST notice file | Included documents |
+| Paid premium surfaces (any format sold) | Full CUP acknowledgement + any additional notice/fee terms CUP imposes with the permission | Per CUP's written terms |
+
+Policy: the full acknowledgement ships everywhere by default; the KJV-initials form is used only where CUP's non-sale-media provision applies (posters/presentation lettering). If CUP's granted permission prescribes different notice wording, the matrix is updated to match before any distribution.
+
+## Cover letter (for submission — completed except the ⬜ fields)
 
 > Dear Permissions Team,
 >
-> I am writing to request written permission (or confirmation that none is needed) for the quotation of the Authorised (King James) Version in the *From Creation to Eternity* biblical teaching publication family, issued under the Echoes & Visions Biblical Teaching Series imprint. The family comprises: a revised master teaching manuscript (DOCX/PDF), a teaching workbook (DOCX/PDF), ten A3 chapter teaching posters, ten chapter presentations and a 113-slide master presentation (PPTX), an epilogue set (companion study, teaching manuscript, cinematic poster, presentation), a consolidated downloadable collection (ZIP), and an authenticated interactive web atlas displaying the KJV text on screen.
+> I am writing to request written permission to quote from the Authorised (King James) Version in the *From Creation to Eternity* biblical teaching publication family, issued under the Echoes & Visions Biblical Teaching Series imprint, under a hybrid publishing model: free online biblical education alongside paid premium publications. Because the family includes commercial sales, I understand written permission is required regardless of quantity, and this single application covers both the non-commercial educational and the commercial uses.
 >
-> Purpose: non-commercial biblical teaching and education [confirm/adjust]. Territories: [complete]. Print run / price / UK distribution scale: [complete].
+> The family comprises: an authenticated interactive web atlas (hub, ten chapters, seven theme explorers, a twelve-plate gallery, master timeline and epilogue); a revised master teaching manuscript and teaching workbook (DOCX/PDF, print and download); ten A3 chapter teaching posters; ten chapter presentations and a 113-slide master presentation (PPTX); an epilogue set (companion study, teaching manuscript, cinematic poster, presentation); and a consolidated downloadable collection. Formats: on-screen display, digital download (PDF/DOCX/PPTX/ZIP), print, and projection in teaching settings. Territories: worldwide clearance is sought. Purpose: non-commercial biblical education (free surfaces) and commercial sale (premium publications). Print run: ⬜. Retail prices: ⬜. Distribution estimates: ⬜.
 >
-> Exact word-level measurements of KJV quotation per work (machine-audited, method available on request): master manuscript 9.559% (651 quoted words of 6,810); teaching workbook 0.529%; master presentation 8.952%; epilogue companion study 24.723%; epilogue cinematic poster 7.285%; **epilogue teaching manuscript 28.420% (430 of 1,513)** and **epilogue presentation 27.354% (793 of 2,899)**. Collection-wide: 47 distinct quoted verses at any tier — far below the 500-verse allowance; no complete book of the Bible is reproduced (the fullest quotation is Psalm 110:1–7, a single psalm quoted in full within a dedicated exposition of it). The standard acknowledgement sentence ships with every work and web surface; posters and presentation lettering carry the "KJV" initials per your non-sale-media provision.
+> Exact word-level measurements of KJV quotation per work (machine-audited, method available on request): master manuscript 9.559% (651 quoted words of 6,810); teaching workbook 0.529%; master presentation 8.952%; epilogue companion study 24.723%; epilogue cinematic poster 7.285%; epilogue teaching manuscript 28.420% (430 of 1,513); epilogue presentation 27.354% (793 of 2,899). Collection-wide: a union of 63 distinct quoted verses — far below the 500-verse allowance — and no complete book of the Bible is reproduced. I draw particular attention to the two quotation-dense epilogue publications: their subject is the verbatim text of Psalm 110:1–7, one complete psalm quoted in full within a dedicated exposition of it, which is why they exceed the 25% condition of the non-commercial allowance. The complete exposition is integral to the teaching and cannot be abridged; I therefore request written permission for these works explicitly, in all formats listed.
 >
-> Two works — the epilogue teaching manuscript and the epilogue presentation — exceed the 25 per cent condition of the free allowance because their subject is the verbatim text of Psalm 110 itself, which the teaching must quote complete. I respectfully request written permission for these two works (all formats, [territories]), or your guidance. All other works appear to fall within your no-permission guidelines for non-commercial educational use; I would be grateful for confirmation.
+> The full acknowledgement — "Scripture quotations from The Authorized (King James) Version. Rights in the Authorized Version in the United Kingdom are vested in the Crown. Reproduced by permission of the Crown's patentee, Cambridge University Press." — ships in every work's front matter and on the web surfaces; posters and presentation lettering carry the "KJV" initials per your non-sale-media provision. I am happy to provide exact unique-verse lists, the measurement methodology, specimen files, and the notice-placement matrix on request.
 >
-> I am happy to provide exact unique-verse lists, per-work measurement methodology, and specimen files on request.
+> I would be grateful for written permission covering these uses worldwide, and for your guidance on any fee, notice wording or reporting conditions you attach.
 >
 > Yours faithfully,
 > David George — Echoes & Visions Biblical Teaching Series
+> ⬜ business contact details (postal address, email, phone) outstanding — to be supplied by David at submission.
 
-## Blocking analysis (current, post-verification)
+## ⬜ OUTSTANDING — ONE final confirmation request (FINAL-008 §7; nothing here is invented)
 
-- **Non-UK distribution:** KJV public domain — no permission gate.
-- **UK, non-commercial educational:** all works within the free allowance EXCEPT the two exceeding documents → written permission or UK exclusion for those two before UK distribution. **Do not distribute those two in the UK before permission is granted or territory excluded.**
-- **Commercial distribution anywhere in the UK:** written permission required regardless of quantity → purpose confirmation is the first gate.
-- **Sending this request:** requires David's distribution-model confirmation + explicit submission authorisation (FINAL-006 §5). Not sent as of 2026-12-21.
+David to supply/confirm, in one reply, before submission is authorised:
+
+1. **Free/paid allocation** per work (which publications are sold as premium; which remain free).
+2. **Print run(s)** for the print formats (book, workbook, posters) — initial and/or maximum.
+3. **Retail prices** (or price bands) for each paid work.
+4. **Distribution estimates** (units or audience, per format/territory) if CUP requires them.
+5. **Business contact details** for the application form (imprint postal address, contact email, phone).
+6. **Submission authorisation** — explicit instruction to send to permissions@cambridge.org (or David sends it himself; the agent will not send without authorisation).
+
+Until items 1–6 are answered: the application stands COMPLETE-DRAFT, and no paid distribution of any KJV-quoting work occurs in the UK (production HOLD also remains in force independently).
+
+## Blocking analysis (current)
+
+- **Non-UK distribution:** public domain — no gate (though worldwide clearance is requested for cleanliness).
+- **UK, free educational surfaces:** within the allowance conditions (≤500 verses, <25% per work except the two epilogue documents, no complete book, acknowledgement ships) — but the hybrid model makes the written application the governing route; distribution posture stays conservative until CUP responds or the two dense documents are UK-excluded.
+- **UK, paid premium publications:** written permission REQUIRED before sale — this application is the mitigation. **No commercial distribution before CUP's written approval.**
+- **The two quotation-dense epilogue publications:** named explicitly in the request; fallbacks if permission is withheld or conditioned: UK-distribution exclusion or CUP-directed amendment — never dilution of the Psalm 110:1–7 exposition.
+- **Sending this request:** requires the §OUTSTANDING answers + explicit submission authorisation (FINAL-008 §7–8). Not sent as of 2026-12-21.

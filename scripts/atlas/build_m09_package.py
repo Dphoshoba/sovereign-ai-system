@@ -138,7 +138,7 @@ via the contents list; sign each decision block (or reply in chat quoting the se
 <tr><td>E.5 front matter pending acceptance</td><td><strong>ACCEPTED (FINAL-005 §2)</strong> on the documented full-resolution inspection (PASS)</td></tr>
 <tr><td>E.9 four deviations awaiting judgement</td><td><strong>Plates 02/05/07 ACCEPTED (FINAL-005 §3)</strong>; plate 06 superseded by <strong>v3</strong> (verbatim-KJV quotation verified); residual opening-clause omission recorded for judgement — exact wording record: <code>e9-deviation-verification.md</code> (section E.10)</td></tr>
 <tr><td>94-slide deck vs approved 108-slide original</td><td><strong>RECONCILED:</strong> 113 slides — discuss/life slides + foundational readings + original visual design restored; single remaining textual divergence is the authorised TR-03 rewrite (section J)</td></tr>
-<tr><td>F.1 epilogue proportions indeterminate (bounds)</td><td><strong>EXACTLY MEASURED</strong> on the final publications: companion study 24.723% (within guideline); teaching manuscript 28.420% and presentation 27.354% <strong>exceed</strong> the 25% guideline — F.1 resolution still required (permission / density / UK exclusion); Psalm 110:1–7 exposition preserved complete (section F.2)</td></tr>
+<tr><td>F.1 epilogue proportions indeterminate (bounds)</td><td><strong>EXACTLY MEASURED, then RESOLVED BY AUTHORIAL DECISION (FINAL-008):</strong> hybrid publishing model authorised (free online education + paid premium publications) → written CUP permission required regardless of quantity; consolidated worldwide application covering both use classes is COMPLETE-DRAFT, NOT sent (section F.1/F.2); Psalm 110:1–7 exposition preserved complete — never diluted</td></tr>
 <tr><td>J collection acceptance</td><td><strong>CONDITIONALLY ACCEPTED (FINAL-006 §3)</strong> — closes with the walkthrough + permissions gates</td></tr>
 <tr><td>Plate 06 residual opening-clause omission</td><td><strong>RESOLVED (FINAL-006 §1):</strong> v3 accepted as the final edition incl. the accurate partial quotation; no v4 required; register entry closed — verified</td></tr>
 <tr><td>Production HOLD</td><td><strong>IN FORCE</strong> until permissions + walkthrough gates resolve and separate M10 authorisation — consolidated in <code>m10-decision-report.md</code> (section L)</td></tr>
@@ -290,14 +290,16 @@ proportion = exact quoted words ÷ document words. Evidence: <code>review-pack/e
 <p>The two exceeding documents are the short Psalm 110 exposition publications; their verbatim quotation of
 Psalm 110:1–7 is authorially mandated (FINAL-002 §1 TR-14) and <strong>preserved in full</strong>. No permission is
 assumed or inferred; the CUP draft (F.1) is refreshed with these figures and remains unauthorised for sending.</p>""")
-    add("<p><strong>Your decision (F.1):</strong> (a) rely on the guideline + ship the acknowledgement, or "
-        "(b) send the courtesy/confirmation request anyway (recommended if any commercial use, print run, or "
-        "territorial doubt exists), and (c) confirm non-commercial purpose; for the two exceeding documents choose "
-        "permission / density adjustment / UK exclusion. Commercial distribution requires "
-        "written permission regardless of quantity. Reconfirm quantities after any future regeneration "
-        "(re-run one command: <code>scripts/atlas/audit_quoted_verses.py</code> + "
-        "<code>scripts/atlas/exact_quotation_measurements.py</code>) and re-verify the live CUP page "
-        "before publication.</p>")
+    add("<p><strong>F.1 status (FINAL-008, 2026-12-21):</strong> David George authorised the <strong>hybrid publishing "
+        "model</strong> — free online biblical education alongside paid premium publications. Under the live-verified CUP "
+        "conditions, paid distribution is commercial reproduction → <strong>written permission is required regardless of "
+        "quantity</strong>; the allowance/guideline route no longer governs. The consolidated worldwide application "
+        "(both use classes, all formats, exact per-work percentages, 63-verse union, the two quotation-dense Psalm 110 "
+        "epilogue publications named explicitly, KJV source statement, acknowledgement/copyright-notice matrix) is "
+        "<strong>COMPLETE-DRAFT below — NOT sent</strong>. Outstanding, in ONE final confirmation from David: free/paid "
+        "allocation, print runs, retail prices, distribution estimates, business contact details, submission "
+        "authorisation. Nothing is invented; no paid UK distribution before CUP's written approval; the Psalm 110:1–7 "
+        "exposition is never diluted to meet a percentage.</p>")
     qv = PACK / "quoted-verse-evidence.json"
     if qv.exists():
         data = json.loads(qv.read_text())
@@ -449,7 +451,7 @@ release-candidate tree; Windows browser reaches WSL via localhost). Sign in at
 <tr><td>E.5</td><td>Front-matter proof</td><td><a href="#e5">E.5</a></td><td><strong>DECIDED — ACCEPTED (FINAL-005 §2)</strong> on the documented inspection</td></tr>
 <tr><td>E.6</td><td>Substantive/aesthetic classification</td><td><a href="#e6">E.6</a></td><td><strong>DECIDED (FINAL-002 policy); classification recorded</strong></td></tr>
 <tr><td>E.9</td><td>Consolidated artwork judgement items</td><td><a href="#e9">E.9</a></td><td><strong>RESOLVED (FINAL-005 §3 + FINAL-006 §1): plates 02/05/07 accepted; plate 06 v3 accepted AS FINAL (accurate partial quotation of 1 Kings 8:27; no v4)</strong> (E.10 wording record)</td></tr>
-<tr><td>F.1</td><td>Cambridge UP request — authorise sending? + non-commercial confirmation + distribution details; resolution for the two exactly-measured exceeding documents (manuscript 28.420%, presentation 27.354%)</td><td><a href="#f1">F.1</a></td><td>&nbsp;</td></tr>
+<tr><td>F.1</td><td>Cambridge UP permissions — HYBRID MODEL AUTHORISED (FINAL-008)</td><td><a href="#f1">F.1</a></td><td><strong>DECIDED — consolidated worldwide application COMPLETE-DRAFT, NOT sent;</strong> awaiting David's one final confirmation (allocation/prints/prices/estimates/contacts) + submission authorisation</td></tr>
 <tr><td>G</td><td>Release scope</td><td><a href="#g">G</a></td><td><strong>DECIDED — OPTION A ADOPTED (FINAL-002)</strong></td></tr>
 <tr><td>H</td><td>Walkthrough outcome</td><td><a href="#h">H</a></td><td>awaiting your credential session:&nbsp;</td></tr>
 <tr><td>J</td><td>Regenerated master collection v1 — accept?</td><td><a href="#j">J</a></td><td><strong>CONDITIONALLY ACCEPTED (FINAL-006 §3)</strong> — closes with walkthrough + permissions gates</td></tr>
@@ -461,13 +463,14 @@ release-candidate tree; Windows browser reaches WSL via localhost). Sign in at
     # ---------- L: M10 recommendation ----------
     add('<h2 id="m10">L — M10 recommendation (evidence-backed)</h2>')
     add("""<p><strong>Recommendation: CONDITIONAL GO for M10</strong> (final publication integration), conditional on:
-(a) the F.1 permissions resolution for the two exactly-measured exceeding publications (epilogue teaching
-manuscript 28.420%, epilogue presentation 27.354% — written permission, density adjustment, or UK-distribution
-exclusion; the companion study at 24.723% is within the guideline on a narrow margin); (b) your authenticated
-walkthrough (Section H, FINAL-005 §10 scope); (c) your J acceptance of the regenerated collection; (d) your
-judgement on the plate 06 v3 residual opening-clause omission (E.9/E.10).</p>
-<p><strong>Evidence base (final release candidate, post-reconciliation):</strong> atlas suite 166/166 incl. the
-Hebrews 7:22 shared-wording pin · tsc 0 · eslint 0 · regenerated collection v1: 33 files, all manifest sha256
+(a) the F.1 permissions gate under the authorised hybrid model — the consolidated worldwide CUP application is
+COMPLETE-DRAFT; David's one final confirmation (free/paid allocation, print runs, prices, distribution estimates,
+business contacts) + submission authorisation, then CUP's written approval before any paid UK distribution;
+(b) your authenticated walkthrough (Section H, FINAL-005 §10 scope + FINAL-007 step A0);
+(c) your J acceptance conditions closing (walkthrough + permissions);
+(d) blockers B1–B12 dispositions current (B12 on production-grade CI).</p>
+<p><strong>Evidence base (final release candidate, post-reconciliation):</strong> atlas suite 168/168 incl. the
+Hebrews 7:22 shared-wording pin and the FINAL-007 navigation-integration pins · tsc 0 · eslint 0 · regenerated collection v1: 33 files, all manifest sha256
 verified on disk, zip integrity clean · master presentation reconciled to the approved 108-slide original
 (113 slides, 107/108 covered, single divergence = authorised TR-03 rewrite) · plate 06 v3 intaken under
 governance with checksums; predecessors + R8 preserved (R8 re-verified unchanged) · exact word-level quotation
