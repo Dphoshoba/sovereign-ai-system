@@ -10,6 +10,7 @@
  * never merged into the canonical ten-chapter resources.
  */
 import type { AtlasTeachingResource } from "../../lib/biblical-atlas/types"
+import { REGENERATED_FILES } from "./regenerated-files"
 
 const VERIFIED = "Located in C:\\Users\\David\\Downloads, copied into content/biblical-atlas/resources/ and checksum-verified 2026-12-17 by scripts/atlas/import_resources.py."
 
@@ -197,6 +198,56 @@ export const ATLAS_TEACHING_RESOURCES: AtlasTeachingResource[] = [
   ),
 ]
 
+/**
+ * Reconciled regenerated collection v1 (FINAL-002 §4 / FINAL-005 §7), served
+ * through protected delivery from docs/biblical-atlas/regenerated-collection/v1
+ * (FINAL-010 §3). Titles/categories derive from the collection layout; the
+ * originals above remain registered and served unchanged — nothing superseded
+ * is removed. Publication authorisation stays withheld (publicationEligible).
+ */
+const REGEN_ROOT_TITLES: Record<string, { title: string; category: AtlasTeachingResource["category"]; description: string }> = {
+  "digital-atlas-verification": { title: "Digital atlas verification record (reconciled v1)", category: "books-manuscripts", description: "Verification record for the regenerated digital atlas surfaces." },
+  "epilogue-cinematic-poster-v1": { title: "Epilogue cinematic poster (reconciled edition)", category: "epilogue-resources", description: "High-contrast concluding poster, reconciled regenerated edition." },
+  "epilogue-companion-study-v1": { title: "Epilogue companion study (reconciled edition)", category: "epilogue-resources", description: "Companion study for the Rod of His Strength epilogue, reconciled regenerated edition." },
+  "epilogue-presentation-v1": { title: "Epilogue presentation (reconciled edition)", category: "epilogue-resources", description: "Dedicated epilogue teaching presentation, reconciled regenerated edition." },
+  "epilogue-teaching-manuscript-v1": { title: "Epilogue teaching manuscript (reconciled edition)", category: "epilogue-resources", description: "Concluding teaching manuscript with the complete Psalm 110:1–7 exposition, reconciled regenerated edition." },
+  "master-collection-v1": { title: "Consolidated master collection (ZIP, reconciled v1)", category: "books-manuscripts", description: "The full reconciled 33-file teaching collection as one ZIP." },
+  "master-manuscript-revised-v1": { title: "Master manuscript (reconciled edition, DOCX/PDF)", category: "books-manuscripts", description: "From Creation to Eternity revised master manuscript, reconciled regenerated edition." },
+  "master-presentation-revised-v1": { title: "Master presentation — 113 reconciled slides", category: "presentations", description: "Master presentation reconciled against the approved 108-slide original (restored teaching material + original visual design)." },
+  "scripture-index-v1": { title: "Regenerated Scripture index (JSON, 225 distinct references)", category: "books-manuscripts", description: "Machine-verified KJV Scripture index for the reconciled collection." },
+  "scripture-index-v1-md": { title: "Regenerated Scripture index (Markdown)", category: "books-manuscripts", description: "Human-readable KJV Scripture index for the reconciled collection." },
+  "teaching-workbook-revised-v1": { title: "Teaching workbook (reconciled edition, DOCX/PDF)", category: "workbooks", description: "Companion Bible study workbook, reconciled regenerated edition." },
+}
+
+export const REGENERATED_V1_RESOURCES: AtlasTeachingResource[] = Object.entries(
+  REGENERATED_FILES,
+).map(([fileId, facts]) => {
+  const chapterMatch = /^(?:posters|presentations)\/chapter-(\d{2})-/.exec(facts.path)
+  const isPoster = facts.path.startsWith("posters/")
+  const meta = chapterMatch
+    ? {
+        title: `${isPoster ? "Teaching poster" : "Chapter presentation"} ${chapterMatch[1]} (reconciled edition)`,
+        category: (isPoster ? "posters" : "presentations") as AtlasTeachingResource["category"],
+        description: `Reconciled regenerated edition for chapter ${chapterMatch[1]}.`,
+        chapter: Number(chapterMatch[1]),
+      }
+    : { ...REGEN_ROOT_TITLES[fileId], chapter: 0 }
+  return {
+    id: `regen-${fileId}`,
+    title: meta.title,
+    description: meta.description,
+    category: meta.category,
+    fileId,
+    appHref: null,
+    version: "Reconciled v1 (FINAL-002 §4 / FINAL-005 §7)",
+    provenance: `Regenerated collection v1 — docs/biblical-atlas/regenerated-collection/v1/${facts.path}; sha256 ${facts.sha256.slice(0, 16)}… pinned in MANIFEST.json; served through protected editor-only delivery (FINAL-010 §3).`,
+    relatedChapterIds: meta.chapter ? [CHAPTER_IDS[meta.chapter - 1]] : [],
+    availability: "approved",
+    editorialStatus: "approved",
+    publicationEligible: false,
+  }
+})
+
 /** Interactive teaching tools (§8 section 6) — in-app routes, not file downloads. */
 export const ATLAS_INTERACTIVE_TOOLS: AtlasTeachingResource[] = [
   {
@@ -268,30 +319,54 @@ export const EPILOGUE_RESOURCE_COLLECTION: {
 } = {
   title: "The Rod of His Strength — From Heavenly Zion to the Nations of the Earth",
   resources: [
-    missingResource(
-      "res-epilogue-manuscript",
-      "Comprehensive concluding teaching manuscript",
-      "Dedicated manuscript for the concluding epilogue.",
-      "Reconciled edition regenerated under J: docs/biblical-atlas/regenerated-collection/v1/epilogue-teaching-manuscript-v1.docx (+ epilogue-companion-study-v1.docx), sha256 in MANIFEST.json; complete Psalm 110:1–7 exposition preserved. Not yet served through protected delivery — registration at publication (M10).",
-    ),
+    {
+      id: "res-epilogue-manuscript",
+      title: "Comprehensive concluding teaching manuscript",
+      description: "Dedicated manuscript for the concluding epilogue.",
+      category: "epilogue-resources",
+      fileId: "epilogue-teaching-manuscript-v1",
+      appHref: null,
+      version: "Reconciled v1 (FINAL-002 §4 / FINAL-005 §7)",
+      provenance: "Reconciled regenerated edition served through protected delivery (FINAL-010 §3); complete Psalm 110:1–7 exposition preserved; sha256 pinned in MANIFEST.json.",
+      relatedChapterIds: [],
+      availability: "approved",
+      editorialStatus: "approved",
+      publicationEligible: false,
+    },
     missingResource(
       "res-epilogue-illustration",
       "Cinematic master illustration",
       "Concluding illustration per EV-ATLAS-05 §11 requirements.",
       "Supplied and APPROVED: the R8 panorama (epilogue-panorama-rod-dove_v1.png, plate 11, sha256 1d58439bd3919e1b…) renders in the Rod of His Strength explorer and gallery via the protected artwork route; never fabricated. A cinematic-poster rendering ships in the regenerated collection (epilogue-cinematic-poster-v1.pdf).",
     ),
-    missingResource(
-      "res-epilogue-poster",
-      "High-contrast teaching poster",
-      "Print poster of the concluding synthesis.",
-      "Reconciled edition regenerated under J: docs/biblical-atlas/regenerated-collection/v1/epilogue-cinematic-poster-v1.pdf, sha256 in MANIFEST.json. Not yet served through protected delivery — registration at publication (M10).",
-    ),
-    missingResource(
-      "res-epilogue-pptx",
-      "Dedicated PowerPoint presentation",
-      "Epilogue teaching presentation.",
-      "Reconciled edition regenerated under J: docs/biblical-atlas/regenerated-collection/v1/epilogue-presentation-v1.pptx, sha256 in MANIFEST.json. Not yet served through protected delivery — registration at publication (M10).",
-    ),
+    {
+      id: "res-epilogue-poster",
+      title: "High-contrast teaching poster",
+      description: "Print poster of the concluding synthesis.",
+      category: "epilogue-resources",
+      fileId: "epilogue-cinematic-poster-v1",
+      appHref: null,
+      version: "Reconciled v1 (FINAL-002 §4 / FINAL-005 §7)",
+      provenance: "Reconciled regenerated edition served through protected delivery (FINAL-010 §3); sha256 pinned in MANIFEST.json.",
+      relatedChapterIds: [],
+      availability: "approved",
+      editorialStatus: "approved",
+      publicationEligible: false,
+    },
+    {
+      id: "res-epilogue-pptx",
+      title: "Dedicated PowerPoint presentation",
+      description: "Epilogue teaching presentation.",
+      category: "epilogue-resources",
+      fileId: "epilogue-presentation-v1",
+      appHref: null,
+      version: "Reconciled v1 (FINAL-002 §4 / FINAL-005 §7)",
+      provenance: "Reconciled regenerated edition served through protected delivery (FINAL-010 §3); sha256 pinned in MANIFEST.json.",
+      relatedChapterIds: [],
+      availability: "approved",
+      editorialStatus: "approved",
+      publicationEligible: false,
+    },
     {
       id: "res-epilogue-diagram",
       title: "Interactive theological diagram",

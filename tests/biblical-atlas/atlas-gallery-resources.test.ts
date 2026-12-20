@@ -12,8 +12,10 @@ import {
   ATLAS_INTERACTIVE_TOOLS,
   ATLAS_TEACHING_RESOURCES,
   EPILOGUE_RESOURCE_COLLECTION,
+  REGENERATED_V1_RESOURCES,
 } from "../../content/biblical-atlas/resources"
 import { RESOURCE_FILES, THUMBNAIL_FILES } from "../../content/biblical-atlas/resource-files"
+import { REGENERATED_FILES } from "../../content/biblical-atlas/regenerated-files"
 import { EPILOGUE_EXPLORER, THEME_EXPLORERS } from "../../lib/biblical-atlas/explorer"
 import {
   EPILOGUE_COLLECTION_TITLE,
@@ -28,6 +30,7 @@ import { resolveResourceDownload } from "../../lib/biblical-atlas/resource-deliv
 
 const root = process.cwd()
 const resourcesRoot = join(root, "content", "biblical-atlas", "resources")
+const regeneratedRoot = join(root, "docs", "biblical-atlas", "regenerated-collection", "v1")
 const artworkRoot = join(root, "content", "biblical-atlas", "artwork")
 
 const chapterIds = new Set(ATLAS_CHAPTERS.map((c) => c.id))
@@ -268,7 +271,7 @@ describe("teaching resource registry (EV-ATLAS-05 §7)", () => {
       if (view.downloadHref) {
         expect(view.downloadHref).toBe(`/api/biblical-atlas/resources/${view.id}`)
         expect(view.bytes).toBeGreaterThan(0)
-        expect(view.format).toMatch(/^(DOCX|PDF|PPTX|ZIP)$/)
+        expect(view.format).toMatch(/^(DOCX|PDF|PPTX|ZIP|MD|JSON)$/)
       }
       if (view.availability === "missing") {
         expect(view.downloadHref, view.id).toBeNull()
@@ -301,9 +304,16 @@ describe("teaching resource registry (EV-ATLAS-05 §7)", () => {
     expect(EPILOGUE_RESOURCE_COLLECTION.resources).toHaveLength(6)
     // Only actually supplied deliverables carry links: the in-app diagram.
     const available = EPILOGUE_RESOURCE_COLLECTION.resources.filter((r) => r.appHref || r.fileId)
-    expect(available.map((r) => r.id)).toEqual(["res-epilogue-diagram"])
-    expect(available[0].appHref).toBe("/biblical-atlas/explore/rod-of-his-strength")
-    expect(EPILOGUE_RESOURCE_COLLECTION.resources.filter((r) => r.availability === "missing")).toHaveLength(5)
+    expect(available.map((r) => r.id).sort()).toEqual([
+      "res-epilogue-diagram",
+      "res-epilogue-manuscript",
+      "res-epilogue-poster",
+      "res-epilogue-pptx",
+    ])
+    expect(available.find((r) => r.id === "res-epilogue-diagram")!.appHref).toBe(
+      "/biblical-atlas/explore/rod-of-his-strength",
+    )
+    expect(EPILOGUE_RESOURCE_COLLECTION.resources.filter((r) => r.availability === "missing")).toHaveLength(2) // illustration (artwork route) + documentary
   })
 
   it("records duplicate sources honestly, registered once", () => {
@@ -331,7 +341,7 @@ describe("protected resource delivery resolver (EV-ATLAS-05 §9, EV-ATLAS-06 sea
       ["res-poster-01", "application/pdf", "01_The_Master_Timeline.pdf"],
     ]
     for (const [id, contentType, filename] of cases) {
-      const resolved = resolveResourceDownload(id, resourcesRoot)
+      const resolved = resolveResourceDownload(id, resourcesRoot, regeneratedRoot)
       expect(resolved, id).not.toBeNull()
       expect(resolved!.contentType, id).toBe(contentType)
       expect(resolved!.downloadFilename, id).toBe(filename)
@@ -340,9 +350,38 @@ describe("protected resource delivery resolver (EV-ATLAS-05 §9, EV-ATLAS-06 sea
     // Every registry entry with verified bytes resolves (the rendered hrefs work).
     for (const resource of ATLAS_TEACHING_RESOURCES) {
       if (resource.fileId) {
-        expect(resolveResourceDownload(resource.id, resourcesRoot), resource.id).not.toBeNull()
+        expect(resolveResourceDownload(resource.id, resourcesRoot, regeneratedRoot), resource.id).not.toBeNull()
       }
     }
+  })
+
+  it("delivers the reconciled regenerated collection v1 through the protected route (FINAL-010 §3)", () => {
+    // Every regenerated registry entry resolves against the collection root.
+    for (const resource of REGENERATED_V1_RESOURCES) {
+      const resolved = resolveResourceDownload(resource.id, resourcesRoot, regeneratedRoot)
+      expect(resolved, resource.id).not.toBeNull()
+      expect(resolved!.absolutePath.startsWith(regeneratedRoot), resource.id).toBe(true)
+      expect(resolved.downloadFilename).toMatch(/^[\w .()-]+$/)
+    }
+    // Reconciliation pin: the generated facts equal MANIFEST.json exactly.
+    const manifest = JSON.parse(
+      readFileSync(join(regeneratedRoot, "MANIFEST.json"), "utf8"),
+    ) as { files: Record<string, { sha256: string; bytes: number }> }
+    expect(Object.keys(REGENERATED_FILES)).toHaveLength(Object.keys(manifest.files).length)
+    for (const [fileId, facts] of Object.entries(REGENERATED_FILES)) {
+      const rec = manifest.files[facts.path]
+      expect(rec, fileId).toBeDefined()
+      expect(facts.sha256, fileId).toBe(rec.sha256)
+      expect(facts.bytes, fileId).toBe(rec.bytes)
+    }
+    // The epilogue deliverables that were "missing" now carry real bytes.
+    for (const id of ["res-epilogue-manuscript", "res-epilogue-poster", "res-epilogue-pptx"]) {
+      expect(resolveResourceDownload(id, resourcesRoot, regeneratedRoot), id).not.toBeNull()
+    }
+    // Traversal guard holds on the second root too.
+    expect(
+      resolveResourceDownload("regen-master-manuscript-revised-v1/../../.env", resourcesRoot, regeneratedRoot),
+    ).toBeNull()
   })
 
   it("rejects unknown ids, raw fact keys, traversal attempts and identifier manipulation", () => {
@@ -351,17 +390,16 @@ describe("protected resource delivery resolver (EV-ATLAS-05 §9, EV-ATLAS-06 sea
       "../../package.json", "res-poster-01/../../sources.ts", ".env",
       "master-docx", // raw generated fact key is NOT a valid download id (the Phase-05 seam bug)
       "res-epilogue-diagram", // app tool — no bytes
-      "res-epilogue-manuscript", // missing deliverable — no bytes
       "MASTER-DOCX",
     ]) {
-      expect(resolveResourceDownload(bad, resourcesRoot), bad).toBeNull()
+      expect(resolveResourceDownload(bad, resourcesRoot, regeneratedRoot), bad).toBeNull()
     }
   })
 
   it("produces only safe download filenames", () => {
-    for (const resource of ATLAS_TEACHING_RESOURCES) {
+    for (const resource of [...ATLAS_TEACHING_RESOURCES, ...REGENERATED_V1_RESOURCES]) {
       if (!resource.fileId) continue
-      const resolved = resolveResourceDownload(resource.id, resourcesRoot)!
+      const resolved = resolveResourceDownload(resource.id, resourcesRoot, regeneratedRoot)!
       expect(resolved.downloadFilename).not.toMatch(/[\\/;"'\r\n]/)
       expect(resolved.downloadFilename).toMatch(/^[\w .()-]+$/)
     }
@@ -440,11 +478,13 @@ describe("gallery and resource-centre markup (EV-ATLAS-05 §5/§8/§12/§14)", (
     expect(html).toContain("13.6 MB") // actual file sizes
     expect(html).toContain("Availability: missing")
     expect(html).toContain("Unavailable —")
-    expect(html).toContain("Not supplied as of 2026-12-17")
-    // Missing resources render no download anchor.
-    expect(html).not.toContain('href="/api/biblical-atlas/resources/res-epilogue-manuscript"')
+    expect(html).toContain("Not supplied as of 2026-12-17") // documentary remains honestly missing
+    // Reconciled epilogue editions now render real download anchors (FINAL-010 §3);
+    // the still-missing documentary renders none.
+    expect(html).toContain('href="/api/biblical-atlas/resources/res-epilogue-manuscript"')
+    expect(html).not.toContain('href="/api/biblical-atlas/resources/res-epilogue-documentary"')
     // Accessible download descriptions.
-    expect(html).toContain('aria-label="Download Companion Bible Study Workbook (PDF) (PDF, 214 KB) — draft, editor access only"')
+    expect(html).toContain('aria-label="Download Companion Bible Study Workbook (PDF) (PDF, 214 KB) — author-approved, editor access only"')
     expect(html).toContain("Open teaching tool")
   })
 

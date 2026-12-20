@@ -75,9 +75,9 @@ export default function ResourceExplorer({
               className="atlas-resource-download atlas-focus"
               href={resource.downloadHref}
               download
-              aria-label={`Download ${resource.title}${resource.format ? ` (${resource.format}${resource.bytes !== null ? `, ${formatBytes(resource.bytes)}` : ""})` : ""} — draft, editor access only`}
+              aria-label={`Download ${resource.title}${resource.format ? ` (${resource.format}${resource.bytes !== null ? `, ${formatBytes(resource.bytes)}` : ""})` : ""} — ${resource.editorialStatus === "approved" ? "author-approved" : "draft"}, editor access only`}
             >
-              Download (draft — editor access only)
+              Download ({resource.editorialStatus === "approved" ? "author-approved" : "draft"} — editor access only)
             </a>
           </p>
         ) : null}
@@ -105,7 +105,8 @@ export default function ResourceExplorer({
           </p>
         ) : null}
         <p className="atlas-event-status">
-          v{resource.version} · draft · not publication-eligible · {resource.provenance}
+          v{resource.version} · {resource.editorialStatus === "approved" ? "author-approved" : "draft"} · not
+          publication-eligible · {resource.provenance}
         </p>
       </article>
     </li>

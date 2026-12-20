@@ -25,6 +25,7 @@ export async function GET(
   const resolved = resolveResourceDownload(
     id,
     join(process.cwd(), "content", "biblical-atlas", "resources"),
+    join(process.cwd(), "docs", "biblical-atlas", "regenerated-collection", "v1"),
   )
   if (!resolved) {
     return notFound

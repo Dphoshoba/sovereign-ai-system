@@ -8,9 +8,11 @@ import { ATLAS_GALLERY_PLATES } from "../../content/biblical-atlas/gallery"
 import {
   ATLAS_INTERACTIVE_TOOLS,
   ATLAS_TEACHING_RESOURCES,
+  REGENERATED_V1_RESOURCES,
   EPILOGUE_RESOURCE_COLLECTION,
 } from "../../content/biblical-atlas/resources"
 import { RESOURCE_FILES } from "../../content/biblical-atlas/resource-files"
+import { REGENERATED_FILES } from "../../content/biblical-atlas/regenerated-files"
 import { ATLAS_ARTWORK_INVENTORY } from "./registry"
 import type { AtlasArtworkState } from "./types"
 
@@ -134,6 +136,7 @@ export type ResourceView = {
   version: string
   provenance: string
   availability: string
+  editorialStatus: "draft" | "approved"
   note?: string
   downloadHref: string | null
   appHref: string | null
@@ -150,7 +153,9 @@ function toView(
   resource: (typeof ATLAS_TEACHING_RESOURCES)[number],
   chapters: { id: string; title: string; sequence: number; slug: string }[],
 ): ResourceView {
-  const facts = resource.fileId ? RESOURCE_FILES[resource.fileId] : undefined
+  const facts = resource.fileId
+    ? (RESOURCE_FILES[resource.fileId] ?? REGENERATED_FILES[resource.fileId])
+    : undefined
   if (resource.fileId && !facts) {
     throw new Error(`Resource ${resource.id} claims unverified file ${resource.fileId}`)
   }
@@ -165,6 +170,7 @@ function toView(
     version: resource.version,
     provenance: resource.provenance,
     availability: resource.availability,
+    editorialStatus: resource.editorialStatus,
     note: resource.note,
     // Broken links are never rendered: a download href exists only with verified bytes.
     downloadHref: facts ? `/api/biblical-atlas/resources/${resource.id}` : null,
@@ -179,7 +185,9 @@ function toView(
 export function buildResourceViews(
   chapters: { id: string; title: string; sequence: number; slug: string }[],
 ): ResourceView[] {
-  return [...ATLAS_TEACHING_RESOURCES, ...ATLAS_INTERACTIVE_TOOLS].map((r) => toView(r, chapters))
+  return [...ATLAS_TEACHING_RESOURCES, ...ATLAS_INTERACTIVE_TOOLS, ...REGENERATED_V1_RESOURCES].map((r) =>
+    toView(r, chapters),
+  )
 }
 
 /** Epilogue collection views — always rendered as a separate section (§10). */

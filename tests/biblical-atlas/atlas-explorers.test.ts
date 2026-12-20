@@ -7,7 +7,6 @@ import GenealogyExplorer from "../../components/biblical-atlas/GenealogyExplorer
 import TeachingEntryCard from "../../components/biblical-atlas/TeachingEntryCard"
 import ThemeExplorerView from "../../components/biblical-atlas/ThemeExplorerView"
 import TimelineExplorer from "../../components/biblical-atlas/TimelineExplorer"
-import { atlasChapterBlockReason } from "../../lib/biblical-atlas/publication-guard"
 import {
   ATLAS_TIMELINE,
   GENEALOGY_COMPARISON_TEACHING,

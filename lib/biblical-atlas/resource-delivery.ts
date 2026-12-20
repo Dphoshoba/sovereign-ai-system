@@ -13,14 +13,19 @@ import {
   ATLAS_INTERACTIVE_TOOLS,
   ATLAS_TEACHING_RESOURCES,
   EPILOGUE_RESOURCE_COLLECTION,
+  REGENERATED_V1_RESOURCES,
 } from "../../content/biblical-atlas/resources"
 import { RESOURCE_FILES } from "../../content/biblical-atlas/resource-files"
+import { REGENERATED_FILES } from "../../content/biblical-atlas/regenerated-files"
+import type { AtlasResourceFileFacts } from "./types"
 
 const CONTENT_TYPES: Record<string, string> = {
   docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
   pdf: "application/pdf",
   pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation",
   zip: "application/zip",
+  json: "application/json",
+  md: "text/markdown; charset=utf-8",
 }
 
 /** Single allowlist chain: URL resource id → registry entry → generated file facts. */
@@ -29,6 +34,7 @@ const REGISTRY_BY_ID = new Map(
     ...ATLAS_TEACHING_RESOURCES,
     ...ATLAS_INTERACTIVE_TOOLS,
     ...EPILOGUE_RESOURCE_COLLECTION.resources,
+    ...REGENERATED_V1_RESOURCES,
   ].map((resource) => [resource.id, resource]),
 )
 
@@ -38,18 +44,14 @@ export type ResourceDownload = {
   downloadFilename: string
 }
 
-export function resolveResourceDownload(
-  id: string,
-  resourcesRoot: string,
+function resolveFromFacts(
+  facts: AtlasResourceFileFacts | undefined,
+  root: string,
 ): ResourceDownload | null {
-  const resource = REGISTRY_BY_ID.get(id)
-  if (!resource?.fileId) return null
-  const facts = RESOURCE_FILES[resource.fileId]
   if (!facts) return null
-
-  const root = normalize(resourcesRoot)
-  const absolutePath = normalize(join(root, facts.path))
-  if (!absolutePath.startsWith(root + sep)) return null // traversal guard (defence in depth)
+  const normalizedRoot = normalize(root)
+  const absolutePath = normalize(join(normalizedRoot, facts.path))
+  if (!absolutePath.startsWith(normalizedRoot + sep)) return null // traversal guard (defence in depth)
 
   const extension = facts.path.slice(facts.path.lastIndexOf(".") + 1).toLowerCase()
   if (extension !== facts.format) return null
@@ -60,4 +62,23 @@ export function resolveResourceDownload(
   if (!/^[\w .()-]+$/.test(downloadFilename)) return null // safe-filename guard
 
   return { absolutePath, contentType, downloadFilename }
+}
+
+/**
+ * Two fixed delivery roots, both repo-internal and allowlist-bound: the imported
+ * originals (content/biblical-atlas/resources) and the reconciled regenerated
+ * collection v1 (docs/biblical-atlas/regenerated-collection/v1). User input never
+ * touches the filesystem — ids resolve only through the generated registries.
+ */
+export function resolveResourceDownload(
+  id: string,
+  resourcesRoot: string,
+  regeneratedRoot: string,
+): ResourceDownload | null {
+  const resource = REGISTRY_BY_ID.get(id)
+  if (!resource?.fileId) return null
+  return (
+    resolveFromFacts(RESOURCE_FILES[resource.fileId], resourcesRoot) ??
+    resolveFromFacts(REGENERATED_FILES[resource.fileId], regeneratedRoot)
+  )
 }

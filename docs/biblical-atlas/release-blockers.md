@@ -41,3 +41,26 @@ Every RB item from `master-verification-register.md`, with the precise remaining
 **EV-ATLAS-06R status (2026-12-17):** every blocker now has a prepared, evidence-backed disposition — see `blocker-dispositions.md` (verbatim descriptions, owners, evidence requirements, dependencies) and the review packs in `review-pack/`. **None is resolved; HOLD stands** pending David George's recorded decisions.
 
 **Batch 1 update (2026-12-17):** David George decided TR-01/TR-02 = **CORRECT AND RESUBMIT** and plate 02 = **corrected edition required** (`review-decisions.md`). Corrections implemented, packs regenerated (151/151 tests, tsc 0, eslint 0 — `review-pack/batch-1-reconciliation.md`). TR-01/TR-02 remain NOT APPROVED pending re-inspection; B1/B2 partially advanced (2 of 14 areas corrected, none closed); B3 advanced (plate 02 decision recorded; corrected artwork not yet supplied); B6 unchanged. **HOLD stands.**
+
+---
+
+## FINAL-010 §7 re-verification against the actual final candidate (2026-12-21)
+
+Re-verified at candidate `74c1acdf`+ (this commit). No blocker marked resolved without evidence:
+
+| # | State at FINAL-010 | Evidence |
+|---|---|---|
+| B1 | **RESOLVED** — 12 area decisions recorded with identity + timestamp (C.1–C.12, David George 2026-12-20, FINAL-005 §1); TR-13/14 dispositions implemented + regression-pinned (FINAL-002 §1) | `review-decisions.md`, `atlas-theology.test.ts` pins |
+| B2 | **RESOLVED** — Scripture verification recorded with identity + timestamp: machine V1 audit (0 invalid refs / 3,778 mentions) + authorial confirmation C.1–C.12 | registry review blocks; `scripture-verification-register.md` |
+| B3 | **PARTIAL → consolidated** — 6/10 corrections closed with recorded decisions (1,2,3,5,6,10); remaining 4 + plate 01 verification consolidated into ONE visual correction sheet with inspection evidence + production prompts (`artwork-correction-sheet-final.md`) — single David decision closes B3 | sheet + register + typed module |
+| B4 | **IN PROGRESS** — author authenticated + hub screenshots; agent evidence: probes, at-rest checksums, nav/epilogue pins; remaining in-session items (responsive matrix, accessibility pass, non-editor denial, live download hashes, sign-off) require David's private credentials | `m06-authenticated-walkthrough.md` evidence log |
+| B5 | **RESOLVED (conditional)** — workbook + PDFs accepted within J conditional acceptance (checksum-verified, regeneration verified); condition closes with B4 | J decision (FINAL-006 §3) |
+| B6 | **RESOLVED** — ch08 canonical title retained (recorded); 9:15 preserved as written (validator accepts elided form); spacing display-only (app renders canonical title) | `import-reconciliation.md` items 1/5/6 |
+| B7 | **RESOLVED** — scripture-index deferral moot (regenerated 225-ref index now registered for protected delivery); atlas-master-zip + provenance-only deferrals consistent with protected posture | FINAL-010 §3 delivery registration |
+| B8 | **OPEN (external)** — consolidated worldwide CUP application COMPLETE-DRAFT (hybrid + print-on-demand); awaits David's 5-item confirmation + submission authorisation + CUP response | `cambridge-permission-request-DRAFT.md` |
+| B9 | **OPEN (authorisation at GO)** — rehearsal re-run at final candidate: ahead 670/behind 12, one `vercel.json` conflict, union recipe ready; merge executes only at GO | runbook + rehearsal logs |
+| B10 | **OPEN (authorisation at GO)** — candidate delivery serves from repo under editor gate; production bucket/broker decision at GO | runbook precondition |
+| B11 | **RESOLVED (documentary deferred)** — manuscript/poster/PPTX supplied via reconciled regenerated editions (protected delivery); illustration = approved R8; documentary remains honestly `missing` (future deliverable) | FINAL-010 §3; registry |
+| B12 | **RE-RUN AT FINAL CANDIDATE** — full-suite result recorded below; production-grade CI verification remains a pre-promotion step at GO (no CI provisioned under HOLD) | this commit's full-suite run |
+
+**HOLD stands** until B3 sheet decision, B4 completion, B8 resolution and the M10 GO authorisation (B9/B10 execute at GO).

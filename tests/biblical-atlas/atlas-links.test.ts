@@ -5,8 +5,10 @@ import {
   ATLAS_INTERACTIVE_TOOLS,
   ATLAS_TEACHING_RESOURCES,
   EPILOGUE_RESOURCE_COLLECTION,
+  REGENERATED_V1_RESOURCES,
 } from "../../content/biblical-atlas/resources"
 import { RESOURCE_FILES } from "../../content/biblical-atlas/resource-files"
+import { REGENERATED_FILES } from "../../content/biblical-atlas/regenerated-files"
 import { ATLAS_TIMELINE } from "../../content/biblical-atlas/timeline"
 import {
   EPILOGUE_EXPLORER,
@@ -61,9 +63,13 @@ function checkHref(href: string): string | null {
       ...ATLAS_TEACHING_RESOURCES,
       ...ATLAS_INTERACTIVE_TOOLS,
       ...EPILOGUE_RESOURCE_COLLECTION.resources,
+      ...REGENERATED_V1_RESOURCES,
     ].find((r) => r.id === id)
     if (!resource) return `download id "${id}" not in resource registry`
-    if (!resource.fileId || !RESOURCE_FILES[resource.fileId]) {
+    if (
+      !resource.fileId ||
+      !(RESOURCE_FILES[resource.fileId] ?? REGENERATED_FILES[resource.fileId])
+    ) {
       return `download id "${id}" has no verified bytes`
     }
     return null
