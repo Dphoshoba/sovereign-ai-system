@@ -1,14 +1,15 @@
-# Final Release & Rollback Plan — EV-ATLAS-FINAL-001 M10 (PREPARED, NOT AUTHORISED)
+# Final Release & Rollback Plan — M10 (PREPARED against verified candidate `af870b66`, NOT AUTHORISED)
 
 **Status:** production HOLD. Every step below executes ONLY after David George's explicit M10 GO decision. Nothing here is self-authorising.
+**Verified candidate:** branch `hermes/ev-atlas-06r-batch-01-corrections` @ `af870b66` (FINAL-006 close-out). Verification at this candidate (2026-12-21): production build **BUILD_EXIT=0** (685/685 static pages, systemd-scope recipe) · atlas suite **166/166** · tsc 0 · eslint 0 · integration rehearsal ahead 670 / behind 12 with exactly one `vercel.json` conflict · anonymous probes fail-closed (hub 307, gallery 307, artwork v3 404) · regenerated collection 33/33 checksums verified · artwork inventory 18/18 + registered resources 6/6 checksum-verified (R8 unchanged). Evidence: `release-candidate-report.md` addendum, `m07-integration-storage-readiness.md`, `review-decisions.md` (FINAL-005/006).
 
 ## Preconditions (all must be true at GO time)
 
-1. M09 acceptance package decisions signed (Batch 1 confirmation; 14 area decisions; artwork E.2/E.4/E.5; permissions F.1; scope G).
-2. Coordinated regeneration (§8) complete: master book, workbook, posters, presentations, epilogue resources regenerated in ONE pass; rendered files verified; checksums/manifests refreshed; verification gates re-run green.
-3. Cambridge UP position resolved for the chosen territories (permission granted, or verse-saturated PDF distribution excluded from scope).
-4. M06 authenticated walkthrough signed off against the final tree.
-5. Blockers B1–B12 dispositions current in `release-blockers.md`; B12 re-verified on production-grade CI (the 17 known failures are environmental on this box — the exact-name comparison evidence: `m09-baseline-comparison.md`).
+1. ~~M09 acceptance package decisions signed~~ **DONE (FINAL-005/006):** B.2/B.3 confirmed; C.1–C.12 confirmed (7:22 wording corrected + pinned); D ratified; E.2/E.4 approved; E.5 accepted; E.9 plates 02/05/07 accepted, plate 06 v3 final; G Option A adopted.
+2. ~~Coordinated regeneration complete~~ **DONE:** 33-file collection + 113-slide reconciled master presentation, checksums verified; **J = CONDITIONALLY ACCEPTED (FINAL-006 §3)** — condition closes with preconditions 3+4.
+3. Cambridge UP position resolved for the chosen territories: consolidated request **prepared, verified against the live CUP conditions, NOT sent** — outstanding: David's distribution-model confirmation (non-commercial vs commercial), completion of territory/print-run/price fields, submission authorisation, and permission-or-UK-exclusion for the two exceeding documents (epilogue teaching manuscript 28.420%, epilogue presentation 27.354%).
+4. M06 authenticated walkthrough signed off against the final tree (preview live at `:3111` on the verified candidate; David enters credentials privately; matrix incl. accessibility B2 + download-integrity D).
+5. Blockers B1–B12 dispositions current in `release-blockers.md`; B12 re-verified on production-grade CI (the 17 known failures are environmental on this box — exact-name comparison evidence: `m09-baseline-comparison.md`).
 
 ## Integration (authorised step — exact recipe)
 

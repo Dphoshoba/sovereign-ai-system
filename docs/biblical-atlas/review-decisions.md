@@ -92,3 +92,17 @@ Directive archived verbatim: `EV-ATLAS-FINAL-002.md`. Baseline `v2.1-ev-atlas-rc
 - **J (regenerated collection) acceptance remains CONDITIONAL** on completion of this reconciliation (deck reconciliation, exact permissions measurements, refreshed package, final-RC verification, walkthrough).
 - **Permissions:** exact word-level measurements replace tiered bounds for the final publications (`review-pack/exact-quotation-measurements.json`); the CUP letter is refreshed with them and **remains unauthorised for sending**.
 - **Production HOLD maintained** until the permissions and walkthrough gates resolve and separate M10 authorisation issues.
+
+## EV-ATLAS-FINAL-006 — acceptance + close-out decisions (2026-12-21)
+
+**Decision:** David George — FINAL-005 accepted as the completed engineering and editorial reconciliation milestone. Summary of record:
+
+- **Plate 06 v3 ACCEPTED AS THE FINAL EDITION (§1)**, including the accurate partial quotation of 1 Kings 8:27 (opening-clause omission accepted); no v4 required. `corr-temple-fixed-sanctuary` closed — verified; gallery provenance + chapter alt/caption updated.
+- **R8 panorama and ALL historical source editions preserved (§2)** — preservation re-verified by checksum against the `sources.ts` inventory (see FINAL-006 completion evidence: originals image1/image2/image12–20.jpg, v2 editions image12/13/15/16/17_v2.png, v3 edition image16_v3.png, R8 `epilogue-panorama-rod-dove_v1.png` — every registered file present with matching sha256).
+- **Regenerated 33-file teaching collection + reconciled 113-slide master presentation: CONDITIONALLY ACCEPTED (§3)** — condition: completion of the authenticated walkthrough and the permissions gate. J remains conditional until then.
+- **The complete Psalm 110:1–7 exposition is PRESERVED (§4)** — no dilution of the biblical teaching to meet quotation-percentage thresholds; the TR-14 regression pins remain in force and the exact measurements stand as recorded facts, not targets.
+- **One consolidated Cambridge permissions request (§5)** covering all intended publication formats and territories prepared (`cambridge-permission-request-DRAFT.md`, refreshed with verified applicable-conditions findings); **NOT sent** — awaits David's distribution-model confirmation + explicit submission authorisation.
+- **Authenticated walkthrough (§6)** prepared: preview live at `http://localhost:3111` on the verified candidate; David enters his credentials privately; evidence matrix in `m06-authenticated-walkthrough.md` (visual, accessibility, security, download integrity).
+- **Final integration/deployment/rollback plan (§7)** refreshed against verified candidate `af870b66` in `final-release-runbook.md`.
+- **M10 decision report (§8)** consolidated in `m10-decision-report.md` — single list of outstanding release conditions.
+- **Production HOLD maintained:** no deployment, public publication or external correspondence without explicit authorisation.

@@ -1,0 +1,40 @@
+# M10 Decision Report — consolidated release conditions (2026-12-21, FINAL-006 §8)
+
+**Verified candidate:** `hermes/ev-atlas-06r-batch-01-corrections` @ `af870b66` · **Production HOLD IN FORCE** — no deployment, public publication or external correspondence without David George's explicit authorisation.
+
+## 1. Engineering state — COMPLETE, verified at the candidate
+
+| Gate | Result |
+|---|---|
+| Atlas test suite | **166/166** (incl. FINAL-002 12 refinement pins + FINAL-005 Hebrews 7:22 shared-wording pin + TR-14 Psalm 110:1–7 pins) |
+| TypeScript / ESLint | 0 / 0 |
+| Production build (systemd-scope recipe) | **BUILD_EXIT=0** — compile 4.3 min, TS 5.7 min, 685/685 static pages (`release-candidate-report.md` addendum) |
+| Integration rehearsal vs origin/main | ahead 670 / behind 12; exactly one conflict (`vercel.json`); sanctioned union recipe ready (`final-release-runbook.md`) |
+| Anonymous security probes | fail-closed: hub 307→/login, gallery 307→/login, artwork routes 404 (incl. v3) |
+| Regenerated collection v1 | 33 files, all sha256 verified on disk, zip integrity clean; master presentation **113 slides** reconciled to the approved 108-slide original (107/108 covered; single divergence = authorised TR-03 rewrite), original visual design restored, notes on every slide |
+| Artwork preservation | inventory 18/18 + registered resources 6/6 checksum-verified; originals, v2 editions, v3 edition and R8 panorama all present and unmodified (R8 sha256 `1d58439bd3919e1b…` re-verified) |
+| Storage | ≈144 MiB atlas content (`m07-integration-storage-readiness.md`) |
+
+## 2. Editorial/theological state — COMPLETE
+
+- C.1–C.12 **CONFIRMED** (FINAL-005 §1) with the shared Hebrews 7:22 wording corrected to "Christ is the Surety of the better covenant" everywhere + pinned.
+- E.5 front matter **ACCEPTED** (FINAL-005 §2) on the documented full-resolution inspection.
+- E.9 deviations: plates 02/05/07 **ACCEPTED**; plate 06 **v3 ACCEPTED AS FINAL** (FINAL-006 §1) incl. the accurate partial quotation of 1 Kings 8:27; no v4 required; `corr-temple-fixed-sanctuary` closed — verified.
+- Psalm 110:1–7 exposition **PRESERVED COMPLETE** (FINAL-006 §4) — quotation measurements are recorded facts, not dilution targets.
+- J regenerated collection + 113-slide presentation **CONDITIONALLY ACCEPTED** (FINAL-006 §3) — closes when conditions 3 and 4 below are met.
+
+## 3. Outstanding release conditions (the ONLY remaining gates)
+
+**Condition A — Permissions (F.1):** consolidated Cambridge UP request prepared and verified against the **live** CUP conditions (2026-12-21): UK-only Crown rights; 500-verse / 25% / complete-book caps for non-commercial educational use; non-sale-media KJV-initials notice; commercial use always requires written permission; **public domain outside the UK**. Exact measurements: all works within the allowance except the **epilogue teaching manuscript (28.420%)** and **epilogue presentation (27.354%)**. Outstanding from David: (1) confirm distribution model (non-commercial vs commercial); (2) complete territory / print-run / price / UK-scale fields; (3) authorise submission (or choose UK exclusion for the two exceeding documents). **Nothing sent; no permission assumed.** → `cambridge-permission-request-DRAFT.md`
+
+**Condition B — Authenticated walkthrough (M06):** preview live at `http://localhost:3111` on the verified candidate. David enters his credentials **privately** (never via chat/agent). Evidence matrix: A authenticated renders · B responsive 390/768/1440 × light/dark · **B2 accessibility** (keyboard, alt text, headings, contrast, links) · C role-based security (non-editor denial, editor access, HOLD surface) · **D download integrity** (sha256 vs `MANIFEST.json`, agent computes live) · E sign-off. Agent-captured so far: anonymous fail-closed probes, checksum verification of every downloadable artefact at rest. Session evidence (screenshots/recordings inside authenticated surfaces) captured during David's session. → `m06-authenticated-walkthrough.md`
+
+**Condition C — Blockers B1–B12:** dispositions current in `release-blockers.md`; B12 (17 environment-dependent full-suite failures on this box) to be re-verified on production-grade CI before promotion — zero atlas failures in the exact-name comparison (`m09-baseline-comparison.md`).
+
+**Condition D — M10 GO decision:** explicit authorisation from David. At GO: runbook integration recipe (merge origin/main, `vercel.json` union, gates re-run on merged tree), PR (human opens/approves — agent never self-merges), tag `v2.1` on the merged commit, Vercel deploy via normal pipeline, post-deploy smoke (editor-gated atlas routes, public routes unaffected, crons registered). Rollback: Vercel instant rollback → `git revert -m 1` + redeploy → no data layer (release runs no migrations); artwork rollback = re-point registry entry. Abort criteria re-HOLD: any conflict beyond `vercel.json`, gate failure on merged tree, unresolved permissions for in-scope territories, any anonymous 200 on an atlas route. → `final-release-runbook.md`
+
+## 4. Decision requested (single)
+
+> **M10 GO** — once Conditions A–C are satisfied; or **HOLD** (default; current state).
+
+Soli Deo Gloria — To God Alone Be the Glory.

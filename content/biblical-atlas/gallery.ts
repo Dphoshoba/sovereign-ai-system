@@ -186,7 +186,7 @@ export const ATLAS_GALLERY_PLATES: AtlasGalleryPlate[] = [
     "theological-interpretation",
     ["corr-temple-fixed-sanctuary"],
     null,
-    "Supplied by David George 2026-12-20 (06_The_Dwelling_of_God_v3.png, sha256 d71df7141bc6df68…); agent full-resolution inspection PASS against the approved E.4 specification (residual deviation recorded: 1 Kings 8:27 opening clause 'But will God indeed dwell on the earth?' remains omitted — partial quotation with attribution, negation retained; referred for authorial judgement); authorial intake authorised 2026-12-20.",
+    "Supplied by David George 2026-12-20 (06_The_Dwelling_of_God_v3.png, sha256 d71df7141bc6df68…); agent full-resolution inspection PASS against the approved E.4 specification (1 Kings 8:27 opening clause omitted — accurate partial quotation with attribution, negation retained); authorial intake authorised 2026-12-20; ACCEPTED AS FINAL EDITION by David George 2026-12-21 (FINAL-006 §1) — no v4 required.",
     "approved",
     "approved",
   ),

@@ -139,8 +139,9 @@ via the contents list; sign each decision block (or reply in chat quoting the se
 <tr><td>E.9 four deviations awaiting judgement</td><td><strong>Plates 02/05/07 ACCEPTED (FINAL-005 §3)</strong>; plate 06 superseded by <strong>v3</strong> (verbatim-KJV quotation verified); residual opening-clause omission recorded for judgement — exact wording record: <code>e9-deviation-verification.md</code> (section E.10)</td></tr>
 <tr><td>94-slide deck vs approved 108-slide original</td><td><strong>RECONCILED:</strong> 113 slides — discuss/life slides + foundational readings + original visual design restored; single remaining textual divergence is the authorised TR-03 rewrite (section J)</td></tr>
 <tr><td>F.1 epilogue proportions indeterminate (bounds)</td><td><strong>EXACTLY MEASURED</strong> on the final publications: companion study 24.723% (within guideline); teaching manuscript 28.420% and presentation 27.354% <strong>exceed</strong> the 25% guideline — F.1 resolution still required (permission / density / UK exclusion); Psalm 110:1–7 exposition preserved complete (section F.2)</td></tr>
-<tr><td>J collection acceptance</td><td><strong>CONDITIONAL</strong> pending this reconciliation's completion (walkthrough + permissions gate)</td></tr>
-<tr><td>Production HOLD</td><td><strong>IN FORCE</strong> until permissions + walkthrough gates resolve and separate M10 authorisation</td></tr>
+<tr><td>J collection acceptance</td><td><strong>CONDITIONALLY ACCEPTED (FINAL-006 §3)</strong> — closes with the walkthrough + permissions gates</td></tr>
+<tr><td>Plate 06 residual opening-clause omission</td><td><strong>RESOLVED (FINAL-006 §1):</strong> v3 accepted as the final edition incl. the accurate partial quotation; no v4 required; register entry closed — verified</td></tr>
+<tr><td>Production HOLD</td><td><strong>IN FORCE</strong> until permissions + walkthrough gates resolve and separate M10 authorisation — consolidated in <code>m10-decision-report.md</code> (section L)</td></tr>
 </tbody></table>""")
     add(md_html(DOCS / "consolidated-authorial-review.md"))
     add(decision("a", "A — Consolidated review dossier (status board & area summaries)"))
@@ -447,11 +448,11 @@ release-candidate tree; Windows browser reaches WSL via localhost). Sign in at
 <tr><td>E.4</td><td>Plate 06 correction spec</td><td><a href="#e4">E.4</a></td><td><strong>DECIDED — APPROVED (FINAL-002); corrected edition intaken + inspected</strong></td></tr>
 <tr><td>E.5</td><td>Front-matter proof</td><td><a href="#e5">E.5</a></td><td><strong>DECIDED — ACCEPTED (FINAL-005 §2)</strong> on the documented inspection</td></tr>
 <tr><td>E.6</td><td>Substantive/aesthetic classification</td><td><a href="#e6">E.6</a></td><td><strong>DECIDED (FINAL-002 policy); classification recorded</strong></td></tr>
-<tr><td>E.9</td><td>Consolidated artwork judgement items</td><td><a href="#e9">E.9</a></td><td><strong>DECIDED (FINAL-005 §3): plates 02/05/07 accepted; plate 06 → v3 intaken (verbatim KJV verified); residual opening-clause omission referred</strong> (E.10 wording record)</td></tr>
+<tr><td>E.9</td><td>Consolidated artwork judgement items</td><td><a href="#e9">E.9</a></td><td><strong>RESOLVED (FINAL-005 §3 + FINAL-006 §1): plates 02/05/07 accepted; plate 06 v3 accepted AS FINAL (accurate partial quotation of 1 Kings 8:27; no v4)</strong> (E.10 wording record)</td></tr>
 <tr><td>F.1</td><td>Cambridge UP request — authorise sending? + non-commercial confirmation + distribution details; resolution for the two exactly-measured exceeding documents (manuscript 28.420%, presentation 27.354%)</td><td><a href="#f1">F.1</a></td><td>&nbsp;</td></tr>
 <tr><td>G</td><td>Release scope</td><td><a href="#g">G</a></td><td><strong>DECIDED — OPTION A ADOPTED (FINAL-002)</strong></td></tr>
 <tr><td>H</td><td>Walkthrough outcome</td><td><a href="#h">H</a></td><td>awaiting your credential session:&nbsp;</td></tr>
-<tr><td>J</td><td>Regenerated master collection v1 — accept?</td><td><a href="#j">J</a></td><td>&nbsp;</td></tr>
+<tr><td>J</td><td>Regenerated master collection v1 — accept?</td><td><a href="#j">J</a></td><td><strong>CONDITIONALLY ACCEPTED (FINAL-006 §3)</strong> — closes with walkthrough + permissions gates</td></tr>
 <tr><td>L</td><td>M10 GO/HOLD</td><td><a href="#m10">L</a></td><td>&nbsp;</td></tr>
 </tbody></table>
 <p class="hold">Soli Deo Gloria — To God Alone Be the Glory. Production HOLD remains until the M10 GO decision.</p>
@@ -477,6 +478,8 @@ report addendum).</p>
 session, J acceptance, plate 06 residual judgement, M10 GO. Production integration, deployment, provisioning and
 any external correspondence remain unexecuted pending your explicit authorisation (FINAL-002 §7 / FINAL-005).</p>""")
     add(decision("m10", "L — M10 (GO conditional on the above / HOLD)"))
+    add("<h3>L.1 — Consolidated M10 decision report (FINAL-006 §8)</h3>")
+    add(md_html(DOCS / "m10-decision-report.md"))
 
     html = ("<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\">"
             "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
