@@ -106,3 +106,12 @@ Directive archived verbatim: `EV-ATLAS-FINAL-002.md`. Baseline `v2.1-ev-atlas-rc
 - **Final integration/deployment/rollback plan (§7)** refreshed against verified candidate `af870b66` in `final-release-runbook.md`.
 - **M10 decision report (§8)** consolidated in `m10-decision-report.md` — single list of outstanding release conditions.
 - **Production HOLD maintained:** no deployment, public publication or external correspondence without explicit authorisation.
+
+## EV-ATLAS-FINAL-007 — navigation integration (2026-12-21)
+
+**Decision:** David George — the Atlas must be reachable through normal application navigation inside the existing authorised administration interface; not as an article, not a duplicated project.
+
+- **Implemented:** one nav entry — `<Link href="/biblical-atlas">Biblical Atlas — From Creation to Eternity</Link>` — in `app/admin/layout.tsx` (editor-gated admin shell, beside Articles). Nothing else touched: article administration, `canPublishAsEditor` gates, publication guards and noindex all unchanged; anonymous probes re-verified after the edit (admin 307, admin/articles 307, atlas hub/gallery 307, v3 artwork 404).
+- **Pinned:** `tests/biblical-atlas/atlas-nav-integration.test.ts` (labelled entry present; single hub link, not an article route). Gates at this change: atlas suite **168/168**, tsc 0, eslint 0.
+- **M10 acceptance criteria updated:** navigation-integration check added to `m10-decision-report.md` (§1 table + Condition B step A0) and the runbook post-deploy smoke list.
+- **Session finding recorded honestly:** the earlier authenticated session no longer exists on any agent-reachable surface (preview pane and local-profile browser both fail closed to `/login`). Production shows no Atlas because production runs `origin/main` (no atlas by design, HOLD). The authenticated M06 walkthrough (incl. A0) runs when David re-enters his credentials privately in the preview pane — credentials never pass through chat or agent.

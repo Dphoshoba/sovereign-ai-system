@@ -46,6 +46,7 @@ export default async function AdminLayout({
         <nav style={navStyle}>
           <Link href="/admin" style={linkStyle}>Dashboard</Link>
           <Link href="/admin/articles" style={linkStyle}>Articles</Link>
+          <Link href="/biblical-atlas" style={linkStyle}>Biblical Atlas — From Creation to Eternity</Link>
           <Link href="/admin/director-board" style={linkStyle}>Decision Board</Link>
           <Link href="/admin/director-checklist" style={linkStyle}>Checklist</Link>
           <Link href="/admin/ai-generator" style={linkStyle}>AI Generator</Link>

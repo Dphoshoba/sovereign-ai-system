@@ -8,6 +8,7 @@
 
 | # | Step | Expected | ✓ |
 |---|---|---|---|
+| A0 | From `/admin` (Articles administration), click the nav entry **“Biblical Atlas — From Creation to Eternity”** (beside Articles) | Atlas hub opens through normal navigation — no manual URL entry; article administration unchanged (FINAL-007 navigation-integration criterion) | ☐ |
 | A1 | Sign in as editor role | session established, no console errors | ☐ |
 | A2 | `/biblical-atlas` hub | full render (not 307 redirect), all seven theme cards + epilogue | ☐ |
 | A3 | Each of the 10 chapter pages | content renders, illustrations load, Scripture links resolve to Bible Gateway hrefs | ☐ |

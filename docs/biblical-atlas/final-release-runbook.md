@@ -42,7 +42,7 @@ git merge origin/main            # behind 12 (ops-monitor commits), ahead 661+
 1. Push branch + PR (human opens/approves the PR; agent never self-merges to main).
 2. Tag on the merged commit (pattern: `v2.1-ev-atlas-rc<N+1>` → final `v2.1`), pushed only at GO.
 3. Vercel deploy proceeds via the normal pipeline (ignoreCommand intact — docs-only pushes still skip builds).
-4. Post-deploy smoke: atlas routes editor-gated (anonymous 307/404), public routes unaffected, crons registered (Vercel dashboard — David).
+4. Post-deploy smoke: atlas routes editor-gated (anonymous 307/404), public routes unaffected, crons registered (Vercel dashboard — David), **navigation integration: admin nav shows "Biblical Atlas — From Creation to Eternity" and it opens the atlas hub for editors (FINAL-007 criterion)**.
 
 ## Rollback
 

@@ -4427,6 +4427,12 @@ release-candidate tree; Windows browser reaches WSL via localhost). Sign in at
 </thead>
 <tbody>
 <tr>
+<td>A0</td>
+<td>From <code>/admin</code> (Articles administration), click the nav entry <strong>“Biblical Atlas — From Creation to Eternity”</strong> (beside Articles)</td>
+<td>Atlas hub opens through normal navigation — no manual URL entry; article administration unchanged (FINAL-007 navigation-integration criterion)</td>
+<td>☐</td>
+</tr>
+<tr>
 <td>A1</td>
 <td>Sign in as editor role</td>
 <td>session established, no console errors</td>
@@ -4806,7 +4812,11 @@ Reviewer: David George &nbsp;&nbsp; Signature: ______________________ &nbsp;&nbs
 </tr>
 <tr>
 <td>Anonymous security probes</td>
-<td>fail-closed: hub 307→/login, gallery 307→/login, artwork routes 404 (incl. v3)</td>
+<td>fail-closed: hub 307→/login, gallery 307→/login, artwork routes 404 (incl. v3); admin surfaces unchanged (307) after the nav edit</td>
+</tr>
+<tr>
+<td>Navigation integration (FINAL-007)</td>
+<td>"Biblical Atlas — From Creation to Eternity" entry added to the editor-gated admin nav (<code>app/admin/layout.tsx</code>, beside Articles); pinned by <code>atlas-nav-integration.test.ts</code> (2 tests); Atlas reachable via normal navigation, not an article, no project duplication; article administration, editor-only access, publication guards and noindex untouched</td>
 </tr>
 <tr>
 <td>Regenerated collection v1</td>
@@ -4832,7 +4842,7 @@ Reviewer: David George &nbsp;&nbsp; Signature: ______________________ &nbsp;&nbs
 </ul>
 <h2>3. Outstanding release conditions (the ONLY remaining gates)</h2>
 <p><strong>Condition A — Permissions (F.1):</strong> consolidated Cambridge UP request prepared and verified against the <strong>live</strong> CUP conditions (2026-12-21): UK-only Crown rights; 500-verse / 25% / complete-book caps for non-commercial educational use; non-sale-media KJV-initials notice; commercial use always requires written permission; <strong>public domain outside the UK</strong>. Exact measurements: all works within the allowance except the <strong>epilogue teaching manuscript (28.420%)</strong> and <strong>epilogue presentation (27.354%)</strong>. Outstanding from David: (1) confirm distribution model (non-commercial vs commercial); (2) complete territory / print-run / price / UK-scale fields; (3) authorise submission (or choose UK exclusion for the two exceeding documents). <strong>Nothing sent; no permission assumed.</strong> → <code>cambridge-permission-request-DRAFT.md</code></p>
-<p><strong>Condition B — Authenticated walkthrough (M06):</strong> preview live at <code>http://localhost:3111</code> on the verified candidate. David enters his credentials <strong>privately</strong> (never via chat/agent). Evidence matrix: A authenticated renders · B responsive 390/768/1440 × light/dark · <strong>B2 accessibility</strong> (keyboard, alt text, headings, contrast, links) · C role-based security (non-editor denial, editor access, HOLD surface) · <strong>D download integrity</strong> (sha256 vs <code>MANIFEST.json</code>, agent computes live) · E sign-off. Agent-captured so far: anonymous fail-closed probes, checksum verification of every downloadable artefact at rest. Session evidence (screenshots/recordings inside authenticated surfaces) captured during David's session. → <code>m06-authenticated-walkthrough.md</code></p>
+<p><strong>Condition B — Authenticated walkthrough (M06):</strong> preview live at <code>http://localhost:3111</code> on the verified candidate. David enters his credentials <strong>privately</strong> (never via chat/agent). Evidence matrix: <strong>A0 navigation integration (admin nav → Atlas without manual URL entry)</strong> · A authenticated renders · B responsive 390/768/1440 × light/dark · <strong>B2 accessibility</strong> (keyboard, alt text, headings, contrast, links) · C role-based security (non-editor denial, editor access, HOLD surface) · <strong>D download integrity</strong> (sha256 vs <code>MANIFEST.json</code>, agent computes live) · E sign-off. Agent-captured so far: anonymous fail-closed probes, checksum verification of every downloadable artefact at rest, nav-entry pin. Session evidence (screenshots/recordings inside authenticated surfaces) captured during David's session. <strong>Note (2026-12-21):</strong> the session David authenticated earlier no longer exists on the preview surface (pane reloads land on <code>/login</code>); if that session was on the production site, the absent Atlas there is expected — production runs <code>origin/main</code>, which contains no atlas; the Atlas (and its new admin nav entry) exist only on the candidate preview until M10 deployment. → <code>m06-authenticated-walkthrough.md</code></p>
 <p><strong>Condition C — Blockers B1–B12:</strong> dispositions current in <code>release-blockers.md</code>; B12 (17 environment-dependent full-suite failures on this box) to be re-verified on production-grade CI before promotion — zero atlas failures in the exact-name comparison (<code>m09-baseline-comparison.md</code>).</p>
 <p><strong>Condition D — M10 GO decision:</strong> explicit authorisation from David. At GO: runbook integration recipe (merge origin/main, <code>vercel.json</code> union, gates re-run on merged tree), PR (human opens/approves — agent never self-merges), tag <code>v2.1</code> on the merged commit, Vercel deploy via normal pipeline, post-deploy smoke (editor-gated atlas routes, public routes unaffected, crons registered). Rollback: Vercel instant rollback → <code>git revert -m 1</code> + redeploy → no data layer (release runs no migrations); artwork rollback = re-point registry entry. Abort criteria re-HOLD: any conflict beyond <code>vercel.json</code>, gate failure on merged tree, unresolved permissions for in-scope territories, any anonymous 200 on an atlas route. → <code>final-release-runbook.md</code></p>
 <h2>4. Decision requested (single)</h2>
