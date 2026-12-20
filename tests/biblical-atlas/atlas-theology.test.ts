@@ -522,7 +522,19 @@ describe("EV-ATLAS-FINAL-002 §1 authorised refinements (TR-03…TR-14)", () => 
     const j = explorerJson("priesthood")
     expect(j).toContain("By myself have I sworn")
     expect(j).toContain("Genesis 22:16-18")
-    expect(j).toContain("of which He is also the Surety (Hebrews 7:22)")
+    expect(j).toContain("Christ is the Surety of the better covenant (Hebrews 7:22)")
+  })
+
+  it("final reconciliation: shared Hebrews 7:22 wording is the authorised sentence everywhere", () => {
+    // Authorised 2026-12-20: "Christ is the Surety of the better covenant."
+    const sentence = "Christ is the Surety of the better covenant"
+    expect(explorerJson("priesthood")).toContain(sentence)
+    for (const rel of [
+      ["content", "biblical-atlas", "chapters", "covenants-of-god.ts"],
+      ["content", "biblical-atlas", "explorers", "covenants.ts"],
+    ]) {
+      expect(readFileSync(join(root, ...rel), "utf8"), rel.join("/")).toContain(sentence)
+    }
   })
 
   it("TR-08 completes the Hebrews 6:19-20 quotation (Forerunner; anchor within the veil)", () => {

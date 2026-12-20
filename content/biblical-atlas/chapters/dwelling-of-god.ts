@@ -86,9 +86,9 @@ const chapter: AtlasChapterContent = {
   illustrations: [
     {
       plate: "Atlas plate 06",
-      src: "/api/biblical-atlas/artwork/image16_v2.png",
-      alt: "Atlas plate 06 — corrected edition v2 (intake 2026-12-19 from EV_Atlas_Corrected_Artwork_Candidates.zip; 'a fixed earthly sanctuary' heading with 1 Kings 8:27; eight-stage progression retained). Original image16.jpg preserved, superseded.",
-      caption: "Atlas plate 06 — corrected edition v2 (intake 2026-12-19 from EV_Atlas_Corrected_Artwork_Candidates.zip; 'a fixed earthly sanctuary' heading with 1 Kings 8:27; eight-stage progression retained). Original image16.jpg preserved, superseded.",
+      src: "/api/biblical-atlas/artwork/image16_v3.png",
+      alt: "Atlas plate 06 — corrected edition v3 (intake 2026-12-20, supplied by David George as 06_The_Dwelling_of_God_v3.png; Solomon's Temple panel quotation now verbatim KJV: 'the heaven and heaven of heavens cannot contain thee' (1 Kings 8:27); 'a fixed earthly sanctuary' heading and eight-stage progression retained; opening clause of 1 Kings 8:27 remains omitted — recorded partial-quotation deviation for authorial judgement). Originals image16.jpg and image16_v2.png preserved, superseded.",
+      caption: "Atlas plate 06 — corrected edition v3 (intake 2026-12-20, supplied by David George as 06_The_Dwelling_of_God_v3.png; Solomon's Temple panel quotation now verbatim KJV: 'the heaven and heaven of heavens cannot contain thee' (1 Kings 8:27); 'a fixed earthly sanctuary' heading and eight-stage progression retained; opening clause of 1 Kings 8:27 remains omitted — recorded partial-quotation deviation for authorial judgement). Originals image16.jpg and image16_v2.png preserved, superseded.",
       artworkState: "approved",
     },
   ],

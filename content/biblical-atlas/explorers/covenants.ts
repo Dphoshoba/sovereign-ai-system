@@ -146,7 +146,7 @@ export const ATLAS_COVENANTS: readonly AtlasCovenant[] = [
     obligations:
       "Received rather than earned: a covenant of grace secured by Christ, not by the merit of the worshipper; faith and obedience flow from the transformed heart (Hebrews 8:10; Ephesians 2:8-10 — theological interpretation).",
     mediator:
-      "Christ is the Mediator and Surety (Hebrews 8:6; Hebrews 7:22; Hebrews 9:15; Hebrews 12:24) — the explicit New Testament statement.",
+      "Christ is the Surety of the better covenant (Hebrews 7:22) and its Mediator (Hebrews 8:6; Hebrews 9:15; Hebrews 12:24) — the explicit New Testament statement.",
     sign:
       "None formally designated in Scripture. The Lord's Supper remembers Christ's death rather than repeating His sacrifice (Luke 22:19; 1 Corinthians 11:23-26); Scripture does not label it a covenant sign, so none is invented here.",
     sacrificialProvision:
@@ -154,7 +154,7 @@ export const ATLAS_COVENANTS: readonly AtlasCovenant[] = [
     relationToPreceding:
       "Hebrews 8:13 concerns the former Mosaic covenant growing old — not cancellation of every earlier divine promise; the promise and oath of the Abrahamic covenant remain (Hebrews 6:13-18).",
     relationToChrist:
-      "He is simultaneously Mediator, Surety, sacrifice and everlasting High Priest of this covenant (Hebrews 7:22-25; Hebrews 8:6; Hebrews 9:15).",
+      "He is simultaneously Mediator, Surety, sacrifice and everlasting High Priest of this covenant (Hebrews 7:22-25; Hebrews 8:6; Hebrews 9:15) — Christ is the Surety of the better covenant.",
     scriptures: [ref("Jeremiah 31:31-34"), ref("Hebrews 8:6-13"), ref("Hebrews 9:11-15"), ref("Hebrews 10:10-18"), ref("Luke 22:20"), ref("1 Corinthians 11:23-26"), ref("Romans 11:1-2"), ref("Romans 11:17-29"), ref("Ephesians 2:11-22")],
     relatedChapterIds: ["ev-atlas-03-covenants-of-god", "ev-atlas-04-the-blood", "ev-atlas-05-priesthood", "ev-atlas-10-jesus-christ-the-centre"],
     relatedTimelineEventIds: ["tl-11-prophetic-revelation", "tl-14-cross-resurrection"],

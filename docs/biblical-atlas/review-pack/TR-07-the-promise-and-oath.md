@@ -1,7 +1,7 @@
 # TR-07 — The promise and oath
 **Review identifier:** TR-07 · **Decision owner:** David George (designated authorial reviewer — assignment pending explicit confirmation) · **Status:** AWAITING DECISION
-**Content version:** draft/unverified (all records) · **Content checksum (sha256/16 of the serialized teaching units below):** `e01beae121ced8a5`
-**Source file checksums:** `content/biblical-atlas/explorers/priesthood.ts`=`2400d37b7fe56e21…`
+**Content version:** draft/unverified (all records) · **Content checksum (sha256/16 of the serialized teaching units below):** `c928c91b92ff38b4`
+**Source file checksums:** `content/biblical-atlas/explorers/priesthood.ts`=`2f51858a353de455…`
 ## Foundational Scripture (as implemented)
 - Hebrews 7:11-17 (KJV)
 - Psalm 110:4 (KJV)
@@ -29,7 +29,7 @@ _Scripture:_ Hebrews 7:11-17 (KJV); Psalm 110:4 (KJV)
 
 *explorer priesthood · entry priesthood-two-oaths · classification: **theological-interpretation** · origin: manuscript*
 
-Hebrews 6:13-18 concerns God's promise and oath to Abraham — two immutable things giving strong consolation to those who flee for refuge; the oath itself was sworn by the Lord in Genesis 22:16-18 ('By myself have I sworn'). Hebrews 7:20-22 concerns the priestly appointment oath: 'The Lord sware and will not repent, Thou art a priest for ever after the order of Melchisedec.' (Hebrews 7:21's quotation-form; Psalm 110:4 in its own KJV wording reads 'The LORD hath sworn, and will not repent'.) These related passages should not be confused: the Abrahamic oath grounds the anchor of hope; the priestly oath grounds Christ's unchangeable priesthood, of which He is also the Surety (Hebrews 7:22). (Refined at authorial review EV-ATLAS-FINAL-002 §1 TR-07, 2026-12-19.)
+Hebrews 6:13-18 concerns God's promise and oath to Abraham — two immutable things giving strong consolation to those who flee for refuge; the oath itself was sworn by the Lord in Genesis 22:16-18 ('By myself have I sworn'). Hebrews 7:20-22 concerns the priestly appointment oath: 'The Lord sware and will not repent, Thou art a priest for ever after the order of Melchisedec.' (Hebrews 7:21's quotation-form; Psalm 110:4 in its own KJV wording reads 'The LORD hath sworn, and will not repent'.) These related passages should not be confused: the Abrahamic oath grounds the anchor of hope; the priestly oath grounds Christ's unchangeable priesthood: Christ is the Surety of the better covenant (Hebrews 7:22). (Refined at authorial review EV-ATLAS-FINAL-002 §1 TR-07, 2026-12-19; shared Hebrews 7:22 wording corrected at final reconciliation, 2026-12-20.)
 
 _Scripture:_ Hebrews 6:13-20 (KJV); Hebrews 7:20-22 (KJV); Psalm 110:4 (KJV); Genesis 22:16-18 (KJV)
 
@@ -58,7 +58,7 @@ Sacrificial ministry | Daily, repeated offerings that could not take away sins (
 Sanctuary | Earthly sanctuary, the pattern of things in the heavens (Hebrews 8:5; 9:1-11) | Heaven itself, the presence of God (Hebrews 9:24)
 Access to God | Restricted; the high priest alone, once a year (Hebrews 9:6-8) | Boldness to enter the holiest for all believers (Hebrews 10:19-22)
 Intercession | Priests who died; no continuing personal intercession (cf. Hebrews 7:23 — they were not suffered to continue by reason of death) | He ever liveth to make intercession (Hebrews 7:25)
-Covenant relationship | Ministry of the first covenant (Hebrews 8:7-9) | Mediator and Surety of a better covenant (Hebrews 7:22; 8:6)
+Covenant relationship | Ministry of the first covenant (Hebrews 8:7-9) | Christ is the Surety of the better covenant (Hebrews 7:22); Mediator of the better covenant (Hebrews 8:6)
 
 _Scripture:_ —
 ## Manuscript excerpt (supporting context — master docx `aa2a5eda30489a46…`)
@@ -100,8 +100,8 @@ _Scripture:_ —
 ## Related artwork
 | Asset | Title | Classification | Corrections |
 |---|---|---|---|
-| image13.jpg (atlas-plate-03) | Atlas plate 03 — The Covenants of God | theological-interpretation | corr-moses-aaron-offices — Moses and Aaron offices must never be merged. (open) |
-| image15.jpg (atlas-plate-05) | Atlas plate 05 — The Priesthood | illustrative-typology | corr-anchor-within-veil — Anchor must be entirely within the heavenly veil. (open) |
+| image13_v2.png (atlas-plate-03) | Atlas plate 03 — The Covenants of God (corrected edition v2) | theological-interpretation | corr-moses-aaron-offices — Moses and Aaron offices must never be merged. (verified) |
+| image15_v2.png (atlas-plate-05) | Atlas plate 05 — The Priesthood (corrected edition v2) | illustrative-typology | corr-anchor-within-veil — Anchor must be entirely within the heavenly veil. (verified) |
 | image20.jpg (atlas-plate-10) | Atlas plate 10 — Jesus Christ, The Centre | illustrative-typology | corr-perfect-sacrifice-distinction — Repeated former sacrifices vs Christ's perfect sacrifice must be visually distinguished. (open) |
 ## Proposed correction
 None proposed by the agent.

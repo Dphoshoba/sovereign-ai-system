@@ -31,3 +31,13 @@ Source: `C:\Users\David\Downloads\EV_Atlas_Corrected_Artwork_Candidates.zip` (6 
 | `image17_v2.png` | image17.jpg | 3,306,923 | `ec281ef7df5e9d06…` | PASS: verbatim label "Ark of Salvation is an illustrative analogy, not a formal biblical title for Christ"; comparison table; anchor-within-veil panel. **Cosmetic:** single chain meets anchor's lower shank, not top ring (artistic; supplier manifest disclosed it) |
 
 **Acceptance:** David George, 2026-12-19 (intake + verification authorisation message; files inspected by agent against the approved specifications before registration). Originals image12/13/15/16/17.jpg and the approved R8 panorama (`epilogue-panorama-rod-dove_v1.png`) unchanged — checksums in `sources.ts` inventory. Remaining open: front matter (E.5, David's acceptance), plate 10 polish + R9 (deferred aesthetic).
+
+## Intake record — plate 06 corrected edition v3 (2026-12-20, FINAL-005 §3)
+
+Source: `C:\Users\David\Downloads\06_The_Dwelling_of_God_v3.png`, supplied by David George.
+
+| File (intaken) | Supersedes | Bytes | sha256 | Inspection verdict (agent, full resolution) |
+|---|---|---|---|---|
+| `image16_v3.png` | image16_v2.png (preserved; which superseded image16.jpg, preserved) | 3,036,427 | `d71df7141bc6df68c59d910274ab91bfc45f1766d9a28a51c2d19d4f56db79dd` | PASS vs E.4 spec: Solomon's Temple quotation now verbatim KJV "the heaven and heaven of heavens cannot contain thee" (1 Kings 8:27) — v2 read "Heaven and the heaven of heavens…"; "A fixed earthly sanctuary" heading, eight-stage progression, Revelation 21:22 banner retained. **Residual deviation:** opening clause "But will God indeed dwell on the earth?" still omitted — partial quotation with attribution, negation intact; referred for authorial judgement |
+
+Thumbnail `thumb_image16_v3.jpg` (420×236, sha256 `0350b84ceaf9b22bd61b9839ba262d7ebcb503700512654e8c6711ccec5905c6`). Registered: `sources.ts` inventory, `resource-files.ts` thumbnail list, `gallery.ts` plate 06 entry (approved/approved, provenance with checksum), `chapters/dwelling-of-god.ts` illustration record (approved). Gallery/tests updated (superseded list now includes image16_v2.png; thumbnail count 18). Exact spec-vs-file wording: `e9-deviation-verification.md`.

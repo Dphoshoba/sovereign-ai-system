@@ -131,6 +131,17 @@ via the contents list; sign each decision block (or reply in chat quoting the se
 
     # ---------- A: executive ----------
     add('<h2 id="a">A — Executive summary &amp; milestone dispositions</h2>')
+    add("""<h3>A.0 — Current resolved state (FINAL-005 reconciliation, 2026-12-20/21)</h3>
+<p><em>Historical findings below are preserved verbatim; this board states what has since resolved.</em></p>
+<table><thead><tr><th>Historical finding</th><th>Current state</th></tr></thead><tbody>
+<tr><td>C.1–C.12 area texts awaiting acceptance</td><td><strong>CONFIRMED (FINAL-005 §1)</strong> subject to the shared Hebrews 7:22 wording, now corrected everywhere to “Christ is the Surety of the better covenant” + regression pin</td></tr>
+<tr><td>E.5 front matter pending acceptance</td><td><strong>ACCEPTED (FINAL-005 §2)</strong> on the documented full-resolution inspection (PASS)</td></tr>
+<tr><td>E.9 four deviations awaiting judgement</td><td><strong>Plates 02/05/07 ACCEPTED (FINAL-005 §3)</strong>; plate 06 superseded by <strong>v3</strong> (verbatim-KJV quotation verified); residual opening-clause omission recorded for judgement — exact wording record: <code>e9-deviation-verification.md</code> (section E.10)</td></tr>
+<tr><td>94-slide deck vs approved 108-slide original</td><td><strong>RECONCILED:</strong> 113 slides — discuss/life slides + foundational readings + original visual design restored; single remaining textual divergence is the authorised TR-03 rewrite (section J)</td></tr>
+<tr><td>F.1 epilogue proportions indeterminate (bounds)</td><td><strong>EXACTLY MEASURED</strong> on the final publications: companion study 24.723% (within guideline); teaching manuscript 28.420% and presentation 27.354% <strong>exceed</strong> the 25% guideline — F.1 resolution still required (permission / density / UK exclusion); Psalm 110:1–7 exposition preserved complete (section F.2)</td></tr>
+<tr><td>J collection acceptance</td><td><strong>CONDITIONAL</strong> pending this reconciliation's completion (walkthrough + permissions gate)</td></tr>
+<tr><td>Production HOLD</td><td><strong>IN FORCE</strong> until permissions + walkthrough gates resolve and separate M10 authorisation</td></tr>
+</tbody></table>""")
     add(md_html(DOCS / "consolidated-authorial-review.md"))
     add(decision("a", "A — Consolidated review dossier (status board & area summaries)"))
 
@@ -242,6 +253,8 @@ top ring (disclosed in the supplier manifest; no doctrinal effect). Accept as ar
 <p><strong>E.5 front matter:</strong> the full-resolution inspection is complete (PASS — zero spelling/reference errors;
 five covenants per TR-04). Acceptance is ready for your signature below.</p>""")
     add(decision("e9", "E.9 Consolidated artwork judgement items (accept all four as delivered / specify v3 corrections)"))
+    add("<h3>E.10 — Exact deviation wording vs approved specifications (FINAL-005 §2 record)</h3>")
+    add(md_html(DOCS / "e9-deviation-verification.md"))
 
     # ---------- F: permissions ----------
     add('<h2 id="f">F — Scripture permissions: mentions vs quoted verses</h2>')
@@ -259,12 +272,30 @@ five covenants per TR-04). Acceptance is ready for your signature below.</p>""")
         "Cambridge UP no-permission guidelines (≤500 quoted verses, &lt;25% of each work, acknowledgement included); "
         "the <strong>four epilogue candidate documents straddle the 25% line between bounds</strong> (≈12–13% lower, "
         "≈30–37% upper) — an indeterminate zone flagged below. The earlier “workbook likely exceeds 25%” reading "
-        "stands withdrawn (its actual bounds: 0.6–2.1%). "
-        "<strong>Your decision (F.1):</strong> (a) rely on the guideline + ship the acknowledgement, or "
+        "stands withdrawn (its actual bounds: 0.6–2.1%). ")
+    add("""<h3>F.2 — Exact word-level measurements of the FINAL publications (2026-12-21)</h3>
+<p><em>Supersedes the bound-based indeterminate zone above (historical).</em> Method: greedy longest-run exact
+match of document words against KJV verse word sequences (≥5 words, runs never cross a verse boundary);
+proportion = exact quoted words ÷ document words. Evidence: <code>review-pack/exact-quotation-measurements.json</code>.</p>
+<table><thead><tr><th>Final publication</th><th>Quoted words / document words</th><th>Exact proportion</th><th>25% guideline</th></tr></thead><tbody>""")
+    em = PACK / "exact-quotation-measurements.json"
+    if em.exists():
+        for r in json.loads(em.read_text())["results"]:
+            over = r["exactProportionPct"] > 25
+            add(f"<tr><td>{r['work']}</td><td>{r['exactQuotedWords']:,} / {r['docWords']:,}</td>"
+                f"<td><strong>{r['exactProportionPct']}%</strong></td>"
+                f"<td>{'EXCEEDS — F.1 resolution required' if over else 'within'}</td></tr>")
+    add("""</tbody></table>
+<p>The two exceeding documents are the short Psalm 110 exposition publications; their verbatim quotation of
+Psalm 110:1–7 is authorially mandated (FINAL-002 §1 TR-14) and <strong>preserved in full</strong>. No permission is
+assumed or inferred; the CUP draft (F.1) is refreshed with these figures and remains unauthorised for sending.</p>""")
+    add("<p><strong>Your decision (F.1):</strong> (a) rely on the guideline + ship the acknowledgement, or "
         "(b) send the courtesy/confirmation request anyway (recommended if any commercial use, print run, or "
-        "territorial doubt exists), and (c) confirm non-commercial purpose. Commercial distribution requires "
-        "written permission regardless of quantity. Reconfirm quantities after the §8 coordinated regeneration "
-        "(re-run one command: <code>scripts/atlas/audit_quoted_verses.py</code>) and re-verify the live CUP page "
+        "territorial doubt exists), and (c) confirm non-commercial purpose; for the two exceeding documents choose "
+        "permission / density adjustment / UK exclusion. Commercial distribution requires "
+        "written permission regardless of quantity. Reconfirm quantities after any future regeneration "
+        "(re-run one command: <code>scripts/atlas/audit_quoted_verses.py</code> + "
+        "<code>scripts/atlas/exact_quotation_measurements.py</code>) and re-verify the live CUP page "
         "before publication.</p>")
     qv = PACK / "quoted-verse-evidence.json"
     if qv.exists():
@@ -388,6 +419,17 @@ release-candidate tree; Windows browser reaches WSL via localhost). Sign in at
             "<tbody>" + "".join(rows) + "</tbody></table>")
         add("<p><strong>Post-regeneration permissions re-audit:</strong> the quoted-verse audit (Section F) covers "
             "regenerated documents; per-work proportions of the regenerated collection are reported there.</p>")
+        add("<p><strong>Deck reconciliation vs the approved 108-slide original (FINAL-005 §5):</strong> the regenerated "
+            "master presentation now carries <strong>113 slides</strong> in the original's visual design (navy/cream "
+            "grounds, gold/teal bands, eyebrow + footer + page-number chrome, Aptos sizes) with the omitted teaching "
+            "material restored — per-chapter foundational readings + opening notes, “Discuss and respond” question "
+            "slides and the “Take the teaching into life” charge (verbatim original wording), plus speaker notes on "
+            "every slide. Machine reconciliation (<code>compare_decks.py</code>, 4-gram coverage): "
+            "<strong>107 of 108 original slides fully covered</strong>; the single residual divergence is slide 16 "
+            "(“The promised and prepared body”), whose body was <em>authorially rewritten</em> under FINAL-002 §1 TR-03 "
+            "(conception by the Holy Ghost / prepared body) — an approved replacement, not an omission. No filler "
+            "slides were manufactured; the additional slides are the restored material plus the epilogue, which the "
+            "original predates.</p>")
     else:
         add('<p class="pending">Regeneration not yet executed at package build time.</p>')
     add(decision("j", "J — Regenerated master collection v1 (accept / specify corrections)"))
@@ -398,15 +440,15 @@ release-candidate tree; Windows browser reaches WSL via localhost). Sign in at
 <tr><td>B.2</td><td>TR-01 final confirmation</td><td><a href="#b1">B.2</a></td><td><strong>DECIDED — CONFIRMED (FINAL-002)</strong></td></tr>
 <tr><td>B.3</td><td>TR-02 final confirmation</td><td><a href="#b2">B.3</a></td><td><strong>DECIDED — CONFIRMED (FINAL-002)</strong></td></tr>
 """ + "".join(
-        f'<tr><td>C.{i-2}</td><td>{title} area decision</td><td><a href="#c{i}">C.{i-2}</a></td><td>refinement IMPLEMENTED + pinned (FINAL-002 §1) — <strong>your acceptance of the implemented text</strong>:&nbsp;</td></tr>\n'
+        f'<tr><td>C.{i-2}</td><td>{title} area decision</td><td><a href="#c{i}">C.{i-2}</a></td><td><strong>DECIDED — CONFIRMED (FINAL-005 §1)</strong>, subject to the shared Hebrews 7:22 wording (implemented + pinned)</td></tr>\n'
         for i, (_, title) in enumerate(trs, 3)) + """
 <tr><td>D</td><td>Objective-corrections ledger ratification</td><td><a href="#d">D</a></td><td><strong>DECIDED — RATIFIED (FINAL-002)</strong></td></tr>
 <tr><td>E.2</td><td>Plate 02 correction spec</td><td><a href="#e2">E.2</a></td><td><strong>DECIDED — APPROVED (FINAL-002); corrected edition intaken + inspected</strong></td></tr>
 <tr><td>E.4</td><td>Plate 06 correction spec</td><td><a href="#e4">E.4</a></td><td><strong>DECIDED — APPROVED (FINAL-002); corrected edition intaken + inspected</strong></td></tr>
-<tr><td>E.5</td><td>Front-matter proof</td><td><a href="#e5">E.5</a></td><td>inspection PASS — <strong>your acceptance</strong>:&nbsp;</td></tr>
+<tr><td>E.5</td><td>Front-matter proof</td><td><a href="#e5">E.5</a></td><td><strong>DECIDED — ACCEPTED (FINAL-005 §2)</strong> on the documented inspection</td></tr>
 <tr><td>E.6</td><td>Substantive/aesthetic classification</td><td><a href="#e6">E.6</a></td><td><strong>DECIDED (FINAL-002 policy); classification recorded</strong></td></tr>
-<tr><td>E.9</td><td>Consolidated artwork judgement items (4 deviations)</td><td><a href="#e9">E.9</a></td><td>&nbsp;</td></tr>
-<tr><td>F.1</td><td>Cambridge UP request — authorise sending? + non-commercial confirmation + distribution details; 25%-indeterminate-zone resolution for the four epilogue documents</td><td><a href="#f1">F.1</a></td><td>&nbsp;</td></tr>
+<tr><td>E.9</td><td>Consolidated artwork judgement items</td><td><a href="#e9">E.9</a></td><td><strong>DECIDED (FINAL-005 §3): plates 02/05/07 accepted; plate 06 → v3 intaken (verbatim KJV verified); residual opening-clause omission referred</strong> (E.10 wording record)</td></tr>
+<tr><td>F.1</td><td>Cambridge UP request — authorise sending? + non-commercial confirmation + distribution details; resolution for the two exactly-measured exceeding documents (manuscript 28.420%, presentation 27.354%)</td><td><a href="#f1">F.1</a></td><td>&nbsp;</td></tr>
 <tr><td>G</td><td>Release scope</td><td><a href="#g">G</a></td><td><strong>DECIDED — OPTION A ADOPTED (FINAL-002)</strong></td></tr>
 <tr><td>H</td><td>Walkthrough outcome</td><td><a href="#h">H</a></td><td>awaiting your credential session:&nbsp;</td></tr>
 <tr><td>J</td><td>Regenerated master collection v1 — accept?</td><td><a href="#j">J</a></td><td>&nbsp;</td></tr>
@@ -418,19 +460,22 @@ release-candidate tree; Windows browser reaches WSL via localhost). Sign in at
     # ---------- L: M10 recommendation ----------
     add('<h2 id="m10">L — M10 recommendation (evidence-backed)</h2>')
     add("""<p><strong>Recommendation: CONDITIONAL GO for M10</strong> (final publication integration), conditional on:
-(a) your E.5/E.9/J acceptances above; (b) the F.1 permissions posture (registered works are within the Cambridge UP
-no-permission guidelines on the audited bounds; the four epilogue documents sit in the 25%-indeterminate zone and
-need your chosen resolution); (c) your authenticated walkthrough (Section H).</p>
-<p><strong>Evidence base:</strong> atlas suite 165/165 with 12 FINAL-002 regression pins · tsc 0 · eslint 0 ·
-production build exit 0 (systemd-scope recipe, release-candidate-report.md) · exact-name baseline reproduction vs
-06R with zero attributable regressions (m09-baseline-comparison.md) · integration rehearsal at current HEAD: exactly
-one predicted conflict (<code>vercel.json</code>, union recipe in final-release-runbook.md; ignoreCommand confirmed on
-origin/main) · corrected artwork intaken under governance with verified checksums; originals + R8 preserved ·
-fail-closed artwork/resource routes re-probed (307/404 anonymous) · storage 56.5 MiB + regenerated collection
-(Section J) · Scripture index regenerated with every reference KJV-translated and range-validated by the audit.</p>
-<p><strong>Remaining human gates (not engineering):</strong> E.5 acceptance, E.9 deviation judgements, J collection
-acceptance, F.1 decision + distribution details, walkthrough session, M10 GO. Production integration, deployment,
-provisioning and any external correspondence remain unexecuted pending your explicit authorisation (FINAL-002 §7).</p>""")
+(a) the F.1 permissions resolution for the two exactly-measured exceeding publications (epilogue teaching
+manuscript 28.420%, epilogue presentation 27.354% — written permission, density adjustment, or UK-distribution
+exclusion; the companion study at 24.723% is within the guideline on a narrow margin); (b) your authenticated
+walkthrough (Section H, FINAL-005 §10 scope); (c) your J acceptance of the regenerated collection; (d) your
+judgement on the plate 06 v3 residual opening-clause omission (E.9/E.10).</p>
+<p><strong>Evidence base (final release candidate, post-reconciliation):</strong> atlas suite 166/166 incl. the
+Hebrews 7:22 shared-wording pin · tsc 0 · eslint 0 · regenerated collection v1: 33 files, all manifest sha256
+verified on disk, zip integrity clean · master presentation reconciled to the approved 108-slide original
+(113 slides, 107/108 covered, single divergence = authorised TR-03 rewrite) · plate 06 v3 intaken under
+governance with checksums; predecessors + R8 preserved (R8 re-verified unchanged) · exact word-level quotation
+measurements on every final publication · integration rehearsal + fail-closed probes + storage refreshed at the
+final candidate (Section I / m07 document) · production build against the final candidate (release-candidate
+report addendum).</p>
+<p><strong>Remaining human gates (not engineering):</strong> F.1 resolution + distribution details, walkthrough
+session, J acceptance, plate 06 residual judgement, M10 GO. Production integration, deployment, provisioning and
+any external correspondence remain unexecuted pending your explicit authorisation (FINAL-002 §7 / FINAL-005).</p>""")
     add(decision("m10", "L — M10 (GO conditional on the above / HOLD)"))
 
     html = ("<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\">"

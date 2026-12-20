@@ -107,6 +107,11 @@ const sources: AtlasSources = {
       "bytes": 3261362
     },
     {
+      "file": "image16_v3.png",
+      "sha256": "d71df7141bc6df68c59d910274ab91bfc45f1766d9a28a51c2d19d4f56db79dd",
+      "bytes": 3036427
+    },
+    {
       "file": "image17_v2.png",
       "sha256": "ec281ef7df5e9d06d6474dc2c94e29a8b5de6e1da5ef77972c2d3d6141dd1285",
       "bytes": 3306923

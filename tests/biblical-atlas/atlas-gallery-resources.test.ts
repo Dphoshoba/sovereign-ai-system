@@ -47,10 +47,10 @@ describe("illustration gallery registry integrity (EV-ATLAS-05 §4)", () => {
   it("registers exactly the imported plates plus approved intake plates, joined to the inventory", () => {
     expect(ATLAS_GALLERY_PLATES).toHaveLength(12)
     expect(new Set(ATLAS_GALLERY_PLATES.map((p) => p.file)).size).toBe(12)
-    // The gallery serves the current editions (five corrected v2 + unchanged
-    // originals + front matter + R8 master); the inventory additionally preserves
-    // the five superseded originals (FINAL-002 §3: originals never overwritten).
-    const superseded = ["image12.jpg", "image13.jpg", "image15.jpg", "image16.jpg", "image17.jpg"]
+    // The gallery serves the current editions (four corrected v2 + plate 06 v3 +
+    // unchanged originals + front matter + R8 master); the inventory additionally
+    // preserves every superseded edition (FINAL-002 §3: editions never overwritten).
+    const superseded = ["image12.jpg", "image13.jpg", "image15.jpg", "image16.jpg", "image17.jpg", "image16_v2.png"]
     for (const file of ATLAS_GALLERY_PLATES.map((p) => p.file)) {
       expect(ATLAS_ARTWORK_INVENTORY.some((a) => a.file === file), file).toBe(true)
     }
@@ -101,11 +101,16 @@ describe("illustration gallery registry integrity (EV-ATLAS-05 §4)", () => {
         expect(plate.provenance).toContain("1d58439bd3919e1b")
         continue
       }
-      if (plate.file.endsWith("_v2.png")) {
-        // FINAL-002 §3 intake (2026-12-19): corrected editions inspected + accepted.
+      if (/_v[23]\.png$/.test(plate.file)) {
+        // FINAL-002 §3 intake (2026-12-19) + FINAL-005 §3 plate 06 v3 (2026-12-20):
+        // corrected editions inspected + accepted.
         expect(plate.editorialStatus, plate.file).toBe("approved")
         expect(plate.artworkVerification, plate.file).toBe("approved")
-        expect(plate.provenance, plate.file).toContain("EV_Atlas_Corrected_Artwork_Candidates.zip")
+        if (plate.file === "image16_v3.png") {
+          expect(plate.provenance, plate.file).toContain("06_The_Dwelling_of_God_v3.png")
+        } else {
+          expect(plate.provenance, plate.file).toContain("EV_Atlas_Corrected_Artwork_Candidates.zip")
+        }
         continue
       }
       expect(plate.editorialStatus).toBe("draft")
@@ -133,7 +138,7 @@ describe("illustration gallery registry integrity (EV-ATLAS-05 §4)", () => {
   })
 
   it("generated thumbnails exist on disk, are listed, and reuse the protected route", () => {
-    expect(THUMBNAIL_FILES).toHaveLength(17)
+    expect(THUMBNAIL_FILES).toHaveLength(18)
     for (const thumb of THUMBNAIL_FILES) {
       expect(thumb.file).toMatch(/^thumb_(image\d+|[a-z0-9-]+_v\d+)\.jpg$/)
       const path = join(artworkRoot, thumb.file)

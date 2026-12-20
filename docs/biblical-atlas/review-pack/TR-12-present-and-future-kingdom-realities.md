@@ -152,9 +152,9 @@ _Scripture:_ —
 ## Related artwork
 | Asset | Title | Classification | Corrections |
 |---|---|---|---|
-| image13.jpg (atlas-plate-03) | Atlas plate 03 — The Covenants of God | theological-interpretation | corr-moses-aaron-offices — Moses and Aaron offices must never be merged. (open) |
-| image15.jpg (atlas-plate-05) | Atlas plate 05 — The Priesthood | illustrative-typology | corr-anchor-within-veil — Anchor must be entirely within the heavenly veil. (open) |
-| image17.jpg (atlas-plate-07) | Atlas plate 07 — Salvation | illustrative-typology | none registered |
+| image13_v2.png (atlas-plate-03) | Atlas plate 03 — The Covenants of God (corrected edition v2) | theological-interpretation | corr-moses-aaron-offices — Moses and Aaron offices must never be merged. (verified) |
+| image15_v2.png (atlas-plate-05) | Atlas plate 05 — The Priesthood (corrected edition v2) | illustrative-typology | corr-anchor-within-veil — Anchor must be entirely within the heavenly veil. (verified) |
+| image17_v2.png (atlas-plate-07) | Atlas plate 07 — Salvation (corrected edition v2) | illustrative-typology | none registered |
 | image18.jpg (atlas-plate-08) | Atlas plate 08 — The Kingdom of God | theological-interpretation | corr-sovereignty-never-lost — Kingdom plate must not imply God's sovereignty was lost or legally transferred to Satan. (open) |
 | image20.jpg (atlas-plate-10) | Atlas plate 10 — Jesus Christ, The Centre | illustrative-typology | corr-perfect-sacrifice-distinction — Repeated former sacrifices vs Christ's perfect sacrifice must be visually distinguished. (open) |
 ## Proposed correction

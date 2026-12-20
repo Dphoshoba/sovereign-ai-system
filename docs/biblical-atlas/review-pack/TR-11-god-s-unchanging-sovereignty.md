@@ -184,7 +184,7 @@ _Scripture:_ —
 ## Related artwork
 | Asset | Title | Classification | Corrections |
 |---|---|---|---|
-| image13.jpg (atlas-plate-03) | Atlas plate 03 — The Covenants of God | theological-interpretation | corr-moses-aaron-offices — Moses and Aaron offices must never be merged. (open) |
+| image13_v2.png (atlas-plate-03) | Atlas plate 03 — The Covenants of God (corrected edition v2) | theological-interpretation | corr-moses-aaron-offices — Moses and Aaron offices must never be merged. (verified) |
 | image18.jpg (atlas-plate-08) | Atlas plate 08 — The Kingdom of God | theological-interpretation | corr-sovereignty-never-lost — Kingdom plate must not imply God's sovereignty was lost or legally transferred to Satan. (open) |
 ## Proposed correction
 Artwork correction required (B3); no teaching-text change proposed.

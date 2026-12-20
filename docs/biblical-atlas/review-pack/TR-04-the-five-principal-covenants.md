@@ -1,7 +1,7 @@
 # TR-04 — The five principal covenants
 **Review identifier:** TR-04 · **Decision owner:** David George (designated authorial reviewer — assignment pending explicit confirmation) · **Status:** AWAITING DECISION
-**Content version:** draft/unverified (all records) · **Content checksum (sha256/16 of the serialized teaching units below):** `03e0f1056a94b56d`
-**Source file checksums:** `content/biblical-atlas/chapters/covenants-of-god.ts`=`45182e5a9f62eb29…` · `lib/biblical-atlas/explorer.ts`=`ac6675b58e129e48…`
+**Content version:** draft/unverified (all records) · **Content checksum (sha256/16 of the serialized teaching units below):** `4442a78214a4c334`
+**Source file checksums:** `content/biblical-atlas/chapters/covenants-of-god.ts`=`9b1793e5c4bb9097…` · `lib/biblical-atlas/explorer.ts`=`ac6675b58e129e48…`
 ## Foundational Scripture (as implemented)
 - Jeremiah 31:31–34 (KJV)
 - Hebrews 8:6–13 (KJV)
@@ -84,7 +84,7 @@ _Scripture:_ —
 
 *chapter 3 · teaching section*
 
-Jeremiah 31:31–34 and Hebrews 8:10–12 reveal four provisions: inward transformation, relationship with God, knowledge of God and forgiveness. Christ is the Mediator and Surety (Hebrews 8:6; 7:22). Hebrews 8:13 concerns the former Mosaic covenant, not cancellation of every earlier divine promise.
+Jeremiah 31:31–34 and Hebrews 8:10–12 reveal four provisions: inward transformation, relationship with God, knowledge of God and forgiveness. Christ is the Surety of the better covenant (Hebrews 7:22) and its Mediator (Hebrews 8:6). Hebrews 8:13 concerns the former Mosaic covenant, not cancellation of every earlier divine promise.
 
 _Scripture:_ —
 
@@ -218,11 +218,11 @@ Promised by Jeremiah to Israel in the shadow of exile — 'Behold, the days come
 Parties: Jeremiah's original context: the house of Israel and the house of Judah (Jeremiah 31:31). New Testament application extends participation to Gentiles by faith, grafted in (Romans 11:17-24; Ephesians 2:11-22) — without erasing Israel, for 'God hath not cast away his people' (Romans 11:1-2).
 Promises: Transformation — God's laws written on hearts (Hebrews 8:10); Relationship — 'I will be to them a God, and they shall be to me a people' (Hebrews 8:10); Revelation — 'all shall know me' (Hebrews 8:11); Forgiveness — sins and iniquities remembered no more (Hebrews 8:12)
 Obligations: Received rather than earned: a covenant of grace secured by Christ, not by the merit of the worshipper; faith and obedience flow from the transformed heart (Hebrews 8:10; Ephesians 2:8-10 — theological interpretation).
-Mediator: Christ is the Mediator and Surety (Hebrews 8:6; Hebrews 7:22; Hebrews 9:15; Hebrews 12:24) — the explicit New Testament statement.
+Mediator: Christ is the Surety of the better covenant (Hebrews 7:22) and its Mediator (Hebrews 8:6; Hebrews 9:15; Hebrews 12:24) — the explicit New Testament statement.
 Sign: None formally designated in Scripture. The Lord's Supper remembers Christ's death rather than repeating His sacrifice (Luke 22:19; 1 Corinthians 11:23-26); Scripture does not label it a covenant sign, so none is invented here.
 Sacrificial provision: Christ's one offering of Himself obtains eternal redemption (Hebrews 9:11-15, 26; 10:10-14); the cup is 'the new testament in my blood' (Luke 22:20).
 Relation to preceding: Hebrews 8:13 concerns the former Mosaic covenant growing old — not cancellation of every earlier divine promise; the promise and oath of the Abrahamic covenant remain (Hebrews 6:13-18).
-Relation to Christ: He is simultaneously Mediator, Surety, sacrifice and everlasting High Priest of this covenant (Hebrews 7:22-25; Hebrews 8:6; Hebrews 9:15).
+Relation to Christ: He is simultaneously Mediator, Surety, sacrifice and everlasting High Priest of this covenant (Hebrews 7:22-25; Hebrews 8:6; Hebrews 9:15) — Christ is the Surety of the better covenant.
 
 _Scripture:_ Jeremiah 31:31-34 (KJV); Hebrews 8:6-13 (KJV); Hebrews 9:11-15 (KJV); Hebrews 10:10-18 (KJV); Luke 22:20 (KJV); 1 Corinthians 11:23-26 (KJV); Romans 11:1-2 (KJV); Romans 11:17-29 (KJV); Ephesians 2:11-22 (KJV)
 
@@ -373,7 +373,7 @@ _Scripture:_ —
 ## Related artwork
 | Asset | Title | Classification | Corrections |
 |---|---|---|---|
-| image13.jpg (atlas-plate-03) | Atlas plate 03 — The Covenants of God | theological-interpretation | corr-moses-aaron-offices — Moses and Aaron offices must never be merged. (open) |
+| image13_v2.png (atlas-plate-03) | Atlas plate 03 — The Covenants of God (corrected edition v2) | theological-interpretation | corr-moses-aaron-offices — Moses and Aaron offices must never be merged. (verified) |
 ## Proposed correction
 Editorial (B6, human decision): normalise or keep the elided '9:15' reference. No agent-side change proposed.
 ## Decision (completed ONLY from David George's explicit words — never inferred, never blanket)

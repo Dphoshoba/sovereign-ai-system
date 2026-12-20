@@ -59,7 +59,7 @@ const chapter: AtlasChapterContent = {
     },
     {
       heading: "The New Covenant",
-      body: "Jeremiah 31:31–34 and Hebrews 8:10–12 reveal four provisions: inward transformation, relationship with God, knowledge of God and forgiveness. Christ is the Mediator and Surety (Hebrews 8:6; 7:22). Hebrews 8:13 concerns the former Mosaic covenant, not cancellation of every earlier divine promise.",
+      body: "Jeremiah 31:31–34 and Hebrews 8:10–12 reveal four provisions: inward transformation, relationship with God, knowledge of God and forgiveness. Christ is the Surety of the better covenant (Hebrews 7:22) and its Mediator (Hebrews 8:6). Hebrews 8:13 concerns the former Mosaic covenant, not cancellation of every earlier divine promise.",
       furtherReading: [],
     },
     {

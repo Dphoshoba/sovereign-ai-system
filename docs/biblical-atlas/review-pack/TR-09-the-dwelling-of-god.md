@@ -1,7 +1,7 @@
 # TR-09 — The dwelling of God
 **Review identifier:** TR-09 · **Decision owner:** David George (designated authorial reviewer — assignment pending explicit confirmation) · **Status:** AWAITING DECISION
 **Content version:** draft/unverified (all records) · **Content checksum (sha256/16 of the serialized teaching units below):** `a418994652459ad5`
-**Source file checksums:** `content/biblical-atlas/chapters/dwelling-of-god.ts`=`072a559af82441a1…` · `content/biblical-atlas/explorers/dwelling.ts`=`a6f401aeeab703e7…`
+**Source file checksums:** `content/biblical-atlas/chapters/dwelling-of-god.ts`=`970a4d4d5d06cf80…` · `content/biblical-atlas/explorers/dwelling.ts`=`a6f401aeeab703e7…`
 ## Foundational Scripture (as implemented)
 - Exodus 25:8 (KJV)
 - 40:34–38 (KJV)
@@ -221,7 +221,7 @@ _Scripture:_ Revelation 21:3 (KJV); Revelation 21:22 (KJV); Revelation 22:4 (KJV
 ## Related artwork
 | Asset | Title | Classification | Corrections |
 |---|---|---|---|
-| image16.jpg (atlas-plate-06) | Atlas plate 06 — The Dwelling of God | theological-interpretation | corr-temple-fixed-sanctuary — Solomon's Temple must read as a fixed earthly sanctuary. (open) |
+| image16_v3.png (atlas-plate-06) | Atlas plate 06 — The Dwelling of God (corrected edition v3) | theological-interpretation | corr-temple-fixed-sanctuary — Solomon's Temple must read as a fixed earthly sanctuary. (verified) |
 | image19.jpg (atlas-plate-09) | Atlas plate 09 — Paradise Lost to Paradise Restored | theological-interpretation | corr-sun-moon-no-need — New Jerusalem plate must not teach that sun and moon cease to exist. (open) |
 ## Proposed correction
 Artwork correction required (B3); no teaching-text change proposed.

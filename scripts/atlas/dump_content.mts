@@ -29,7 +29,7 @@ const dump = {
   explorers: [...THEME_EXPLORERS, EPILOGUE_EXPLORER].map((e) => ({
     id: e.id,
     title: e.title,
-    introduction: e.introduction,
+    introduction: (e as { introduction?: string }).introduction ?? null,
     entries: e.entries,
     comparisonTables: e.comparisonTables,
     illustration: e.illustration ?? null,

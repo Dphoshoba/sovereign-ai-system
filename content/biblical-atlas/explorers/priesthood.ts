@@ -45,7 +45,7 @@ const priesthood: AtlasThemeExplorer = {
         ["Sanctuary", "Earthly sanctuary, the pattern of things in the heavens (Hebrews 8:5; 9:1-11)", "Heaven itself, the presence of God (Hebrews 9:24)"],
         ["Access to God", "Restricted; the high priest alone, once a year (Hebrews 9:6-8)", "Boldness to enter the holiest for all believers (Hebrews 10:19-22)"],
         ["Intercession", "Priests who died; no continuing personal intercession (cf. Hebrews 7:23 — they were not suffered to continue by reason of death)", "He ever liveth to make intercession (Hebrews 7:25)"],
-        ["Covenant relationship", "Ministry of the first covenant (Hebrews 8:7-9)", "Mediator and Surety of a better covenant (Hebrews 7:22; 8:6)"],
+        ["Covenant relationship", "Ministry of the first covenant (Hebrews 8:7-9)", "Christ is the Surety of the better covenant (Hebrews 7:22); Mediator of the better covenant (Hebrews 8:6)"],
       ],
     },
   ],
@@ -91,7 +91,7 @@ const priesthood: AtlasThemeExplorer = {
       id: "priesthood-two-oaths",
       heading: "Two oaths distinguished — Hebrews 6 and Hebrews 7",
       body:
-        "Hebrews 6:13-18 concerns God's promise and oath to Abraham — two immutable things giving strong consolation to those who flee for refuge; the oath itself was sworn by the Lord in Genesis 22:16-18 ('By myself have I sworn'). Hebrews 7:20-22 concerns the priestly appointment oath: 'The Lord sware and will not repent, Thou art a priest for ever after the order of Melchisedec.' (Hebrews 7:21's quotation-form; Psalm 110:4 in its own KJV wording reads 'The LORD hath sworn, and will not repent'.) These related passages should not be confused: the Abrahamic oath grounds the anchor of hope; the priestly oath grounds Christ's unchangeable priesthood, of which He is also the Surety (Hebrews 7:22). (Refined at authorial review EV-ATLAS-FINAL-002 §1 TR-07, 2026-12-19.)",
+        "Hebrews 6:13-18 concerns God's promise and oath to Abraham — two immutable things giving strong consolation to those who flee for refuge; the oath itself was sworn by the Lord in Genesis 22:16-18 ('By myself have I sworn'). Hebrews 7:20-22 concerns the priestly appointment oath: 'The Lord sware and will not repent, Thou art a priest for ever after the order of Melchisedec.' (Hebrews 7:21's quotation-form; Psalm 110:4 in its own KJV wording reads 'The LORD hath sworn, and will not repent'.) These related passages should not be confused: the Abrahamic oath grounds the anchor of hope; the priestly oath grounds Christ's unchangeable priesthood: Christ is the Surety of the better covenant (Hebrews 7:22). (Refined at authorial review EV-ATLAS-FINAL-002 §1 TR-07, 2026-12-19; shared Hebrews 7:22 wording corrected at final reconciliation, 2026-12-20.)",
       scriptures: [ref("Hebrews 6:13-20"), ref("Hebrews 7:20-22"), ref("Psalm 110:4"), ref("Genesis 22:16-18")],
       classification: "theological-interpretation",
       origin: "manuscript",

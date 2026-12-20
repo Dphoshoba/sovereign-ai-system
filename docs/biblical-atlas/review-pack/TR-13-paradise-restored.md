@@ -211,7 +211,7 @@ _Scripture:_ —
 ## Related artwork
 | Asset | Title | Classification | Corrections |
 |---|---|---|---|
-| image16.jpg (atlas-plate-06) | Atlas plate 06 — The Dwelling of God | theological-interpretation | corr-temple-fixed-sanctuary — Solomon's Temple must read as a fixed earthly sanctuary. (open) |
+| image16_v3.png (atlas-plate-06) | Atlas plate 06 — The Dwelling of God (corrected edition v3) | theological-interpretation | corr-temple-fixed-sanctuary — Solomon's Temple must read as a fixed earthly sanctuary. (verified) |
 | image19.jpg (atlas-plate-09) | Atlas plate 09 — Paradise Lost to Paradise Restored | theological-interpretation | corr-sun-moon-no-need — New Jerusalem plate must not teach that sun and moon cease to exist. (open) |
 ## Proposed correction
 Artwork correction required (B3); no teaching-text change proposed.

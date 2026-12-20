@@ -322,7 +322,7 @@ _Scripture:_ —
 | Asset | Title | Classification | Corrections |
 |---|---|---|---|
 | image2.png (atlas-plate-01) | Atlas plate 01 — The Master Timeline | illustrative-typology | none registered |
-| image13.jpg (atlas-plate-03) | Atlas plate 03 — The Covenants of God | theological-interpretation | corr-moses-aaron-offices — Moses and Aaron offices must never be merged. (open) |
+| image13_v2.png (atlas-plate-03) | Atlas plate 03 — The Covenants of God (corrected edition v2) | theological-interpretation | corr-moses-aaron-offices — Moses and Aaron offices must never be merged. (verified) |
 | image14.jpg (atlas-plate-04) | Atlas plate 04 — The Blood | illustrative-typology | corr-ram-not-lamb — Abraham's sacrificial substitute depicted or lettered as a lamb. (open) |
 ## Proposed correction
 None proposed by the agent.

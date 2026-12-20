@@ -1,7 +1,7 @@
 # TR-10 — The Ark of Salvation
 **Review identifier:** TR-10 · **Decision owner:** David George (designated authorial reviewer — assignment pending explicit confirmation) · **Status:** AWAITING DECISION
 **Content version:** draft/unverified (all records) · **Content checksum (sha256/16 of the serialized teaching units below):** `36480124123441c3`
-**Source file checksums:** `content/biblical-atlas/chapters/salvation.ts`=`44e257ccac999efc…` · `content/biblical-atlas/explorers/salvation.ts`=`1410c246560f5a09…`
+**Source file checksums:** `content/biblical-atlas/chapters/salvation.ts`=`aa013c088a1db35c…` · `content/biblical-atlas/explorers/salvation.ts`=`1410c246560f5a09…`
 ## Foundational Scripture (as implemented)
 - Genesis 9:8–17 (KJV)
 - 1 Peter 3:18–22 (KJV)
@@ -232,9 +232,9 @@ _Scripture:_ —
 ## Related artwork
 | Asset | Title | Classification | Corrections |
 |---|---|---|---|
-| image13.jpg (atlas-plate-03) | Atlas plate 03 — The Covenants of God | theological-interpretation | corr-moses-aaron-offices — Moses and Aaron offices must never be merged. (open) |
-| image15.jpg (atlas-plate-05) | Atlas plate 05 — The Priesthood | illustrative-typology | corr-anchor-within-veil — Anchor must be entirely within the heavenly veil. (open) |
-| image17.jpg (atlas-plate-07) | Atlas plate 07 — Salvation | illustrative-typology | none registered |
+| image13_v2.png (atlas-plate-03) | Atlas plate 03 — The Covenants of God (corrected edition v2) | theological-interpretation | corr-moses-aaron-offices — Moses and Aaron offices must never be merged. (verified) |
+| image15_v2.png (atlas-plate-05) | Atlas plate 05 — The Priesthood (corrected edition v2) | illustrative-typology | corr-anchor-within-veil — Anchor must be entirely within the heavenly veil. (verified) |
+| image17_v2.png (atlas-plate-07) | Atlas plate 07 — Salvation (corrected edition v2) | illustrative-typology | none registered |
 ## Proposed correction
 None proposed by the agent.
 ## Decision (completed ONLY from David George's explicit words — never inferred, never blanket)

@@ -1,7 +1,7 @@
 # TR-01 — The promised Seed
 **Review identifier:** TR-01 · **Decision owner:** David George (designated authorial reviewer — assignment pending explicit confirmation) · **Status:** AWAITING DECISION
 **Content version:** draft/unverified (all records) · **Content checksum (sha256/16 of the serialized teaching units below):** `cc665a159981d7fe`
-**Source file checksums:** `content/biblical-atlas/chapters/promised-seed.ts`=`1641435fb07b74c2…` · `content/biblical-atlas/genealogies/milestones.ts`=`cf2d48bee3b0aa21…`
+**Source file checksums:** `content/biblical-atlas/chapters/promised-seed.ts`=`766cbed8a29cd63a…` · `content/biblical-atlas/genealogies/milestones.ts`=`cf2d48bee3b0aa21…`
 ## Foundational Scripture (as implemented)
 - Genesis 38 (KJV)
 - Ruth 4:13–22 (KJV)
@@ -167,7 +167,7 @@ _Scripture:_ —
 ## Related artwork
 | Asset | Title | Classification | Corrections |
 |---|---|---|---|
-| image12.jpg (atlas-plate-02) | Atlas plate 02 — The Promised Seed | traditional-interpretation | corr-chromosome-claims — Unsupported chromosome/genetic claims in the plate lettering. (open); corr-luke-traditional-reading — Luke's genealogy presented via the maternal-line reading without labelling. (open) |
+| image12_v2.png (atlas-plate-02) | Atlas plate 02 — The Promised Seed (corrected edition v2) | traditional-interpretation | corr-chromosome-claims — Unsupported chromosome/genetic claims in the plate lettering. (verified); corr-luke-traditional-reading — Luke's genealogy presented via the maternal-line reading without labelling. (verified) |
 ## Proposed correction
 None proposed by the agent — text matches the implemented safeguards; plate corrections are handled in the artwork pack (B3), not by editing teaching text.
 ## Decision (completed ONLY from David George's explicit words — never inferred, never blanket)
