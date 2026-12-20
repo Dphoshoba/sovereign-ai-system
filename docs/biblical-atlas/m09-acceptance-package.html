@@ -4628,7 +4628,15 @@ systemd-run --user --scope bash -c 'NODE_OPTIONS=--max-old-space-size=4096 npx n
 <li><strong>Coordinated master regeneration</strong> (book/workbook/posters/decks incl. R8 artwork) — ONE pass after M09 (AUTH-002 §2).</li>
 <li>Blockers B1–B12 dispositions unchanged (<code>release-blockers.md</code>); B12 to be re-verified on production-grade CI before any promotion.</li>
 </ol>
-<p><strong>Soli Deo Gloria — To God Alone Be the Glory.</strong></p><h3>I.1 — Independent baseline reproduction (M09 §3)</h3><h1>M09 §3 — Independent Baseline Reproduction &amp; Exact Failure Comparison</h1>
+<p><strong>Soli Deo Gloria — To God Alone Be the Glory.</strong></p>
+<h2>Addendum — FINAL-005 §9: production build against the actual final release candidate (2026-12-21)</h2>
+<p>RC1 tag <code>v2.1-ev-atlas-rc1</code> @ <code>94e0c6a2</code> is historical; the verification below covers the <strong>actual final candidate</strong>: branch <code>hermes/ev-atlas-06r-batch-01-corrections</code> @ <code>3a84fa91</code> (FINAL-002 §1/§2 refinements, corrected artwork v2 + plate 06 v3, FINAL-005 reconciliation: shared Hebrews 7:22 wording, deck restoration, partial rebuilds).</p>
+<ul>
+<li><code>next build</code> via <code>systemd-run --user --scope</code> + <code>NODE_OPTIONS=--max-old-space-size=4096</code>: <strong>BUILD_EXIT=0</strong> — compiled in 4.3 min, TypeScript finished in 5.7 min, 685/685 static pages generated in 67 s (7 workers). Same recipe as the M08 RC1 build; dev server stopped during the build, restarted afterwards for the walkthrough preview.</li>
+<li>Gates at this candidate: atlas suite <strong>166/166</strong> (incl. FINAL-005 Hebrews 7:22 shared-wording pin), tsc <code>--noEmit</code> 0, eslint 0.</li>
+<li>Integration rehearsal at <code>3a84fa91</code>: ahead 670 / behind 12, exactly one conflict (<code>vercel.json</code>, union recipe unchanged); anonymous probes fail-closed (hub 307, gallery 307, artwork v3 route 404).</li>
+<li>Tagging: a final-candidate tag is deferred to M10 authorisation (no tagging/deployment performed under HOLD).</li>
+</ul><h3>I.1 — Independent baseline reproduction (M09 §3)</h3><h1>M09 §3 — Independent Baseline Reproduction &amp; Exact Failure Comparison</h1>
 <p><strong>Resolves the historical baseline evidence gap</strong> (previously: "match by count + category only; no per-file baseline list recorded").</p>
 <h2>Method (equal conditions, both sides)</h2>
 <ul>

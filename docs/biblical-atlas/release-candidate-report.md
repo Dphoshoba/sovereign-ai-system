@@ -39,3 +39,12 @@ systemd-run --user --scope bash -c 'NODE_OPTIONS=--max-old-space-size=4096 npx n
 7. Blockers B1–B12 dispositions unchanged (`release-blockers.md`); B12 to be re-verified on production-grade CI before any promotion.
 
 **Soli Deo Gloria — To God Alone Be the Glory.**
+
+## Addendum — FINAL-005 §9: production build against the actual final release candidate (2026-12-21)
+
+RC1 tag `v2.1-ev-atlas-rc1` @ `94e0c6a2` is historical; the verification below covers the **actual final candidate**: branch `hermes/ev-atlas-06r-batch-01-corrections` @ `3a84fa91` (FINAL-002 §1/§2 refinements, corrected artwork v2 + plate 06 v3, FINAL-005 reconciliation: shared Hebrews 7:22 wording, deck restoration, partial rebuilds).
+
+- `next build` via `systemd-run --user --scope` + `NODE_OPTIONS=--max-old-space-size=4096`: **BUILD_EXIT=0** — compiled in 4.3 min, TypeScript finished in 5.7 min, 685/685 static pages generated in 67 s (7 workers). Same recipe as the M08 RC1 build; dev server stopped during the build, restarted afterwards for the walkthrough preview.
+- Gates at this candidate: atlas suite **166/166** (incl. FINAL-005 Hebrews 7:22 shared-wording pin), tsc `--noEmit` 0, eslint 0.
+- Integration rehearsal at `3a84fa91`: ahead 670 / behind 12, exactly one conflict (`vercel.json`, union recipe unchanged); anonymous probes fail-closed (hub 307, gallery 307, artwork v3 route 404).
+- Tagging: a final-candidate tag is deferred to M10 authorisation (no tagging/deployment performed under HOLD).
