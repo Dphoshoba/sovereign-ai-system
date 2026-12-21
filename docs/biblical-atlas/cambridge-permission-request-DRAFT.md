@@ -1,6 +1,6 @@
 # CONSOLIDATED DRAFT — Cambridge University Press KJV Permission Application (FINAL-008: hybrid publishing model)
 
-**STATUS: COMPLETED DRAFT — NOT SENT. Submission to permissions@cambridge.org requires David George's explicit authorisation after the ONE final confirmation request below is answered (FINAL-008 §7–§8). No print quantities, retail prices, distribution estimates or business contact details are invented — outstanding fields are marked ⬜ and consolidated in §OUTSTANDING.**
+**STATUS: SUBMITTED — AWAITING WRITTEN PERMISSION (recorded 2026-12-22 from David George's EV-ATLAS-M11 authorisation: "The Cambridge permissions application has been submitted and acknowledged. Written permission is pending."). Prior state: COMPLETED DRAFT prepared under FINAL-008 §7–§8; submission executed by David George privately. No print quantities, retail prices, distribution estimates or business contact details are invented — outstanding fields remain marked ⬜ and consolidated in §OUTSTANDING. All commercial/paid distribution gates stay HOLD until written permission is received and recorded here.**
 
 **Addressee:** Permissions Department, Cambridge University Press, University Printing House, Shaftesbury Road, Cambridge CB2 8BS, UK — permissions@cambridge.org (web form: cambridge.org "Bibles Request Form — Permissions").
 **Applicant:** David George, Echoes & Visions Biblical Teaching Series (programme owner and author).
