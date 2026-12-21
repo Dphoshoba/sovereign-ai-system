@@ -43,8 +43,21 @@
 - Artwork level: originals never overwritten; rollback = re-point registry entry.
 - Abort criteria (re-HOLD): any conflict beyond vercel.json at re-merge time; gates fail on merged tree; any anonymous probe returns 200 on an atlas route.
 
-## 7. Deployment identifiers (filled at deployment)
+## 7. Deployment identifiers (FINAL-017 addendum — pinned BEFORE promotion)
 
-- Release tag: (PENDING) · Vercel deployment URL/ID: (PENDING) · PR number: (PENDING) · Post-deploy smoke evidence: (PENDING)
+- **Live production deployment (read-only inspection via Vercel CLI/API):** project `sovereign-ai-system` (team `davidoshoba-3659s-projects`), alias `https://sovereign-ai-system.vercel.app`
+  - **Deployment ID: `dpl_63ZwFF9wRcbVLmFeNwJcgDxwQstd`** · status Ready · target production · created 2026-11-21T22:07:04+10:30
+  - **Deployed Git SHA: `a6f6a948`** ("[ev-ops-monitor-only] ops: activate EV-OPS-02 cloud Production monitoring", committed 22:06:56+10:30 — 8 s before the deployment; alias `-git-main-` confirms main-branch source). Main-side commits after `a6f6a948` (11, through tip `297352d2`) never deployed: builds skipped by the project's `ignoreCommand` (ops/governance-only commits — EV-OPS-02 design).
+- **Candidate containment:** `a6f6a948` is an ancestor of both `origin/main` (`297352d2`) and the PR head — the merge cannot lose production history. PR head is ahead 688 / behind 0 of origin/main.
+- **Scope note (honest):** promoting PR #27 also deploys the 11 undeployed main-side commits (PoP Phase-2 guards, ops-monitor retargets, ignore-build helper) — all previously merged by David via PRs #23/#25, build-skipped since.
+- **Cron compatibility (§5):** production vercel.json at `a6f6a948` carries only `run-pipeline` @ `0 0 * * *` + `ignoreCommand`; the candidate adds `publish-scheduled` @ `*/15 * * * *` exactly once — vercel.json is the sole cron source, so no duplicate execution. Both routes at the PR head are hardened to `authorizeCronRequest` (timing-safe Bearer, fail-closed when `CRON_SECRET` unset) versus the old unauthenticated GET at the production SHA.
+- **Regression found and fixed pre-merge (§5/§9):** Vercel production env had **no `CRON_SECRET`** → after deploy, BOTH cron routes would 401 (existing daily pipeline would silently break). Remediated: strong random secret generated, added to Production scope via `vercel env add` (value never displayed, never in chat, local temp file destroyed; current live deployment unaffected until redeploy). Verified present via `vercel env ls`.
+- **Deleted debug routes (§4):** exactly 4 (`app/api/debug/migrate-social-status`, `app/api/debug/social-status`, `app/api/research/encoding-normalizer-test`, `app/api/research/fact-verification-engine/test-semantic`). No application code imports them; the only references are three security test files that assert the routes stay removed/hardened — all three PASS on hosted CI. No active production dependency.
+- **B12 hosted reconciliation (§6):** run `50891073008` → 4,590/4,601, 8 failed: newsletter ×2 + youtube-r1-recovery ×4 = exact documented baseline families; research-audit ×2 = shallow-clone artifact (git-diff vs historical SHA), root-cause fixed with `fetch-depth: 0` (not a test change, no suppression). Re-run `50893067027` → **4,592/4,601, 6 failed — research-audit resolved; residual = only the two baseline families** (newsletter AssertionErrors ×2; youtube ×4 incl. ENOENT on untracked `public/youtube-thumbnails/…` media absent from every fresh checkout). Zero atlas failures on any hosted run.
+- **Rollback target (§7):** Vercel instant rollback → **`dpl_63ZwFF9wRcbVLmFeNwJcgDxwQstd`** (git `a6f6a948`). Code level: `git revert -m 1 <merge-commit>` on main + redeploy. Data level: none (no migrations). Post-rollback note: `CRON_SECRET` env can remain (old code ignores it).
+
+## 8. Release execution (filled at deployment)
+
+- Release tag: (PENDING) · New production deployment ID/URL: (PENDING) · Post-deploy smoke evidence: (PENDING)
 
 Soli Deo Gloria.
