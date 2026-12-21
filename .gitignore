@@ -51,7 +51,13 @@ public/voiceovers/
 public/subtitles
 public/thumbnail-frames/
 public/youtube-thumbnails/
+public/r1-fixtures/
+public/shorts/
+public/renders/
 
 # scratch / dumped artifacts
 *.log
 twitter-search.txt
+
+# Local YouTube media worker storage (R4-A)
+public/youtube-worker-media/

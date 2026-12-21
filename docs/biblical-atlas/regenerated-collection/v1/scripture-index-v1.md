@@ -1,0 +1,231 @@
+# Integrated Scripture index (regenerated v1)
+
+REGENERATED EDITION v1 — EV-ATLAS-FINAL-002 §4 coordinated pass (2026-12-21) — PENDING AUTHORIAL ACCEPTANCE. Originals preserved unchanged; corrected artwork editions v2 embedded.
+
+Distinct references: 225
+
+- **1 Corinthians 15:24-26** — explorer rod-of-his-strength § The progressive subjection of enemies
+- **1 Corinthians 15:24-28** — explorer kingdom § The coming consummation — and disputed sequences; explorer rod-of-his-strength § The final destruction of death and the consummation of the Kingdom
+- **1 Corinthians 15:24–28** — chapter 8 § The kingdom already revealed and still awaited
+- **1 Corinthians 5:7** — explorer blood § Passover and covenant blood
+- **1 Corinthians 6:19-20** — explorer dwelling § The Spirit and the Church — individual and corporate distinguished
+- **1 John 1:7** — chapter 4 the-blood (foundational)
+- **1 Kings 8:27** — explorer dwelling § Omnipresence and manifested presence; explorer dwelling § Tabernacle and Temple
+- **1 Peter 1:3-5** — explorer salvation § From darkness to inheritance
+- **1 Peter 2:5** — explorer priesthood § A royal priesthood; explorer rod-of-his-strength § The willing people in the day of His power
+- **1 Peter 2:9** — explorer priesthood § A royal priesthood
+- **1 Peter 3:18-22** — explorer salvation § The greater refuge — analogy, not title
+- **1 Peter 3:18–22** — chapter 7 salvation (foundational); chapter 7 § Refuge, resurrection and inheritance
+- **1 Peter 3:20** — explorer rod-of-his-strength § Refuge in Christ — illustrated through the Ark of Salvation
+- **10:1–18** — chapter 4 § The conscience and the once-for-all offering
+- **10:11–14** — chapter 5 § The priest who lives forever
+- **2 Chronicles 5:11-14** — explorer dwelling § Tabernacle and Temple
+- **2 Chronicles 5:11–14** — chapter 6 § From sanctuary to spiritual habitation
+- **2 Corinthians 10:3-4** — explorer rod-of-his-strength § The willing people in the day of His power
+- **2 Kings 11:1–3** — chapter 2 § The preservation of the royal line
+- **2 Samuel 7** — chapter 3 covenants-of-god (foundational)
+- **2 Samuel 7:12-16** — explorer kingdom § The royal promise
+- **2 Samuel 7:12–16** — chapter 2 promised-seed (foundational)
+- **2 Timothy 1:9** — chapter 1 § The eternal purpose and the fullness of time
+- **28:18–20** — chapter 8 § The kingdom already revealed and still awaited
+- **40:34–38** — chapter 6 § From sanctuary to spiritual habitation
+- **7:25** — chapter 10 § He came, He lives, He shall appear
+- **9:15** — chapter 3 § The four provisions of the New Covenant
+- **Acts 1:8** — explorer rod-of-his-strength § The willing people in the day of His power; explorer rod-of-his-strength § The progressive subjection of enemies
+- **Acts 2:1-4** — explorer dwelling § The Spirit and the Church — individual and corporate distinguished
+- **Acts 2:29-36** — explorer kingdom § The enthroned Christ
+- **Acts 2:32-33** — explorer rod-of-his-strength § The promise and outpouring of the Holy Spirit
+- **Acts 2:33** — explorer rod-of-his-strength § The rod and the Spirit — a labelled theological synthesis
+- **Acts 2:33-36** — explorer rod-of-his-strength § Christ enthroned at the right hand of the Father
+- **Acts 5:3-4** — explorer rod-of-his-strength § The promise and outpouring of the Holy Spirit
+- **Colossians 1:13** — explorer kingdom § The enthroned Christ
+- **Colossians 1:13-14** — explorer salvation § From darkness to inheritance; explorer rod-of-his-strength § Liberation from sin, darkness and bondage
+- **Colossians 1:15–20** — chapter 10 jesus-christ-the-centre (foundational)
+- **Colossians 1:20-22** — explorer salvation § The fullness of salvation
+- **Colossians 2:9** — explorer dwelling § The Word tabernacled among us
+- **Daniel 2:44** — explorer rod-of-his-strength § Sovereign authority over nations and earthly kings
+- **Daniel 7:13–14** — chapter 8 kingdom-of-god (foundational)
+- **Ephesians 1:20-23** — explorer rod-of-his-strength § Christ enthroned at the right hand of the Father
+- **Ephesians 1:4–10** — chapter 1 master-timeline (foundational)
+- **Ephesians 1:7** — explorer salvation § The fullness of salvation
+- **Ephesians 2:1-3** — explorer salvation § The human condition
+- **Ephesians 2:19-22** — explorer dwelling § The Spirit and the Church — individual and corporate distinguished
+- **Ephesians 2:19–22** — chapter 6 § From sanctuary to spiritual habitation
+- **Ephesians 2:8-10** — explorer salvation § The fullness of salvation
+- **Ephesians 3:11** — chapter 1 § The eternal purpose and the fullness of time
+- **Ephesians 4:30** — explorer rod-of-his-strength § The promise and outpouring of the Holy Spirit
+- **Exodus 12:1-14** — explorer blood § Passover and covenant blood
+- **Exodus 19:4** — explorer dwelling § Tabernacle and Temple
+- **Exodus 19:6** — explorer kingdom § The royal promise
+- **Exodus 24** — chapter 3 covenants-of-god (foundational)
+- **Exodus 24:3-8** — explorer blood § Passover and covenant blood
+- **Exodus 25:8** — chapter 6 dwelling-of-god (foundational); chapter 6 § From sanctuary to spiritual habitation; explorer dwelling § Tabernacle and Temple
+- **Exodus 28:1-12** — explorer priesthood § Aaron and Levi
+- **Exodus 40:34-38** — explorer dwelling § Tabernacle and Temple
+- **Galatians 3:16** — chapter 2 promised-seed (foundational)
+- **Galatians 4:4–5** — chapter 1 § The eternal purpose and the fullness of time; chapter 2 promised-seed (foundational)
+- **Genesis 12:6-8** — explorer dwelling § Bethel and the patriarchs
+- **Genesis 12–22** — chapter 3 covenants-of-god (foundational)
+- **Genesis 14:18** — explorer kingdom § The royal promise
+- **Genesis 14:18-20** — explorer priesthood § Melchizedek
+- **Genesis 14:18–20** — chapter 5 priesthood (foundational)
+- **Genesis 17:16** — explorer kingdom § The royal promise
+- **Genesis 17:6** — explorer kingdom § The royal promise
+- **Genesis 1:1** — explorer paradise § Creation and new creation
+- **Genesis 1:26-28** — explorer kingdom § Sovereignty and stewardship
+- **Genesis 1:26–28** — chapter 8 kingdom-of-god (foundational)
+- **Genesis 1:3-5** — explorer paradise § Light and life
+- **Genesis 1–3** — chapter 1 master-timeline (foundational); chapter 9 paradise-restored (foundational); chapter 9 § Ten canonical parallels
+- **Genesis 22:13** — explorer blood § Abraham's sacrificial substitute — a ram, not a lamb
+- **Genesis 22:16-18** — explorer priesthood § Two oaths distinguished — Hebrews 6 and Hebrews 7; explorer salvation § The anchor of hope — promise and oath
+- **Genesis 22:18** — chapter 2 promised-seed (foundational)
+- **Genesis 28:10-22** — explorer dwelling § Bethel and the patriarchs
+- **Genesis 2:10** — explorer paradise § Light and life
+- **Genesis 2:24** — explorer paradise § Marriage and dominion
+- **Genesis 2:8-17** — explorer dwelling § Eden — fellowship disrupted
+- **Genesis 2–3** — chapter 6 dwelling-of-god (foundational)
+- **Genesis 38** — chapter 2 § The preservation of the royal line
+- **Genesis 3:1-19** — explorer paradise § Serpent, curse and death
+- **Genesis 3:1-24** — explorer dwelling § Eden — fellowship disrupted
+- **Genesis 3:15** — chapter 2 promised-seed (foundational); explorer blood § Adam and Eve's covering — illustrative interpretation
+- **Genesis 3:21** — explorer blood § Adam and Eve's covering — illustrative interpretation
+- **Genesis 49:10** — chapter 2 promised-seed (foundational)
+- **Genesis 4:10** — explorer blood § Abel's offering and Abel's blood — two distinct testimonies
+- **Genesis 4:4** — explorer blood § Abel's offering and Abel's blood — two distinct testimonies
+- **Genesis 6:8-22** — explorer salvation § Noah's refuge
+- **Genesis 6–9** — chapter 7 salvation (foundational)
+- **Genesis 7:16** — explorer salvation § Noah's refuge; explorer rod-of-his-strength § Refuge in Christ — illustrated through the Ark of Salvation
+- **Genesis 8:20** — explorer blood § Abraham's sacrificial substitute — a ram, not a lamb
+- **Genesis 8:20-22** — explorer salvation § Noah's refuge
+- **Genesis 9** — chapter 3 covenants-of-god (foundational)
+- **Genesis 9:8-17** — explorer salvation § Noah's refuge
+- **Genesis 9:8–17** — chapter 7 § Refuge, resurrection and inheritance
+- **Hebrews 10:1-18** — explorer blood § The perfect sacrifice — the central distinction
+- **Hebrews 10:11-14** — explorer priesthood § Finished sacrifice, continuing ministry
+- **Hebrews 10:12-13** — explorer rod-of-his-strength § The progressive subjection of enemies
+- **Hebrews 10:3-4** — explorer blood § The annual covering and its limits
+- **Hebrews 10:4** — explorer blood § 'Atonement' and kaphar — a word-study safeguard
+- **Hebrews 10:5-10** — chapter 10 § The promised Son
+- **Hebrews 10:5–10** — chapter 2 promised-seed (foundational)
+- **Hebrews 10:5–14** — chapter 2 § The purpose of the prepared body
+- **Hebrews 11:4** — explorer blood § Abel's offering and Abel's blood — two distinct testimonies
+- **Hebrews 11:7** — explorer salvation § Noah's refuge
+- **Hebrews 12:2** — explorer rod-of-his-strength § Christ enthroned at the right hand of the Father
+- **Hebrews 12:22-24** — explorer rod-of-his-strength § Heavenly Zion
+- **Hebrews 12:24** — explorer blood § Abel's offering and Abel's blood — two distinct testimonies
+- **Hebrews 13:15-16** — explorer priesthood § A royal priesthood
+- **Hebrews 2:14–18** — chapter 2 § The purpose of the prepared body
+- **Hebrews 4:14-16** — explorer priesthood § Finished sacrifice, continuing ministry
+- **Hebrews 5–10** — chapter 5 priesthood (foundational)
+- **Hebrews 6:13-20** — explorer priesthood § Two oaths distinguished — Hebrews 6 and Hebrews 7; explorer salvation § The anchor of hope — promise and oath
+- **Hebrews 6:18** — explorer salvation § The greater refuge — analogy, not title
+- **Hebrews 6:18-20** — explorer priesthood § Within the veil — the anchor of the soul; explorer rod-of-his-strength § Refuge in Christ — illustrated through the Ark of Salvation
+- **Hebrews 6:18–20** — chapter 7 salvation (foundational)
+- **Hebrews 7:1-10** — explorer priesthood § Melchizedek
+- **Hebrews 7:11-17** — explorer priesthood § Judah and the eternal order
+- **Hebrews 7:11–28** — chapter 5 § The priest who lives forever
+- **Hebrews 7:20-22** — explorer priesthood § Two oaths distinguished — Hebrews 6 and Hebrews 7
+- **Hebrews 7:20-28** — explorer rod-of-his-strength § Christ's everlasting priesthood
+- **Hebrews 7:23-28** — explorer priesthood § Finished sacrifice, continuing ministry
+- **Hebrews 7:25** — explorer salvation § From darkness to inheritance; explorer rod-of-his-strength § Christ's everlasting priesthood
+- **Hebrews 8:1** — explorer rod-of-his-strength § Christ enthroned at the right hand of the Father
+- **Hebrews 8:10** — explorer rod-of-his-strength § The Spirit's present application of Christ's accomplished redemption
+- **Hebrews 8:6–13** — chapter 3 § The four provisions of the New Covenant
+- **Hebrews 8–9** — chapter 3 covenants-of-god (foundational)
+- **Hebrews 9:11-15** — explorer blood § The perfect sacrifice — the central distinction
+- **Hebrews 9:11–15** — chapter 4 § The conscience and the once-for-all offering
+- **Hebrews 9:24** — explorer priesthood § Within the veil — the anchor of the soul; explorer rod-of-his-strength § Christ's everlasting priesthood
+- **Hebrews 9:24–28** — chapter 10 § He came, He lives, He shall appear
+- **Hebrews 9:26** — explorer blood § The perfect sacrifice — the central distinction
+- **Hebrews 9:28** — explorer rod-of-his-strength § The final destruction of death and the consummation of the Kingdom
+- **Hebrews 9–10** — chapter 4 the-blood (foundational)
+- **Jeremiah 23:24** — explorer dwelling § Omnipresence and manifested presence
+- **Jeremiah 31:31–34** — chapter 3 § The four provisions of the New Covenant
+- **Jeremiah 31:33** — explorer rod-of-his-strength § The Spirit's present application of Christ's accomplished redemption
+- **Job 1:12** — explorer kingdom § Sovereignty and stewardship
+- **Joel 2:28** — explorer rod-of-his-strength § The promise and outpouring of the Holy Spirit
+- **John 10:17-18** — explorer blood § Life in the blood
+- **John 10:28** — explorer salvation § The greater refuge — analogy, not title
+- **John 16:7** — explorer rod-of-his-strength § The promise and outpouring of the Holy Spirit
+- **John 16:7-15** — explorer rod-of-his-strength § The rod and the Spirit — a labelled theological synthesis; explorer rod-of-his-strength § The Spirit's present application of Christ's accomplished redemption
+- **John 18:36** — explorer kingdom § The kingdom revealed
+- **John 1:1-14** — chapter 10 § The promised Son
+- **John 1:14** — chapter 6 dwelling-of-god (foundational); explorer dwelling § The Word tabernacled among us
+- **John 1:1–14** — chapter 2 promised-seed (foundational); chapter 10 jesus-christ-the-centre (foundational)
+- **John 1:51** — explorer dwelling § Bethel and the patriarchs
+- **John 2:19-22** — explorer dwelling § The Word tabernacled among us
+- **John 3:5-8** — explorer rod-of-his-strength § The Spirit's present application of Christ's accomplished redemption
+- **John 8:36** — explorer rod-of-his-strength § Liberation from sin, darkness and bondage
+- **John 9:1-3** — explorer salvation § The human condition
+- **Leviticus 16** — chapter 4 § The conscience and the once-for-all offering
+- **Leviticus 16:1-34** — explorer blood § The annual covering and its limits; explorer priesthood § Aaron and Levi
+- **Leviticus 16:12-15** — explorer priesthood § Within the veil — the anchor of the soul
+- **Leviticus 16:2** — explorer priesthood § Within the veil — the anchor of the soul
+- **Leviticus 17:11** — chapter 4 the-blood (foundational); explorer blood § Life in the blood; explorer blood § 'Atonement' and kaphar — a word-study safeguard
+- **Leviticus 5:11-13** — explorer blood § The annual covering and its limits
+- **Luke 1:26–35** — chapter 2 promised-seed (foundational)
+- **Luke 1:32-33** — explorer kingdom § The royal promise
+- **Luke 1:32–33** — chapter 8 kingdom-of-god (foundational)
+- **Luke 1:35** — chapter 10 § The promised Son
+- **Luke 22:20** — explorer blood § Passover and covenant blood
+- **Luke 3:21–38** — chapter 2 promised-seed (foundational)
+- **Luke 4:18-21** — explorer kingdom § The kingdom revealed
+- **Luke 4:5-6** — explorer kingdom § Sovereignty and stewardship
+- **Matthew 12:28** — chapter 8 § The kingdom already revealed and still awaited; explorer kingdom § The kingdom revealed; explorer rod-of-his-strength § The rod and the Spirit — a labelled theological synthesis; explorer rod-of-his-strength § The progressive subjection of enemies
+- **Matthew 12:28-29** — explorer rod-of-his-strength § Liberation from sin, darkness and bondage
+- **Matthew 1:1–17** — chapter 2 promised-seed (foundational); chapter 2 § The preservation of the royal line
+- **Matthew 28:18** — explorer kingdom § The enthroned Christ; explorer rod-of-his-strength § The rod of Christ's royal strength and authority
+- **Matthew 4:17** — explorer kingdom § The kingdom revealed
+- **Matthew 5:3-12** — explorer kingdom § Kingdom living
+- **Matthew 6:10** — explorer kingdom § The enthroned Christ
+- **Matthew 6:33** — explorer kingdom § Kingdom living
+- **Numbers 18:1-7** — explorer priesthood § Aaron and Levi
+- **Psalm 103:19** — explorer kingdom § Sovereignty and stewardship
+- **Psalm 110** — chapter 5 priesthood (foundational)
+- **Psalm 110:1** — explorer rod-of-his-strength § Christ enthroned at the right hand of the Father; explorer rod-of-his-strength § The progressive subjection of enemies
+- **Psalm 110:2** — explorer rod-of-his-strength § Heavenly Zion; explorer rod-of-his-strength § The rod of Christ's royal strength and authority; explorer rod-of-his-strength § The rod and the Spirit — a labelled theological synthesis
+- **Psalm 110:3** — explorer rod-of-his-strength § The willing people in the day of His power
+- **Psalm 110:4** — chapter 5 § The priest who lives forever; explorer priesthood § Melchizedek; explorer priesthood § Judah and the eternal order; explorer priesthood § Two oaths distinguished — Hebrews 6 and Hebrews 7; explorer rod-of-his-strength § Christ's everlasting priesthood
+- **Psalm 110:5-7** — explorer rod-of-his-strength § Sovereign authority over nations and earthly kings
+- **Psalm 139:7-10** — explorer dwelling § Omnipresence and manifested presence
+- **Psalm 2:1-9** — explorer rod-of-his-strength § Sovereign authority over nations and earthly kings
+- **Psalm 2:6** — explorer rod-of-his-strength § Heavenly Zion
+- **Psalm 2:9** — explorer rod-of-his-strength § The rod of Christ's royal strength and authority
+- **Revelation 19:11-16** — explorer kingdom § The coming consummation — and disputed sequences
+- **Revelation 19:15** — explorer rod-of-his-strength § The rod of Christ's royal strength and authority
+- **Revelation 19:7** — explorer paradise § Marriage and dominion
+- **Revelation 19–22** — chapter 9 § Ten canonical parallels
+- **Revelation 1:5** — explorer rod-of-his-strength § Sovereign authority over nations and earthly kings
+- **Revelation 20:1-6** — explorer kingdom § The coming consummation — and disputed sequences
+- **Revelation 20:10** — explorer paradise § Serpent, curse and death
+- **Revelation 20:14** — explorer paradise § Serpent, curse and death; explorer rod-of-his-strength § The final destruction of death and the consummation of the Kingdom
+- **Revelation 20:2** — explorer paradise § Serpent, curse and death
+- **Revelation 21:1** — explorer paradise § Creation and new creation
+- **Revelation 21:1-8** — explorer kingdom § The coming consummation — and disputed sequences
+- **Revelation 21:2** — explorer paradise § Marriage and dominion
+- **Revelation 21:22** — explorer dwelling § The city without a temple; explorer paradise § The presence restored
+- **Revelation 21:23** — explorer paradise § Light and life
+- **Revelation 21:3** — explorer dwelling § The city without a temple
+- **Revelation 21:3-5** — explorer paradise § The presence restored; explorer rod-of-his-strength § The final destruction of death and the consummation of the Kingdom
+- **Revelation 21:5** — explorer paradise § Creation and new creation
+- **Revelation 21–22** — chapter 1 master-timeline (foundational); chapter 6 dwelling-of-god (foundational); chapter 9 paradise-restored (foundational)
+- **Revelation 22:1-2** — explorer paradise § Light and life
+- **Revelation 22:13** — chapter 10 jesus-christ-the-centre (foundational)
+- **Revelation 22:3** — explorer paradise § Serpent, curse and death
+- **Revelation 22:3-4** — explorer paradise § The presence restored
+- **Revelation 22:4** — explorer dwelling § The city without a temple
+- **Revelation 22:5** — chapter 8 kingdom-of-god (foundational); explorer paradise § Marriage and dominion
+- **Revelation 5:12-13** — explorer rod-of-his-strength § The final destruction of death and the consummation of the Kingdom
+- **Revelation 5:9–14** — chapter 10 § He came, He lives, He shall appear
+- **Romans 14:17** — chapter 8 § The kingdom already revealed and still awaited; explorer kingdom § Kingdom living
+- **Romans 3:23** — explorer salvation § The human condition
+- **Romans 5:11** — explorer blood § 'Atonement' and kaphar — a word-study safeguard
+- **Romans 5:9** — explorer salvation § The fullness of salvation
+- **Romans 6:14** — explorer rod-of-his-strength § Liberation from sin, darkness and bondage
+- **Romans 6:23** — explorer blood § Life in the blood; explorer salvation § The human condition
+- **Romans 8:18–25** — chapter 7 § Refuge, resurrection and inheritance
+- **Romans 8:19-23** — explorer paradise § Creation and new creation
+- **Romans 8:23** — explorer salvation § The fullness of salvation
+- **Ruth 4:13–22** — chapter 2 § The preservation of the royal line
+- **Titus 2:14** — explorer rod-of-his-strength § The willing people in the day of His power
+- **Titus 3:5-6** — explorer rod-of-his-strength § The Spirit's present application of Christ's accomplished redemption

@@ -1,0 +1,110 @@
+{
+ "note": "Extracted-text evidence only \u2014 visual/contextual/editorial review remains human (EV-ATLAS-06R \u00a78).",
+ "tool": "pypdf (isolated venv), KJV versification fixture",
+ "results": [
+  {
+   "file": "Echoes_and_Visions_Teaching_Atlas.pdf",
+   "pages": 10,
+   "extractedChars": 9743,
+   "textExtractable": true,
+   "scriptureMentions": 28,
+   "invalid": []
+  },
+  {
+   "file": "From_Creation_to_Eternity_Revised_Master.pdf",
+   "pages": 23,
+   "extractedChars": 35453,
+   "textExtractable": true,
+   "scriptureMentions": 216,
+   "invalid": []
+  },
+  {
+   "file": "From_Creation_to_Eternity_Workbook.pdf",
+   "pages": 22,
+   "extractedChars": 29067,
+   "textExtractable": true,
+   "scriptureMentions": 88,
+   "invalid": []
+  },
+  {
+   "file": "posters/01_The_Master_Timeline.pdf",
+   "pages": 1,
+   "extractedChars": 888,
+   "textExtractable": true,
+   "scriptureMentions": 3,
+   "invalid": []
+  },
+  {
+   "file": "posters/02_The_Promised_Seed.pdf",
+   "pages": 1,
+   "extractedChars": 1006,
+   "textExtractable": true,
+   "scriptureMentions": 5,
+   "invalid": []
+  },
+  {
+   "file": "posters/03_The_Covenants_of_God.pdf",
+   "pages": 1,
+   "extractedChars": 1000,
+   "textExtractable": true,
+   "scriptureMentions": 2,
+   "invalid": []
+  },
+  {
+   "file": "posters/04_The_Blood.pdf",
+   "pages": 1,
+   "extractedChars": 1053,
+   "textExtractable": true,
+   "scriptureMentions": 3,
+   "invalid": []
+  },
+  {
+   "file": "posters/05_The_Priesthood.pdf",
+   "pages": 1,
+   "extractedChars": 951,
+   "textExtractable": true,
+   "scriptureMentions": 1,
+   "invalid": []
+  },
+  {
+   "file": "posters/06_The_Dwelling_of_God.pdf",
+   "pages": 1,
+   "extractedChars": 890,
+   "textExtractable": true,
+   "scriptureMentions": 3,
+   "invalid": []
+  },
+  {
+   "file": "posters/07_Salvation.pdf",
+   "pages": 1,
+   "extractedChars": 999,
+   "textExtractable": true,
+   "scriptureMentions": 3,
+   "invalid": []
+  },
+  {
+   "file": "posters/08_The_Kingdom_of_God.pdf",
+   "pages": 1,
+   "extractedChars": 961,
+   "textExtractable": true,
+   "scriptureMentions": 2,
+   "invalid": []
+  },
+  {
+   "file": "posters/09_Paradise_Lost_to_Paradise_Restored.pdf",
+   "pages": 1,
+   "extractedChars": 1029,
+   "textExtractable": true,
+   "scriptureMentions": 1,
+   "invalid": []
+  },
+  {
+   "file": "posters/10_Jesus_Christ.pdf",
+   "pages": 1,
+   "extractedChars": 957,
+   "textExtractable": true,
+   "scriptureMentions": 5,
+   "invalid": []
+  }
+ ]
+}

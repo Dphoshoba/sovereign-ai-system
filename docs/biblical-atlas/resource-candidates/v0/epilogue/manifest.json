@@ -1,0 +1,40 @@
+{
+  "generatedUtc": "2026-12-18",
+  "generator": "scripts/atlas/build_candidate_docs.py",
+  "source": {
+    "module": "content/biblical-atlas/explorers/rod-of-his-strength.ts",
+    "sha256": "34abd293245ca1fe07f026a683a55826b10fe1ba2647131a732fbbe19df4a4bb"
+  },
+  "artwork": {
+    "file": "epilogue-panorama-rod-dove_v1.png",
+    "sha256": "1d58439bd3919e1be524237d946be73f297bca4c922660dca88c986f8138cdd6"
+  },
+  "status": "draft/pending-review \u2014 not final, not approved, not distributed",
+  "files": [
+    {
+      "file": "E11_The_Rod_of_His_Strength_Companion_Study.docx",
+      "bytes": 3436835,
+      "sha256": "2ede218fda92dd278af0caa2409241c5705f24c410eba820a56bd9c8157cd4ea"
+    },
+    {
+      "file": "E11_The_Rod_of_His_Strength_Teaching_Manuscript.docx",
+      "bytes": 3436756,
+      "sha256": "b3c3b8edb8d88574e954caa86e8dfb69488984621c8483c83b37f5b060067669"
+    },
+    {
+      "file": "E11_The_Rod_of_His_Strength_poster_DRAFT.pdf",
+      "bytes": 4526795,
+      "sha256": "188c7ecf6425bfdcf217555a20da8ecf240f80e27722e7cef7060fb3f16abfd7"
+    },
+    {
+      "file": "E11_The_Rod_of_His_Strength_presentation_DRAFT.pptx",
+      "bytes": 3450396,
+      "sha256": "d4c21daa9322b38e6c5b456de9c0327df4dfd06e23e1f686de1d5c9ef2e10d91"
+    },
+    {
+      "file": "approved-changes-compilation.md",
+      "bytes": 4818,
+      "sha256": "20f0d372a416c08cc7936bdd447058b9fc03b6ad6e0d1059bfe28fae59ca1695"
+    }
+  ]
+}
