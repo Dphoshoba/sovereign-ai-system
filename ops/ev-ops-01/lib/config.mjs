@@ -9,17 +9,16 @@ export const MONITORING_PROGRAM = "EV-OPS-01"
 
 export const DEFAULT_CONFIG = {
   baseUrl: "https://www.echoesandvisions.com",
-  // LIVE authorised Production pin (Director EV-OPS-04 R4-B Threads userId cutover).
-  // Confirmed live Production: dpl_HRYS2tdhc6tXirksgDjrco31iXYF
-  // @ d0814d2652343b5ebbfdf7d718c1c7bffdcaf22f (string-safe user_id parse on executive).
-  // Immediate Ready rollback: dpl_AVVNoPbf6NB63UAT5XjPLUALu4Vw @ 66c47247.
-  // Prior Ready: dpl_2o2SGGePhPe6TjDdQqfkqGj9JvAp @ 2dff6403.
-  expectedDeploymentId: "dpl_HRYS2tdhc6tXirksgDjrco31iXYF",
+  // LIVE authorised Production pin (M10-A sealed release, EV-ATLAS-FINAL-018).
+  // Confirmed live Production: dpl_Cv9h1GcNR75EKZ8jAQoWyX5g262w
+  // @ 9e00891f (PR #27 merge; Biblical Atlas editor-only surfaces live).
+  // Immediate Ready rollback: dpl_EX2wGq7rEt5Rtv6iB8i6izMDhppD (prior production since 13 Dec).
+  expectedDeploymentId: "dpl_Cv9h1GcNR75EKZ8jAQoWyX5g262w",
   // /api/health no longer exposes buildTime; deployment id alone pins identity.
   // When non-null, observed buildTime must match exactly (missing observed fails).
   // Keep null so missing buildTime does not weaken or fail identity verification.
   expectedBuildTime: null,
-  expectedShaPrefix: "d0814d26",
+  expectedShaPrefix: "9e00891f",
   intervalMinutes: 60,
   criticalFailureThreshold: 2,
   slowResponseThreshold: 3,
@@ -55,6 +54,24 @@ export const DEFAULT_CONFIG = {
       expectStatus: [401],
       body: "{}",
       headers: { "content-type": "application/json" },
+    },
+    // M10-A sealed release: Biblical Atlas editor-only fail-closed invariants.
+    // Any 200 here = publication-guard breach (abort criterion, re-HOLD).
+    atlasHubGate: {
+      path: "/biblical-atlas",
+      method: "GET",
+      redirect: "manual",
+      expectStatus: [307],
+    },
+    atlasArtworkGate: {
+      path: "/api/biblical-atlas/artwork/image2.png",
+      method: "GET",
+      expectStatus: [404],
+    },
+    atlasResourceGate: {
+      path: "/api/biblical-atlas/resources/regen-master-collection-v1",
+      method: "GET",
+      expectStatus: [404],
     },
   },
 }
