@@ -1,0 +1,53 @@
+name: M10-A Release CI
+
+# FINAL-016 §4: GitHub-hosted production-grade verification for the M10-A
+# release PR, including the B12 full-suite gate. Existing repo workflows are
+# branch/path-scoped and do not trigger on PRs to main, so this workflow owns
+# the release checks. The B12 full-suite job uploads a JSON report; failures
+# are triaged against the documented baseline in
+# docs/biblical-atlas/f012-full-suite-comparison.md (hard gate = atlas suite,
+# tsc and eslint must pass; full-suite deltas require baseline-family match).
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx prisma generate
+      - name: Atlas suite (hard gate, expect 171/171)
+        run: npx vitest run tests/biblical-atlas/
+      - name: Type check (hard gate)
+        run: npx tsc --noEmit
+      - name: Lint atlas surfaces (hard gate)
+        run: ./node_modules/.bin/eslint content/biblical-atlas tests/biblical-atlas app/biblical-atlas components/biblical-atlas lib/biblical-atlas scripts/atlas
+
+  b12-full-suite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx prisma generate
+      - name: B12 full suite (JSON report; triaged against documented baseline)
+        continue-on-error: true
+        run: npx vitest run --reporter=json --outputFile=b12-full-suite.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b12-full-suite-report
+          path: b12-full-suite.json
