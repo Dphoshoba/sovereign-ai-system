@@ -49,18 +49,15 @@ Confirmed model: **free online biblical education alongside paid premium publica
 
 Implementation notes: no new code is required to hold this structure — the delivery allowlist already serves both original and reconciled editions under editor auth with `publicationEligible: false` everywhere; the free/premium split becomes a routing + entitlements decision at M10+ (public exposure of free surfaces, paywall for premium), each requiring its own authorisation. The Cambridge application (Condition A) covers both tiers in one request.
 
-## 6. M10 closure — the ONLY genuine remaining items (FINAL-010)
+## 6. M10 closure — the ONLY genuine remaining items (FINAL-011, 2026-12-21)
 
-**Authorial decisions (three, each a single instrument):**
+**Authorial decisions already taken in FINAL-011:** artwork closure for plates 04/09/10 (accepted/verified on full-resolution inspection), hybrid allocation confirmed, CUP commercial terms confirmed (POD, prices TBD-at-launch, estimates undetermined). **What remains:**
 
-1. **Visual correction sheet decision** (`artwork-correction-sheet-final.md`) — closes B3 and unblocks chapters 01/04/08/09/10: (a) close register entries 4/8/9 as verified (plates 04/09/10 carry **no defect in the shipped bytes** — full-resolution inspection evidence, checksums unchanged since import); (b) plate 08 — accept as delivered (internal KEY TRUTHS qualification: "never lost by God") or commission the panel-2 label; (c) plate 01 (`image2.png`) — verify as shipped (distinct asset from the E.5-accepted front-matter proof `image1.png`) or commission; production-ready prompts included for any commissioned edition.
-2. **Hybrid product allocation** — confirm the free/premium split proposed in §5.
-3. **CUP confirmation** — the five items in Condition A (allocation, prices-or-TBD, estimates-or-POD, contacts, submission authorisation).
+1. **Commissioned corrected editions for plates 01 and 08** — author-mandated wording recorded (`artwork-correction-sheet-final.md`, register entries 7 + plate-01 clause); corrected bytes to be supplied and intaken under governance (inspection + checksums + manifest/allowlist refresh). Chapters 01/08 stay fail-closed until then; all other chapters unblocked.
+2. **CUP submission inputs (two):** business contact details + explicit submission authorisation — both supplied privately by David at submission; application is COMPLETE-FINAL and NOT SENT; no permission claimed until CUP responds in writing.
+3. **Authenticated walkthrough A0–E** recorded by David's private-credentials session against the final candidate (agent-side evidence already pinned).
+4. **Single M10 GO** → executes **M10-A** (protected editor-only deployment + operational verification); **M10-B** (public educational launch + premium entitlements/storefront) is a separate later authorisation with CUP permission as precondition.
 
-**External permission:** Cambridge University Press written approval (Crown KJV rights) — application complete-draft, awaits item 3 above, then CUP's response. No paid UK distribution before it.
-
-**Walkthrough completion (in-session, David's private credentials):** B responsive matrix, B2 accessibility pass, C non-editor denial, D live download-hash comparison, E formal sign-off (`m06-authenticated-walkthrough.md`). Everything verifiable without credentials is already verified and pinned (FINAL-010 §6).
-
-**Final deployment authorisation:** the single **M10 GO** (Condition D). At GO the runbook executes: merge recipe (`vercel.json` union), gates on merged tree, B12 verification on production-grade CI, PR, tag `v2.1`, deploy, post-deploy smoke; rollback and abort criteria pre-recorded.
+**External permission:** Cambridge University Press written approval (Crown KJV rights) — precondition for M10-B and for any paid UK distribution.
 
 Soli Deo Gloria — To God Alone Be the Glory.
