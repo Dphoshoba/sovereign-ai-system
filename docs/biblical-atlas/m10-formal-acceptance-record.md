@@ -37,12 +37,12 @@ Status: **PRODUCTION HOLD — acceptance of this record does not authorise deplo
 
 Verified teaching content (author-approved C.1–C.12), all artwork originals + corrected editions (v2/v3 files, never overwritten), the 33-file regenerated publication collection (checksum-pinned) and the confirmed hybrid publishing model are preserved unchanged by this verification round.
 
-## Signature
+## Signature — **EXECUTED (FINAL-015)**
 
-> I, David George, author and programme owner of the Echoes & Visions Biblical Teaching Series, having reviewed the evidence matrix above and the referenced logs, accept the M10 pre-deployment verification record for candidate `b268f056` as it stands, with the outstanding limitations as recorded. This signature is an acceptance of verification evidence only; it is **not** an M10 GO authorisation, which I will give separately and explicitly.
+> **Recorded 2026-12-21 (FINAL-015, David George, authorial reviewer):** "I formally accept the completed A0–E verification evidence and the documented limitations. I hereby authorise M10-A — Protected Editor-Only Deployment." Acceptance record `d0370dca`. This authorisation covers M10-A only: protected editor-only deployment and operational verification. It does **not** authorise public publication, commercial distribution, payments activation or M10-B execution. `publicationEligible:false` is preserved throughout.
 >
-> Signature: ______________________________  Date: ______________
+> Signature: **David George (recorded via FINAL-015 directive, 2026-12-21)**  Date: **2026-12-21**
 >
-> M10-A GO (separate, explicit): ☐ not given ☐ given on ______________
+> M10-A GO (separate, explicit): ☒ **given 2026-12-21 (FINAL-015)** — execution evidence: `m10a-deployment-record.md`
 
 Soli Deo Gloria.
