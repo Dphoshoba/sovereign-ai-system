@@ -9,18 +9,18 @@ export const MONITORING_PROGRAM = "EV-OPS-01"
 
 export const DEFAULT_CONFIG = {
   baseUrl: "https://www.echoesandvisions.com",
-  // LIVE authorised Production pin (Director EV-BIBLE-AUTHORITY-FINAL Option A).
-  // Confirmed live Production: dpl_EX2wGq7rEt5Rtv6iB8i6izMDhppD
-  // @ 19ff97b7022c3176fa336ce132d375543752a68b (BA L2 Cat B/D pastoral eligibility).
-  // Immediate Ready rollback: dpl_4BCZQTQxMPdH2WyzAhtpdLTvhuwj @ bd42b8b8.
-  // Prior Ready: dpl_HRYS2tdhc6tXirksgDjrco31iXYF @ d0814d26.
-  // Engine entrypoints retained (run-check.mjs) from facebook-live pin branch.
-  expectedDeploymentId: "dpl_EX2wGq7rEt5Rtv6iB8i6izMDhppD",
+  // LIVE authorised Production pin (M10-A sealed release, EV-ATLAS-FINAL-018;
+  // Release Closure directive 2026-12-22 includes the Atlas in monitoring).
+  // Confirmed live Production: dpl_Cv9h1GcNR75EKZ8jAQoWyX5g262w
+  // @ 9e00891f (PR #27 merge; Biblical Atlas editor-only surfaces live).
+  // Immediate Ready rollback: dpl_EX2wGq7rEt5Rtv6iB8i6izMDhppD @ 19ff97b7 (prior production).
+  // Prior Ready: dpl_4BCZQTQxMPdH2WyzAhtpdLTvhuwj @ bd42b8b8.
+  expectedDeploymentId: "dpl_Cv9h1GcNR75EKZ8jAQoWyX5g262w",
   // /api/health no longer exposes buildTime; deployment id alone pins identity.
   // When non-null, observed buildTime must match exactly (missing observed fails).
   // Keep null so missing buildTime does not weaken or fail identity verification.
   expectedBuildTime: null,
-  expectedShaPrefix: "19ff97b7",
+  expectedShaPrefix: "9e00891f",
   intervalMinutes: 60,
   criticalFailureThreshold: 2,
   slowResponseThreshold: 3,
@@ -56,6 +56,24 @@ export const DEFAULT_CONFIG = {
       expectStatus: [401],
       body: "{}",
       headers: { "content-type": "application/json" },
+    },
+    // M10-A sealed release: Biblical Atlas editor-only fail-closed invariants.
+    // Any 200 here = publication-guard breach (abort criterion, re-HOLD).
+    atlasHubGate: {
+      path: "/biblical-atlas",
+      method: "GET",
+      redirect: "manual",
+      expectStatus: [307],
+    },
+    atlasArtworkGate: {
+      path: "/api/biblical-atlas/artwork/image2.png",
+      method: "GET",
+      expectStatus: [404],
+    },
+    atlasResourceGate: {
+      path: "/api/biblical-atlas/resources/regen-master-collection-v1",
+      method: "GET",
+      expectStatus: [404],
     },
   },
 }
