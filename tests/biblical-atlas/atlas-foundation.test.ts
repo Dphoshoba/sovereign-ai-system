@@ -95,11 +95,8 @@ describe("canonical chapter registry", () => {
       (c) => c.slug,
     )
     expect(blocked).toEqual([
-      "master-timeline",
-      "the-blood",
-      "kingdom-of-god",
-      "paradise-restored",
-      "jesus-christ-the-centre",
+      "master-timeline", // plate 01 KEY DISTINCTIONS clause commissioned (FINAL-011 §1)
+      "kingdom-of-god", // plate 08 wording replacement commissioned (FINAL-011 §1)
     ])
   })
 

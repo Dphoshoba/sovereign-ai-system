@@ -101,7 +101,7 @@ const chapter: AtlasChapterContent = {
       src: "/api/biblical-atlas/artwork/image20.jpg",
       alt: "Atlas plate 10 — revised artwork, editorial proof. Seven themes centred on Christ. The perfect sacrifice takes away sins (Hebrews 9:26); David’s covenant is also part of the covenant progression (2 Samuel 7:12–16).",
       caption: "Atlas plate 10 — revised artwork, editorial proof. Seven themes centred on Christ. The perfect sacrifice takes away sins (Hebrews 9:26); David’s covenant is also part of the covenant progression (2 Samuel 7:12–16).",
-      artworkState: "pending-review",
+      artworkState: "approved", // FINAL-011 §1: verified at full resolution — BLOOD panel letters 1 John 1:7 (correct); PRIESTHOOD/medallion letter Heb 10:10–14/11–14 distinction (former sacrifices repeated, Christ's once-for-all); David George 2026-12-21
     },
   ],
   discussionQuestions: [

@@ -72,7 +72,7 @@ const chapter: AtlasChapterContent = {
       src: "/api/biblical-atlas/artwork/image19.jpg",
       alt: "Atlas plate 09 — revised artwork, editorial proof. Ten canonical parallels. Revelation 21:23 says the city has no need of sun or moon, not that these necessarily cease to exist.",
       caption: "Atlas plate 09 — revised artwork, editorial proof. Ten canonical parallels. Revelation 21:23 says the city has no need of sun or moon, not that these necessarily cease to exist.",
-      artworkState: "pending-review",
+      artworkState: "approved", // FINAL-011 §1: verified at full resolution — Rev 21:23 "no need" wording verbatim, SHARED REIGN letters 2 Tim. 2:12 (valid reign clause); David George 2026-12-21
     },
   ],
   discussionQuestions: [

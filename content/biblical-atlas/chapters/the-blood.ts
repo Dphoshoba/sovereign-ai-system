@@ -85,7 +85,7 @@ const chapter: AtlasChapterContent = {
       src: "/api/biblical-atlas/artwork/image14.jpg",
       alt: "Atlas plate 04 — revised artwork, editorial proof. Revised illustration of Abraham’s ram (Genesis 22:13). The chapter supplies the full progression of blood and redemption.",
       caption: "Atlas plate 04 — revised artwork, editorial proof. Revised illustration of Abraham’s ram (Genesis 22:13). The chapter supplies the full progression of blood and redemption.",
-      artworkState: "pending-review",
+      artworkState: "approved", // FINAL-011 §1: accepted on documented full-resolution inspection (ram + Gen 22:13 lettering), David George 2026-12-21
     },
   ],
   discussionQuestions: [

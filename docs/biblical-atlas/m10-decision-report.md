@@ -40,12 +40,12 @@
 
 ## 5. Hybrid publishing structure — prepared for implementation (FINAL-010 §4)
 
-Confirmed model: **free online biblical education alongside paid premium publications**. Proposed product allocation (implementation-ready; **final allocation subject to David's confirmation**):
+Confirmed model: **free online biblical education alongside paid premium publications**. **Product allocation CONFIRMED by David George (FINAL-011 §2, 2026-12-21):**
 
-| Tier | Products | Surfaces today |
+| Tier | Products (author-confirmed) | Surfaces today |
 |---|---|---|
-| **Free** | Interactive web atlas: hub, ten chapters, seven theme explorers, master timeline, genealogies, covenants, gallery (12 plates), epilogue explorers; on-screen KJV teaching text | Editor-gated preview now; public exposure only at M10+ with publication authorisation |
-| **Premium** | Complete downloadable collections: reconciled 33-file master collection (ZIP), master manuscript (DOCX/PDF), workbook, 10 posters, 10+1 presentations, epilogue set, Scripture index — all now registered for **protected editor-only delivery** (FINAL-010 §3); printed collections via **print-on-demand** | Protected delivery route now; storefront/paywall = post-M10 work item, out of scope for this phase |
+| **Free** | Online teaching chapters; biblical timelines; genealogies; covenants; theological explorers; illustration gallery; Scripture index; online epilogue; selected introductory resources | Editor-gated preview now; public exposure only at M10-B with publication authorisation |
+| **Premium** | Complete manuscript and workbook; high-resolution poster collections; complete presentations; epilogue companion publications; consolidated download bundles; printed editions (print-on-demand) | Protected editor-only delivery now (FINAL-010 §3); storefront/paywall + entitlements = M10-B scope, not implemented today |
 
 Implementation notes: no new code is required to hold this structure — the delivery allowlist already serves both original and reconciled editions under editor auth with `publicationEligible: false` everywhere; the free/premium split becomes a routing + entitlements decision at M10+ (public exposure of free surfaces, paywall for premium), each requiring its own authorisation. The Cambridge application (Condition A) covers both tiers in one request.
 

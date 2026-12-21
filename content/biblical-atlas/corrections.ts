@@ -72,6 +72,7 @@ export const ATLAS_ARTWORK_CORRECTIONS: AtlasArtworkCorrection[] = [
     "image14.jpg",
     "The substitute was a ram (Genesis 22:13) — correct any lamb depiction or lettering.",
     "EV-ATLAS-01 §6.5; plate 04 caption.",
+    INTAKE_VERIFIED, // FINAL-011 §1: accepted on documented full-resolution inspection (ram + Gen 22:13 lettering), David George 2026-12-21
   ),
   entry(
     "corr-anchor-within-veil",
@@ -93,8 +94,8 @@ export const ATLAS_ARTWORK_CORRECTIONS: AtlasArtworkCorrection[] = [
     "corr-sovereignty-never-lost",
     "Kingdom plate must not imply God's sovereignty was lost or legally transferred to Satan.",
     "image18.jpg",
-    "God's sovereignty was never lost; Genesis does not explicitly describe a legal transfer of divine authority — yielded-authority language is interpretive only.",
-    "Plate 08 caption; EV-ATLAS-04 §10.",
+    "Replace the panel-2 sentence with the author-mandated wording (FINAL-011 §1): \"Through disobedience, humanity's delegated dominion became affected by sin, death and bondage. God's sovereignty was never lost.\" Composition and all other panels preserved; corrected edition supplied + intaken under governance.",
+    "Plate 08 caption; EV-ATLAS-04 §10; FINAL-011 §1.",
   ),
   entry(
     "corr-sun-moon-no-need",
@@ -102,6 +103,7 @@ export const ATLAS_ARTWORK_CORRECTIONS: AtlasArtworkCorrection[] = [
     "image19.jpg",
     "Revelation 21:23 says the city has no NEED of sun or moon — not that they are annihilated.",
     "Plate 09 caption; EV-ATLAS-04 §11.",
+    INTAKE_VERIFIED, // FINAL-011 §1: verified at full resolution (Rev 21:23;22:5 "no need" verbatim; SHARED REIGN letters 2 Tim. 2:12), David George 2026-12-21
   ),
   entry(
     "corr-perfect-sacrifice-distinction",
@@ -109,6 +111,7 @@ export const ATLAS_ARTWORK_CORRECTIONS: AtlasArtworkCorrection[] = [
     "image20.jpg",
     "Former sacrifices could not take away sins; Christ's perfect sacrifice does (Hebrews 9:26) — no visual equation of the two.",
     "Plate 10 caption; EV-ATLAS-04 §6; Hebrews 9-10.",
+    INTAKE_VERIFIED, // FINAL-011 §1: verified at full resolution (1 John 1:7 lettered correctly; Heb 10:10–14/11–14 distinction carried), David George 2026-12-21
   ),
   entry(
     "corr-front-lettering-review",

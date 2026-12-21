@@ -8,7 +8,7 @@
 
 ## Publishing model (authorised 2026-12-21, FINAL-008)
 
-**Hybrid:** free online biblical education (authenticated interactive web atlas + free teaching resources) alongside **paid premium publications** (print/digital sales). Because the model includes commercial reproduction, **written permission is required regardless of quotation quantity** (CUP conditions, verified live 2026-12-21); this application therefore covers BOTH non-commercial educational and commercial uses in one request. Per-work free/paid allocation: ⬜ outstanding (David to confirm).
+**Hybrid:** free online biblical education (authenticated interactive web atlas + free teaching resources) alongside **paid premium publications** (print/digital sales). Because the model includes commercial reproduction, **written permission is required regardless of quotation quantity** (CUP conditions, verified live 2026-12-21); this application therefore covers BOTH non-commercial educational and commercial uses in one request. Per-work free/paid allocation: **CONFIRMED (FINAL-011 §2, David George 2026-12-21)** — free: online teaching chapters, biblical timelines, genealogies, covenants, theological explorers, illustration gallery, Scripture index, online epilogue, selected introductory resources; premium: complete manuscript and workbook, high-resolution poster collections, complete presentations, epilogue companion publications, consolidated download bundles, printed editions.
 
 ## Applicable KJV conditions — VERIFIED against the live CUP page (2026-12-21, cambridge.org "Rights and Permissions: KJV")
 
@@ -41,8 +41,8 @@
 | Format | Works | Distribution |
 |---|---|---|
 | Interactive web application (on-screen display) | Biblical Teaching Atlas hub, 10 chapters, 7 theme explorers, gallery (12 plates), master timeline, epilogue | Free online biblical education, editor-gated surfaces |
-| Digital downloads (PDF, DOCX, PPTX, ZIP collection) | master manuscript, workbook, 10 chapter posters (A3 PDF), 10 chapter presentations + master presentation, epilogue set (study/manuscript/poster/presentation), consolidated 33-file collection | Free and/or paid ⬜ (allocation outstanding) |
-| Print | master manuscript (book), teaching workbook, poster set — **print-on-demand model (FINAL-010 §5): no fixed print run; copies produced per order. Production quantities therefore undetermined at application time and stated as such** | Paid premium ⬜ |
+| Digital downloads (PDF, DOCX, PPTX, ZIP collection) | master manuscript, workbook, 10 chapter posters (A3 PDF), 10 chapter presentations + master presentation, epilogue set (study/manuscript/poster/presentation), consolidated 33-file collection | Selected introductory resources free; complete manuscript/workbook, poster collections, complete presentations, epilogue companions and consolidated bundles premium (FINAL-011 §2) |
+| Print | master manuscript (book), teaching workbook, poster set — **print-on-demand model (FINAL-010 §5 / FINAL-011 §3): no fixed print run; copies produced per order. Production quantities therefore undetermined at application time and stated as such** | Paid premium (FINAL-011 §2) |
 | Presentation/teaching use | PPTX decks projected in teaching settings; church-use posters/bulletins | Non-commercial educational |
 | Territories | **Worldwide clearance sought** (UK-jurisdiction reproduction engages the Crown rights; non-UK included for completeness) | — |
 
@@ -71,7 +71,9 @@ Policy: the full acknowledgement ships everywhere by default; the KJV-initials f
 >
 > I am writing to request written permission to quote from the Authorised (King James) Version in the *From Creation to Eternity* biblical teaching publication family, issued under the Echoes & Visions Biblical Teaching Series imprint, under a hybrid publishing model: free online biblical education alongside paid premium publications. Because the family includes commercial sales, I understand written permission is required regardless of quantity, and this single application covers both the non-commercial educational and the commercial uses.
 >
-> The family comprises: an authenticated interactive web atlas (hub, ten chapters, seven theme explorers, a twelve-plate gallery, master timeline and epilogue); a revised master teaching manuscript and teaching workbook (DOCX/PDF, print and download); ten A3 chapter teaching posters; ten chapter presentations and a 113-slide master presentation (PPTX); an epilogue set (companion study, teaching manuscript, cinematic poster, presentation); and a consolidated downloadable collection. Formats: on-screen display, digital download (PDF/DOCX/PPTX/ZIP), print, and projection in teaching settings. Territories: **worldwide clearance is sought**. Print model: **print-on-demand — no fixed print run; copies produced per order, so production quantities are undetermined at application time and are stated honestly as such**. Purpose: non-commercial biblical education (free surfaces) and commercial sale (premium publications). Retail prices: ⬜ undetermined at application time. Distribution estimates: ⬜ undetermined at application time.
+> The family comprises: an authenticated interactive web atlas (hub, ten chapters, seven theme explorers, a twelve-plate gallery, master timeline and epilogue); a revised master teaching manuscript and teaching workbook (DOCX/PDF, print and download); ten A3 chapter teaching posters; ten chapter presentations and a 113-slide master presentation (PPTX); an epilogue set (companion study, teaching manuscript, cinematic poster, presentation); and a consolidated downloadable collection. Formats: on-screen display, digital download (PDF/DOCX/PPTX/ZIP), print, and projection in teaching settings. Territories: **worldwide clearance is sought**. Print model: **print-on-demand — no fixed print run; copies produced per order, so production quantities are undetermined at application time and are stated honestly as such**. Purpose: non-commercial biblical education (free surfaces) and commercial sale (premium publications). Retail prices: **to be determined at launch** (FINAL-011 §3). Distribution estimates: **presently undetermined; print orders fulfilled individually** (FINAL-011 §3).
+>
+> **Measurement honesty (FINAL-011 §3):** the per-work quotation percentages above are automated estimates produced by exact word-level matching (greedy longest-run ≥5 words against the KJV, runs never crossing verse boundaries). They carry known limitations: very short quotations (fewer than five consecutive words) are not counted; lettering embedded in artwork images is not counted; and web-page teaching text is measured per rendered document rather than per delivered page view. The figures are therefore conservative lower bounds for prose works and are offered as honest estimates, not as legal determinations. Psalm 110:1–7 and its complete approved exposition are preserved in full in the epilogue publications regardless of proportion.
 >
 > Exact word-level measurements of KJV quotation per work (machine-audited, method available on request): master manuscript 9.559% (651 quoted words of 6,810); teaching workbook 0.529%; master presentation 8.952%; epilogue companion study 24.723%; epilogue cinematic poster 7.285%; epilogue teaching manuscript 28.420% (430 of 1,513); epilogue presentation 27.354% (793 of 2,899). Collection-wide: a union of 63 distinct quoted verses — far below the 500-verse allowance — and no complete book of the Bible is reproduced. I draw particular attention to the two quotation-dense epilogue publications: their subject is the verbatim text of Psalm 110:1–7, one complete psalm quoted in full within a dedicated exposition of it, which is why they exceed the 25% condition of the non-commercial allowance. The complete exposition is integral to the teaching and cannot be abridged; I therefore request written permission for these works explicitly, in all formats listed.
 >
@@ -83,17 +85,14 @@ Policy: the full acknowledgement ships everywhere by default; the KJV-initials f
 > David George — Echoes & Visions Biblical Teaching Series
 > ⬜ business contact details (postal address, email, phone) outstanding — to be supplied by David at submission.
 
-## ⬜ OUTSTANDING — ONE final confirmation request (FINAL-008 §7, narrowed by FINAL-010 §5; nothing here is invented)
+## ⬜ OUTSTANDING — final two items only (FINAL-011 §3; nothing here is invented)
 
-The worldwide, print-on-demand model removes the print-run question (no fixed run exists to state). Genuinely required details remaining, in one reply, before submission is authorised:
+Resolved by FINAL-011 (2026-12-21): free/paid allocation (confirmed, §2 above); retail prices (author instruction: state "to be determined at launch"); distribution estimates (author instruction: state "presently undetermined; print orders fulfilled individually"); print runs (removed by the print-on-demand model). Remaining, both supplied by David privately at submission:
 
-1. **Free/paid allocation** per work (which publications are sold as premium; which remain free) — the confirmed hybrid structure proposes: free = web atlas + explorers + interactive tools; premium = complete downloadable + printed collections (David to confirm).
-2. **Retail prices** (or price bands) for each paid work — or explicit instruction to state "to be determined at launch" in the application.
-3. **Distribution estimates** — or explicit instruction to state "undetermined; print-on-demand with per-order fulfilment" in the application.
-4. **Business contact details** for the application form (imprint postal address, contact email, phone).
-5. **Submission authorisation** — explicit instruction to send to permissions@cambridge.org (or David sends it himself; the agent will not send without authorisation).
+1. **Business contact details** for the application form (imprint postal address, contact email, phone).
+2. **Submission authorisation** — explicit instruction to send to permissions@cambridge.org (or David sends it himself; the agent will not send without authorisation).
 
-Until items 1–5 are answered: the application stands COMPLETE-DRAFT, and no paid distribution of any KJV-quoting work occurs in the UK (production HOLD also remains in force independently).
+Until items 1–2 are supplied: the application stands COMPLETE-FINAL, and no paid distribution of any KJV-quoting work occurs in the UK (production HOLD also remains in force independently). No permission is claimed or implied until CUP responds in writing.
 
 ## Blocking analysis (current)
 

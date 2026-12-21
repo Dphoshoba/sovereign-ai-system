@@ -198,6 +198,9 @@ describe("artwork correction register (EV-ATLAS-05 §6)", () => {
       "corr-anchor-within-veil",
       "corr-temple-fixed-sanctuary",
       "corr-front-lettering-review",
+      "corr-ram-not-lamb", // FINAL-011 §1 accepted
+      "corr-sun-moon-no-need", // FINAL-011 §1 verified
+      "corr-perfect-sacrifice-distinction", // FINAL-011 §1 verified
     ])
     for (const correction of ATLAS_ARTWORK_CORRECTIONS) {
       expect(correction.responsibleReviewer, correction.id).toContain("David George")

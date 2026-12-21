@@ -182,8 +182,8 @@ describe("draft and artwork protection", () => {
   })
 
   it("walks the full editorial state transition chain to publishable", () => {
-    const chapter = getChapterBySlug("the-blood")!
-    // Real chapter: authorial approval recorded; artwork open (register entry 4).
+    const chapter = getChapterBySlug("kingdom-of-god")!
+    // Real chapter: authorial approval recorded; artwork commissioned (register entry 7, FINAL-011 §1).
     expect(atlasChapterBlockReason(chapter)).toMatch(/Artwork verification/)
 
     // The guard chain still demands every stage — walk it from a drafted clone.
