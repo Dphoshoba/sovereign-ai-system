@@ -26,11 +26,14 @@
 
 - Article platform, schedulers, publication services: merge adds no application-code changes to them (incoming = docs/ops scripts); `vercel.json` union preserves both crons + ignoreCommand; post-deploy smoke will re-verify crons registered and public routes unaffected.
 
-## 5. PR + CI + deployment (awaiting push credentials — BLOCKED, flagged to David)
+## 5. PR + CI + deployment (FINAL-016: credentials supplied, executed)
 
-- No GitHub push credentials exist in this environment (gh not authenticated; no stored PAT; local SSH key not registered). PR creation, GitHub-hosted CI (B12 production-grade re-run) and the Vercel deployment pipeline all require push access.
-- Options for David (pick one): (a) add the existing public key `~/.ssh/id_ed25519.pub` to https://github.com/settings/keys, (b) run `gh auth login` in a WSL terminal, (c) configure a PAT via `git credential approve`. No token/password may be pasted into chat.
-- After credentials: push branch → open PR (human approves/merges per runbook — agent never self-merges to main) → GitHub Actions B12 run → tag `v2.1` on the merged commit at promotion → Vercel deploy → post-deploy smoke (editor-gated atlas routes, public routes unaffected, crons registered, admin nav entry opens hub, anonymous 307/404).
+- GitHub auth verified: `gh` logged in as **Dphoshoba** (scopes: repo, workflow, read:org, gist); remote `https://github.com/Dphoshoba/sovereign-ai-system.git`; branch clean, ahead 688 / behind 0 (fully current with origin/main via merge `3d35c953`).
+- Merge brought in exactly the expected main-side files (ops-monitor scripts, `scripts/vercel-ignore-build.mjs`, `vercel.json`) — no application-code overlap, no unrelated changes beyond the reviewed phase-branch lineage.
+- Branch pushed; **PR #27 opened: https://github.com/Dphoshoba/sovereign-ai-system/pull/27** (base `main`).
+- Remote `vercel.json` verified on the pushed branch: both crons (`/api/cron/run-pipeline` @ `0 0 * * *`, `/api/cron/publish-scheduled` @ `*/15 * * * *`) + `ignoreCommand: node scripts/vercel-ignore-build.mjs`.
+- CI: the three pre-existing workflows are branch/path-scoped (gamma / calendar / slack) and do NOT trigger on PRs to main → added `.github/workflows/m10a-release-ci.yml` (commit `ci: M10-A release CI…`): hard gates job (atlas suite 171/171 + tsc + eslint) and B12 full-suite job (JSON report artifact, triaged against `f012-full-suite-comparison.md` baseline families). Run id `50890847294`. Fresh production build on the merged tree was executed locally (BUILD_EXIT=0, 685/685) — CI does not re-run the 8 GB-heap build (runner memory envelope); recorded honestly.
+- Next: David's PR approval (mandatory gate) → controlled merge → tag `v2.1` → Vercel deploy → post-deploy smoke (steps 7–11).
 
 ## 6. Rollback (unchanged, ready)
 
