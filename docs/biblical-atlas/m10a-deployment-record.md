@@ -74,4 +74,14 @@
 - **Step 11 (identifiers + rollback):** production = executive `dpl_Cv9h1GcNR75EKZ8jAQoWyX5g262w` @ `9e00891f`, tag `v2.1`, domain `www.echoesandvisions.com`. **Rollback:** instant — promote previous production `dpl_EX2wGq7rEt5Rtv6iB8i6izMDhppD` (dashboard or `vercel promote`); code — `git revert -m 1 9e00891f` + redeploy; data — none (no migrations run; DB untouched by this release); system project untouched at `dpl_63Zw…`. Post-rollback `CRON_SECRET` envs can remain (prior executive build already used it; the system project's dormant build ignores it).
 - **Preserved:** `publicationEligible:false` everywhere (atlas content serves only through editor-gated routes; verified live). M10-B, public Atlas access, commercial distribution, storefront and payments remain **HOLD**.
 
+## 9. Release seal — **SEALED (EV-ATLAS-M10-A Release Closure, David George, 2026-12-22)**
+
+> David George: "I acknowledge and accept the successful M10-A production deployment of v2.1."
+>
+> **Sealed release:** tag `v2.1` @ `9e00891f` · production `dpl_Cv9h1GcNR75EKZ8jAQoWyX5g262w` (`www.echoesandvisions.com`, project `sovereign-ai-executive`) · rollback pins `dpl_EX2wGq7rEt5Rtv6iB8i6izMDhppD` (custom domain) / `dpl_63ZwFF9wRcbVLmFeNwJcgDxwQstd` (system project) · evidence chain: this record §1–§8, `m10-formal-acceptance-record.md` (signed), `f012-full-suite-comparison.md`, `m06-authenticated-walkthrough.md`, CI runs `50891073008`/`50893067027`/`50895557259`, B12 artifacts. All preserved as-is; no evidence file is to be rewritten hereafter — corrections only by addendum.
+> **Monitoring:** Atlas fail-closed invariants added to the EV-OPS-01 hourly production monitor (hub 307, artwork 404, resources 404; monitor pin updated to the sealed deployment) — `ops/ev-ops-01/lib/config.mjs` on main.
+> **Security remediation milestone (separate, NOT authorised for execution):** ENCRYPTION_KEY dev-fallback advisory recorded with a non-destructive credential-preserving migration plan at `docs/governance/encryption-key-remediation-plan.md`. **No key rotation or replacement without David's explicit authorisation.**
+> **M10-B roadmap preserved:** `m10b-public-launch-roadmap.md` (prepared, NOT executed; Phase 0 preconditions unchanged).
+> **Standing guard:** `publicationEligible:false` and all editor-only protection remain until separate public-launch authorisation.
+
 Soli Deo Gloria.
