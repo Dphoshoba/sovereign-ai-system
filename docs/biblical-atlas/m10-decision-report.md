@@ -51,12 +51,11 @@ Implementation notes: no new code is required to hold this structure — the del
 
 ## 6. M10 closure — the ONLY genuine remaining items (FINAL-011, 2026-12-21)
 
-**Authorial decisions already taken in FINAL-011:** artwork closure for plates 04/09/10 (accepted/verified on full-resolution inspection), hybrid allocation confirmed, CUP commercial terms confirmed (POD, prices TBD-at-launch, estimates undetermined). **What remains:**
+**Authorial decisions already taken (FINAL-011/012):** artwork closure complete for all ten chapters (plates 01/04/09/10 accepted/verified on full-resolution inspection; plate 08 corrected edition intaken + verified; front-matter v2 Rapture edition intaken); hybrid allocation confirmed; CUP commercial terms confirmed (POD, prices TBD-at-launch, estimates undetermined). **What remains:**
 
-1. **Commissioned corrected editions for plates 01 and 08** — author-mandated wording recorded (`artwork-correction-sheet-final.md`, register entries 7 + plate-01 clause); corrected bytes to be supplied and intaken under governance (inspection + checksums + manifest/allowlist refresh). Chapters 01/08 stay fail-closed until then; all other chapters unblocked.
-2. **CUP submission inputs (two):** business contact details + explicit submission authorisation — both supplied privately by David at submission; application is COMPLETE-FINAL and NOT SENT; no permission claimed until CUP responds in writing.
-3. **Authenticated walkthrough A0–E** recorded by David's private-credentials session against the final candidate (agent-side evidence already pinned).
-4. **Single M10 GO** → executes **M10-A** (protected editor-only deployment + operational verification); **M10-B** (public educational launch + premium entitlements/storefront) is a separate later authorisation with CUP permission as precondition.
+1. **CUP submission inputs (two):** business contact details + explicit submission authorisation — both supplied privately by David at submission; application is COMPLETE-FINAL and NOT SENT; no permission claimed until CUP responds in writing.
+2. **Authenticated walkthrough A0–E** recorded by David's private-credentials session against the final candidate (agent-side evidence already pinned).
+3. **Single M10 GO** → executes **M10-A** (protected editor-only deployment + operational verification); **M10-B** (public educational launch + premium entitlements/storefront) is a separate later authorisation with CUP permission as precondition.
 
 **External permission:** Cambridge University Press written approval (Crown KJV rights) — precondition for M10-B and for any paid UK distribution.
 
