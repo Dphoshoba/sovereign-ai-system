@@ -246,6 +246,16 @@ export const THUMBNAIL_FILES: { file: string; sha256: string; bytes: number }[] 
     "bytes": 62403
   },
   {
+    "file": "thumb_image18_v2.jpg",
+    "sha256": "e3eded5409e7d1d3e7d0cb1df558e38fe30a5876310144d2d6768d6c076b2909",
+    "bytes": 63669
+  },
+  {
+    "file": "thumb_image1_v2.jpg",
+    "sha256": "b2c91ed4f2dca6745c3f0d6279d1fd24701b0d1696912e483a3276a168e7e7a6",
+    "bytes": 70426
+  },
+  {
     "file": "thumb_image17.jpg",
     "sha256": "e69244134137b3c85c7569494692c717f508e30cd8eec223bd5e9fd8f67fe8da",
     "bytes": 66062

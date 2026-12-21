@@ -32,6 +32,11 @@ const sources: AtlasSources = {
       "bytes": 3250320
     },
     {
+      "file": "image1_v2.png",
+      "sha256": "817fefbd644f4cac733eef3f3ef8bff97104191b1f554429a1913f5b08ae8dc5",
+      "bytes": 2987102
+    },
+    {
       "file": "image12.jpg",
       "sha256": "4fb119d797232fdcf995ac94f65b7d850b2e2e3f7b7d57e1d46789ddfa7acda2",
       "bytes": 889809
@@ -65,6 +70,11 @@ const sources: AtlasSources = {
       "file": "image18.jpg",
       "sha256": "dac0d512e194e0c72a7247724a4da08086b669cb346515f89d18a2824005c97c",
       "bytes": 964498
+    },
+    {
+      "file": "image18_v2.png",
+      "sha256": "c6419055ccba913a956cd079ec7a3b0470150b78504a08830261cbe4b94fd472",
+      "bytes": 3335440
     },
     {
       "file": "image19.jpg",

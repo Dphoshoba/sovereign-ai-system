@@ -67,10 +67,10 @@ function personIds(list: AtlasGenealogyList): Set<string> {
 
 describe("timeline registry integrity", () => {
   it("carries the eighteen movements with unique ids and correct order", () => {
-    expect(ATLAS_TIMELINE).toHaveLength(18)
-    expect(new Set(ATLAS_TIMELINE.map((e) => e.id)).size).toBe(18)
+    expect(ATLAS_TIMELINE).toHaveLength(19)
+    expect(new Set(ATLAS_TIMELINE.map((e) => e.id)).size).toBe(19)
     expect(ATLAS_TIMELINE.map((e) => e.sequence)).toEqual(
-      Array.from({ length: 18 }, (_, i) => i + 1),
+      Array.from({ length: 19 }, (_, i) => i + 1),
     )
   })
 
@@ -111,14 +111,14 @@ describe("timeline registry integrity", () => {
   })
 
   it("filters by era and returns everything for null", () => {
-    expect(filterTimelineByEra(ATLAS_TIMELINE, null)).toHaveLength(18)
+    expect(filterTimelineByEra(ATLAS_TIMELINE, null)).toHaveLength(19)
     let total = 0
     for (const era of TIMELINE_ERAS) {
       const filtered = filterTimelineByEra(ATLAS_TIMELINE, era)
       total += filtered.length
       for (const event of filtered) expect(event.era).toBe(era)
     }
-    expect(total).toBe(18)
+    expect(total).toBe(19)
   })
 })
 

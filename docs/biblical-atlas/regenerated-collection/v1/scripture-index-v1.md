@@ -1,6 +1,6 @@
 # Integrated Scripture index (regenerated v1)
 
-REGENERATED EDITION v1 — EV-ATLAS-FINAL-002 §4 coordinated pass (2026-12-20) — PENDING AUTHORIAL ACCEPTANCE. Originals preserved unchanged; corrected artwork editions v2 embedded.
+REGENERATED EDITION v1 — EV-ATLAS-FINAL-002 §4 coordinated pass (2026-12-21) — PENDING AUTHORIAL ACCEPTANCE. Originals preserved unchanged; corrected artwork editions v2 embedded.
 
 Distinct references: 225
 

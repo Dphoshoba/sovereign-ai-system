@@ -94,10 +94,7 @@ describe("canonical chapter registry", () => {
     const blocked = ATLAS_CHAPTERS.filter((c) => !isAtlasChapterPubliclyAvailable(c)).map(
       (c) => c.slug,
     )
-    expect(blocked).toEqual([
-      "master-timeline", // plate 01 KEY DISTINCTIONS clause commissioned (FINAL-011 §1)
-      "kingdom-of-god", // plate 08 wording replacement commissioned (FINAL-011 §1)
-    ])
+    expect(blocked).toEqual([]) // FINAL-012 §4: all artwork blockers closed; publication authorisation remains withheld separately
   })
 
   it("resolves chapters by slug and adjacency", () => {

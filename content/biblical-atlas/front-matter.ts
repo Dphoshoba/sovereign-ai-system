@@ -18,7 +18,12 @@ const frontMatter: AtlasFrontMatter = {
   "frontArtwork": [
     {
       "file": "image1.png",
-      "caption": "Original timeline artwork — front-matter proof; E.5 front-matter acceptance recorded on the documented full-resolution inspection (FINAL-005 §2, David George 2026-12-21).",
+      "caption": "Original timeline artwork — front-matter proof; E.5 front-matter acceptance recorded on the documented full-resolution inspection (FINAL-005 §2, David George 2026-12-21). Preserved unaltered alongside the v2 edition.",
+      "artworkState": "approved"
+    },
+    {
+      "file": "image1_v2.png",
+      "caption": "Revised front-matter master timeline — Rapture edition (v2, FINAL-012): seventeen stages with THE RAPTURE as stage 15 (1 Thess. 4:16–17; 1 Cor. 15:51–52) before THE SECOND COMING (stage 16), per the author's prophetic framework; 17 stages and Scripture references verified at full resolution on intake.",
       "artworkState": "approved"
     }
   ],

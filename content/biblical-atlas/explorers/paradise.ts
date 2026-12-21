@@ -64,7 +64,7 @@ const paradise: AtlasThemeExplorer = {
       classification: "explicit-scripture",
       origin: "manuscript",
       relatedChapterIds: ["ev-atlas-09-paradise-restored"],
-      relatedTimelineEventIds: ["tl-02-creation", "tl-18-new-creation"],
+      relatedTimelineEventIds: ["tl-02-creation", "tl-19-new-creation"],
       provenance: "Master manuscript chapter 09, section 'Creation and new creation'.",
     },
     {
@@ -76,7 +76,7 @@ const paradise: AtlasThemeExplorer = {
       classification: "explicit-scripture",
       origin: "manuscript",
       relatedChapterIds: ["ev-atlas-09-paradise-restored"],
-      relatedTimelineEventIds: ["tl-02-creation", "tl-18-new-creation"],
+      relatedTimelineEventIds: ["tl-02-creation", "tl-19-new-creation"],
       provenance: "Master manuscript chapter 09, section 'Light and life'; plate 09 caption safeguard (EV-ATLAS-02 flag).",
     },
     {
@@ -88,7 +88,7 @@ const paradise: AtlasThemeExplorer = {
       classification: "illustrative-typology",
       origin: "manuscript",
       relatedChapterIds: ["ev-atlas-09-paradise-restored"],
-      relatedTimelineEventIds: ["tl-18-new-creation"],
+      relatedTimelineEventIds: ["tl-19-new-creation"],
       provenance: "Master manuscript chapter 09, section 'Marriage and dominion'.",
     },
     {
@@ -100,7 +100,7 @@ const paradise: AtlasThemeExplorer = {
       classification: "explicit-scripture",
       origin: "manuscript",
       relatedChapterIds: ["ev-atlas-09-paradise-restored"],
-      relatedTimelineEventIds: ["tl-03-the-fall", "tl-17-return-of-christ"],
+      relatedTimelineEventIds: ["tl-03-the-fall", "tl-18-return-of-christ"],
       provenance: "Master manuscript chapter 09, section 'Serpent, curse and death'.",
     },
     {
@@ -112,7 +112,7 @@ const paradise: AtlasThemeExplorer = {
       classification: "explicit-scripture",
       origin: "manuscript",
       relatedChapterIds: ["ev-atlas-09-paradise-restored", "ev-atlas-06-dwelling-of-god"],
-      relatedTimelineEventIds: ["tl-18-new-creation"],
+      relatedTimelineEventIds: ["tl-19-new-creation"],
       provenance: "Master manuscript chapter 09, section 'The presence restored'.",
     },
   ],
@@ -130,7 +130,7 @@ const paradise: AtlasThemeExplorer = {
     "The parallels are a canonical teaching framework, not a claim that every detail of Eden is a direct prediction (manuscript chapter 09).",
   ],
   relatedChapterIds: ["ev-atlas-09-paradise-restored", "ev-atlas-06-dwelling-of-god"],
-  relatedTimelineEventIds: ["tl-02-creation", "tl-03-the-fall", "tl-18-new-creation"],
+  relatedTimelineEventIds: ["tl-02-creation", "tl-03-the-fall", "tl-19-new-creation"],
   editorialStatus: "draft",
   scriptureVerification: "unverified",
   provenance: PARADISE_PROVENANCE,

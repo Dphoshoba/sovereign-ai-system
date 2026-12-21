@@ -108,7 +108,7 @@ const kingdom: AtlasThemeExplorer = {
       classification: "theological-interpretation",
       origin: "manuscript",
       relatedChapterIds: ["ev-atlas-08-kingdom-of-god", "ev-atlas-09-paradise-restored"],
-      relatedTimelineEventIds: ["tl-17-return-of-christ", "tl-18-new-creation"],
+      relatedTimelineEventIds: ["tl-18-return-of-christ", "tl-19-new-creation"],
       provenance: "Master manuscript chapter 08, section 'The coming consummation'; the enumeration of differing millennial interpretations is an editorial expansion (EV-ATLAS-04 §10), not manuscript text — origin label clarified at authorial review EV-ATLAS-FINAL-002 §1 TR-12 / §2, 2026-12-19.",
     },
     {
@@ -139,7 +139,7 @@ const kingdom: AtlasThemeExplorer = {
     "Revelation 20 millennial positions differ among Christian traditions; they are identified as interpretations and none is presented as universally established.",
   ],
   relatedChapterIds: ["ev-atlas-08-kingdom-of-god", "ev-atlas-03-covenants-of-god"],
-  relatedTimelineEventIds: ["tl-10-david-kingdom", "tl-13-earthly-ministry", "tl-17-return-of-christ"],
+  relatedTimelineEventIds: ["tl-10-david-kingdom", "tl-13-earthly-ministry", "tl-18-return-of-christ"],
   editorialStatus: "draft",
   scriptureVerification: "unverified",
   provenance: KINGDOM_PROVENANCE,

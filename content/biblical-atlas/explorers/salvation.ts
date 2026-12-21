@@ -144,7 +144,7 @@ const salvation: AtlasThemeExplorer = {
       classification: "explicit-scripture",
       origin: "manuscript",
       relatedChapterIds: ["ev-atlas-07-salvation", "ev-atlas-08-kingdom-of-god"],
-      relatedTimelineEventIds: ["tl-15-ascension-priesthood", "tl-18-new-creation"],
+      relatedTimelineEventIds: ["tl-15-ascension-priesthood", "tl-19-new-creation"],
       provenance: "Master manuscript chapter 07, sections 'From darkness to inheritance' and extended study.",
     },
   ],

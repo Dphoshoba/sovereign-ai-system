@@ -41,7 +41,7 @@ const chapter: AtlasChapterContent = {
     },
     {
       heading: "The unfolding history",
-      body: "Creation → Fall → Promise → Noah → Abraham → Israel → Exodus → Law → David → Prophets → Incarnation → Cross and resurrection → Ascension → Pentecost and Church → Return of Christ → New creation. These are selected theological milestones rather than a complete dated chronology.",
+      body: "Creation → Fall → Promise → Noah → Abraham → Israel → Exodus → Law → David → Prophets → Incarnation → Cross and resurrection → Ascension → Pentecost and Church → Rapture (the catching away of the Church, 1 Thessalonians 4:16–17; 1 Corinthians 15:51–52) → Return of Christ → New creation. These are selected theological milestones rather than a complete dated chronology.",
       furtherReading: [],
     },
     {
@@ -91,6 +91,7 @@ const chapter: AtlasChapterContent = {
         "Cross and resurrection",
         "Ascension",
         "Pentecost and Church",
+        "Rapture (the catching away of the Church)",
         "Return of Christ",
         "New creation"
       ]
@@ -102,7 +103,7 @@ const chapter: AtlasChapterContent = {
       src: "/api/biblical-atlas/artwork/image2.png",
       alt: "Atlas plate 01 — original artwork, editorial proof. Selected milestones, not an exhaustive dated chronology.",
       caption: "Atlas plate 01 — original artwork, editorial proof. Selected milestones, not an exhaustive dated chronology.",
-      artworkState: "pending-review",
+      artworkState: "approved", // FINAL-012 §1: accepted without commissioning — repo checksum matches the recovered original (2c24bce8…) and the KEY DISTINCTIONS Kingdom row verbatim states both required clauses, David George 2026-12-21
     },
   ],
   discussionQuestions: [

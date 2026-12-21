@@ -118,8 +118,10 @@ describe("manuscript import completeness", () => {
     expect(ATLAS_FRONT_MATTER.editorialNote).toMatch(/not a verbatim compilation/)
     expect(ATLAS_FRONT_MATTER.epilogue.length).toBeGreaterThanOrEqual(3)
     expect(ATLAS_FRONT_MATTER.scriptureIndex).toHaveLength(10)
-    expect(ATLAS_FRONT_MATTER.frontArtwork).toHaveLength(1)
+    expect(ATLAS_FRONT_MATTER.frontArtwork).toHaveLength(2)
     expect(ATLAS_FRONT_MATTER.frontArtwork[0].artworkState).toBe("approved") // E.5 accepted FINAL-005 §2
+    expect(ATLAS_FRONT_MATTER.frontArtwork[1].file).toBe("image1_v2.png") // FINAL-012 Rapture edition
+    expect(ATLAS_FRONT_MATTER.frontArtwork[1].artworkState).toBe("approved")
   })
 })
 
@@ -182,9 +184,11 @@ describe("draft and artwork protection", () => {
   })
 
   it("walks the full editorial state transition chain to publishable", () => {
-    const chapter = getChapterBySlug("kingdom-of-god")!
-    // Real chapter: authorial approval recorded; artwork commissioned (register entry 7, FINAL-011 §1).
-    expect(atlasChapterBlockReason(chapter)).toMatch(/Artwork verification/)
+    // FINAL-012 §4: no chapter remains artwork-blocked; exercise the guard from a
+    // clone whose artwork is still pending review.
+    const chapter = structuredClone(getChapterBySlug("kingdom-of-god")!)
+    chapter.illustrations[0].artworkState = "pending-review"
+    expect(atlasChapterBlockReason(chapter)).toMatch(/Artwork verification|pending-review/)
 
     // The guard chain still demands every stage — walk it from a drafted clone.
     const draft = structuredClone(chapter)
@@ -211,7 +215,7 @@ describe("draft and artwork protection", () => {
       verifiedBy: "editor@echoesandvisions.test",
       verifiedAt: "2026-12-16T00:00:00.000Z",
     }
-    expect(atlasChapterBlockReason(scriptureVerified)).toMatch(/Artwork verification/)
+    expect(atlasChapterBlockReason(scriptureVerified)).toMatch(/Artwork verification|pending-review/)
 
     const artworkVerified = structuredClone(scriptureVerified)
     artworkVerified.review.artwork = {
@@ -242,7 +246,7 @@ describe("chapter rendering", () => {
       createElement(ChapterCard, { chapter: ATLAS_CHAPTERS[0] }),
     )
     expect(html).toContain("The Master Timeline")
-    expect(html).toContain("Editorial preview — artwork verification open")
+    expect(html).toContain("Author-approved — publication under HOLD") // FINAL-012 §4: artwork verification closed; publication authorisation still withheld
     expect(html).toContain('href="/biblical-atlas/master-timeline"')
   })
 

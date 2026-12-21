@@ -96,6 +96,7 @@ export const ATLAS_ARTWORK_CORRECTIONS: AtlasArtworkCorrection[] = [
     "image18.jpg",
     "Replace the panel-2 sentence with the author-mandated wording (FINAL-011 §1): \"Through disobedience, humanity's delegated dominion became affected by sin, death and bondage. God's sovereignty was never lost.\" Composition and all other panels preserved; corrected edition supplied + intaken under governance.",
     "Plate 08 caption; EV-ATLAS-04 §10; FINAL-011 §1.",
+    INTAKE_VERIFIED, // FINAL-012 §2–4: corrected edition image18_v2.png intaken (sha256 c6419055ccba913a…, 3,335,440 bytes, 1671×941) with the author-mandated panel-2 wording verified at full resolution; original image18.jpg preserved, David George 2026-12-21
   ),
   entry(
     "corr-sun-moon-no-need",

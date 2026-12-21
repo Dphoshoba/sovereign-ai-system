@@ -86,10 +86,10 @@ const chapter: AtlasChapterContent = {
   illustrations: [
     {
       plate: "Atlas plate 08",
-      src: "/api/biblical-atlas/artwork/image18.jpg",
-      alt: "Atlas plate 08 — revised artwork, editorial proof. God’s sovereignty was never lost. Genesis does not explicitly describe a legal transfer of divine authority to Satan; the language of yielded authority is interpretive.",
-      caption: "Atlas plate 08 — revised artwork, editorial proof. God’s sovereignty was never lost. Genesis does not explicitly describe a legal transfer of divine authority to Satan; the language of yielded authority is interpretive.",
-      artworkState: "pending-review",
+      src: "/api/biblical-atlas/artwork/image18_v2.png",
+      alt: "Atlas plate 08 — corrected edition (FINAL-012). Panel 2: through disobedience, humanity's delegated dominion became affected by sin, death and bondage; God's sovereignty was never lost.",
+      caption: "Atlas plate 08 — corrected edition (FINAL-012). Panel 2: through disobedience, humanity's delegated dominion became affected by sin, death and bondage; God's sovereignty was never lost.",
+      artworkState: "approved", // FINAL-012 §2–4: corrected edition intaken + verified, David George 2026-12-21
     },
   ],
   discussionQuestions: [

@@ -121,7 +121,7 @@ const rodOfHisStrength: AtlasThemeExplorer = {
       classification: "explicit-scripture",
       origin: "newly-developed",
       relatedChapterIds: ["ev-atlas-08-kingdom-of-god", "ev-atlas-10-jesus-christ-the-centre"],
-      relatedTimelineEventIds: ["tl-13-earthly-ministry", "tl-17-return-of-christ"],
+      relatedTimelineEventIds: ["tl-13-earthly-ministry", "tl-18-return-of-christ"],
       provenance: ROD_PROVENANCE,
     },
     {
@@ -217,7 +217,7 @@ const rodOfHisStrength: AtlasThemeExplorer = {
       classification: "explicit-scripture",
       origin: "newly-developed",
       relatedChapterIds: ["ev-atlas-08-kingdom-of-god"],
-      relatedTimelineEventIds: ["tl-17-return-of-christ"],
+      relatedTimelineEventIds: ["tl-18-return-of-christ"],
       provenance: ROD_PROVENANCE,
     },
     {
@@ -229,7 +229,7 @@ const rodOfHisStrength: AtlasThemeExplorer = {
       classification: "theological-interpretation",
       origin: "newly-developed",
       relatedChapterIds: ["ev-atlas-08-kingdom-of-god", "ev-atlas-10-jesus-christ-the-centre"],
-      relatedTimelineEventIds: ["tl-17-return-of-christ"],
+      relatedTimelineEventIds: ["tl-18-return-of-christ"],
       provenance: ROD_PROVENANCE,
     },
     {
@@ -241,7 +241,7 @@ const rodOfHisStrength: AtlasThemeExplorer = {
       classification: "explicit-scripture",
       origin: "newly-developed",
       relatedChapterIds: ["ev-atlas-09-paradise-restored", "ev-atlas-10-jesus-christ-the-centre"],
-      relatedTimelineEventIds: ["tl-17-return-of-christ", "tl-18-new-creation"],
+      relatedTimelineEventIds: ["tl-18-return-of-christ", "tl-19-new-creation"],
       provenance: ROD_PROVENANCE,
     },
   ],
@@ -273,8 +273,8 @@ const rodOfHisStrength: AtlasThemeExplorer = {
     "tl-14-cross-resurrection",
     "tl-15-ascension-priesthood",
     "tl-16-pentecost-church",
-    "tl-17-return-of-christ",
-    "tl-18-new-creation",
+    "tl-18-return-of-christ",
+    "tl-19-new-creation",
   ],
   illustration: {
     src: "/api/biblical-atlas/artwork/epilogue-panorama-rod-dove_v1.png",

@@ -53,7 +53,7 @@ describe("illustration gallery registry integrity (EV-ATLAS-05 §4)", () => {
     // The gallery serves the current editions (four corrected v2 + plate 06 v3 +
     // unchanged originals + front matter + R8 master); the inventory additionally
     // preserves every superseded edition (FINAL-002 §3: editions never overwritten).
-    const superseded = ["image12.jpg", "image13.jpg", "image15.jpg", "image16.jpg", "image17.jpg", "image16_v2.png"]
+    const superseded = ["image12.jpg", "image13.jpg", "image15.jpg", "image16.jpg", "image17.jpg", "image16_v2.png", "image1.png", "image18.jpg"]
     for (const file of ATLAS_GALLERY_PLATES.map((p) => p.file)) {
       expect(ATLAS_ARTWORK_INVENTORY.some((a) => a.file === file), file).toBe(true)
     }
@@ -66,7 +66,7 @@ describe("illustration gallery registry integrity (EV-ATLAS-05 §4)", () => {
     expect(views).toHaveLength(12)
     const frontMatter = views.filter((v) => v.plateId === null)
     expect(frontMatter).toHaveLength(1)
-    expect(frontMatter[0].file).toBe("image1.png")
+    expect(frontMatter[0].file).toBe("image1_v2.png")
     for (const view of views) {
       expect(view.caption.length, view.file).toBeGreaterThan(20)
       expect(view.alt.length, view.file).toBeGreaterThan(20)
@@ -111,17 +111,20 @@ describe("illustration gallery registry integrity (EV-ATLAS-05 §4)", () => {
         expect(plate.artworkVerification, plate.file).toBe("approved")
         if (plate.file === "image16_v3.png") {
           expect(plate.provenance, plate.file).toContain("06_The_Dwelling_of_God_v3.png")
+        } else if (plate.file === "image18_v2.png") {
+          expect(plate.provenance, plate.file).toContain("08_The_Kingdom_of_God_v2.png")
+        } else if (plate.file === "image1_v2.png") {
+          expect(plate.provenance, plate.file).toContain("Front_Matter_Master_Timeline_Rapture_v2.png")
         } else {
           expect(plate.provenance, plate.file).toContain("EV_Atlas_Corrected_Artwork_Candidates.zip")
         }
         continue
       }
-      if (plate.file === "image1.png") {
-        // E.5 front-matter acceptance (FINAL-005 §2, David George 2026-12-21);
-        // register entry corr-front-lettering-review closed — verified.
+      if (plate.file === "image1_v2.png") {
+        // FINAL-012 front-matter v2 intake; original image1.png preserved in the inventory.
         expect(plate.editorialStatus).toBe("approved")
         expect(plate.artworkVerification).toBe("approved")
-        expect(plate.provenance).toContain("aa2a5eda30489a46")
+        expect(plate.provenance).toContain("817fefbd644f4cac")
         continue
       }
       expect(plate.editorialStatus).toBe("draft")
@@ -134,7 +137,7 @@ describe("illustration gallery registry integrity (EV-ATLAS-05 §4)", () => {
   })
 
   it("keeps explicit version relationships and never overwrites originals", () => {
-    const front = ATLAS_GALLERY_PLATES.find((p) => p.file === "image1.png")!
+    const front = ATLAS_GALLERY_PLATES.find((p) => p.file === "image1_v2.png")!
     const plate01 = ATLAS_GALLERY_PLATES.find((p) => p.file === "image2.png")!
     expect(front.versionRelations.join(" ")).toContain("image2.png")
     expect(plate01.versionRelations.join(" ")).toContain("image1.png")
@@ -142,14 +145,14 @@ describe("illustration gallery registry integrity (EV-ATLAS-05 §4)", () => {
       expect(plate.versionRelations.length, plate.file).toBeGreaterThan(0)
     }
     expect(ATLAS_GALLERY_PLATES.some((p) => p.versionRelations.join(" ").includes("never overwritten"))).toBe(true)
-    // Both timeline versions still exist as distinct bytes.
-    expect(views.find((v) => v.file === "image1.png")!.sha256).not.toBe(
+    // All timeline editions still exist as distinct bytes (originals never overwritten).
+    expect(views.find((v) => v.file === "image1_v2.png")!.sha256).not.toBe(
       views.find((v) => v.file === "image2.png")!.sha256,
     )
   })
 
   it("generated thumbnails exist on disk, are listed, and reuse the protected route", () => {
-    expect(THUMBNAIL_FILES).toHaveLength(18)
+    expect(THUMBNAIL_FILES).toHaveLength(20)
     for (const thumb of THUMBNAIL_FILES) {
       expect(thumb.file).toMatch(/^thumb_(image\d+|[a-z0-9-]+_v\d+)\.jpg$/)
       const path = join(artworkRoot, thumb.file)
@@ -201,6 +204,7 @@ describe("artwork correction register (EV-ATLAS-05 §6)", () => {
       "corr-ram-not-lamb", // FINAL-011 §1 accepted
       "corr-sun-moon-no-need", // FINAL-011 §1 verified
       "corr-perfect-sacrifice-distinction", // FINAL-011 §1 verified
+      "corr-sovereignty-never-lost", // FINAL-012 §2–4 corrected edition intaken + verified
     ])
     for (const correction of ATLAS_ARTWORK_CORRECTIONS) {
       expect(correction.responsibleReviewer, correction.id).toContain("David George")
@@ -425,7 +429,7 @@ describe("gallery and resource-centre markup (EV-ATLAS-05 §5/§8/§12/§14)", (
     // Every image has meaningful alt text; states are text badges.
     expect((html.match(/<img /g) ?? []).length).toBe(12)
     expect((html.match(/alt="/g) ?? []).length).toBeGreaterThanOrEqual(12)
-    expect(html).toContain("Artwork: pending-review")
+    expect(html).toContain("Artwork: approved")
     // Closed dialog present; lightbox controls tested via GalleryLightbox below.
     expect(html).toContain('<dialog class="atlas-lightbox" aria-label="Illustration viewer">')
   })

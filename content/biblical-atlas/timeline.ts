@@ -1,8 +1,10 @@
 /**
  * EV-ATLAS-03 — Typed timeline registry (§4).
  *
- * The eighteen major movements follow the phase specification and align with
- * the master manuscript's chapter 01 "unfolding history" progression. Teaching
+ * The nineteen major movements follow the phase specification and align with
+ * the master manuscript's chapter 01 "unfolding history" progression, extended
+ * by the Rapture movement (FINAL-012: front-matter master timeline v2 stage 15,
+ * author's prophetic framework — the catching away before the return in glory). Teaching
  * descriptions are newly developed editorial content from the cited Scriptures
  * (KJV default) — every event is draft and unverified. No disputed
  * chronological dates are asserted anywhere: sequence is the biblical
@@ -322,10 +324,28 @@ export const ATLAS_TIMELINE: readonly AtlasTimelineEvent[] = [
     provenance: TIMELINE_PROVENANCE,
   },
   {
-    id: "tl-17-return-of-christ",
+    id: "tl-17-rapture",
+    title: "The Rapture — the catching away of the Church",
+    era: "Church",
+    sequence: 17,
+    scriptures: [ref("1 Thessalonians 4:16-17"), ref("1 Corinthians 15:51-52")],
+    description:
+      "The dead in Christ rise first; then living believers are caught up together with them in the clouds to meet the Lord in the air — the blessed hope of the Church, placed before the revelation of Christ in glory to reign (author's prophetic framework: front-matter master timeline v2, stage 15).",
+    relatedIndividuals: ["Jesus Christ"],
+    relatedCovenants: ["New"],
+    relatedChapterIds: [CH.kingdom, CH.centre],
+    chronologicalCertainty: "sequential-undated",
+    classification: "future-prophetic",
+    contentOrigin: "newly-developed",
+    editorialStatus: "draft",
+    scriptureVerification: "unverified",
+    provenance: TIMELINE_PROVENANCE,
+  },
+  {
+    id: "tl-18-return-of-christ",
     title: "The return of Christ",
     era: "Consummation",
-    sequence: 17,
+    sequence: 18,
     scriptures: [ref("Hebrews 9:28"), ref("1 Corinthians 15:24-28"), ref("Revelation 19:11-16")],
     description:
       "The One who came for us and lives for us shall appear again. Christian traditions differ on the sequence of the millennium; the central certainty is Christ's everlasting reign and the final victory of God.",
@@ -340,10 +360,10 @@ export const ATLAS_TIMELINE: readonly AtlasTimelineEvent[] = [
     provenance: TIMELINE_PROVENANCE,
   },
   {
-    id: "tl-18-new-creation",
+    id: "tl-19-new-creation",
     title: "New creation and eternity",
     era: "Consummation",
-    sequence: 18,
+    sequence: 19,
     scriptures: [ref("Revelation 21:1-5"), ref("Revelation 22:1-5")],
     description:
       "God dwells with His people, wipes away tears and makes all things new. God and the Lamb are the temple of the New Jerusalem, and the redeemed shall see His face; redemption culminates in promised renewal, not merely escape from the world.",

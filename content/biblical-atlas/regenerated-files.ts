@@ -11,7 +11,7 @@ export const REGENERATED_FILES: Record<string, AtlasResourceFileFacts> = {
     "bytes": 574,
     "format": "md",
     "path": "digital-atlas-verification.md",
-    "sha256": "4239b6176871c2fdac6d33c93d1cebdf27f3ada887edbe98c0bba2f32b70ce38"
+    "sha256": "f6db976035a405799f7cacd1f950a008ad14fceb28e014e000d6412a8e49acca"
   },
   "epilogue-cinematic-poster-v1": {
     "bytes": 693674,
@@ -38,34 +38,34 @@ export const REGENERATED_FILES: Record<string, AtlasResourceFileFacts> = {
     "sha256": "1e34c774efe7ecbb96e11da09bf2e7769076e342424b08763a966a0efc6ba9e3"
   },
   "master-collection-v1": {
-    "bytes": 34504887,
+    "bytes": 34103550,
     "format": "zip",
     "path": "master-collection-v1.zip",
-    "sha256": "8de8bf3673b8e9275b8025632b4a1ebea151084187cc4b74d9ee73ee8225ee3c"
+    "sha256": "b4fba7f4e2ba9c7d63efe23696a7df5663ae7c25400b83682bab051f6cabcb64"
   },
   "master-manuscript-revised-v1": {
-    "bytes": 8358563,
+    "bytes": 8157824,
     "format": "docx",
     "path": "master-manuscript-revised-v1.docx",
-    "sha256": "81fea46032fd936746acac7a1de590da004f749bc5872067ed5b032644ec48bd"
+    "sha256": "0d98785f9d414427bdfee6b1cfd5f5b8aff9a38e644f434ae6a19fe79b190089"
   },
   "master-manuscript-revised-v1-pdf": {
-    "bytes": 7740437,
+    "bytes": 7538256,
     "format": "pdf",
     "path": "master-manuscript-revised-v1.pdf",
-    "sha256": "17804844cf0d1024ce0adec3e3626a1855994ab1f8c12cc1ff3e91bc276b78fb"
+    "sha256": "951055d45f1cb253bf6d7084977b2434d8c732a18f22eef4b93f04d30a4c7e2b"
   },
   "master-presentation-revised-v1": {
-    "bytes": 345422,
+    "bytes": 345549,
     "format": "pptx",
     "path": "master-presentation-revised-v1.pptx",
-    "sha256": "80e65a37992f9d94c00e0031c6d713d3a78ee99eb2fbd1e5a33548946d788cef"
+    "sha256": "5ad6cb05d6c648632ab343690985d339d2eef1debd550bfb2a23e3c53dd5fe5f"
   },
   "chapter-01-master-timeline-v1": {
     "bytes": 835374,
     "format": "pdf",
     "path": "posters/chapter-01-master-timeline-v1.pdf",
-    "sha256": "efe1b6e926047e1f1e43303f8b36b4a24b01d35515328e67043ff4fc4b45c7b8"
+    "sha256": "4097e4cdc715d30dfa49fa7141d7260fefd5d27acdecee9a964036e04cbd73ea"
   },
   "chapter-02-promised-seed-v1": {
     "bytes": 675265,
@@ -122,10 +122,10 @@ export const REGENERATED_FILES: Record<string, AtlasResourceFileFacts> = {
     "sha256": "4ae6d4cc2467d352fdc6c9392167f4977573d9c8e6d09a25a4c3158ea2de37da"
   },
   "chapter-01-master-timeline-v1-pptx": {
-    "bytes": 863895,
+    "bytes": 864021,
     "format": "pptx",
     "path": "presentations/chapter-01-master-timeline-v1.pptx",
-    "sha256": "d5301aeaed00140e8bd8098fb16f2d399f2e2907192f19245686fe8c3bdef37b"
+    "sha256": "8bbfd1a53695c7a414b1a76f87d6f4b28413ea17398e82057a49bbf4c4335c67"
   },
   "chapter-02-promised-seed-v1-pptx": {
     "bytes": 709744,
@@ -191,7 +191,7 @@ export const REGENERATED_FILES: Record<string, AtlasResourceFileFacts> = {
     "bytes": 20775,
     "format": "md",
     "path": "scripture-index-v1.md",
-    "sha256": "326ea776a84b689840cc2dc57a56e2d6ab400d620d3783a2370c94852e0e61e0"
+    "sha256": "d86acfa3ef73f77cc1fa62517b373b7c362eb38b59192cc03d931b05fad74bf6"
   },
   "teaching-workbook-revised-v1": {
     "bytes": 38472,
