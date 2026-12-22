@@ -38,7 +38,7 @@ TEMPLATE = """<!doctype html><html><head><meta charset="utf-8"><style>
    letter-spacing:.08em;padding:8px 10px;text-transform:uppercase;z-index:3}}
  .series{{text-align:center;font:italic 20px Georgia,serif;color:{gold};margin:74px 120px 6px;letter-spacing:.04em}}
  .frame{{margin:18px 40px 0;background:{cream};padding:14px;border:1px solid {gold}}}
- .frame img{{display:block;width:100%;height:560px;object-fit:cover}}
+ .frame img{{display:block;width:100%;height:560px;object-fit:contain;background:{cream}}}
  .plate{{text-align:center;font:12px Georgia,serif;color:{cream};opacity:.75;margin-top:8px}}
  h1{{text-align:center;font-size:52px;line-height:1.12;margin:30px 20px 0;color:{cream};font-weight:normal}}
  h1 b{{color:{gold};font-weight:normal}}
@@ -61,4 +61,25 @@ for slug, (titles, sub, img, plate) in COVERS.items():
                            plate=plate, t1=titles[0], t2=titles[1], sub=sub)
     open(f"{OUT}/cover-{slug}.html", "w").write(html)
     print("cover-", slug, ".html", sep="")
+
+# Contact sheet — all nine covers, 3x3 grid (M12R R1)
+cells = "".join(
+    f'<figure><img src="cover-{slug}.jpg" alt="{label}"><figcaption>{n}. {label}</figcaption></figure>'
+    for n, (slug, (_t, _s, _i, label)) in enumerate(
+        [(k, v) for k, v in sorted(COVERS.items(), key=lambda kv: int(kv[0].split("-")[0]))], 1)
+)
+open(f"{OUT}/contact-sheet.html", "w").write(f"""<!doctype html><html><head><meta charset="utf-8"><style>
+ html,body{{margin:0;background:{NAVY};font-family:Georgia,serif;color:{CREAM}}}
+ h1{{text-align:center;font-size:26px;color:{GOLD};padding:22px 0 4px;margin:0;font-weight:normal}}
+ p.sub{{text-align:center;font-style:italic;margin:0 0 18px;opacity:.85}}
+ .grid{{display:grid;grid-template-columns:repeat(3,400px);gap:18px;justify-content:center;padding:0 24px 30px}}
+ figure{{margin:0;background:{CREAM};border:1px solid {GOLD};padding:8px}}
+ img{{display:block;width:100%;height:auto}}
+ figcaption{{color:#111827;font-size:13px;padding:6px 2px 2px;text-align:center}}
+</style></head><body>
+<h1>Echoes &amp; Visions — Biblical Atlas cover contact sheet</h1>
+<p class="sub">Proposed cover mockups (aspect-preserving placement, approved artwork) — NOT FOR DISTRIBUTION</p>
+<div class="grid">{cells}</div>
+</body></html>""")
+print("contact-sheet.html written")
 print("9 covers written to", OUT)

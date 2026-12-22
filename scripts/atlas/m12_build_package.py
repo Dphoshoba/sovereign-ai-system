@@ -20,6 +20,57 @@ def b64(path):
 def img(path, alt, cls="shot"):
     return f'<img class="{cls}" src="data:image/jpeg;base64,{b64(path)}" alt="{alt}">'
 
+def md_html(md):
+    """Minimal markdown → HTML: tables, headings, lists, paragraphs, inline b/code/links."""
+    def inline(s):
+        s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+        s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
+        s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
+        s = re.sub(r"\[([^\]]+)\]\((https?://[^)]+)\)", r'<a href="\2">\1</a>', s)
+        s = re.sub(r"(?<!\()(https?://[^\s<)]+)", r'<a href="\1">\1</a>', s)
+        return s
+    out, rows, items = [], [], []
+    def flush_rows():
+        if rows:
+            out.append(table(rows))
+            rows.clear()
+    def flush_items():
+        if items:
+            out.append("<ul>" + "".join(f"<li>{inline(i)}</li>" for i in items) + "</ul>")
+            items.clear()
+    for line in md.splitlines():
+        st = line.strip()
+        if st.startswith("|"):
+            flush_items()
+            cells = [c.strip() for c in st.strip("|").split("|")]
+            if all(re.fullmatch(r":?-{2,}:?", c) for c in cells):
+                continue
+            rows.append([inline(c) for c in cells])
+        elif re.match(r"^-{3,}$|^\*{3,}$", st):
+            flush_rows(); flush_items()
+        elif st.startswith("#"):
+            flush_rows(); flush_items()
+            level = len(st) - len(st.lstrip("#"))
+            text = st.lstrip("#").strip()
+            if level >= 2:
+                out.append(f"<h3>{inline(text)}</h3>")
+        elif re.match(r"^[-*+] ", st):
+            flush_rows()
+            items.append(st[2:])
+        elif re.match(r"^\d+[.)] ", st):
+            flush_rows()
+            items.append(re.sub(r"^\d+[.)] ", "", st))
+        elif st.startswith("> "):
+            flush_rows(); flush_items()
+            out.append(f"<p style='border-left:4px solid #d4af37;padding-left:10px'>{inline(st[2:])}</p>")
+        elif st:
+            flush_rows(); flush_items()
+            out.append(f"<p>{inline(st)}</p>")
+        else:
+            flush_rows(); flush_items()
+    flush_rows(); flush_items()
+    return "\n".join(out)
+
 def md_tables(md):
     """Convert markdown pipe-tables to HTML tables (first line = header)."""
     out, rows = [], []
@@ -58,6 +109,7 @@ COVERS = [
     ("2-workbook", "Companion study workbook"),
     ("3-chapter-pack", "Chapter teaching pack (representative)"),
     ("4-master-deck", "Complete teaching presentation"),
+    ("5-chapter-presentations", "Ten individual chapter presentations"),
     ("6-poster-collection", "Illustrated poster collection"),
     ("7-rod-ark-epilogue", "Rod of His Strength & Ark of Salvation collection"),
     ("9-institutional", "Church & college institutional edition"),
@@ -161,11 +213,21 @@ for f, alt in SAMPLES:
     H.append(f"<p><b>{alt}</b></p>")
 for f, alt in [("sample-manuscript-text.txt", "Master manuscript — opening text sample"), ("sample-epilogue-text.txt", "Epilogue teaching manuscript — opening text sample")]:
     H.append(f"<h3>{alt}</h3><pre>{open(f'{SMP}/{f}').read()[:2200]}…</pre>")
+H.append("<h3>Derived print-edition samples (M12R-R2, A4+3mm bleed; optimised A3 poster)</h3>")
+PRS = f"{M12.replace('/m12', '/m12r')}/print/samples"
+for f, alt in [("print-title-p1.jpg", "Print edition — title page"),
+               ("print-chapter-p3.jpg", "Print edition — chapter opening (full-width approved artwork)"),
+               ("poster-01-optimised-a3.jpg", "Optimised A3 poster — Master Timeline")]:
+    H.append(img(f"{PRS}/{f}", alt, "sample"))
+    H.append(f"<p><b>{alt}</b></p>")
 
 H.append("<h2>3. Product covers (proposed mockups, approved artwork)</h2>")
 for slug, alt in COVERS:
     H.append(img(f"{COV}/cover-{slug}.jpg", alt, "cover"))
     H.append(f"<p><b>{alt}</b></p>")
+
+H.append(img(f"{COV}/contact-sheet.jpg", "Cover contact sheet — all nine families (M12R R1)", "sample"))
+H.append("<p><b>Contact sheet — nine families, aspect-preserving placement, approved artwork only.</b></p>")
 
 H.append("<h2>4. Exact contents — bundle reconciliation</h2>")
 H.append(f"<p>Reconciliation status: <span class='{'ok' if recon['reconciled'] else 'pend'}'>{'RECONCILED' if recon['reconciled'] else 'MISMATCH'}</span> against MANIFEST.json ({recon['manifestFileCount']} files, {recon['manifestSlides']} slides). Every family's file list matches the manifest byte-for-byte where cited.</p>")
@@ -196,18 +258,18 @@ H.append(table([
 ]))
 
 H.append("<h2>6. Commerce recommendation (m12-04)</h2>")
-H.append(md_tables(rec_block))
+H.append(md_html(rec_block))
 
 H.append("<h2>7. Print-on-demand pilot (m12-05)</h2>")
-H.append(md_tables(m05[m05.index("## Recommended first edition"):m05.index("## Production specification deltas")]))
+H.append(md_html(m05[m05.index("## Recommended first edition"):m05.index("## Production specification deltas")]))
 
 H.append("<h2>8. Documentary pilot — storyboard, music brief, review checklist (m12-06)</h2>")
 H.append("<p>Silent animatic cut-down built from approved artwork only: <code>pilot-animatic-cutdown.mp4</code> (no music embedded — the brief below is commissioning direction only, nothing cleared).</p>")
-H.append(md_tables(pilot_story))
+H.append(md_html(pilot_story))
 H.append("<h3>Original music direction (brief only)</h3>")
-H.append(md_tables(music_brief))
+H.append(md_html(music_brief))
 H.append("<h3>Authorial review checklist (connectives + artwork requests)</h3>")
-H.append(md_tables(checklist))
+H.append(md_html(checklist))
 
 H.append("<h2>9. Multimedia decisions D1–D14</h2>")
 H.append(table([["#", "Decision required"] ] + [[d, t] for d, t in D_DECISIONS]))
@@ -217,15 +279,61 @@ H.append(table([["Tier", "Audience", "Proposed AUD"]] + [[t, a, p] for t, a, p i
 H.append("<p>Free tier remains the complete teaching experience (10 chapters, explorers, Psalm 110 epilogue, gallery, search, pathways) — meaningful in its own right, never a teaser.</p>")
 
 H.append("<h2>11. Security remediation (m12-07)</h2>")
-H.append(md_tables(m07[m07.index("## 4. Historical exposure assessment"):m07.index("## 5. Activation runbook")]))
+H.append(md_html(m07[m07.index("## 4. Historical exposure assessment"):m07.index("## 5. Activation runbook")]))
 H.append("<p>Phase 1 dual-read implemented on branch (not deployed); Phase 2 rehearsed in isolation with verified evidence; inventory reconfirmed 0 rows. Activation requires your authorisation per phase.</p>")
 
-H.append("<h2>12. Approved-versus-pending decision register</h2>")
-H.append("<h3 class='ok'>APPROVED / RECORDED</h3><ul>" + "".join(f"<li>{a}</li>" for a in APPROVED) + "</ul>")
-H.append("<h3 class='pend'>PENDING YOUR DECISION</h3><ul>" + "".join(f"<li>{p}</li>" for p in PENDING) + "</ul>")
+H.append("<h2>12. Single final decision register (M12 + M12R consolidated)</h2>")
+REGISTER = (
+    [("A1", "M10-A production GO; v2.1 deployed then SEALED", "APPROVED / RECORDED")] +
+    [(f"A{i+2}", a, "APPROVED / RECORDED") for i, a in enumerate(APPROVED)] +
+    [("B1", "Overall strategy: free education, premium publishing, navy-and-gold brand, institutional ministry, multimedia (M12R baseline)", "APPROVED IN PRINCIPLE (M12R)"),
+     ("B2", "IngramSpark as preferred POD pilot candidate (M12R R5)", "APPROVED IN PRINCIPLE (M12R)"),
+     ("B3", "Stripe Checkout as preferred commerce architecture for further evaluation (M12R R8)", "APPROVED IN PRINCIPLE (M12R)"),
+     ("B4", "Complete free learning experience as intended direction (M12R R4)", "APPROVED IN PRINCIPLE (M12R)"),
+     ("B5", "Prologue + ten-chapter + Psalm 110 culmination structure; ~11-min pilot before full documentary (M12R R6)", "APPROVED IN PRINCIPLE (M12R)")] +
+    [("C1", "Corrected cover set + contact sheet (aspect-preserving, approved artwork)", "PROPOSED — AWAITING ACCEPTANCE"),
+     ("C2", "Derived print edition + optimised A3 posters (M12R-R2)", "PROPOSED — AWAITING ACCEPTANCE"),
+     ("C3", "Pricing/catalogue retained provisional incl. A$99 bundle; reconciliation figures (M12R-R3)", "PROPOSED — AWAITING ACCEPTANCE"),
+     ("C4", "T1–T4 licence terms draft (M12R-R4) — review before adoption", "PROPOSED — AWAITING ACCEPTANCE"),
+     ("C5", "Eight owner-proposed revised narration lines (M12R-R6 §1) — final authorial acceptance", "PROPOSED — AWAITING ACCEPTANCE"),
+     ("C6", "Remaining 8 draft connectives incl. SF-17 hook (M12R-R6 §2)", "PROPOSED — AWAITING ACCEPTANCE"),
+     ("C7", "Musical identity + composer-ready cue sheet (M12R-R7) — composer/creative-director acceptance", "PROPOSED — AWAITING ACCEPTANCE"),
+     ("C8", "POD pilot spend: ISBN block AUD 143 + physical proof at cost (authorisation)", "PROPOSED — AWAITING ACCEPTANCE"),
+     ("C9", "Tax-agent consultation booking (m12-04 §4 condition)", "PROPOSED — AWAITING ACCEPTANCE"),
+     ("C10", "ENCRYPTION_KEY sequencing: set key + deploy Phase 1 dual-read before first connector write", "PROPOSED — AWAITING ACCEPTANCE"),
+     ("C11", "Silent animatic cut-down accepted as pilot visualisation", "PROPOSED — AWAITING ACCEPTANCE")] +
+    [("D1", "Cambridge UP written permission (gates all sale; conditions apply to free distribution too)", "PENDING EXTERNAL")] +
+    [(f"D{i+2}", p, "PENDING / AUTHORISATION REQUIRED") for i, p in enumerate(PENDING[1:])])
+H.append(table([["#", "Item", "Status"]] + [list(r) for r in REGISTER]))
+H.append("<p>Acceptance of any C-item is authorial/commercial acceptance only — publication, launch, spend and correspondence each remain separate instruments.</p>")
 
 H.append("<h2>13. Explicit public-launch gates (unchanged)</h2>")
 H.append("<ol><li>Cambridge written permission received &amp; recorded; quotation conditions per territory.</li><li>M10-B roadmap Phase 0/1 complete.</li><li>Per-surface publicationEligible flips — separate written authorisations.</li><li>ATLAS_PUBLIC_LAUNCH=true with monitoring gates updated in the same change.</li><li>Commerce: provider account + keys under your control; live webhook secrets; authorised Store migration.</li><li>Full verification green on RC + PR + CI + explicit GO.</li></ol>")
+
+H.append("<h2>14. M12R refinements R1–R8 (full documents in docs/biblical-atlas/m12r/)</h2>")
+M12R = M12.replace("/m12", "/m12r")
+r2 = open(f"{M12R}/m12r-r2-print-production.md").read()
+r3 = open(f"{M12R}/m12r-r3-commercial-reconciliation.md").read()
+r4 = open(f"{M12R}/m12r-r4-institutional-licence-terms.md").read()
+r6 = open(f"{M12R}/m12r-r6-narration-refinement.md").read()
+r7 = open(f"{M12R}/m12r-r7-score-cue-sheet.md").read()
+r8 = open(f"{M12R}/m12r-r8-commerce-security.md").read()
+H.append("<h3>R2 — print production</h3>")
+H.append(md_html(r2[r2.index("## 1. Derived master manuscript"):r2.index("## 4. Retained originals")]))
+H.append("<h3>R3 — commercial reconciliation</h3>")
+H.append(md_html(r3[r3.index("## 1. Exact non-duplicated"):r3.index("## 6. Verification register")]))
+H.append("<h3>R4 — institutional licence terms (draft, not adopted)</h3>")
+H.append(md_html(r4[r4.index("## 1. Tier ladder"):r4.index("## 3. Proposed licence terms")]))
+H.append(md_html(r4[r4.index("## 4. Benefit summary"):r4.index("## 5. Cost/benefit")]))
+H.append("<h3>R5 — POD pilot reconfirmation</h3>")
+H.append(md_html(r2[r2.index("## 3. Provider-specific print files"):r2.index("## 4. Retained originals")]))
+H.append("<h3>R6 — narration refinement (owner-proposed lines + remaining connectives)</h3>")
+H.append(md_html(r6[r6.index("## 1. Owner-proposed"):r6.index("## 3. Reconciliation")]))
+H.append("<h3>R7 — musical identity and cue sheet (proposals for the composer/creative director)</h3>")
+H.append(md_html(r7[r7.index("## 1. The seven themes"):r7.index("## 2. Musical identity")]))
+H.append(md_html(r7[r7.index("## 4. Cue sheet"):r7.index("## 5. Narration timing")]))
+H.append("<h3>R8 — commerce and security acceptance readiness</h3>")
+H.append(md_html(r8[r8.index("## 1. Outstanding"):r8.index("## 2. Credential-encryption")]))
 
 H.append("""<div class="sign"><h3>Owner review — signature block</h3>
 <p>Acceptance of evidence and item approvals recorded here are <b>not</b> publication or launch authorisation. Each launch gate remains a separate instrument.</p>
