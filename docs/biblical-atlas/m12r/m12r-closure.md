@@ -16,7 +16,7 @@
 | C8 | POD spend (ISBN AUD 143 + proof) | **DEFERRED** — no purchase, no expenditure |
 | C9 | Paid tax-agent consultation | **DEFERRED** — no engagement |
 | C10 | ENCRYPTION_KEY sequencing | **ACCEPTED as architecture only, NOT execution** — no key set, no deployment, no rotation |
-| C11 | Silent animatic acceptance | **DEFERRED** — MP4 supplied for review (§5) |
+| C11 | Silent animatic acceptance | **ACCEPTED for storyboard and conceptual visualisation only — NOT a finished or publication-ready film** (2026-12-22, second decision); revised private animatic + spotting sheet prepared under separate instruction |
 | D1 | Cambridge written permission | PENDING EXTERNAL — unchanged |
 | A/B items | Prior approved/in-principle entries | Unchanged (package §12 A1–A7, B1–B5) |
 
