@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import StoreActions from "../../../../components/store/StoreActions"
-import { prisma } from "../../../../lib/prisma"
+import { storeDb } from "../../../../lib/store/db"
 import { storeGate } from "../../../../lib/store/gate"
 
 export async function generateMetadata({
@@ -20,7 +20,7 @@ export default async function StoreProductPage({
 }) {
   await storeGate()
   const { slug } = await params
-  const product = await prisma.storeProduct.findUnique({ where: { slug } })
+  const product = await storeDb().storeProduct.findUnique({ where: { slug } })
   if (!product || !product.synthetic) {
     notFound()
   }

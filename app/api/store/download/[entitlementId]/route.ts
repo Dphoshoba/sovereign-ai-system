@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server"
-import { prisma } from "../../../../../lib/prisma"
+import { storeDb } from "../../../../../lib/store/db"
 import { requireEditorAuth } from "../../../../../lib/publishing/require-editor-auth"
 import { syntheticPayloadFor } from "../../../../../lib/store/products"
 
@@ -17,7 +17,7 @@ export async function GET(
   if (!auth.ok) return auth.response
 
   const { entitlementId } = await params
-  const entitlement = await prisma.storeEntitlement.findUnique({
+  const entitlement = await storeDb().storeEntitlement.findUnique({
     where: { id: entitlementId },
     include: { product: true },
   })
@@ -30,7 +30,7 @@ export async function GET(
   }
 
   const { bytes, sha256 } = syntheticPayloadFor(entitlement.product.slug)
-  await prisma.storeDownloadEvent.create({
+  await storeDb().storeDownloadEvent.create({
     data: { entitlementId: entitlement.id, sha256, bytes: bytes.byteLength },
   })
 

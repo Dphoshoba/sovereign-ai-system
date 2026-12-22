@@ -1,0 +1,85 @@
+// M11-04 storefront prototype — STANDALONE schema, deliberately outside
+// prisma/schema.prisma:
+//   * production `prisma generate` / migrations never see these models;
+//   * the schema-drift guardians (research-audit-article-3-*) stay green —
+//     the prototype adds zero lines to the production schema;
+//   * the prototype DB is an isolated local container (localhost-only guard in
+//     scripts/store/seed_store_products.ts); promotion to production requires
+//     separate written authorisation (M11-04 architecture doc §isolation).
+generator store_client {
+  provider = "prisma-client-js"
+  output   = "../generated/store-client"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model StoreProduct {
+  id              String   @id @default(cuid())
+  slug            String   @unique
+  title           String
+  description     String   @db.Text
+  priceAudCents   Int
+  formats         Json
+  licenceProposal String   @db.Text
+  synthetic       Boolean  @default(true) // prototype invariant: always true
+  active          Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  orders       StoreOrder[]
+  entitlements StoreEntitlement[]
+}
+
+model StoreOrder {
+  id              String   @id @default(cuid())
+  userId          String
+  productId       String
+  priceAudCents   Int
+  status          String   @default("pending") // pending | paid | refunded
+  providerEventId String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  product      StoreProduct     @relation(fields: [productId], references: [id])
+  entitlements StoreEntitlement[]
+
+  @@index([userId])
+  @@index([status])
+}
+
+model StoreEntitlement {
+  id        String    @id @default(cuid())
+  userId    String
+  productId String
+  orderId   String
+  grantedAt DateTime  @default(now())
+  revokedAt DateTime? // refund/revocation is a flag — never a delete
+
+  product      StoreProduct       @relation(fields: [productId], references: [id])
+  order        StoreOrder         @relation(fields: [orderId], references: [id])
+  downloadLogs StoreDownloadEvent[]
+
+  @@unique([userId, productId, orderId])
+  @@index([userId])
+}
+
+model StoreWebhookEvent {
+  eventId     String   @id // provider event id — unique insert = idempotency gate
+  type        String
+  payload     Json
+  processedAt DateTime @default(now())
+}
+
+model StoreDownloadEvent {
+  id            String   @id @default(cuid())
+  entitlementId String
+  sha256        String
+  bytes         Int
+  at            DateTime @default(now())
+
+  entitlement StoreEntitlement @relation(fields: [entitlementId], references: [id])
+
+  @@index([entitlementId])
+}

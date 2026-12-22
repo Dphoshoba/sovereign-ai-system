@@ -1,13 +1,13 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { prisma } from "../../lib/prisma"
+import { storeDb } from "../../lib/store/db"
 import { storeGate } from "../../lib/store/gate"
 
 export const metadata: Metadata = { title: "Synthetic Catalogue" }
 
 export default async function StoreCataloguePage() {
   await storeGate()
-  const products = await prisma.storeProduct
+  const products = await storeDb().storeProduct
     .findMany({ where: { active: true }, orderBy: { createdAt: "asc" } })
     .catch(() => null)
 

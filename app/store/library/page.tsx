@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { prisma } from "../../../lib/prisma"
+import { storeDb } from "../../../lib/store/db"
 import { storeGate } from "../../../lib/store/gate"
 import { syntheticPayloadFor } from "../../../lib/store/products"
 
@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Purchased Library" }
 
 export default async function StoreLibraryPage() {
   const actor = await storeGate()
-  const entitlements = await prisma.storeEntitlement
+  const entitlements = await storeDb().storeEntitlement
     .findMany({
       where: { userId: actor },
       include: { product: true, order: true, downloadLogs: true },

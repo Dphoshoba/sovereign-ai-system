@@ -1,4 +1,4 @@
-import type { PrismaClient } from "@prisma/client"
+import type { PrismaClient } from "../../generated/store-client"
 
 /**
  * M11-04 storefront prototype — idempotent fulfilment.

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server"
-import { prisma } from "../../../../lib/prisma"
+import { storeDb } from "../../../../lib/store/db"
 import { requireEditorAuth } from "../../../../lib/publishing/require-editor-auth"
 import { signWebhookPayload, storeWebhookSecret } from "../../../../lib/store/webhook-verification"
 
@@ -30,12 +30,12 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ok: false, error: "productSlug-required" }, { status: 400 })
   }
 
-  const product = await prisma.storeProduct.findUnique({ where: { slug: productSlug } })
+  const product = await storeDb().storeProduct.findUnique({ where: { slug: productSlug } })
   if (!product || !product.active || !product.synthetic) {
     return NextResponse.json({ ok: false, error: "unknown-product" }, { status: 404 })
   }
 
-  const order = await prisma.storeOrder.create({
+  const order = await storeDb().storeOrder.create({
     data: { userId: auth.actor, productId: product.id, priceAudCents: product.priceAudCents },
   })
 
@@ -55,6 +55,9 @@ export async function POST(request: NextRequest) {
       "x-store-signature": signWebhookPayload(rawBody, secret),
     },
     body: rawBody,
+    // ponytail: simulator loopback — bound the wait so a listener-less
+    // environment (tests, static hosts) can never hang the caller.
+    signal: AbortSignal.timeout(10_000),
   })
   const deliveryResult = await delivery.json().catch(() => null)
 

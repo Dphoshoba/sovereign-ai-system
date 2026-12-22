@@ -4,7 +4,7 @@
  *   DATABASE_URL=postgres://…local… npx tsx scripts/store/seed_store_products.ts
  * Never against production (the architecture doc's hard rule).
  */
-import { prisma } from "../../lib/prisma"
+import { storeDb } from "../../lib/store/db"
 import { SYNTHETIC_PRODUCTS } from "../../lib/store/products"
 
 async function main() {
@@ -15,7 +15,7 @@ async function main() {
     )
   }
   for (const seed of SYNTHETIC_PRODUCTS) {
-    await prisma.storeProduct.upsert({
+    await storeDb().storeProduct.upsert({
       where: { slug: seed.slug },
       create: {
         slug: seed.slug,
@@ -36,8 +36,8 @@ async function main() {
       },
     })
   }
-  const count = await prisma.storeProduct.count()
+  const count = await storeDb().storeProduct.count()
   console.log(`seeded synthetic products: ${count}`)
 }
 
-main().finally(() => prisma.$disconnect())
+main().finally(() => storeDb().$disconnect())

@@ -18,8 +18,8 @@ describeDb("M11-04 idempotent fulfilment (isolated local database)", () => {
 
   beforeAll(async () => {
     process.env.DATABASE_URL = url
-    const { prisma } = await import("../../lib/prisma")
-    db = prisma
+    const { storeDb } = await import("../../lib/store/db")
+    db = storeDb()
     const product = await db.storeProduct.findFirst({ where: { synthetic: true } })
     if (!product) throw new Error("seed the prototype database first (scripts/store/seed_store_products.ts)")
     productId = product.id

@@ -44,6 +44,7 @@ yarn-error.log*
 next-env.d.ts
 
 /src/generated/prisma
+/generated/
 
 # generated YouTube media
 public/rendered-videos/

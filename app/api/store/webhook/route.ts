@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server"
-import { prisma } from "../../../../lib/prisma"
+import { storeDb } from "../../../../lib/store/db"
 import { processStoreWebhookEvent } from "../../../../lib/store/fulfilment"
 import { storeWebhookSecret, verifyWebhookSignature } from "../../../../lib/store/webhook-verification"
 
@@ -47,7 +47,7 @@ export async function POST(request: NextRequest) {
   }
 
   const result = await processStoreWebhookEvent(
-    prisma,
+    storeDb(),
     event as Parameters<typeof processStoreWebhookEvent>[1],
   )
   // Always 200 once the event is authentic — duplicates and ignored types are

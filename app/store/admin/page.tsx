@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import StoreActions from "../../../components/store/StoreActions"
-import { prisma } from "../../../lib/prisma"
+import { storeDb } from "../../../lib/store/db"
 import { storeGate } from "../../../lib/store/gate"
 
 export const metadata: Metadata = { title: "Prototype Admin" }
@@ -8,11 +8,11 @@ export const metadata: Metadata = { title: "Prototype Admin" }
 export default async function StoreAdminPage() {
   const actor = await storeGate()
   const [products, orders, events] = await Promise.all([
-    prisma.storeProduct.findMany({ orderBy: { createdAt: "asc" } }).catch(() => null),
-    prisma.storeOrder
+    storeDb().storeProduct.findMany({ orderBy: { createdAt: "asc" } }).catch(() => null),
+    storeDb().storeOrder
       .findMany({ where: { userId: actor }, include: { product: true }, orderBy: { createdAt: "desc" } })
       .catch(() => null),
-    prisma.storeWebhookEvent.findMany({ orderBy: { processedAt: "desc" }, take: 50 }).catch(() => null),
+    storeDb().storeWebhookEvent.findMany({ orderBy: { processedAt: "desc" }, take: 50 }).catch(() => null),
   ])
 
   if (products === null || orders === null || events === null) {

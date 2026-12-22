@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server"
-import { prisma } from "../../../../lib/prisma"
+import { storeDb } from "../../../../lib/store/db"
 import { requireEditorAuth } from "../../../../lib/publishing/require-editor-auth"
 import { signWebhookPayload, storeWebhookSecret } from "../../../../lib/store/webhook-verification"
 
@@ -27,7 +27,7 @@ export async function POST(request: NextRequest) {
   if (typeof orderId !== "string" || orderId.length === 0) {
     return NextResponse.json({ ok: false, error: "orderId-required" }, { status: 400 })
   }
-  const order = await prisma.storeOrder.findUnique({ where: { id: orderId } })
+  const order = await storeDb().storeOrder.findUnique({ where: { id: orderId } })
   if (!order) {
     return NextResponse.json({ ok: false, error: "unknown-order" }, { status: 404 })
   }
@@ -49,6 +49,8 @@ export async function POST(request: NextRequest) {
       "x-store-signature": signWebhookPayload(rawBody, secret),
     },
     body: rawBody,
+    // ponytail: simulator loopback — bound the wait (see checkout route).
+    signal: AbortSignal.timeout(10_000),
   })
   const deliveryResult = await delivery.json().catch(() => null)
   return NextResponse.json({ ok: delivery.ok, webhook: { status: delivery.status, result: deliveryResult } })
