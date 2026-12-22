@@ -4,15 +4,15 @@ Spec: `../EV-ATLAS-M11.md` (archived verbatim). Branch: `hermes/ev-atlas-m11` (f
 
 ## Phases
 
-- [x] M11-01 Baseline & governance — COMPLETE (see findings; commit below)
-- [ ] M11-02 Free Biblical Education Experience (public draft surfaces, protected + non-indexable) — IN PROGRESS
-- [ ] M11-03 Premium Publication Catalogue (9 product families, proposals only)
-- [ ] M11-04 Digital Storefront & Entitlements (local prototype, synthetic products, no live payments)
-- [ ] M11-05 Print-on-Demand comparison (DELEGATED child A → m11-05-pod-comparison.md)
-- [ ] M11-06 Multimedia/documentary blueprint (DELEGATED child B → m11-06-multimedia-blueprint.md)
-- [ ] M11-07 Ministry & institutional distribution strategy (DELEGATED child C → m11-07-ministry-distribution.md)
-- [ ] M11-08 Security Phase 0 (read-only encryption inventory) + full verification suite on new preview surfaces
-- [ ] M11-09 Consolidated readiness report (single deliverable)
+- [x] M11-01 Baseline & governance — COMPLETE (commit `ac0f0090`)
+- [x] M11-02 Free Biblical Education Experience — BUILT; gates: atlas 187/187, tsc 0 (pre-store tree), eslint 0, anon 307×25 routes, editor smoke 10/10 surfaces (h1+banner+noindex). Pending: responsive/a11y capture, final tsc/build re-run incl. store files
+- [x] M11-03 Premium Publication Catalogue — DRAFTED (`m11-03-product-catalogue.md`, proposals only)
+- [~] M11-04 Storefront prototype — BUILT; unit+integration 13/13 on isolated postgres; dev-server transaction smoke IN FLIGHT (catalogue→checkout→grant→download→refund→revoke)
+- [x] M11-05 POD comparison — DELIVERED (child, verified on disk)
+- [x] M11-06 Multimedia blueprint — DELIVERED (child, verified on disk)
+- [x] M11-07 Ministry distribution — DELIVERED (child, verified on disk)
+- [~] M11-08 Phase 0 encryption assessment COMPLETE (`m11-08-phase0-encryption-assessment.md`); verification suite: pending final tsc/eslint/production-build/responsive/a11y/regression + rollback plan
+- [ ] M11-09 Consolidated readiness report
 
 ## Ground rules (from spec + sealed governance)
 

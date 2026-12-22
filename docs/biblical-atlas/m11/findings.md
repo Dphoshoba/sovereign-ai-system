@@ -19,8 +19,29 @@
 - **Monitoring/gates:** EV-OPS-01 engine (hourly, atlas fail-closed gates), ignore-build script ALLOW prefixes (ops-only main pushes skip rebuild), release-CI workflow pattern (`m10a-release-ci.yml`).
 - **DB state (read-only):** articles byStatus published 22 / review-required 110 / draft 5 / review 1 / rejected 1 / archived 12.
 
-## Decisions
+## M11-02 build log (2026-12-22)
 
-- D1: M11-05/06/07 delegated to three parallel children (research/content-heavy, disjoint files); parent builds M11-02/03/04/08.
-- D2: Public learning surface = new route tree `app/learn/**` (NOT under `/biblical-atlas` editor gate), launch-gated fail-closed: while `ATLAS_PUBLIC_LAUNCH !== "true"` → 404-or-307 + noindex; content reuses existing typed registries and shared views.
-- D3: Storefront prototype = Stripe-architecture-shaped but key-less: models + routes + webhook verification with generated test headers; synthetic products only (`isTest`/draft flags); local dockerized postgres.
+- `/learn` tree complete: layout (noindex) + 10 pages (landing, [slug] chapters, timeline, genealogies, covenants, explore hub, explore/[theme], gallery, search, pathways). Gate: `learnGate(surface)` dual-switch (env × per-surface publicationEligible, all pinned false). Shared-body extractions: `ChapterPageBody` (linkBase + failClosedOnBlock), `CovenantsBody`; linkBase props threaded through ChapterCard/TimelineExplorer/ThemeExplorerView/TeachingEntryCard/GalleryExplorer+GalleryLightbox.
+- New: `lib/biblical-atlas/public-launch.ts`, `lib/biblical-atlas/scripture-index.ts` (derived index), `content/biblical-atlas/pathways.ts` (3 pathways; registry-verified titles/order), `ScriptureSearch` + `PathwayTracker` (useSyncExternalStore localStorage) + `LearnNav` + `LearnDraftBanner`.
+- Objective defect fixed: editor timeline page subtitle "Eighteen movements" → "Nineteen" (data pinned at 19 since FINAL-012).
+- Gates so far: atlas suite **187/187** (171 existing + 16 new pins); eslint scoped **exit 0**; tsc full **exit 0** (pre-store tree); anonymous /learn* probes **307 → /login** (25/25 routes); authenticated editor smoke: all 10 surfaces render (h1 + draft banner + noindex verified via curl+session cookie).
+- Next 16 refuses a second dev server per directory — the store prototype runs on the SAME :3111 server restarted with `DATABASE_URL` → isolated local postgres (`ev-store-proto` container, port 55432) + `STORE_WEBHOOK_SECRET` test value. Learn pages need no prisma → unaffected.
+
+## M11-04 build log (2026-12-22)
+
+- Isolated DB live: docker `postgres:16-alpine` container `ev-store-proto` (:55432), `prisma db push` sync OK (12.3 s), seed 3 synthetic products. **Production Supabase untouched** (seed script refuses non-localhost DATABASE_URL).
+- Prisma models added (additive, `Store*` prefix): StoreProduct/StoreOrder/StoreEntitlement/StoreWebhookEvent(eventId @id = idempotency)/StoreDownloadEvent. `prisma generate` re-run.
+- Code: `lib/store/{webhook-verification,fulfilment,products,gate}.ts`; API routes `/api/store/{webhook,checkout,refund,download/[entitlementId]}`; pages `/store{,/product/[slug],/library,/admin}` (all storeGate editor-only, layout noindex + prototype banner); `components/store/StoreActions.tsx`; seed script.
+- Webhook: Stripe v1 scheme via node:crypto HMAC (no new dependency; SDK swap documented as the seam), constant-time compare, ±300 s tolerance; checkout/refund simulators sign + POST through the real webhook path (end-to-end verification, zero provider keys).
+- Tests **13/13** (tests/store/): verification suite (valid/tampered/wrong-secret/stale/multi-sig), synthetic-only pins (banned-substring scan over catalogue incl. real filenames/paths), deterministic payload sha256, secret fail-closed, plus DB integration (grant → replay-duplicate → refund-revoke → grant-after-refund refused) against the isolated postgres.
+- storeWebhookSecret moved from gate.ts → webhook-verification.ts (root cause: gate's supabase import hung unit tests).
+
+## M11-08 Phase 0 (complete, read-only)
+
+- Assessment doc: `m11-08-phase0-encryption-assessment.md`. Call sites: encryption.ts has exactly ONE production writer (Gmail OAuth callback) + its test; **no decrypt() callers anywhere**; DB inventory: ConnectorConnection 0 rows, Connector 0 rows, ConnectorCredential 0 rows (zero writers) → **exposure is latent, not actual**; recommendation: set ENCRYPTION_KEY + dual-read BEFORE first connector use (Phase 2 becomes a no-op today). No rotation performed.
+
+## Delegated deliverables (verified on disk)
+
+- `m11-05-pod-comparison.md` (306 ln, 44 cited official sources, 28 ⬜ NOT-PUBLISHED markers, 9 owner decisions) — A3 posters → Gelato only; workbook 11 pp below all perfect-bind minimums; IngramSpark Melbourne ≈ AUD 5.27/24-pp A4 premium colour; KDP AUD 6.42; no official ordering API at KDP/Ingram (verified absent).
+- `m11-06-multimedia-blueprint.md` (953 ln) — 10/10 chapters + 19 timeline movements, 30-item pinned safeguard register machine-verified verbatim, 17 [DRAFT CONNECTIVE] markers, 12 NEW-asset requests (never fabricated), D1–D14 decisions.
+- `m11-07-ministry-distribution.md` (302 ln) — 6 audiences, 4 pathways from real registry ids (P1 quotes all 30 registered discussion questions verbatim, programmatically checked), T1–T4 licence tiers PROPOSAL, master-deck slide ranges verified from the PPTX.

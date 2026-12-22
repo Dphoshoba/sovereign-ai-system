@@ -4207,3 +4207,75 @@ model ConnectorCredential {
   @@index([key])
   @@index([environment])
 }
+
+// ─── M11-04 storefront prototype (SYNTHETIC products only; isolated local DB;
+// never migrated to production without separate authorisation) ───────────────
+
+model StoreProduct {
+  id              String   @id @default(cuid())
+  slug            String   @unique
+  title           String
+  description     String   @db.Text
+  priceAudCents   Int
+  formats         Json
+  licenceProposal String   @db.Text
+  synthetic       Boolean  @default(true) // prototype invariant: always true
+  active          Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  orders       StoreOrder[]
+  entitlements StoreEntitlement[]
+}
+
+model StoreOrder {
+  id              String   @id @default(cuid())
+  userId          String
+  productId       String
+  priceAudCents   Int
+  status          String   @default("pending") // pending | paid | refunded
+  providerEventId String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  product      StoreProduct     @relation(fields: [productId], references: [id])
+  entitlements StoreEntitlement[]
+
+  @@index([userId])
+  @@index([status])
+}
+
+model StoreEntitlement {
+  id        String    @id @default(cuid())
+  userId    String
+  productId String
+  orderId   String
+  grantedAt DateTime  @default(now())
+  revokedAt DateTime? // refund/revocation is a flag — never a delete
+
+  product      StoreProduct       @relation(fields: [productId], references: [id])
+  order        StoreOrder         @relation(fields: [orderId], references: [id])
+  downloadLogs StoreDownloadEvent[]
+
+  @@unique([userId, productId, orderId])
+  @@index([userId])
+}
+
+model StoreWebhookEvent {
+  eventId     String   @id // provider event id — unique insert = idempotency gate
+  type        String
+  payload     Json
+  processedAt DateTime @default(now())
+}
+
+model StoreDownloadEvent {
+  id            String   @id @default(cuid())
+  entitlementId String
+  sha256        String
+  bytes         Int
+  at            DateTime @default(now())
+
+  entitlement StoreEntitlement @relation(fields: [entitlementId], references: [id])
+
+  @@index([entitlementId])
+}

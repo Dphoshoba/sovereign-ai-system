@@ -11,7 +11,7 @@ export default function AtlasTimelinePage() {
         <p className="atlas-chapter-sequence">INTERACTIVE EXPLORER</p>
         <h1>The Master Timeline</h1>
         <p className="atlas-chapter-subtitle">
-          Eighteen movements from the eternal purpose to the new creation —
+          Nineteen movements from the eternal purpose to the new creation —
           biblical narrative order, no disputed chronological dates asserted.
         </p>
       </header>
