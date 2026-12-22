@@ -1,0 +1,82 @@
+{
+ "learn-gallery": {
+  "url": "http://localhost:3113/learn/gallery",
+  "a11y": {
+   "h1": 1,
+   "nav": true,
+   "main": true,
+   "inputs": 1,
+   "unlabeled": 0,
+   "noindex": true
+  },
+  "shots": {
+   "mobile": "OK",
+   "tablet": "OK",
+   "desktop": "OK"
+  }
+ },
+ "learn-covenants": {
+  "url": "http://localhost:3113/learn/covenants",
+  "a11y": {
+   "h1": 1,
+   "nav": true,
+   "main": true,
+   "inputs": 0,
+   "unlabeled": 0,
+   "noindex": true
+  },
+  "shots": {
+   "mobile": "OK",
+   "tablet": "OK",
+   "desktop": "OK"
+  }
+ },
+ "learn-genealogies": {
+  "url": "http://localhost:3113/learn/genealogies",
+  "a11y": {
+   "h1": 1,
+   "nav": true,
+   "main": true,
+   "inputs": 1,
+   "unlabeled": 0,
+   "noindex": true
+  },
+  "shots": {
+   "mobile": "OK",
+   "tablet": "OK",
+   "desktop": "OK"
+  }
+ },
+ "learn-explore": {
+  "url": "http://localhost:3113/learn/explore",
+  "a11y": {
+   "h1": 1,
+   "nav": true,
+   "main": true,
+   "inputs": 0,
+   "unlabeled": 0,
+   "noindex": true
+  },
+  "shots": {
+   "mobile": "OK",
+   "tablet": "OK",
+   "desktop": "OK"
+  }
+ },
+ "learn-explore-rod": {
+  "url": "http://localhost:3113/learn/explore/rod-of-his-strength",
+  "a11y": {
+   "h1": 1,
+   "nav": true,
+   "main": true,
+   "inputs": 0,
+   "unlabeled": 0,
+   "noindex": true
+  },
+  "shots": {
+   "mobile": "OK",
+   "tablet": "OK",
+   "desktop": "OK"
+  }
+ }
+}

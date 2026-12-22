@@ -1,0 +1,713 @@
+{
+ "reconciled": true,
+ "manifestFileCount": 33,
+ "manifestSlides": 113,
+ "families": {
+  "1-master-manuscript": {
+   "files": 2,
+   "generated": [],
+   "reconciled": true,
+   "allOk": true
+  },
+  "2-workbook": {
+   "files": 2,
+   "generated": [],
+   "reconciled": true,
+   "allOk": true
+  },
+  "3-chapter-packs-x10": {
+   "files": 20,
+   "generated": [
+    "per-chapter scripture-index extract (per SKU, checksummed at fulfilment)"
+   ],
+   "reconciled": true,
+   "allOk": true
+  },
+  "4-master-deck": {
+   "files": 1,
+   "generated": [
+    "PDF export (generated at launch, checksummed)"
+   ],
+   "reconciled": true,
+   "allOk": true
+  },
+  "5-chapter-presentations-x10": {
+   "files": 10,
+   "generated": [],
+   "reconciled": true,
+   "allOk": true
+  },
+  "6-poster-collection": {
+   "files": 11,
+   "generated": [],
+   "reconciled": true,
+   "allOk": true
+  },
+  "7-rod-ark-epilogue": {
+   "files": 4,
+   "generated": [],
+   "reconciled": true,
+   "allOk": true
+  },
+  "8-complete-bundle": {
+   "files": 33,
+   "generated": [],
+   "reconciled": true,
+   "allOk": true
+  },
+  "9-institutional": {
+   "files": 32,
+   "generated": [
+    "master-collection-v1.zip (34,103,550 B) delivered as the licensed container"
+   ],
+   "reconciled": true,
+   "allOk": true
+  }
+ },
+ "detail": {
+  "1-master-manuscript": {
+   "files": 2,
+   "rows": [
+    {
+     "file": "master-manuscript-revised-v1.docx",
+     "bytes": 8157824,
+     "status": "OK"
+    },
+    {
+     "file": "master-manuscript-revised-v1.pdf",
+     "bytes": 7538256,
+     "status": "OK"
+    }
+   ],
+   "generated": [],
+   "reconciled": true
+  },
+  "2-workbook": {
+   "files": 2,
+   "rows": [
+    {
+     "file": "teaching-workbook-revised-v1.docx",
+     "bytes": 38472,
+     "status": "OK"
+    },
+    {
+     "file": "teaching-workbook-revised-v1.pdf",
+     "bytes": 44050,
+     "status": "OK"
+    }
+   ],
+   "generated": [],
+   "reconciled": true
+  },
+  "3-chapter-packs-x10": {
+   "files": 20,
+   "rows": [
+    {
+     "file": "posters/chapter-01-master-timeline-v1.pdf",
+     "bytes": 835374,
+     "status": "OK"
+    },
+    {
+     "file": "posters/chapter-02-promised-seed-v1.pdf",
+     "bytes": 675265,
+     "status": "OK"
+    },
+    {
+     "file": "posters/chapter-03-covenants-of-god-v1.pdf",
+     "bytes": 685093,
+     "status": "OK"
+    },
+    {
+     "file": "posters/chapter-04-the-blood-v1.pdf",
+     "bytes": 734569,
+     "status": "OK"
+    },
+    {
+     "file": "posters/chapter-05-priesthood-v1.pdf",
+     "bytes": 682855,
+     "status": "OK"
+    },
+    {
+     "file": "posters/chapter-06-dwelling-of-god-v1.pdf",
+     "bytes": 721197,
+     "status": "OK"
+    },
+    {
+     "file": "posters/chapter-07-salvation-v1.pdf",
+     "bytes": 674335,
+     "status": "OK"
+    },
+    {
+     "file": "posters/chapter-08-kingdom-of-god-v1.pdf",
+     "bytes": 989891,
+     "status": "OK"
+    },
+    {
+     "file": "posters/chapter-09-paradise-restored-v1.pdf",
+     "bytes": 979892,
+     "status": "OK"
+    },
+    {
+     "file": "posters/chapter-10-jesus-christ-the-centre-v1.pdf",
+     "bytes": 925090,
+     "status": "OK"
+    },
+    {
+     "file": "presentations/chapter-01-master-timeline-v1.pptx",
+     "bytes": 864021,
+     "status": "OK"
+    },
+    {
+     "file": "presentations/chapter-02-promised-seed-v1.pptx",
+     "bytes": 709744,
+     "status": "OK"
+    },
+    {
+     "file": "presentations/chapter-03-covenants-of-god-v1.pptx",
+     "bytes": 716559,
+     "status": "OK"
+    },
+    {
+     "file": "presentations/chapter-04-the-blood-v1.pptx",
+     "bytes": 768028,
+     "status": "OK"
+    },
+    {
+     "file": "presentations/chapter-05-priesthood-v1.pptx",
+     "bytes": 713960,
+     "status": "OK"
+    },
+    {
+     "file": "presentations/chapter-06-dwelling-of-god-v1.pptx",
+     "bytes": 751104,
+     "status": "OK"
+    },
+    {
+     "file": "presentations/chapter-07-salvation-v1.pptx",
+     "bytes": 706318,
+     "status": "OK"
+    },
+    {
+     "file": "presentations/chapter-08-kingdom-of-god-v1.pptx",
+     "bytes": 1019668,
+     "status": "OK"
+    },
+    {
+     "file": "presentations/chapter-09-paradise-restored-v1.pptx",
+     "bytes": 1008501,
+     "status": "OK"
+    },
+    {
+     "file": "presentations/chapter-10-jesus-christ-the-centre-v1.pptx",
+     "bytes": 956394,
+     "status": "OK"
+    }
+   ],
+   "generated": [
+    "per-chapter scripture-index extract (per SKU, checksummed at fulfilment)"
+   ],
+   "reconciled": true
+  },
+  "4-master-deck": {
+   "files": 1,
+   "rows": [
+    {
+     "file": "master-presentation-revised-v1.pptx",
+     "bytes": 345549,
+     "status": "OK"
+    }
+   ],
+   "generated": [
+    "PDF export (generated at launch, checksummed)"
+   ],
+   "reconciled": true
+  },
+  "5-chapter-presentations-x10": {
+   "files": 10,
+   "rows": [
+    {
+     "file": "presentations/chapter-01-master-timeline-v1.pptx",
+     "bytes": 864021,
+     "status": "OK"
+    },
+    {
+     "file": "presentations/chapter-02-promised-seed-v1.pptx",
+     "bytes": 709744,
+     "status": "OK"
+    },
+    {
+     "file": "presentations/chapter-03-covenants-of-god-v1.pptx",
+     "bytes": 716559,
+     "status": "OK"
+    },
+    {
+     "file": "presentations/chapter-04-the-blood-v1.pptx",
+     "bytes": 768028,
+     "status": "OK"
+    },
+    {
+     "file": "presentations/chapter-05-priesthood-v1.pptx",
+     "bytes": 713960,
+     "status": "OK"
+    },
+    {
+     "file": "presentations/chapter-06-dwelling-of-god-v1.pptx",
+     "bytes": 751104,
+     "status": "OK"
+    },
+    {
+     "file": "presentations/chapter-07-salvation-v1.pptx",
+     "bytes": 706318,
+     "status": "OK"
+    },
+    {
+     "file": "presentations/chapter-08-kingdom-of-god-v1.pptx",
+     "bytes": 1019668,
+     "status": "OK"
+    },
+    {
+     "file": "presentations/chapter-09-paradise-restored-v1.pptx",
+     "bytes": 1008501,
+     "status": "OK"
+    },
+    {
+     "file": "presentations/chapter-10-jesus-christ-the-centre-v1.pptx",
+     "bytes": 956394,
+     "status": "OK"
+    }
+   ],
+   "generated": [],
+   "reconciled": true
+  },
+  "6-poster-collection": {
+   "files": 11,
+   "rows": [
+    {
+     "file": "epilogue-cinematic-poster-v1.pdf",
+     "bytes": 693674,
+     "status": "OK"
+    },
+    {
+     "file": "posters/chapter-01-master-timeline-v1.pdf",
+     "bytes": 835374,
+     "status": "OK"
+    },
+    {
+     "file": "posters/chapter-02-promised-seed-v1.pdf",
+     "bytes": 675265,
+     "status": "OK"
+    },
+    {
+     "file": "posters/chapter-03-covenants-of-god-v1.pdf",
+     "bytes": 685093,
+     "status": "OK"
+    },
+    {
+     "file": "posters/chapter-04-the-blood-v1.pdf",
+     "bytes": 734569,
+     "status": "OK"
+    },
+    {
+     "file": "posters/chapter-05-priesthood-v1.pdf",
+     "bytes": 682855,
+     "status": "OK"
+    },
+    {
+     "file": "posters/chapter-06-dwelling-of-god-v1.pdf",
+     "bytes": 721197,
+     "status": "OK"
+    },
+    {
+     "file": "posters/chapter-07-salvation-v1.pdf",
+     "bytes": 674335,
+     "status": "OK"
+    },
+    {
+     "file": "posters/chapter-08-kingdom-of-god-v1.pdf",
+     "bytes": 989891,
+     "status": "OK"
+    },
+    {
+     "file": "posters/chapter-09-paradise-restored-v1.pdf",
+     "bytes": 979892,
+     "status": "OK"
+    },
+    {
+     "file": "posters/chapter-10-jesus-christ-the-centre-v1.pdf",
+     "bytes": 925090,
+     "status": "OK"
+    }
+   ],
+   "generated": [],
+   "reconciled": true
+  },
+  "7-rod-ark-epilogue": {
+   "files": 4,
+   "rows": [
+    {
+     "file": "epilogue-cinematic-poster-v1.pdf",
+     "bytes": 693674,
+     "status": "OK"
+    },
+    {
+     "file": "epilogue-companion-study-v1.docx",
+     "bytes": 709199,
+     "status": "OK"
+    },
+    {
+     "file": "epilogue-presentation-v1.pptx",
+     "bytes": 737572,
+     "status": "OK"
+    },
+    {
+     "file": "epilogue-teaching-manuscript-v1.docx",
+     "bytes": 40556,
+     "status": "OK"
+    }
+   ],
+   "generated": [],
+   "reconciled": true
+  },
+  "8-complete-bundle": {
+   "files": 33,
+   "rows": [
+    {
+     "file": "digital-atlas-verification.md",
+     "bytes": 574,
+     "status": "OK"
+    },
+    {
+     "file": "epilogue-cinematic-poster-v1.pdf",
+     "bytes": 693674,
+     "status": "OK"
+    },
+    {
+     "file": "epilogue-companion-study-v1.docx",
+     "bytes": 709199,
+     "status": "OK"
+    },
+    {
+     "file": "epilogue-presentation-v1.pptx",
+     "bytes": 737572,
+     "status": "OK"
+    },
+    {
+     "file": "epilogue-teaching-manuscript-v1.docx",
+     "bytes": 40556,
+     "status": "OK"
+    },
+    {
+     "file": "master-collection-v1.zip",
+     "bytes": 34103550,
+     "status": "OK"
+    },
+    {
+     "file": "master-manuscript-revised-v1.docx",
+     "bytes": 8157824,
+     "status": "OK"
+    },
+    {
+     "file": "master-manuscript-revised-v1.pdf",
+     "bytes": 7538256,
+     "status": "OK"
+    },
+    {
+     "file": "master-presentation-revised-v1.pptx",
+     "bytes": 345549,
+     "status": "OK"
+    },
+    {
+     "file": "posters/chapter-01-master-timeline-v1.pdf",
+     "bytes": 835374,
+     "status": "OK"
+    },
+    {
+     "file": "posters/chapter-02-promised-seed-v1.pdf",
+     "bytes": 675265,
+     "status": "OK"
+    },
+    {
+     "file": "posters/chapter-03-covenants-of-god-v1.pdf",
+     "bytes": 685093,
+     "status": "OK"
+    },
+    {
+     "file": "posters/chapter-04-the-blood-v1.pdf",
+     "bytes": 734569,
+     "status": "OK"
+    },
+    {
+     "file": "posters/chapter-05-priesthood-v1.pdf",
+     "bytes": 682855,
+     "status": "OK"
+    },
+    {
+     "file": "posters/chapter-06-dwelling-of-god-v1.pdf",
+     "bytes": 721197,
+     "status": "OK"
+    },
+    {
+     "file": "posters/chapter-07-salvation-v1.pdf",
+     "bytes": 674335,
+     "status": "OK"
+    },
+    {
+     "file": "posters/chapter-08-kingdom-of-god-v1.pdf",
+     "bytes": 989891,
+     "status": "OK"
+    },
+    {
+     "file": "posters/chapter-09-paradise-restored-v1.pdf",
+     "bytes": 979892,
+     "status": "OK"
+    },
+    {
+     "file": "posters/chapter-10-jesus-christ-the-centre-v1.pdf",
+     "bytes": 925090,
+     "status": "OK"
+    },
+    {
+     "file": "presentations/chapter-01-master-timeline-v1.pptx",
+     "bytes": 864021,
+     "status": "OK"
+    },
+    {
+     "file": "presentations/chapter-02-promised-seed-v1.pptx",
+     "bytes": 709744,
+     "status": "OK"
+    },
+    {
+     "file": "presentations/chapter-03-covenants-of-god-v1.pptx",
+     "bytes": 716559,
+     "status": "OK"
+    },
+    {
+     "file": "presentations/chapter-04-the-blood-v1.pptx",
+     "bytes": 768028,
+     "status": "OK"
+    },
+    {
+     "file": "presentations/chapter-05-priesthood-v1.pptx",
+     "bytes": 713960,
+     "status": "OK"
+    },
+    {
+     "file": "presentations/chapter-06-dwelling-of-god-v1.pptx",
+     "bytes": 751104,
+     "status": "OK"
+    },
+    {
+     "file": "presentations/chapter-07-salvation-v1.pptx",
+     "bytes": 706318,
+     "status": "OK"
+    },
+    {
+     "file": "presentations/chapter-08-kingdom-of-god-v1.pptx",
+     "bytes": 1019668,
+     "status": "OK"
+    },
+    {
+     "file": "presentations/chapter-09-paradise-restored-v1.pptx",
+     "bytes": 1008501,
+     "status": "OK"
+    },
+    {
+     "file": "presentations/chapter-10-jesus-christ-the-centre-v1.pptx",
+     "bytes": 956394,
+     "status": "OK"
+    },
+    {
+     "file": "scripture-index-v1.json",
+     "bytes": 22764,
+     "status": "OK"
+    },
+    {
+     "file": "scripture-index-v1.md",
+     "bytes": 20775,
+     "status": "OK"
+    },
+    {
+     "file": "teaching-workbook-revised-v1.docx",
+     "bytes": 38472,
+     "status": "OK"
+    },
+    {
+     "file": "teaching-workbook-revised-v1.pdf",
+     "bytes": 44050,
+     "status": "OK"
+    }
+   ],
+   "generated": [],
+   "reconciled": true
+  },
+  "9-institutional": {
+   "files": 32,
+   "rows": [
+    {
+     "file": "digital-atlas-verification.md",
+     "bytes": 574,
+     "status": "OK"
+    },
+    {
+     "file": "epilogue-cinematic-poster-v1.pdf",
+     "bytes": 693674,
+     "status": "OK"
+    },
+    {
+     "file": "epilogue-companion-study-v1.docx",
+     "bytes": 709199,
+     "status": "OK"
+    },
+    {
+     "file": "epilogue-presentation-v1.pptx",
+     "bytes": 737572,
+     "status": "OK"
+    },
+    {
+     "file": "epilogue-teaching-manuscript-v1.docx",
+     "bytes": 40556,
+     "status": "OK"
+    },
+    {
+     "file": "master-manuscript-revised-v1.docx",
+     "bytes": 8157824,
+     "status": "OK"
+    },
+    {
+     "file": "master-manuscript-revised-v1.pdf",
+     "bytes": 7538256,
+     "status": "OK"
+    },
+    {
+     "file": "master-presentation-revised-v1.pptx",
+     "bytes": 345549,
+     "status": "OK"
+    },
+    {
+     "file": "posters/chapter-01-master-timeline-v1.pdf",
+     "bytes": 835374,
+     "status": "OK"
+    },
+    {
+     "file": "posters/chapter-02-promised-seed-v1.pdf",
+     "bytes": 675265,
+     "status": "OK"
+    },
+    {
+     "file": "posters/chapter-03-covenants-of-god-v1.pdf",
+     "bytes": 685093,
+     "status": "OK"
+    },
+    {
+     "file": "posters/chapter-04-the-blood-v1.pdf",
+     "bytes": 734569,
+     "status": "OK"
+    },
+    {
+     "file": "posters/chapter-05-priesthood-v1.pdf",
+     "bytes": 682855,
+     "status": "OK"
+    },
+    {
+     "file": "posters/chapter-06-dwelling-of-god-v1.pdf",
+     "bytes": 721197,
+     "status": "OK"
+    },
+    {
+     "file": "posters/chapter-07-salvation-v1.pdf",
+     "bytes": 674335,
+     "status": "OK"
+    },
+    {
+     "file": "posters/chapter-08-kingdom-of-god-v1.pdf",
+     "bytes": 989891,
+     "status": "OK"
+    },
+    {
+     "file": "posters/chapter-09-paradise-restored-v1.pdf",
+     "bytes": 979892,
+     "status": "OK"
+    },
+    {
+     "file": "posters/chapter-10-jesus-christ-the-centre-v1.pdf",
+     "bytes": 925090,
+     "status": "OK"
+    },
+    {
+     "file": "presentations/chapter-01-master-timeline-v1.pptx",
+     "bytes": 864021,
+     "status": "OK"
+    },
+    {
+     "file": "presentations/chapter-02-promised-seed-v1.pptx",
+     "bytes": 709744,
+     "status": "OK"
+    },
+    {
+     "file": "presentations/chapter-03-covenants-of-god-v1.pptx",
+     "bytes": 716559,
+     "status": "OK"
+    },
+    {
+     "file": "presentations/chapter-04-the-blood-v1.pptx",
+     "bytes": 768028,
+     "status": "OK"
+    },
+    {
+     "file": "presentations/chapter-05-priesthood-v1.pptx",
+     "bytes": 713960,
+     "status": "OK"
+    },
+    {
+     "file": "presentations/chapter-06-dwelling-of-god-v1.pptx",
+     "bytes": 751104,
+     "status": "OK"
+    },
+    {
+     "file": "presentations/chapter-07-salvation-v1.pptx",
+     "bytes": 706318,
+     "status": "OK"
+    },
+    {
+     "file": "presentations/chapter-08-kingdom-of-god-v1.pptx",
+     "bytes": 1019668,
+     "status": "OK"
+    },
+    {
+     "file": "presentations/chapter-09-paradise-restored-v1.pptx",
+     "bytes": 1008501,
+     "status": "OK"
+    },
+    {
+     "file": "presentations/chapter-10-jesus-christ-the-centre-v1.pptx",
+     "bytes": 956394,
+     "status": "OK"
+    },
+    {
+     "file": "scripture-index-v1.json",
+     "bytes": 22764,
+     "status": "OK"
+    },
+    {
+     "file": "scripture-index-v1.md",
+     "bytes": 20775,
+     "status": "OK"
+    },
+    {
+     "file": "teaching-workbook-revised-v1.docx",
+     "bytes": 38472,
+     "status": "OK"
+    },
+    {
+     "file": "teaching-workbook-revised-v1.pdf",
+     "bytes": 44050,
+     "status": "OK"
+    }
+   ],
+   "generated": [
+    "master-collection-v1.zip (34,103,550 B) delivered as the licensed container"
+   ],
+   "reconciled": true
+  }
+ }
+}

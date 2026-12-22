@@ -1,0 +1,55 @@
+{
+ "newKeyPrefix": "***6d262017e…",
+ "seededLegacy": true,
+ "dryRun": {
+  "mode": "dry-run",
+  "rows": 1,
+  "report": [
+   {
+    "id": "cmxylbvic0001mjunszjdi4gi",
+    "field": "accessToken",
+    "action": "dry-run-would-reencrypt"
+   },
+   {
+    "id": "cmxylbvic0001mjunszjdi4gi",
+    "field": "refreshToken",
+    "action": "dry-run-would-reencrypt"
+   }
+  ]
+ },
+ "run": {
+  "mode": "run",
+  "rows": 1,
+  "report": [
+   {
+    "id": "cmxylbvic0001mjunszjdi4gi",
+    "field": "accessToken",
+    "action": "reencrypted-verified"
+   },
+   {
+    "id": "cmxylbvic0001mjunszjdi4gi",
+    "field": "refreshToken",
+    "action": "reencrypted-verified"
+   }
+  ]
+ },
+ "accessTokenReadsUnderNewKey": true,
+ "refreshTokenReadsUnderNewKey": true,
+ "legacyKeyStillReads": false,
+ "rerun": {
+  "mode": "run",
+  "rows": 1,
+  "report": [
+   {
+    "id": "cmxylbvic0001mjunszjdi4gi",
+    "field": "accessToken",
+    "action": "skipped-already-configured"
+   },
+   {
+    "id": "cmxylbvic0001mjunszjdi4gi",
+    "field": "refreshToken",
+    "action": "skipped-already-configured"
+   }
+  ]
+ }
+}
