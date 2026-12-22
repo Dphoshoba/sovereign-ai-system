@@ -48,7 +48,7 @@ Stripe Checkout accepted for further evaluation, not activation. Acceptance chec
 
 ## R9 — Final assurance ✅
 
-- Hosted CI on the exact final M12R candidate: run **51062140176** — gates + B12 reconciliation recorded below at completion (prior M12 runs 51049456231/51052577429 both: gates SUCCESS, B12 4,623/4,634 with exactly the six recorded baseline residuals).
+- Hosted CI on the exact final M12R candidate (`0b3aff4a`): run **51062611516 — gates SUCCESS; B12 completed success: 4,623/4,634 with exactly the six recorded hosted-baseline residuals (newsletter ×2, youtube-r1 ×4), artifact downloaded and names extracted; zero atlas/learn/store/connector failures.** Prior M12 runs 51049456231/51052577429 identical.
 - Every corrected cover and print sample reviewed at full resolution (vision records above; samples embedded in the package).
 - **Owner package regenerated in HTML (7.2 MB) and PDF (44 pp) and copied to your Windows Desktop** — now including contact sheet, print-edition samples, populated commerce findings, all R1–R8 refinement extracts, and the **single final decision register** (A approved/recorded · B approved-in-principle · C proposed-awaiting-acceptance · D pending-external/authorisation).
 
