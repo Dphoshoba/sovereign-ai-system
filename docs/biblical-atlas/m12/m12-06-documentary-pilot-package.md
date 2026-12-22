@@ -478,3 +478,7 @@ Every approved request still requires budget/commission authorisation and §10-r
 - No git commands were run. No media asset was generated, commissioned or fabricated. No permission, licence or clearance is claimed. All Scripture KJV. Australian/British English throughout.
 
 *Prepared under M12 as a pilot-tier production package deriving from docs/biblical-atlas/m11/m11-06-multimedia-blueprint.md. PROPOSAL — for authorial review; nothing herein is approved, published, licensed or cleared.*
+
+## Appendix A — Silent animatic cut-down (parent-built evidence visualisation)
+
+`pilot-animatic-cutdown.mp4` (138 s, 23 shots, 960×540, 25 fps) built by `scripts/atlas/m12_build_animatic.sh` from the storyboard above using ONLY existing approved artwork (Ken Burns push-ins, hard cuts, drawtext caption cards). **Silent by design**: the music direction in §5 is a commissioning brief — nothing cleared, licensed, generated or embedded. Caption cards carry the KJV identity marker and the required status lines ("Draft, scripture unverified", "PRODUCTION HOLD — NOT FOR PUBLICATION"). Frame-verified by vision at 01:35 (plate 11 chains/ark/dove regions legible with status caption). This is a visualisation of the storyboard for authorial review — not the film, not an approved cut.
