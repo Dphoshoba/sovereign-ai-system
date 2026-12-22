@@ -1,3 +1,5 @@
+import crypto from "node:crypto"
+
 /**
  * M11-04 storefront prototype — SYNTHETIC product catalogue.
  *
@@ -48,7 +50,6 @@ export const SYNTHETIC_PRODUCTS: readonly StoreProductSeed[] = [
 
 /** Deterministic synthetic download payload + its integrity facts. */
 export function syntheticPayloadFor(productSlug: string): { bytes: Buffer; sha256: string } {
-  const crypto = require("node:crypto") as typeof import("node:crypto")
   const text = [
     "SYNTHETIC TEST FILE — M11-04 storefront prototype.",
     `Product: ${productSlug}`,

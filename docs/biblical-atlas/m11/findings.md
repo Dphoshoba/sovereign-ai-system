@@ -36,6 +36,19 @@
 - Tests **13/13** (tests/store/): verification suite (valid/tampered/wrong-secret/stale/multi-sig), synthetic-only pins (banned-substring scan over catalogue incl. real filenames/paths), deterministic payload sha256, secret fail-closed, plus DB integration (grant → replay-duplicate → refund-revoke → grant-after-refund refused) against the isolated postgres.
 - storeWebhookSecret moved from gate.ts → webhook-verification.ts (root cause: gate's supabase import hung unit tests).
 
+## M11-04 dev-server transaction smoke (PASS, 2026-12-22)
+
+Full lifecycle on the isolated-DB dev server (editor session; production Supabase auth, LOCAL postgres data):
+catalogue 200 (3 synthetic products + prototype banner) → test checkout → order created → signed webhook delivered → **granted** → library 200 lists entitlement → download 200 with **X-Content-Sha256 header == body sha256**, payload synthetic → refund → **revoked** → download after refund **404** → library shows REVOKED → unsigned webhook **400** → bad-signature webhook **400** → anonymous /store **307→/login** → anonymous checkout API **401** → admin 200. Raw JSON: `/tmp/m11-smoke-out2.json` (copied to m11/ as evidence).
+
+## Rollback plan (M11 branch state)
+
+- All M11 work lives ONLY on `hermes/ev-atlas-m11` — production (sealed `9e00891f`/`v2.1`) never touched, never deployed from this branch, no main pushes (docs included — main push would trigger redeploy; branch merges need separate authorisation like PR #27).
+- Local artifacts: docker container `ev-store-proto` (isolated postgres :55432) — rollback = stop/remove container; zero production data impact. `prisma db push` was applied ONLY to that container.
+- Schema additions are additive `Store*` models — safe for production builds (generate-only); they must NOT reach the production DB without an authorised migration (roadmap Phase 2 gate).
+- Dev-server env overrides (DATABASE_URL/STORE_WEBHOOK_SECRET) are process-scoped, never written to .env files.
+- Revert path if M11 branch work is rejected: delete branch; nothing else to undo.
+
 ## M11-08 Phase 0 (complete, read-only)
 
 - Assessment doc: `m11-08-phase0-encryption-assessment.md`. Call sites: encryption.ts has exactly ONE production writer (Gmail OAuth callback) + its test; **no decrypt() callers anywhere**; DB inventory: ConnectorConnection 0 rows, Connector 0 rows, ConnectorCredential 0 rows (zero writers) → **exposure is latent, not actual**; recommendation: set ENCRYPTION_KEY + dual-read BEFORE first connector use (Phase 2 becomes a no-op today). No rotation performed.
