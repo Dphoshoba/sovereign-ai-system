@@ -1,5 +1,7 @@
 # M12R-R6 — Documentary narration refinement (authorial review instrument)
 
+> **STATUS UPDATE (2026-12-22, owner decision):** C5 — the eight §1 lines are **ACCEPTED as presented**; C6 — C3-N3, DC-P1, DC-P2 and SF-17 are **ACCEPTED AS REVISED** in the owner's wording recorded in `m12r-closure.md` §3 (SF-17 preserving the exact KJV quotation and illustrative safeguard); C1-N7, C7-N5, EPI-N16 and DC-P3 remain **draft, NOT approved**. The closure register is authoritative; the statuses below were as-proposed at preparation time.
+
 **Status of every line below: PROPOSAL.** The eight revised lines are **proposed by the owner (EV-ATLAS-M12R R6) for final authorial acceptance** — they are NOT approved until David George records acceptance. All other draft connectives carry their existing status forward unchanged; nothing here certifies newly written narration as approved. Safeguards preserved: no-dates rule, Rapture-before-Return order, ram-not-lamb, anchor-within-veil, synthesis-not-explicit-definition labels, approved Scripture wording (KJV).
 
 ## 1. Owner-proposed revised lines (for final authorial acceptance)
