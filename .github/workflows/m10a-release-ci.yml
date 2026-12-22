@@ -31,6 +31,10 @@ jobs:
         run: npx tsc --noEmit
       - name: Lint atlas surfaces (hard gate)
         run: ./node_modules/.bin/eslint content/biblical-atlas tests/biblical-atlas app/biblical-atlas components/biblical-atlas lib/biblical-atlas scripts/atlas
+      - name: Lint storefront + security surfaces (hard gate, M11/M12)
+        run: ./node_modules/.bin/eslint app/store components/store lib/store tests/store scripts/store scripts/security app/api/store
+      - name: Storefront + connector suites (hard gate, M11/M12)
+        run: npx vitest run tests/store tests/connectors
 
   b12-full-suite:
     runs-on: ubuntu-latest
