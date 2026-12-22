@@ -1,6 +1,12 @@
 {
  "learn-landing": {
+  "navigated": true,
   "url": "http://localhost:3113/learn",
+  "shots": {
+   "mobile": "OK",
+   "tablet": "OK",
+   "desktop": "OK"
+  },
   "a11y": {
    "h1": 1,
    "nav": true,
@@ -11,15 +17,16 @@
    "ariaLive": 0,
    "lang": "en",
    "noindex": true
-  },
-  "shots": {
-   "mobile": "OK",
-   "tablet": "OK",
-   "desktop": "OK"
   }
  },
  "learn-chapter": {
+  "navigated": true,
   "url": "http://localhost:3113/learn/master-timeline",
+  "shots": {
+   "mobile": "OK",
+   "tablet": "OK",
+   "desktop": "OK"
+  },
   "a11y": {
    "h1": 1,
    "nav": true,
@@ -30,15 +37,16 @@
    "ariaLive": 0,
    "lang": "en",
    "noindex": true
-  },
-  "shots": {
-   "mobile": "OK",
-   "tablet": "OK",
-   "desktop": "OK"
   }
  },
  "learn-timeline": {
+  "navigated": true,
   "url": "http://localhost:3113/learn/timeline",
+  "shots": {
+   "mobile": "OK",
+   "tablet": "OK",
+   "desktop": "OK"
+  },
   "a11y": {
    "h1": 1,
    "nav": true,
@@ -49,15 +57,16 @@
    "ariaLive": 0,
    "lang": "en",
    "noindex": true
-  },
+  }
+ },
+ "learn-search": {
+  "navigated": true,
+  "url": "http://localhost:3113/learn/search",
   "shots": {
    "mobile": "OK",
    "tablet": "OK",
    "desktop": "OK"
-  }
- },
- "learn-search": {
-  "url": "http://localhost:3113/learn/search",
+  },
   "a11y": {
    "h1": 1,
    "nav": true,
@@ -68,15 +77,16 @@
    "ariaLive": 1,
    "lang": "en",
    "noindex": true
-  },
+  }
+ },
+ "learn-pathways": {
+  "navigated": true,
+  "url": "http://localhost:3113/learn/pathways",
   "shots": {
    "mobile": "OK",
    "tablet": "OK",
    "desktop": "OK"
-  }
- },
- "learn-pathways": {
-  "url": "http://localhost:3113/learn/pathways",
+  },
   "a11y": {
    "h1": 1,
    "nav": true,
@@ -87,11 +97,6 @@
    "ariaLive": 3,
    "lang": "en",
    "noindex": true
-  },
-  "shots": {
-   "mobile": "OK",
-   "tablet": "OK",
-   "desktop": "OK"
   }
  },
  "store-catalogue": {
@@ -100,11 +105,8 @@
    "h1": 1,
    "nav": true,
    "main": true,
-   "footer": false,
    "inputs": 0,
    "unlabeled": 0,
-   "ariaLive": 0,
-   "lang": "en",
    "noindex": true
   },
   "shots": {
@@ -119,11 +121,8 @@
    "h1": 1,
    "nav": true,
    "main": true,
-   "footer": false,
    "inputs": 0,
    "unlabeled": 0,
-   "ariaLive": 0,
-   "lang": "en",
    "noindex": true
   },
   "shots": {

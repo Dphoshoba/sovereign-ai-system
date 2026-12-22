@@ -24,7 +24,7 @@ Visual spot-checks performed with vision: `learn-landing-mobile.jpg` (nav wraps,
 | aria-live status regions | ✓ search results count (1), pathway progress (3) |
 | Focus-visible styles | `.atlas-focus` reused (learn controls) — asserted in component code; keyboard pass at RC |
 | Status text not colour-only | ✓ banner + prototype notices are text |
-| **Contrast defect found & fixed** | First capture showed the learn draft banner in cream-on-white (invisible body, ~3:1 gold strong) — root cause: `learn.css` overrode only the background of the shared `.atlas-draft-banner` (cream-on-navy in atlas.css). Fixed by re-setting the colour pair in the override (`color:#2b2b2b`, strong navy). Re-capture of the fixed banner pending the post-fix production build (CSS-only change; build evidence for the rest of the tree stands at BUILD_EXIT=0 pre-fix, final RC build re-verifies) |
+| **Contrast defect found & fixed** | First capture showed the learn draft banner in cream-on-white (invisible body, ~3:1 gold strong) — root cause: `learn.css` overrode only the background of the shared `.atlas-draft-banner` (cream-on-navy in atlas.css). Fixed by re-setting the colour pair in the override (`color:#2b2b2b`, strong navy). **Verified fixed on the post-fix production build** (BUILD_FINAL_EXIT=0): re-captured 2026-12-22 20:27, vision-checked `learn-landing-mobile.jpg` — dark navy on white, legible; all 21 captures in this matrix are from the post-fix build |
 
 ## /store prototype (editor session, isolated DB)
 

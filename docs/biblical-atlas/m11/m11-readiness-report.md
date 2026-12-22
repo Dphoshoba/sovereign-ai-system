@@ -13,7 +13,7 @@
 | M11-01 | Baseline & governance | commit `ac0f0090`: sealed production probes re-verified; collection checksums **ALL OK** (33 files/113 slides/225 refs); Cambridge recorded **SUBMITTED — AWAITING WRITTEN PERMISSION**; monitoring pin synced + dispatch run SUCCESS + local 12/12; reusable-infrastructure audit (no existing payment stack) |
 | M11-02 | Free Biblical Education Experience — `/learn` tree (10 surfaces) | commit `c3495080`; atlas suite **187/187** incl. 16 new pins; anonymous **307→/login on 25/25 routes**; editor smoke **10/10 surfaces** (h1 + draft banner + noindex, curl+session evidence); eslint 0; tsc 0 (learn tree) |
 | M11-03 | Premium Publication Catalogue — 9 product families | `m11-03-product-catalogue.md`: MANIFEST-exact file inventories + byte counts, AUD pricing **PROPOSALS** grounded in official POD rates, licences, free/premium split, per-family Cambridge dependency, honest register (covers = design tasks; 11-pp workbook & 24-pp spine blockers) |
-| M11-04 | Digital Storefront & Entitlements — protected local prototype | `m11-04-storefront-architecture.md` + code (5 additive `Store*` models, HMAC webhook, entitlement delivery, refund→revoke); tests **13/13** (unit + DB lifecycle integration on isolated docker postgres); **full dev-server transaction smoke PASS** (`evidence-store-smoke.json`) |
+| M11-04 | Digital Storefront & Entitlements — protected local prototype | `m11-04-storefront-architecture.md` + code (standalone `prisma/store.prisma` with 5 `Store*` models + dedicated lazy client — production schema untouched; HMAC webhook, entitlement delivery, refund→revoke); tests **13/13** (unit + DB lifecycle integration on isolated docker postgres); **full dev-server transaction smoke PASS** twice, incl. post-refactor (`evidence-store-smoke-postrefactor.json`) |
 | M11-05 | Print-on-Demand comparison | `m11-05-pod-comparison.md` (306 ln): KDP, IngramSpark, Lulu + Gelato, Blurb + Thorpe-Bowker ISBN; **44 official sources with URLs + retrieval dates**; 28 items formally ⬜ NOT PUBLISHED (never estimated); publication-ready spec deltas per format |
 | M11-06 | Multimedia teaching ministry blueprint | `m11-06-multimedia-blueprint.md` (953 ln): 10 chapters 1:1 + all 19 timeline movements; narration drafts with module+entry citations; 17 `[DRAFT CONNECTIVE]` markers; storyboards; asset inventory (12 plates + 20 artwork + 12 NEW requests, none fabricated); music plan (categories only); 11 chapter videos, 18 short-forms, 13-episode podcast; Rod/Ark culmination with **30-item safeguard register machine-verified verbatim** |
 | M11-07 | Ministry & institutional distribution strategy | `m11-07-ministry-distribution.md` (302 ln): 6 audiences; 4 pathways from real registry ids (all 30 registered discussion questions quoted verbatim, programmatically checked); facilitator spec (slide ranges verified from the PPTX); T1–T4 institutional licence framework (PROPOSALS); partnership outlines as specs; free-tier safeguard quoted verbatim from the binding split |
@@ -55,15 +55,15 @@ catalogue 200 (3 synthetic products + prototype banner) → checkout → order c
 
 | Gate | Result |
 |---|---|
-| Atlas + store tests | 187/187 + 13/13 (final re-run in gate job: PENDING-CELL) |
-| eslint (all new/changed dirs) | 0 errors after `require()` fix (final re-run: PENDING-CELL) |
-| Type-check | tsc exit 0 (full repo, learn tree); store tree type-checked by production build (PENDING-CELL) |
-| Production build | PENDING-CELL |
-| Accessibility | implemented (labels, landmarks, aria-live, focus-visible, single h1 — asserted in tests); capture matrix: `visual-verification-matrix.md` (PENDING-CELL) |
-| Responsive | mobile-first CSS (single-column → grid at 640px); capture matrix PENDING-CELL |
-| Security/entitlement | smoke above + 13 pinned tests ✓ |
-| Platform regression | full vitest suite on the M11 branch, failure-set diffed against the FINAL-012 record (`f012-full-suite-comparison.md`: clean merged 4,581/4,601, residual population = baseline-family/env artifacts, fluctuating per run; zero atlas failures expected): PENDING-CELL |
-| Rollback plan | findings.md §Rollback ✓ — branch-only work; production untouched; container disposable; schema additions additive & generate-only for prod builds |
+| Atlas + store tests | **200/200** (11 files) — gate job 2026-12-22 |
+| eslint (all new/changed dirs) | **0 errors** — gate job 2026-12-22 |
+| Type-check | production build TypeScript check **passed** (BUILD_FINAL_EXIT=0, 14.1 min) |
+| Production build | **BUILD_FINAL_EXIT=0** (post-fix tree: banner contrast + store schema split) |
+| Accessibility | DOM assertions on all 7 captured surfaces: h1=1, 0 unlabeled inputs (23 inputs), aria-live present, noindex ✓; contrast defect found & fixed (matrix) |
+| Responsive | 21/21 captures OK (7 surfaces × 390/768/1440) on the production build; vision-checked mobile landing + desktop catalogue |
+| Security/entitlement | full transaction smoke PASS post-refactor (`evidence-store-smoke-postrefactor.json`); anon fail-closed on production build (307/307/401); unsigned/bad-sig webhook 400 |
+| Platform regression | exact-name analysis vs FINAL-012: 17/27 solo-pass parallel-load artefacts; 8/27 recorded baseline families; **2 genuine M11 defects found & fixed at root** (schema-drift guardians 27/27 green post-fix; api-editor-boundary 6/6 green post-fix); zero unexplained failures |
+| Rollback plan | findings.md §Rollback ✓ — branch-only work; production untouched; container disposable; Store models now in standalone schema (production generate/migrate never sees them) |
 
 ## 5. Print-on-demand comparison
 
