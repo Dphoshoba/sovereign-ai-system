@@ -1,0 +1,37 @@
+{
+ "catalogue_status": "200",
+ "catalogue_products": 6,
+ "prototype_banner": true,
+ "checkout": {
+  "ok": true,
+  "order": {
+   "id": "cmxygvcgo0000a8un8mxnw4h6",
+   "status": "pending\u2192webhook-processed"
+  },
+  "webhook": {
+   "status": 200,
+   "result": {
+    "ok": true,
+    "result": {
+     "outcome": "granted",
+     "entitlementId": "cmxygvemb0001a8un0pb6zrbu"
+    }
+   }
+  }
+ },
+ "granted": "granted",
+ "library": "200",
+ "library_lists_entitlement": true,
+ "download_status": "200",
+ "download_sha_header_matches_body": true,
+ "download_synthetic": true,
+ "refund": "revoked",
+ "download_after_refund": "404",
+ "library_shows_revoked": true,
+ "webhook_unsigned": "400",
+ "webhook_bad_sig": "400",
+ "store_anonymous": "307->http://localhost:3111/login",
+ "checkout_anonymous": "401",
+ "admin": "200"
+}
+SMOKE_EXIT=0
