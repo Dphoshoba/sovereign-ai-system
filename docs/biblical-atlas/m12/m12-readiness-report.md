@@ -58,7 +58,7 @@ Written permission pending gates: all sale in every territory (commercial use re
 - Local NTFS suite recorded honestly (73 failed/4,532 passed): all failures classified — solo-pass load artefacts or exact baseline names (credential-sdk-init timeout; youtube-r1 ENOENT local media); delta solo-chain evidence in `m12-08-verification.md`.
 - Schema-drift guardians 27/27 · editor-boundary 6/6 · eslint 0 · connectors 745 passed · production build 0 · 36/36 captures · transaction smoke PASS ×2 · bundle reconciliation RECONCILED · encryption rehearsal green.
 - DB-write audit: all prisma in tests is mocked; only real-DB suite is localhost-gated and self-skips.
-- Final artifact push (docs/package binaries) verifying as CI run 51052577429 at report time.
+- **Final candidate CI (run 51052577429, incl. docs/package/animatic commit): gates SUCCESS; B12 completed success — 4,623/4,634, the 6 failures exact-name identical to the recorded hosted baseline residual.** Artifact downloaded and names extracted.
 
 ## 13. Decisions requested (one consolidated review)
 

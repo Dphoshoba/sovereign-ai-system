@@ -4,7 +4,7 @@ Candidate: branch `hermes/ev-atlas-m12` (draft PR #28 for hosted CI; **merge for
 
 ## 1. Equivalent-environment regression (hosted CI — the M12-08 preference)
 
-Run 51049456231 on GitHub-hosted runners (ext4-class, no NTFS/contention artefacts), `fetch-depth: 0`:
+Run 51049456231 (code candidate) and 51052577429 (final candidate incl. docs/package/animatic) on GitHub-hosted runners (ext4-class, no NTFS/contention artefacts), `fetch-depth: 0`. **Both runs: gates SUCCESS; both B12 completions: 4,623/4,634 with the identical 6 exact-name baseline residuals** (artifacts downloaded and names extracted):
 
 - **gates job: SUCCESS** — atlas suite, `tsc --noEmit`, eslint atlas surfaces, **plus the new M11/M12 hard gates** (storefront+security eslint, store+connector suites).
 - **b12-full-suite job: 4,623 passed / 6 failed / 4,634 total.** The 6 failures are **exact-name identical to the recorded hosted baseline residual**: `newsletter-subscribe-response` ×2 (recorded vi.fn acknowledgement AssertionErrors) and `youtube-r1-recovery` ×4 (ENOENT on untracked local media that exists only in the main NTFS checkout). **Zero atlas, learn, store or connector failures.** Artifact: `b12-full-suite-report` (downloaded, exact names extracted).
