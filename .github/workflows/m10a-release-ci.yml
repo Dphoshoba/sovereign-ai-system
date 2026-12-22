@@ -25,6 +25,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx prisma generate
+      - run: npx prisma generate --schema prisma/store.prisma # M11/M12 standalone store client (gitignored output)
       - name: Atlas suite (hard gate, expect 171/171)
         run: npx vitest run tests/biblical-atlas/
       - name: Type check (hard gate)
@@ -49,6 +50,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx prisma generate
+      - run: npx prisma generate --schema prisma/store.prisma # M11/M12 standalone store client (gitignored output)
       - name: B12 full suite (JSON report; triaged against documented baseline)
         continue-on-error: true
         run: npx vitest run --reporter=json --outputFile=b12-full-suite.json
