@@ -10,6 +10,11 @@ import {
   PRODUCTION_SUPABASE_PROJECT_REF,
   consumedRuntimeDatabaseUrl,
 } from "./preview-postgres"
+import {
+  consumeRuntimeReleaseManifest,
+  type ReleaseManifest,
+  type RuntimeManifestConsumption,
+} from "./release/source-provenance"
 
 export type PreviewDatabaseIdentity = {
   databaseProjectRef: typeof APPROVED_PREVIEW_PROJECT_REF
@@ -69,11 +74,25 @@ export function classifyConsumedPreviewDatabase(
   }
 }
 
+export function snapshotConsumedRuntimeDatabaseUrl(
+  env: NodeJS.ProcessEnv = process.env,
+  cwd = process.cwd(),
+): string | undefined {
+  return consumedRuntimeDatabaseUrl(env, cwd)
+}
+
 export function readConsumedPreviewDatabaseIdentity(
   env: NodeJS.ProcessEnv = process.env,
   cwd = process.cwd(),
 ): PreviewDatabaseIdentity {
-  return classifyConsumedPreviewDatabase(consumedRuntimeDatabaseUrl(env, cwd))
+  return classifyConsumedPreviewDatabase(snapshotConsumedRuntimeDatabaseUrl(env, cwd))
+}
+
+export function consumedUrlsSharePrismaConfiguration(
+  identityUrl: string | undefined,
+  prismaUrl: string | undefined,
+): boolean {
+  return Boolean(identityUrl && prismaUrl && identityUrl === prismaUrl)
 }
 
 export type PreviewIdentitySuccess = {
@@ -84,6 +103,13 @@ export type PreviewIdentitySuccess = {
   databaseHostClass: typeof APPROVED_PREVIEW_HOST_CLASS
   deployedCommitSha: string
   connectivity: "verified"
+  connectionBinding: "same-consumed-runtime-url"
+  sessionProbe: "select-1"
+  sourceDigest: string
+  schemaVersion: number
+  sourceFileCount: number
+  sourceEvidenceClass: "build-generated-manifest"
+  independentSourceVerification: "requires-checkout-recompute"
 }
 
 export type PreviewIdentityFailure = {
@@ -92,6 +118,10 @@ export type PreviewIdentityFailure = {
 }
 
 export type PreviewIdentityResult = PreviewIdentitySuccess | PreviewIdentityFailure
+
+export type PreviewConnectivityBinding = {
+  consumedUrl: string
+}
 
 function observedDeploymentId(env: NodeJS.ProcessEnv): string | null {
   const raw = env.VERCEL_DEPLOYMENT_ID?.trim()
@@ -105,10 +135,23 @@ function observedCommitSha(env: NodeJS.ProcessEnv): string {
   return "UNOBSERVED"
 }
 
+function manifestFailure(
+  consumption: Extract<RuntimeManifestConsumption, { status: "REJECTED" }>,
+): { status: number; body: PreviewIdentityFailure } {
+  return {
+    status: 503,
+    body: { ok: false, error: consumption.reason },
+  }
+}
+
 export async function buildPreviewIdentityEvidence(input: {
   env?: NodeJS.ProcessEnv
   cwd?: string
-  connectivityProbe: () => Promise<void>
+  connectivityProbe: (binding: PreviewConnectivityBinding) => Promise<void>
+  consumeManifest?: () => Promise<RuntimeManifestConsumption>
+  manifest?: ReleaseManifest | null
+  recomputeManifest?: () => Promise<{ sourceDigest: string; sourceFileCount: number }>
+  prismaConsumedUrl?: () => string | undefined
 }): Promise<{ status: number; body: PreviewIdentityResult }> {
   const env = input.env ?? process.env
   const cwd = input.cwd ?? process.cwd()
@@ -128,9 +171,11 @@ export async function buildPreviewIdentityEvidence(input: {
     }
   }
 
+  let consumedUrl: string | undefined
   let identity: PreviewDatabaseIdentity
   try {
-    identity = readConsumedPreviewDatabaseIdentity(env, cwd)
+    consumedUrl = snapshotConsumedRuntimeDatabaseUrl(env, cwd)
+    identity = classifyConsumedPreviewDatabase(consumedUrl)
   } catch {
     return {
       status: 503,
@@ -138,8 +183,37 @@ export async function buildPreviewIdentityEvidence(input: {
     }
   }
 
+  let prismaUrl: string | undefined
   try {
-    await input.connectivityProbe()
+    prismaUrl = input.prismaConsumedUrl
+      ? input.prismaConsumedUrl()
+      : snapshotConsumedRuntimeDatabaseUrl(env, cwd)
+  } catch {
+    return {
+      status: 503,
+      body: { ok: false, error: "preview_database_connection_unbound" },
+    }
+  }
+  if (!consumedUrlsSharePrismaConfiguration(consumedUrl, prismaUrl) || !consumedUrl) {
+    return {
+      status: 503,
+      body: { ok: false, error: "preview_database_connection_unbound" },
+    }
+  }
+
+  const consumption = input.consumeManifest
+    ? await input.consumeManifest()
+    : await consumeRuntimeReleaseManifest({
+        cwd,
+        manifest: input.manifest,
+        recompute: input.recomputeManifest,
+      })
+  if (consumption.status !== "CONSUMED") {
+    return manifestFailure(consumption)
+  }
+
+  try {
+    await input.connectivityProbe({ consumedUrl })
   } catch {
     return {
       status: 503,
@@ -155,6 +229,13 @@ export async function buildPreviewIdentityEvidence(input: {
     databaseHostClass: identity.databaseHostClass,
     deployedCommitSha: observedCommitSha(env),
     connectivity: "verified",
+    connectionBinding: "same-consumed-runtime-url",
+    sessionProbe: "select-1",
+    sourceDigest: consumption.manifest.sourceDigest,
+    schemaVersion: consumption.manifest.schemaVersion,
+    sourceFileCount: consumption.manifest.sourceFileCount,
+    sourceEvidenceClass: "build-generated-manifest",
+    independentSourceVerification: "requires-checkout-recompute",
   }
 
   if (responseContainsSensitiveMaterial(body)) {

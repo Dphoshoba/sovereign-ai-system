@@ -7,6 +7,7 @@ import { computeReleaseSourceDigest } from "../../scripts/generate-release-manif
 import {
   classifyReleaseIdentity,
   establishIndependentSourceVerification,
+  consumeRuntimeReleaseManifest,
   readBuildGeneratedManifest,
   suppliedGithubMetadataAloneEstablishesVerification,
 } from "../../src/lib/release/source-provenance"
@@ -58,7 +59,7 @@ describe("EV-OPS-08E M4 independent source provenance", () => {
     expect(mismatch.status).toBe("NOT_ESTABLISHED")
   })
 
-  it("establishes verification only after digest recompute and deployment binding", () => {
+  it("establishes verification only after digest recompute and deployment binding", async () => {
     const recomputed = computeReleaseSourceDigest()
     const liveManifest = {
       schemaVersion: 1,
@@ -92,5 +93,11 @@ describe("EV-OPS-08E M4 independent source provenance", () => {
       expectedDeploymentId: "dpl_PreviewIdentityFixture001",
     })
     expect(wrongDeploy.status).toBe("NOT_ESTABLISHED")
+
+    const consumed = await consumeRuntimeReleaseManifest()
+    expect(consumed.status).toBe("CONSUMED")
+    if (consumed.status === "CONSUMED") {
+      expect(consumed.manifest.sourceDigest).toBe(recomputed.sourceDigest)
+    }
   })
 })

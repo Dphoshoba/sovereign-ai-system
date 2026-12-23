@@ -1,5 +1,5 @@
 /**
- * EV-OPS-08E M3 — Preview database identity.
+ * EV-OPS-08E M3 / 08E-R1 M1-M2 — Preview database identity.
  * Mocked connectivity only. No live database. No secrets printed.
  */
 import path from "node:path"
@@ -7,10 +7,13 @@ import { describe, expect, it } from "vitest"
 import {
   buildPreviewIdentityEvidence,
   classifyConsumedPreviewDatabase,
+  consumedUrlsSharePrismaConfiguration,
   readConsumedPreviewDatabaseIdentity,
   responseContainsSensitiveMaterial,
+  snapshotConsumedRuntimeDatabaseUrl,
 } from "../../src/lib/preview-database-identity"
 import { consumedRuntimeDatabaseUrl } from "../../src/lib/preview-postgres"
+import { consumeRuntimeReleaseManifest } from "../../src/lib/release/source-provenance"
 
 const repoRoot = path.resolve(__dirname, "../..")
 const previewPassword = "preview-test-password"
@@ -39,9 +42,19 @@ describe("EV-OPS-08E M3 Preview database identity", () => {
       databaseHostClass: "approved-preview-session-pooler",
     })
     expect(classifyConsumedPreviewDatabase(consumed)).toEqual(identity)
+    expect(
+      consumedUrlsSharePrismaConfiguration(
+        snapshotConsumedRuntimeDatabaseUrl(env, repoRoot),
+        consumed,
+      ),
+    ).toBe(true)
   })
 
   it("returns a deployment-bound Preview identity after connectivity verification", async () => {
+    const consumption = await consumeRuntimeReleaseManifest({ cwd: repoRoot })
+    expect(consumption.status).toBe("CONSUMED")
+    if (consumption.status !== "CONSUMED") return
+
     const result = await buildPreviewIdentityEvidence({
       env: previewEnv({ VERCEL_GIT_COMMIT_SHA: "6c4fe0d7bba7f65139707e505b235fdf032c86cd" }),
       cwd: repoRoot,
@@ -56,6 +69,13 @@ describe("EV-OPS-08E M3 Preview database identity", () => {
       databaseHostClass: "approved-preview-session-pooler",
       deployedCommitSha: "6c4fe0d7bba7f65139707e505b235fdf032c86cd",
       connectivity: "verified",
+      connectionBinding: "same-consumed-runtime-url",
+      sessionProbe: "select-1",
+      sourceDigest: consumption.manifest.sourceDigest,
+      schemaVersion: consumption.manifest.schemaVersion,
+      sourceFileCount: consumption.manifest.sourceFileCount,
+      sourceEvidenceClass: "build-generated-manifest",
+      independentSourceVerification: "requires-checkout-recompute",
     })
     expect(responseContainsSensitiveMaterial(result.body)).toBe(false)
     expect(JSON.stringify(result.body)).not.toContain(previewPassword)
