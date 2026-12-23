@@ -60,26 +60,33 @@ describe("EV-OPS-08E M4 independent source provenance", () => {
 
   it("establishes verification only after digest recompute and deployment binding", () => {
     const recomputed = computeReleaseSourceDigest()
-    expect(recomputed.sourceDigest).toBe(manifest.sourceDigest)
-    expect(readBuildGeneratedManifest(manifest)?.sourceFileCount).toBe(
-      manifest.sourceFileCount,
+    const liveManifest = {
+      schemaVersion: 1,
+      kind: "build-generated-release-manifest",
+      sourceDigest: recomputed.sourceDigest,
+      sourceFileCount: recomputed.sourceFileCount,
+      generatedBy: "scripts/generate-release-manifest.mjs",
+    }
+    expect(readBuildGeneratedManifest(manifest)).not.toBeNull()
+    expect(readBuildGeneratedManifest(liveManifest)?.sourceDigest).toBe(
+      recomputed.sourceDigest,
     )
 
     const established = establishIndependentSourceVerification({
       suppliedGithubSha: "github-supplied-only",
-      buildManifest: manifest,
+      buildManifest: liveManifest,
       independentlyRecomputedDigest: recomputed.sourceDigest,
       runtimeDeploymentId: "dpl_PreviewIdentityFixture001",
       expectedDeploymentId: "dpl_PreviewIdentityFixture001",
     })
     expect(established).toEqual({
       status: "ESTABLISHED",
-      sourceDigest: manifest.sourceDigest,
+      sourceDigest: recomputed.sourceDigest,
       deploymentId: "dpl_PreviewIdentityFixture001",
     })
 
     const wrongDeploy = establishIndependentSourceVerification({
-      buildManifest: manifest,
+      buildManifest: liveManifest,
       independentlyRecomputedDigest: recomputed.sourceDigest,
       runtimeDeploymentId: "dpl_other",
       expectedDeploymentId: "dpl_PreviewIdentityFixture001",

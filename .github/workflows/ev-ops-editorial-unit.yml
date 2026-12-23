@@ -40,6 +40,11 @@ jobs:
         # CI fails with Cannot find module '.prisma/client/default'.
         run: npx prisma generate
 
+      - name: Generate release manifest from checked-out source
+        # pull_request checkouts are merge refs. The committed branch-tip
+        # digest is not the digest of that merged tree.
+        run: node scripts/generate-release-manifest.mjs
+
       - name: Editorial unit suites (mocked; no live providers)
         env:
           NODE_OPTIONS: --max-old-space-size=8192
