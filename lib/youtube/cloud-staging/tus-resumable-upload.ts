@@ -125,37 +125,41 @@ export function createLiveTusTransport(): TusResumableTransport {
       let resumedFromOffset = 0
       let lastUploaded = 0
 
-      const urlStorage = {
-        findAllUploads: async () => {
-          const raw = await input.urlStore.getItem(input.fingerprint)
-          if (!raw) return []
-          try {
-            const parsed = JSON.parse(raw) as {
-              uploadUrl?: string
-              url?: string
-              size?: number
-              metadata?: Record<string, string>
-              creationTime?: string
-            }
-            const uploadUrl = parsed.uploadUrl || parsed.url
-            if (!uploadUrl) return []
-            return [
-              {
-                size: parsed.size ?? input.bytes.byteLength,
-                metadata: parsed.metadata ?? {
-                  bucketName: input.bucketName,
-                  objectName: input.objectKey,
-                  contentType: input.contentType,
-                },
-                creationTime: parsed.creationTime ?? new Date().toISOString(),
-                urlStorageKey: input.fingerprint,
-                uploadUrl,
-              },
-            ]
-          } catch {
-            return []
+      const findStoredUploads = async () => {
+        const raw = await input.urlStore.getItem(input.fingerprint)
+        if (!raw) return []
+        try {
+          const parsed = JSON.parse(raw) as {
+            uploadUrl?: string
+            url?: string
+            size?: number
+            metadata?: Record<string, string>
+            creationTime?: string
           }
-        },
+          const uploadUrl = parsed.uploadUrl || parsed.url
+          if (!uploadUrl) return []
+          return [
+            {
+              size: parsed.size ?? input.bytes.byteLength,
+              metadata: parsed.metadata ?? {
+                bucketName: input.bucketName,
+                objectName: input.objectKey,
+                contentType: input.contentType,
+              },
+              creationTime: parsed.creationTime ?? new Date().toISOString(),
+              urlStorageKey: input.fingerprint,
+              uploadUrl,
+            },
+          ]
+        } catch {
+          return []
+        }
+      }
+
+      const urlStorage = {
+        findAllUploads: findStoredUploads,
+        // tus-js-client 4.x resume path calls findUploadsByFingerprint.
+        findUploadsByFingerprint: async (_fingerprint: string) => findStoredUploads(),
         addUpload: async (
           _fingerprint: string,
           upload: {
