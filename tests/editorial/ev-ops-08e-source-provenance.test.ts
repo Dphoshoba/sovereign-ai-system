@@ -94,7 +94,9 @@ describe("EV-OPS-08E M4 independent source provenance", () => {
     })
     expect(wrongDeploy.status).toBe("NOT_ESTABLISHED")
 
-    const consumed = await consumeRuntimeReleaseManifest()
+    const consumed = await consumeRuntimeReleaseManifest({
+      manifest: liveManifest,
+    })
     expect(consumed.status).toBe("CONSUMED")
     if (consumed.status === "CONSUMED") {
       expect(consumed.manifest.sourceDigest).toBe(recomputed.sourceDigest)

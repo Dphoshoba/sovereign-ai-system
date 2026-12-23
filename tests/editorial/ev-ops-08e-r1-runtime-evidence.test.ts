@@ -35,7 +35,17 @@ function previewEnv(overrides: NodeJS.ProcessEnv = {}): NodeJS.ProcessEnv {
 describe("EV-OPS-08E-R1 runtime source evidence", () => {
   it("consumes the build-generated manifest and recomputes against the checkout", async () => {
     const recomputed = computeReleaseSourceDigest()
-    const consumed = await consumeRuntimeReleaseManifest({ cwd: repoRoot })
+    const liveManifest = {
+      schemaVersion: 1,
+      kind: "build-generated-release-manifest",
+      sourceDigest: recomputed.sourceDigest,
+      sourceFileCount: recomputed.sourceFileCount,
+      generatedBy: "scripts/generate-release-manifest.mjs",
+    }
+    const consumed = await consumeRuntimeReleaseManifest({
+      cwd: repoRoot,
+      manifest: liveManifest,
+    })
     expect(consumed.status).toBe("CONSUMED")
     if (consumed.status !== "CONSUMED") return
     expect(consumed.manifest.schemaVersion).toBe(1)

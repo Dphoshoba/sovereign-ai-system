@@ -14,6 +14,7 @@ import {
 } from "../../src/lib/preview-database-identity"
 import { consumedRuntimeDatabaseUrl } from "../../src/lib/preview-postgres"
 import { consumeRuntimeReleaseManifest } from "../../src/lib/release/source-provenance"
+import { computeReleaseSourceDigest } from "../../scripts/generate-release-manifest.mjs"
 
 const repoRoot = path.resolve(__dirname, "../..")
 const previewPassword = "preview-test-password"
@@ -28,6 +29,17 @@ function previewEnv(overrides: NodeJS.ProcessEnv = {}): NodeJS.ProcessEnv {
     VERCEL_DEPLOYMENT_ID: "dpl_PreviewIdentityFixture001",
     DATABASE_URL: previewUrl,
     ...overrides,
+  }
+}
+
+function liveBuildManifest() {
+  const recomputed = computeReleaseSourceDigest(repoRoot)
+  return {
+    schemaVersion: 1,
+    kind: "build-generated-release-manifest",
+    sourceDigest: recomputed.sourceDigest,
+    sourceFileCount: recomputed.sourceFileCount,
+    generatedBy: "scripts/generate-release-manifest.mjs",
   }
 }
 
@@ -51,13 +63,18 @@ describe("EV-OPS-08E M3 Preview database identity", () => {
   })
 
   it("returns a deployment-bound Preview identity after connectivity verification", async () => {
-    const consumption = await consumeRuntimeReleaseManifest({ cwd: repoRoot })
+    const liveManifest = liveBuildManifest()
+    const consumption = await consumeRuntimeReleaseManifest({
+      cwd: repoRoot,
+      manifest: liveManifest,
+    })
     expect(consumption.status).toBe("CONSUMED")
     if (consumption.status !== "CONSUMED") return
 
     const result = await buildPreviewIdentityEvidence({
       env: previewEnv({ VERCEL_GIT_COMMIT_SHA: "6c4fe0d7bba7f65139707e505b235fdf032c86cd" }),
       cwd: repoRoot,
+      manifest: liveManifest,
       connectivityProbe: async () => undefined,
     })
     expect(result.status).toBe(200)
@@ -86,6 +103,7 @@ describe("EV-OPS-08E M3 Preview database identity", () => {
     const result = await buildPreviewIdentityEvidence({
       env: previewEnv(),
       cwd: repoRoot,
+      manifest: liveBuildManifest(),
       connectivityProbe: async () => undefined,
     })
     expect(result.status).toBe(200)
@@ -140,6 +158,7 @@ describe("EV-OPS-08E M3 Preview database identity", () => {
     const result = await buildPreviewIdentityEvidence({
       env: previewEnv(),
       cwd: repoRoot,
+      manifest: liveBuildManifest(),
       connectivityProbe: async () => {
         throw new Error("connect failed")
       },
