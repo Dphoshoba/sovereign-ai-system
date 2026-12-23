@@ -175,9 +175,17 @@ These deployment ids and article counts are **not** the December 2026 pin. Curre
 - OR-5B.5 report proposed updating `title`, `excerpt`, `content`, `seoTitle`, `seoDescription`, `seoKeywords` and intentionally replacing stored `ResearchSource` rows, while preserving slug/category/image. **This is a plan, not authority to execute.** Exact final Markdown must be retrieved from the accepted OR-5B.5 artifact/user-provided text, never reconstructed from memory.
 - **Next step:** request separate approval for a controlled production article/source save after verifying the current live record and the exact accepted draft. Then separately authorise audit preparation. Do not change the audit timestamp logic as part of editorial saving.
 
-## Cloud publication operations (EV-OPS-08A / 08B)
+## Cloud publication operations (EV-OPS-08A / 08B / 08D)
 
-Permanent operator contract for laptop-independent Prepare → Report. Application pin for article LIVE remains `19ff97b7` until a separately authorised Production programme moves it. Draft PR #26 is Preview discussion only — **do not merge #26 or #24 to ship.** Production HOLD.
+Permanent operator contract for laptop-independent Prepare → Report. Re-verify the live Production pin before any Production decision. Draft PR #26 is Preview discussion only — **do not merge #26 or #24 to ship.** Production **NO-GO**.
+
+### EV-OPS-08D HOLD posture
+
+- Preview read-back **PASS** on `emmzoeeaznhpwevqprkn`: `AiJob.claimedBy` / `claimedAt` / `AiJob_claimedBy_idx` present; private `video-masters` present. Do **not** recreate `video-masters`. Do **not** repeat the AiJob additive migration.
+- Protected Vercel Preview of the verified candidate was **not deployed** in 08D: deploy credentials and a protected access path were absent. Stop that gate rather than deploying unprotected or to Production.
+- Do **not** use `vercel deploy --temporary`.
+- GitHub Vercel **Ignore-build is not a deploy** and is not a promote.
+- Flags remain default **OFF**. YouTube Long / Shorts remain **UNKNOWN** until live provider evidence.
 
 ### Editorial and theological approval
 
@@ -237,12 +245,14 @@ Permanent operator contract for laptop-independent Prepare → Report. Applicati
 | `WEBSITE_INVITATION_ENFORCEMENT` | off | Gate prepare/approve/schedule/publish/revise |
 | `BOUND_SCHEDULE_PERSISTENCE` | off | Persist bound-schedule note in schedule txn |
 | `YOUTUBE_PREFER_PRIVATE_PUBLISH_AT` | off | Force private + publishAt on upload drafts |
+| `PREVIEW_VIDEO_MASTERS_STAGING` | off | Arm Preview `video-masters` live staging |
 
 ### Preview readiness (discussion)
 
-Optional disposable Preview with dummy secrets after Director GO. Require a real CI vitest job before any pin talk. Ignore-build cancel ≠ promote. Missing CI ≠ PASS. YouTube Long/Shorts remain UNKNOWN until live provider evidence exists. Six SUCCESS destinations stay as evidenced.
+Authorised Preview deploy is an isolated, access-protected Vercel Preview (`npx vercel deploy --yes`, never `--prod`). Require deploy credentials and a protected access path (`vercel curl` / SSO). If either is absent, stop that gate. Do not use `--temporary`. Ignore-build cancel ≠ deploy and ≠ promote. Missing CI ≠ PASS. Confirm deployed SHA and Preview identity `emmzoeeaznhpwevqprkn` after any future authorised deploy. YouTube Long/Shorts remain UNKNOWN until live provider evidence exists. Six SUCCESS destinations stay as evidenced.
 
-Store packet: `/cursor/stores/bc-981b874d-c1e8-4d64-b551-e458f746e420/docs/ev-ops-08b/`.
+Store packet: `/cursor/stores/bc-981b874d-c1e8-4d64-b551-e458f746e420/docs/ev-ops-08b/`.  
+08D acceptance: `/cursor/stores/bc-981b874d-c1e8-4d64-b551-e458f746e420/docs/ev-ops-08d/ev-ops-08d-acceptance.md`.
 
 ### Preview media plane (Director Infrastructure Update)
 
@@ -250,10 +260,10 @@ Authoritative Preview facts (do not re-probe as unknown):
 
 - Preview Supabase `globalFileSizeLimit` raised to **256 MB** — 50 MB restriction resolved for Long (~122 MB).
 - Prefer **private Supabase `video-masters`** as the primary media pathway. **Defer R2** provisioning (AUD $0; no create).
-- Preview SQL (Director-supplied): `AiJob.claimedBy` absent, `claimedAt` absent, `AiJob_claimedBy_idx` absent — treat as not present until additive migration GO.
+- 08C-R1 applied the Preview-only AiJob additive migration and created private `video-masters`. 08D read-back confirmed both. Do **not** recreate the bucket. Do **not** repeat the migration.
 - Independently approved SHA-256 remains mandatory before provider dispatch (staged self-hash is not approval).
-- Capacity / MIME / cloud-relative key gates run **before** staging. Resumable staging may be **planned** in code; live stage requires separate GO.
-- Migration SQL and bucket creation instructions are prepared on-branch. Under **explicit Director Controlled Preview authorisation**, Preview-only migrate/bucket/synthetic scripts may run only with `EV_PREVIEW_*` credentials (never bare `DATABASE_URL`, never Production). Default: do not apply/create from this skill.
+- Capacity / MIME / cloud-relative key gates run **before** staging. 08C-R1 live interrupted TUS recovery is complete evidence; do not repeat that transfer unless a later authorised programme requires a fresh run.
+- Preview-only scripts may run only with `EV_PREVIEW_*` credentials (never bare `DATABASE_URL`, never Production) and only under explicit Director authorisation.
 - Feature flag `PREVIEW_VIDEO_MASTERS_STAGING` defaults **OFF**. Bind secrets only via Apps > App Secrets — never paste into chat.
 
 Activation checklist: `/cursor/stores/bc-981b874d-c1e8-4d64-b551-e458f746e420/docs/ev-ops-08c-activation/activation-checklist.md`.  
