@@ -81,6 +81,27 @@ function checkHref(href: string): string | null {
       ATLAS_GALLERY_THUMBNAILS.some((t) => t.file === file)
     return known ? null : `artwork file "${file}" not on any allowlist`
   }
+  if (path === "/learn" || path.startsWith("/learn/")) {
+    // M11-02 public learning tree (draft, gated). Same integrity rules as the
+    // atlas tree, resolved against the /learn route set.
+    const rest = path.slice("/learn".length).replace(/^\//, "")
+    const LEARN_STATIC = new Set(["timeline", "genealogies", "covenants", "explore", "gallery", "search", "pathways"])
+    if (rest === "") return null // landing (anchors are page-defined headings)
+    if (rest.startsWith("explore/")) {
+      const id = rest.slice("explore/".length)
+      const known =
+        THEME_EXPLORERS.some((e) => e.id === id) || EPILOGUE_EXPLORER.id === id
+      return known ? null : `learn explorer id "${id}" not registered`
+    }
+    const [learnRoute, learnAnchor] = [rest.split("#")[0], rest.includes("#") ? rest.split("#")[1] : anchor]
+    if (LEARN_STATIC.has(learnRoute)) {
+      if (learnRoute === "timeline" && learnAnchor && !timelineIds.has(learnAnchor)) {
+        return `learn timeline anchor #${learnAnchor} has no event`
+      }
+      return null
+    }
+    return chapterSlugs.has(learnRoute) ? null : `learn chapter "${learnRoute}" not registered`
+  }
   if (!path.startsWith("/biblical-atlas")) return `non-atlas internal href ${href}`
   const normalized = path.replace(/\/(?!$)/, "/") // keep
   const segments = normalized.split("/") // ["", "biblical-atlas", ...]

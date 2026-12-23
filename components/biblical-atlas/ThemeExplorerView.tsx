@@ -19,10 +19,12 @@ export default function ThemeExplorerView({
   explorer,
   chapters,
   timelineEvents,
+  linkBase = "/biblical-atlas",
 }: {
   explorer: AtlasThemeExplorer
   chapters: readonly { id: string; slug: string; title: string; sequence: number }[]
   timelineEvents: readonly { id: string; title: string }[]
+  linkBase?: string
 }) {
   const resolveChapters = (ids: string[]) =>
     ids.map((id) => chapters.find((c) => c.id === id)).filter((c) => c !== undefined)
@@ -117,6 +119,7 @@ export default function ThemeExplorerView({
               key={entry.id}
               entry={entry}
               relatedChapters={resolveChapters(entry.relatedChapterIds)}
+              linkBase={linkBase}
               relatedTimelineEvents={resolveEvents(entry.relatedTimelineEventIds)}
             />
           ))}
@@ -134,14 +137,14 @@ export default function ThemeExplorerView({
           <p className="atlas-entry-related">
             {relatedChapters.map((c) => (
               <span key={c.id}>
-                <Link className="atlas-focus" href={`/biblical-atlas/${c.slug}`}>
+                <Link className="atlas-focus" href={`${linkBase}/${c.slug}`}>
                   Chapter {String(c.sequence).padStart(2, "0")} · {c.title}
                 </Link>{" "}
               </span>
             ))}
             {relatedEvents.map((event) => (
               <span key={event.id}>
-                <Link className="atlas-focus" href={`/biblical-atlas/timeline#${event.id}`}>
+                <Link className="atlas-focus" href={`${linkBase}/timeline#${event.id}`}>
                   Timeline · {event.title}
                 </Link>{" "}
               </span>

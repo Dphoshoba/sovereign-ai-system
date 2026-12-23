@@ -1,0 +1,421 @@
+[
+ {
+  "shot": 1,
+  "in": "00:00",
+  "dur": 6,
+  "kind": "card",
+  "plate": "BLACK",
+  "region": null,
+  "caption": [
+   "FROM CREATION TO ETERNITY",
+   "The Unfolding of God's Redemptive Purpose - revised private conceptual animatic",
+   "Storyboard and conceptual visualisation only - NOT a finished or publication-ready film"
+  ],
+  "leitmotif": "purpose cell (prologue)"
+ },
+ {
+  "shot": 2,
+  "in": "00:06",
+  "dur": 5,
+  "kind": "est",
+  "plate": "image2.png",
+  "region": null,
+  "caption": [
+   "TEACHING - The Master Timeline: selected milestones,",
+   "not an exhaustive dated chronology (Ephesians 1:4-10; John 1:1-3)"
+  ],
+  "leitmotif": "T-threads (timeline)"
+ },
+ {
+  "shot": 3,
+  "in": "00:11",
+  "dur": 5,
+  "kind": "det",
+  "plate": "image2.png",
+  "region": "tl-band",
+  "caption": [
+   "TEACHING - Seven threads woven through one history;",
+   "the no-dates rule applies to every undated event"
+  ],
+  "leitmotif": ""
+ },
+ {
+  "shot": 4,
+  "in": "00:16",
+  "dur": 5,
+  "kind": "est",
+  "plate": "image1_v2.png",
+  "region": null,
+  "caption": [
+   "TEACHING - The catching away of the Church (stage 15) precedes",
+   "the Second Coming (stage 16): this teaching's prophetic framework; disputed questions acknowledged"
+  ],
+  "leitmotif": "T7 Kingdom / T1 Seed"
+ },
+ {
+  "shot": 5,
+  "in": "00:21",
+  "dur": 5,
+  "kind": "det",
+  "plate": "image1_v2.png",
+  "region": "rapture-stages",
+  "caption": [
+   "KJV - '...and so shall we ever be with the Lord.'",
+   "(1 Thessalonians 4:17)"
+  ],
+  "leitmotif": ""
+ },
+ {
+  "shot": 6,
+  "in": "00:26",
+  "dur": 5,
+  "kind": "est",
+  "plate": "image12_v2.png",
+  "region": null,
+  "caption": [
+   "TEACHING - The Promised Seed: both genealogy panels preserved in full",
+   "(Matthew 1:1-17 royal and covenant line; Luke 3:23-38 Christ and humanity)"
+  ],
+  "leitmotif": "T1 The Promised Seed"
+ },
+ {
+  "shot": 7,
+  "in": "00:31",
+  "dur": 5,
+  "kind": "det",
+  "plate": "image12_v2.png",
+  "region": "seed-left",
+  "caption": [
+   "KJV - 'The book of the generation of Jesus Christ,",
+   "the son of David, the son of Abraham.' (Matthew 1:1)"
+  ],
+  "leitmotif": ""
+ },
+ {
+  "shot": 8,
+  "in": "00:36",
+  "dur": 5,
+  "kind": "det",
+  "plate": "image12_v2.png",
+  "region": "seed-right",
+  "caption": [
+   "TEACHING - '...as was supposed' (Luke 3:23): the qualification",
+   "is retained with the lineage, exactly as the approved plate presents it"
+  ],
+  "leitmotif": ""
+ },
+ {
+  "shot": 9,
+  "in": "00:41",
+  "dur": 5,
+  "kind": "est",
+  "plate": "image13_v2.png",
+  "region": null,
+  "caption": [
+   "TEACHING - The Covenants of God: each sign marked exactly",
+   "as Scripture marks it - no more, no less"
+  ],
+  "leitmotif": "T2 The Covenants"
+ },
+ {
+  "shot": 10,
+  "in": "00:46",
+  "dur": 5,
+  "kind": "det",
+  "plate": "image13_v2.png",
+  "region": null,
+  "caption": [
+   "KJV - 'I do set my bow in the cloud, and it shall be",
+   "for a token of a covenant between me and the earth.' (Genesis 9:13)"
+  ],
+  "leitmotif": ""
+ },
+ {
+  "shot": 11,
+  "in": "00:51",
+  "dur": 5,
+  "kind": "est",
+  "plate": "image14.jpg",
+  "region": null,
+  "caption": [
+   "TEACHING - The Blood: from Abel's altar to Golgotha, the unfolding",
+   "revelation points beyond the temporary covering to the perfect sacrifice"
+  ],
+  "leitmotif": "T3 The Blood"
+ },
+ {
+  "shot": 12,
+  "in": "00:56",
+  "dur": 5,
+  "kind": "det",
+  "plate": "image14.jpg",
+  "region": "blood-ram",
+  "caption": [
+   "KJV - '...behold behind him A RAM caught in a thicket",
+   "by his horns.' (Genesis 22:13) - a ram, not a lamb"
+  ],
+  "leitmotif": ""
+ },
+ {
+  "shot": 13,
+  "in": "01:01",
+  "dur": 4,
+  "kind": "det",
+  "plate": "image14.jpg",
+  "region": null,
+  "caption": [
+   "KJV - '...Christ was once offered to bear the sins of many...'",
+   "covering versus taking away: Hebrews 9:26, 28"
+  ],
+  "leitmotif": ""
+ },
+ {
+  "shot": 14,
+  "in": "01:05",
+  "dur": 5,
+  "kind": "est",
+  "plate": "image15_v2.png",
+  "region": null,
+  "caption": [
+   "TEACHING - The Priesthood: the priests stood; Christ sat down",
+   "and ever lives to make intercession"
+  ],
+  "leitmotif": "T4 The Priesthood"
+ },
+ {
+  "shot": 15,
+  "in": "01:10",
+  "dur": 5,
+  "kind": "det",
+  "plate": "image15_v2.png",
+  "region": "priest-veil",
+  "caption": [
+   "KJV - '...an anchor of the soul, both sure and stedfast,",
+   "and which entereth into that within the veil.' (Hebrews 6:19) - the anchor is WITHIN the veil"
+  ],
+  "leitmotif": ""
+ },
+ {
+  "shot": 16,
+  "in": "01:15",
+  "dur": 5,
+  "kind": "est",
+  "plate": "image16_v3.png",
+  "region": null,
+  "caption": [
+   "TEACHING - The Dwelling of God: from Eden to the tabernacle,",
+   "the temple, Christ, the Church, the New Jerusalem"
+  ],
+  "leitmotif": "T5 The Dwelling"
+ },
+ {
+  "shot": 17,
+  "in": "01:20",
+  "dur": 4,
+  "kind": "det",
+  "plate": "image16_v3.png",
+  "region": null,
+  "caption": [
+   "KJV - '...the heaven and heaven of heavens cannot contain thee.'",
+   "(1 Kings 8:27) - believers are not divine by nature"
+  ],
+  "leitmotif": ""
+ },
+ {
+  "shot": 18,
+  "in": "01:24",
+  "dur": 5,
+  "kind": "est",
+  "plate": "image17_v2.png",
+  "region": null,
+  "caption": [
+   "TEACHING - Salvation: from the Ark of Noah to the Ark of Salvation -",
+   "an illustrative analogy, not a formal biblical title for Christ (1 Peter 3:20-21)"
+  ],
+  "leitmotif": "T6 Salvation"
+ },
+ {
+  "shot": 19,
+  "in": "01:29",
+  "dur": 5,
+  "kind": "est",
+  "plate": "image18_v2.png",
+  "region": null,
+  "caption": [
+   "TEACHING - The Kingdom of God: God's sovereignty was never lost;",
+   "millennium interpretations remain in disagreement - none presented as established"
+  ],
+  "leitmotif": "T7 Kingdom"
+ },
+ {
+  "shot": 20,
+  "in": "01:34",
+  "dur": 5,
+  "kind": "est",
+  "plate": "image19.jpg",
+  "region": null,
+  "caption": [
+   "KJV - '...the glory of God did lighten it, and the Lamb",
+   "is the light thereof.' (Revelation 21:23)"
+  ],
+  "leitmotif": ""
+ },
+ {
+  "shot": 21,
+  "in": "01:39",
+  "dur": 5,
+  "kind": "est",
+  "plate": "image20.jpg",
+  "region": null,
+  "caption": [
+   "TEACHING - Jesus Christ, The Centre: the complete heading",
+   "and all seven thread panels established in full"
+  ],
+  "leitmotif": "T3/T7 reprise"
+ },
+ {
+  "shot": 22,
+  "in": "01:44",
+  "dur": 4,
+  "kind": "det",
+  "plate": "image20.jpg",
+  "region": "centre-head",
+  "caption": [
+   "KJV - '...Christ... shall appear the second time",
+   "without sin unto salvation.' (Hebrews 9:28)"
+  ],
+  "leitmotif": ""
+ },
+ {
+  "shot": 23,
+  "in": "01:48",
+  "dur": 5,
+  "kind": "det",
+  "plate": "image20.jpg",
+  "region": "centre-panels",
+  "caption": [
+   "TEACHING - From creation to eternity, every thread",
+   "finds its centre in Jesus Christ"
+  ],
+  "leitmotif": ""
+ },
+ {
+  "shot": 24,
+  "in": "01:53",
+  "dur": 6,
+  "kind": "est",
+  "plate": "epilogue-panorama-rod-dove_v1.png",
+  "region": null,
+  "caption": [
+   "TEACHING - The Rod of His Strength and the Ark of Salvation:",
+   "the concluding synthesis - labelled teaching, scripture unverified; the R8 master is unmodified"
+  ],
+  "leitmotif": "doxology build (all seven)"
+ },
+ {
+  "shot": 25,
+  "in": "01:59",
+  "dur": 5,
+  "kind": "det",
+  "plate": "epilogue-panorama-rod-dove_v1.png",
+  "region": "pan-zion-christ",
+  "caption": [
+   "KJV - 'The LORD said unto my Lord, Sit thou at my right hand,...'",
+   "(Psalm 110:1) - Heavenly Zion and Christ enthroned"
+  ],
+  "leitmotif": ""
+ },
+ {
+  "shot": 26,
+  "in": "02:04",
+  "dur": 6,
+  "kind": "det",
+  "plate": "epilogue-panorama-rod-dove_v1.png",
+  "region": "pan-rod-dove",
+  "caption": [
+   "TEACHING - The dove is ILLUSTRATIVE of the Holy Spirit - a divine Person,",
+   "never an impersonal force (Acts 2:33; John 16:7-15); a labelled synthesis, not an explicit Psalm 110 definition"
+  ],
+  "leitmotif": ""
+ },
+ {
+  "shot": 27,
+  "in": "02:10",
+  "dur": 5,
+  "kind": "det",
+  "plate": "epilogue-panorama-rod-dove_v1.png",
+  "region": "pan-humanity",
+  "caption": [
+   "KJV - 'Thy people shall be willing in the day of thy power.' (Psalm 110:3)",
+   "KJV - '...the weapons of our warfare are not carnal.' (2 Corinthians 10:4)"
+  ],
+  "leitmotif": ""
+ },
+ {
+  "shot": 28,
+  "in": "02:15",
+  "dur": 5,
+  "kind": "det",
+  "plate": "epilogue-panorama-rod-dove_v1.png",
+  "region": "pan-ark",
+  "caption": [
+   "TEACHING - The Ark of Salvation: the illustration of refuge in Christ",
+   "for people from every nation (analogy label retained)"
+  ],
+  "leitmotif": ""
+ },
+ {
+  "shot": 29,
+  "in": "02:20",
+  "dur": 5,
+  "kind": "det",
+  "plate": "epilogue-panorama-rod-dove_v1.png",
+  "region": "pan-chains",
+  "caption": [
+   "KJV - 'That by two immutable things... we might have a strong",
+   "consolation.' (Hebrews 6:18) - THE PROMISE and THE OATH, identities preserved"
+  ],
+  "leitmotif": ""
+ },
+ {
+  "shot": 30,
+  "in": "02:25",
+  "dur": 5,
+  "kind": "det",
+  "plate": "epilogue-panorama-rod-dove_v1.png",
+  "region": "pan-anchor-veil",
+  "caption": [
+   "KJV - '...which entereth into that within the veil.' (Hebrews 6:19)",
+   "THE ANCHOR - entirely within the veil"
+  ],
+  "leitmotif": ""
+ },
+ {
+  "shot": 31,
+  "in": "02:30",
+  "dur": 6,
+  "kind": "est",
+  "plate": "epilogue-panorama-rod-dove_v1.png",
+  "region": null,
+  "caption": [
+   "NARRATION (ACCEPTED) - 'Ten chapters. Seven great themes. One glorious Redeemer.",
+   "And now the culmination - the rod of His strength proceeding from Heavenly Zion",
+   "and the illustration of refuge in Christ for people from every nation.'"
+  ],
+  "leitmotif": ""
+ },
+ {
+  "shot": 32,
+  "in": "02:36",
+  "dur": 6,
+  "kind": "card",
+  "plate": "BLACK",
+  "region": null,
+  "caption": [
+   "SOLI DEO GLORIA",
+   "Worthy is the Lamb that was slain (Revelation 5:12, KJV)",
+   "Draft connectives C1-N7, C7-N5, EPI-N16 and DC-P3 remain UNAPPROVED and are not used in this cut"
+  ],
+  "leitmotif": "doxology cadence"
+ }
+]

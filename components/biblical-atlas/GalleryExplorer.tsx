@@ -18,6 +18,7 @@ export function GalleryLightbox({
   onPrev,
   onNext,
   onClose,
+  linkBase = "/biblical-atlas",
 }: {
   plate: GalleryPlateView
   position: number
@@ -25,6 +26,7 @@ export function GalleryLightbox({
   onPrev: () => void
   onNext: () => void
   onClose: () => void
+  linkBase?: string
 }) {
   return (
     <div className="atlas-lightbox-body">
@@ -115,7 +117,7 @@ export function GalleryLightbox({
         ) : null}
         {plate.chapterSlug ? (
           <p className="atlas-entry-related">
-            <Link className="atlas-focus" href={`/biblical-atlas/${plate.chapterSlug}`}>
+            <Link className="atlas-focus" href={`${linkBase}/${plate.chapterSlug}`}>
               Chapter {String(plate.chapterSequence).padStart(2, "0")} · {plate.chapterTitle}
             </Link>
           </p>
@@ -137,7 +139,13 @@ export function GalleryLightbox({
  * always displayed alongside). Listing shows thumbnails only — full
  * resolution loads inside the dialog (§13).
  */
-export default function GalleryExplorer({ plates }: { plates: GalleryPlateView[] }) {
+export default function GalleryExplorer({
+  plates,
+  linkBase = "/biblical-atlas",
+}: {
+  plates: GalleryPlateView[]
+  linkBase?: string
+}) {
   const [chapterFilter, setChapterFilter] = useState("all")
   const [openIndex, setOpenIndex] = useState<number | null>(null)
   const dialogRef = useRef<HTMLDialogElement>(null)
@@ -244,6 +252,7 @@ export default function GalleryExplorer({ plates }: { plates: GalleryPlateView[]
             onPrev={() => step(-1)}
             onNext={() => step(1)}
             onClose={() => setOpenIndex(null)}
+            linkBase={linkBase}
           />
         ) : null}
       </dialog>

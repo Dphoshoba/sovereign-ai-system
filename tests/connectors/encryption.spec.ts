@@ -2,8 +2,15 @@
  * Unit Tests: Encryption Utilities
  */
 
-import { describe, it, expect } from 'vitest';
+import { beforeAll, describe, it, expect } from 'vitest';
 import { encrypt, decrypt, hash } from '../../lib/connectors/utils/encryption';
+
+// Phase 1 of the encryption remediation plan: encrypt() fails closed without
+// ENCRYPTION_KEY (no new ciphertext under the legacy dev key). These utility
+// tests exercise the configured-key path.
+beforeAll(() => {
+  process.env.ENCRYPTION_KEY = 'encryption-spec-test-key';
+});
 
 describe('Encryption Utilities', () => {
   it('should encrypt and decrypt a string', () => {

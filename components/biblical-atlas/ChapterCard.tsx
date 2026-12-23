@@ -7,11 +7,17 @@ import type { AtlasChapter } from "../../lib/biblical-atlas/types"
  * colour alone) and is computed by the same fail-closed guard that protects
  * the chapter route.
  */
-export default function ChapterCard({ chapter }: { chapter: AtlasChapter }) {
+export default function ChapterCard({
+  chapter,
+  linkBase = "/biblical-atlas",
+}: {
+  chapter: AtlasChapter
+  linkBase?: string
+}) {
   const isDraft = atlasChapterBlockReason(chapter) !== null
   return (
     <Link
-      href={`/biblical-atlas/${chapter.slug}`}
+      href={`${linkBase}/${chapter.slug}`}
       className="atlas-card-link"
       aria-label={`Chapter ${chapter.sequence}: ${chapter.title} — ${
         isDraft ? "editorial preview, artwork verification open" : "author-approved, publication under hold"

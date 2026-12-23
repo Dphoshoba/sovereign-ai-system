@@ -16,9 +16,11 @@ import ScriptureReference from "./ScriptureReference"
 export default function TimelineExplorer({
   events,
   chapters,
+  linkBase = "/biblical-atlas",
 }: {
   events: readonly AtlasTimelineEvent[]
   chapters: { id: string; slug: string; title: string; sequence: number }[]
+  linkBase?: string
 }) {
   const [era, setEra] = useState<TimelineEra | null>(null)
   const visible = era === null ? events : events.filter((event) => event.era === era)
@@ -139,7 +141,7 @@ export default function TimelineExplorer({
                         <span key={c.id}>
                           <Link
                             className="atlas-focus"
-                            href={`/biblical-atlas/${c.slug}`}
+                            href={`${linkBase}/${c.slug}`}
                           >
                             {String(c.sequence).padStart(2, "0")} · {c.title}
                           </Link>{" "}

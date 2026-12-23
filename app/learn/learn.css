@@ -1,0 +1,134 @@
+/* M11-02 public learning tree — additions only; base design tokens and all
+   atlas component styles come from ../biblical-atlas/atlas.css (mobile-first,
+   light-only Atlas design per the recorded M10 acceptance). */
+
+.learn-shell {
+  --learn-max: 72rem;
+}
+
+.learn-draft-banner {
+  margin: 1rem auto;
+  max-width: var(--learn-max);
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--atlas-navy, #1f2a44);
+  border-left: 0.375rem solid var(--atlas-navy, #1f2a44);
+  background: #fff;
+  /* Light-theme override: the shared atlas banner ships cream-on-navy; on the
+     white learn banner that cream text is invisible (a11y contrast), so the
+     colour pair is re-set here with the background. */
+  color: #2b2b2b;
+  font-size: 0.95rem;
+}
+
+.learn-draft-banner strong {
+  color: var(--atlas-navy, #1f2a44);
+}
+
+.learn-hero {
+  padding: 2.5rem 1rem 1.5rem;
+  text-align: left;
+}
+
+.learn-hero h1 {
+  margin: 0.25rem 0 0.5rem;
+  line-height: 1.15;
+}
+
+.learn-hero-lede {
+  max-width: 46rem;
+  font-size: 1.05rem;
+}
+
+.learn-site-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.learn-site-links a {
+  display: inline-block;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid currentColor;
+  border-radius: 0.375rem;
+  text-decoration: none;
+}
+
+.learn-search-controls {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: 1fr;
+  margin-bottom: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .learn-search-controls {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+.learn-search-field {
+  display: grid;
+  gap: 0.25rem;
+  font-weight: 600;
+}
+
+.learn-search-field input,
+.learn-search-field select {
+  padding: 0.5rem;
+  font: inherit;
+  border: 1px solid #444;
+  border-radius: 0.25rem;
+}
+
+.learn-search-count {
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.learn-search-results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.learn-search-result {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.learn-search-translation {
+  font-weight: 400;
+  font-size: 0.85em;
+}
+
+.learn-search-surfaces {
+  list-style: none;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  font-size: 0.92rem;
+}
+
+.learn-pathway-meta {
+  font-size: 0.92rem;
+}
+
+.learn-pathway-items {
+  list-style: decimal inside;
+  margin: 0.5rem 0;
+  padding: 0;
+}
+
+.learn-pathway-item {
+  padding: 0.35rem 0;
+}
+
+.learn-pathway-label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.learn-nav-site {
+  font-weight: 700;
+}

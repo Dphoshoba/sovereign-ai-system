@@ -22,10 +22,12 @@ export default function TeachingEntryCard({
   entry,
   relatedChapters,
   relatedTimelineEvents,
+  linkBase = "/biblical-atlas",
 }: {
   entry: AtlasTeachingEntry
   relatedChapters: { id: string; slug: string; title: string; sequence: number }[]
   relatedTimelineEvents: { id: string; title: string }[]
+  linkBase?: string
 }) {
   return (
     <li className="atlas-entry">
@@ -70,7 +72,7 @@ export default function TeachingEntryCard({
                   <strong>Chapters:</strong>{" "}
                   {relatedChapters.map((c) => (
                     <span key={c.id}>
-                      <Link className="atlas-focus" href={`/biblical-atlas/${c.slug}`}>
+                      <Link className="atlas-focus" href={`${linkBase}/${c.slug}`}>
                         {String(c.sequence).padStart(2, "0")} · {c.title}
                       </Link>{" "}
                     </span>
@@ -82,7 +84,7 @@ export default function TeachingEntryCard({
                   <strong>Timeline:</strong>{" "}
                   {relatedTimelineEvents.map((event) => (
                     <span key={event.id}>
-                      <Link className="atlas-focus" href={`/biblical-atlas/timeline#${event.id}`}>
+                      <Link className="atlas-focus" href={`${linkBase}/timeline#${event.id}`}>
                         {event.title}
                       </Link>{" "}
                     </span>
