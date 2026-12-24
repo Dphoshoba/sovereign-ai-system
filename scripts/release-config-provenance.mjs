@@ -17,6 +17,18 @@ export const HISTORICAL_FAILED_BUILD_VERCEL_JSON_SHA256 =
   "3f6c1a70a1a4224cd83f6b32143d13d7f8ddf3dcf59ccbdb305956d4f60d8778"
 export const HISTORICAL_FAILED_BUILD_VERCEL_JSON_SIZE = 178
 export const TRANSFORMATION_ACCEPTANCE = "NOT_ESTABLISHED"
+export const WRITING_COMPONENT = "NOT_ESTABLISHED"
+export const TRANSFORMATION_STAGE = "NOT_ESTABLISHED"
+export const PROPOSED_CONTRACT_ADOPTION = "REQUIRES_DIRECTOR_APPROVAL"
+export const HISTORICAL_SERIALIZER_FINGERPRINT = "COMPACT_JSON_APPEND_NAME_VERSION_LF"
+
+/**
+ * Exact reconstructed historical document. Classification and the proposed
+ * contract use these bytes. The release gate does not accept them.
+ */
+export const HISTORICAL_FAILED_BUILD_VERCEL_JSON_BYTES = Buffer.from(
+  '{"crons":[{"path":"/api/cron/run-pipeline","schedule":"0 0 * * *"},{"path":"/api/cron/publish-scheduled","schedule":"*/15 * * * *"}],"name":"sovereign-ai-executive","version":2}\n',
+)
 
 export const AUTHORISED_CRONS = [
   { path: "/api/cron/run-pipeline", schedule: "0 0 * * *" },
@@ -235,6 +247,89 @@ export function classifyObservedVercelJsonBytes(observedSha256, observedSize) {
   return "UNOBSERVED"
 }
 
+export function reconstructCompactAppendNameVersion(authorisedBytes) {
+  const parsed = parseJsonBytes(authorisedBytes)
+  if (!parsed.ok || !parsed.value || typeof parsed.value !== "object" || Array.isArray(parsed.value)) {
+    return null
+  }
+  const next = { ...parsed.value, name: "sovereign-ai-executive", version: 2 }
+  return Buffer.from(`${JSON.stringify(next)}\n`)
+}
+
+export function classifySerializerFingerprint(observedBytes) {
+  if (observedBytes == null) return "UNOBSERVED"
+  const observed = Buffer.from(observedBytes)
+  const observedSha256 = sha256Bytes(observed)
+  if (
+    observedSha256 === AUTHORISED_VERCEL_JSON_SHA256 &&
+    observed.length === AUTHORISED_VERCEL_JSON_SIZE
+  ) {
+    return "AUTHORISED_BYTES"
+  }
+  if (
+    observedSha256 === HISTORICAL_FAILED_BUILD_VERCEL_JSON_SHA256 &&
+    observed.length === HISTORICAL_FAILED_BUILD_VERCEL_JSON_SIZE &&
+    observed.equals(HISTORICAL_FAILED_BUILD_VERCEL_JSON_BYTES)
+  ) {
+    return HISTORICAL_SERIALIZER_FINGERPRINT
+  }
+  return "OTHER"
+}
+
+/**
+ * Independently specified effective-configuration contract.
+ * Diagnostic only. Matching does not pass the release gate.
+ * Adoption requires separate Director approval.
+ */
+export function evaluateProposedEffectiveConfigContract(observedBytes) {
+  const result = {
+    adoption: PROPOSED_CONTRACT_ADOPTION,
+    acceptedByReleaseGate: false,
+    match: "UNOBSERVED",
+    reason: "BYTES_UNOBSERVED",
+  }
+  if (observedBytes == null) return result
+  const observed = Buffer.from(observedBytes)
+  const serializer = classifySerializerFingerprint(observed)
+  if (serializer === "AUTHORISED_BYTES") {
+    result.match = "AUTHORISED_BYTES"
+    result.reason = "CHECKOUT_BYTES_MATCH_APPROVED_FINGERPRINT"
+    return result
+  }
+  if (serializer !== HISTORICAL_SERIALIZER_FINGERPRINT) {
+    result.match = "REJECTED"
+    result.reason = "BYTES_ARE_NOT_THE_SPECIFIED_DOCUMENT"
+    return result
+  }
+  const parsed = parseJsonBytes(observed)
+  const duplicates = parsed.ok ? findDuplicateJsonPropertyPaths(observed) : { ok: false, duplicates: ["UNPARSEABLE"] }
+  if (!parsed.ok || duplicates.duplicates.length > 0) {
+    result.match = "REJECTED"
+    result.reason = "PARSE_OR_DUPLICATE_PROPERTY"
+    return result
+  }
+  const keys = Object.keys(parsed.value)
+  if (keys.join(",") !== "crons,name,version") {
+    result.match = "REJECTED"
+    result.reason = "UNEXPECTED_PROPERTY_OR_KEY_ORDER"
+    return result
+  }
+  if (parsed.value.name !== "sovereign-ai-executive" || parsed.value.version !== 2 || typeof parsed.value.version !== "number") {
+    result.match = "REJECTED"
+    result.reason = "NAME_OR_VERSION_MISMATCH"
+    return result
+  }
+  const cronIntegrity = inspectCronIntegrity(parsed.value)
+  if (!cronIntegrity.ok) {
+    result.match = "REJECTED"
+    result.reason = "CRON_INTEGRITY_FAILED"
+    return result
+  }
+  result.match = "SPECIFIED_HISTORICAL_DOCUMENT"
+  result.reason = "EXACT_SPECIFIED_BYTES_NOT_ADOPTED"
+  return result
+}
+
 export function inspectCronIntegrity(config) {
   const result = {
     ok: false,
@@ -352,7 +447,12 @@ export function buildVercelConfigDiagnostic({
     modifiedPropertyPaths: paths.modified,
     duplicatePropertyPaths: duplicateScan.duplicates,
     observedByteClass: classifyObservedVercelJsonBytes(observedSha256, observedSize),
+    serializerFingerprint: classifySerializerFingerprint(observed),
     transformationAcceptance: TRANSFORMATION_ACCEPTANCE,
+    writingComponent: WRITING_COMPONENT,
+    transformationStage: TRANSFORMATION_STAGE,
+    proposedContractAdoption: PROPOSED_CONTRACT_ADOPTION,
+    proposedContractMatch: evaluateProposedEffectiveConfigContract(observed).match,
     cronIntegrity: {
       ok: cronIntegrity.ok,
       missing: cronIntegrity.missing,
