@@ -67,6 +67,7 @@ jobs:
             tests/editorial/ev-ops-08e-r1-runtime-evidence.test.ts \
             tests/editorial/ev-ops-08e-r3-packaged-runtime.test.ts \
             tests/editorial/ev-ops-08e-r4-source-digest.test.ts \
+            tests/editorial/ev-ops-08e-r5-config-provenance.test.ts \
             tests/editorial/ev-ops-08e-bound-fingerprint.test.ts \
             tests/editorial/publish-due-articles.test.ts \
             tests/editorial/r4a-unified-publishing.test.ts
