@@ -28,6 +28,7 @@ const ALLOW_EXACT = new Set([
   ".gitignore",
   "docs/operations/EV_OPS_01_PRODUCTION_MONITORING.md",
   "docs/operations/EV_OPS_02_CLOUD_MONITORING_AND_ALERTS.md",
+  ".github/workflows/ev-ops-youtube-auth-verify.yml",
 ])
 
 function changedFiles() {

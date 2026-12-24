@@ -1,0 +1,42 @@
+# PROPOSED disabled copy for default-branch workflow_dispatch registration.
+# NOT APPLIED. Do not modify main from EV-OPS-08J-R3.
+# This copy stays if: false. It must not receive live approval inputs.
+# It must not create the consumption ref or map credentials.
+# Adding this file alone is not safe under the current main ignore script.
+name: EV-OPS YouTube auth verification (disabled)
+
+on:
+  workflow_dispatch:
+    inputs:
+      director_approval:
+        description: "Leave empty. This default-branch copy stays disabled."
+        required: false
+        default: ""
+      reviewed_revision:
+        description: "Leave empty. Dispatch the candidate branch, not main."
+        required: false
+        default: ""
+      approval_nonce:
+        description: "Leave empty. This default-branch copy stays disabled."
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ev-ops-youtube-auth-verify
+  cancel-in-progress: false
+
+jobs:
+  youtube-auth-verify:
+    name: Read-only YouTube auth verification
+    if: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Refuse execution from the default-branch copy
+        run: |
+          echo "The default-branch copy of this workflow stays disabled."
+          echo "No credentials, provider calls, consumption ref, uploads, or publication are authorised."
+          exit 1
