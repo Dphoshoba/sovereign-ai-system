@@ -28,7 +28,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  PINNED_EXECUTION_REVISION: "ed12004c7f365d62f808ca4d176c56acc5bd1b0e"
+  PINNED_EXECUTION_REVISION: "ce5ce28fab36ff7a4516cbc328fd796acc1f3258"
   AUTHORISED_BRANCH: cursor/ev-ops-08e-r5-config-ad0f
 
 jobs:
