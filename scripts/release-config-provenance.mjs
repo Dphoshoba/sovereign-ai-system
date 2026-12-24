@@ -12,19 +12,28 @@ export const AUTHORISED_VERCEL_JSON_SHA256 =
   "aa42decb050d83c68e5df4a61b2b3ea84935b558c7f69a00d1487540429a4696"
 export const AUTHORISED_VERCEL_JSON_SIZE = 194
 
-/** Observed R4 and R5.2 Vercel build bytes. Recorded for classification only. Not accepted. */
+/** Observed R4 and R5.2 Vercel build bytes. Exact representation required by the Preview exception. */
 export const HISTORICAL_FAILED_BUILD_VERCEL_JSON_SHA256 =
   "3f6c1a70a1a4224cd83f6b32143d13d7f8ddf3dcf59ccbdb305956d4f60d8778"
 export const HISTORICAL_FAILED_BUILD_VERCEL_JSON_SIZE = 178
+export const APPROVED_CHECKOUT_SOURCE_DIGEST =
+  "e997e2b101423caaf5754c5ba2c5b853d3ba73d5ce6b96170113c4ecba7bd441"
+export const OBSERVED_HOSTED_SOURCE_DIGEST =
+  "1e498bc2e3156f4924c0c77ddf9cee03eb9df971962b85a1c6af7daef5bda265"
+export const APPROVED_SOURCE_FILE_COUNT = 2654
 export const TRANSFORMATION_ACCEPTANCE = "NOT_ESTABLISHED"
 export const WRITING_COMPONENT = "NOT_ESTABLISHED"
 export const TRANSFORMATION_STAGE = "NOT_ESTABLISHED"
-export const PROPOSED_CONTRACT_ADOPTION = "REQUIRES_DIRECTOR_APPROVAL"
+export const PROPOSED_CONTRACT_ADOPTION = "DIRECTOR_APPROVED_PREVIEW_ONLY"
+export const PREVIEW_EXCEPTION_ID = "EV-OPS-08E-R8-PREVIEW-CONFIG-EXCEPTION"
+export const PREVIEW_EXCEPTION_SCOPE = "CONTROLLED_PREVIEW_ONLY"
+export const AUTHORISED_PREVIEW_PROJECT_ID = "prj_ogfO2yCJl7motADB98mCobU2Aviq"
+export const AUTHORISED_PREVIEW_PROJECT_NAME = "sovereign-ai-executive"
 export const HISTORICAL_SERIALIZER_FINGERPRINT = "COMPACT_JSON_APPEND_NAME_VERSION_LF"
 
 /**
- * Exact reconstructed historical document. Classification and the proposed
- * contract use these bytes. The release gate does not accept them.
+ * Exact reconstructed historical document. The clean checkout must not contain
+ * these bytes. The release gate accepts them only under the Preview exception.
  */
 export const HISTORICAL_FAILED_BUILD_VERCEL_JSON_BYTES = Buffer.from(
   '{"crons":[{"path":"/api/cron/run-pipeline","schedule":"0 0 * * *"},{"path":"/api/cron/publish-scheduled","schedule":"*/15 * * * *"}],"name":"sovereign-ai-executive","version":2}\n',
@@ -278,8 +287,8 @@ export function classifySerializerFingerprint(observedBytes) {
 
 /**
  * Independently specified effective-configuration contract.
- * Diagnostic only. Matching does not pass the release gate.
- * Adoption requires separate Director approval.
+ * Byte match alone does not pass the release gate.
+ * Acceptance requires the Director-approved Preview exception context.
  */
 export function evaluateProposedEffectiveConfigContract(observedBytes) {
   const result = {
@@ -326,8 +335,170 @@ export function evaluateProposedEffectiveConfigContract(observedBytes) {
     return result
   }
   result.match = "SPECIFIED_HISTORICAL_DOCUMENT"
-  result.reason = "EXACT_SPECIFIED_BYTES_NOT_ADOPTED"
+  result.reason = "EXACT_SPECIFIED_BYTES_PREVIEW_CONTEXT_REQUIRED"
   return result
+}
+
+function envText(env, key) {
+  const value = env?.[key]
+  return typeof value === "string" ? value.trim() : ""
+}
+
+export function evaluatePreviewExceptionContext(env = process.env) {
+  const vercelEnv = envText(env, "VERCEL_ENV")
+  const targetEnv = envText(env, "VERCEL_TARGET_ENV")
+  const projectId = envText(env, "VERCEL_PROJECT_ID")
+  const projectName = envText(env, "VERCEL_PROJECT_NAME")
+  const result = {
+    authorised: false,
+    previewContext: "MISSING",
+    projectContext: "MISSING",
+    reason: "PREVIEW_CONTEXT_MISSING",
+  }
+  if (!vercelEnv) return result
+  if (vercelEnv === "production" || targetEnv === "production") {
+    result.previewContext = "PRODUCTION"
+    result.reason = "PRODUCTION_EXCEPTION_FORBIDDEN"
+    return result
+  }
+  if (vercelEnv !== "preview") {
+    result.previewContext = "INCORRECT"
+    result.reason = "INCORRECT_ENVIRONMENT"
+    return result
+  }
+  if (targetEnv && targetEnv !== "preview") {
+    result.previewContext = "INCORRECT"
+    result.reason = "INCORRECT_ENVIRONMENT"
+    return result
+  }
+  result.previewContext = "PREVIEW"
+  if (!projectId && !projectName) {
+    result.reason = "PROJECT_CONTEXT_MISSING"
+    return result
+  }
+  if (projectId && projectId !== AUTHORISED_PREVIEW_PROJECT_ID) {
+    result.projectContext = "MISMATCH"
+    result.reason = "PROJECT_MISMATCH"
+    return result
+  }
+  if (projectName && projectName !== AUTHORISED_PREVIEW_PROJECT_NAME) {
+    result.projectContext = "MISMATCH"
+    result.reason = "PROJECT_MISMATCH"
+    return result
+  }
+  result.projectContext = "MATCH"
+  result.authorised = true
+  result.reason = "PREVIEW_PROJECT_AUTHORISED"
+  return result
+}
+
+export function evaluatePreviewConfigurationException({
+  observedBytes = null,
+  committedInventory = null,
+  computedInventory = null,
+  env = process.env,
+} = {}) {
+  const context = evaluatePreviewExceptionContext(env)
+  const contract = evaluateProposedEffectiveConfigContract(observedBytes)
+  const result = {
+    accepted: false,
+    exceptionId: PREVIEW_EXCEPTION_ID,
+    scope: PREVIEW_EXCEPTION_SCOPE,
+    contractMatch: contract.match,
+    previewContext: context.previewContext,
+    projectContext: context.projectContext,
+    otherHashedInputs: "UNVERIFIED",
+    hostedSourceByteIdentical: false,
+    approvedCheckoutDigest: committedInventory?.sourceDigest || null,
+    observedHostedDigest: computedInventory?.sourceDigest || null,
+    writingComponent: WRITING_COMPONENT,
+    transformationStage: TRANSFORMATION_STAGE,
+    reason: "EXCEPTION_NOT_EVALUATED",
+  }
+  if (!context.authorised) {
+    result.reason = context.reason
+    return result
+  }
+  if (contract.match !== "SPECIFIED_HISTORICAL_DOCUMENT") {
+    result.reason = "HISTORICAL_REPRESENTATION_MISMATCH"
+    return result
+  }
+  if (!committedInventory?.files || !computedInventory?.files) {
+    result.reason = "INDEPENDENT_SOURCE_EVIDENCE_INVALID"
+    return result
+  }
+  if (committedInventory.sourceDigest === APPROVED_CHECKOUT_SOURCE_DIGEST) {
+    if (
+      Number(committedInventory.sourceFileCount) !== APPROVED_SOURCE_FILE_COUNT ||
+      computedInventory.sourceDigest !== OBSERVED_HOSTED_SOURCE_DIGEST ||
+      Number(computedInventory.sourceFileCount) !== APPROVED_SOURCE_FILE_COUNT
+    ) {
+      result.reason = "APPROVED_OR_OBSERVED_DIGEST_MISMATCH"
+      return result
+    }
+  }
+  const expected = new Map(committedInventory.files.map((file) => [file.path, file]))
+  const actual = new Map(computedInventory.files.map((file) => [file.path, file]))
+  if (expected.size !== actual.size) {
+    result.reason = "SOURCE_FILE_CARDINALITY_MISMATCH"
+    return result
+  }
+  for (const [filePath, file] of expected) {
+    const observed = actual.get(filePath)
+    if (!observed) {
+      result.reason = "SOURCE_FILE_MISSING"
+      return result
+    }
+    if (filePath === "vercel.json") {
+      if (
+        file.sha256 !== AUTHORISED_VERCEL_JSON_SHA256 ||
+        Number(file.size) !== AUTHORISED_VERCEL_JSON_SIZE
+      ) {
+        result.reason = "COMMITTED_CONFIGURATION_NOT_AUTHORISED"
+        return result
+      }
+      if (
+        observed.sha256 !== HISTORICAL_FAILED_BUILD_VERCEL_JSON_SHA256 ||
+        Number(observed.size) !== HISTORICAL_FAILED_BUILD_VERCEL_JSON_SIZE
+      ) {
+        result.reason = "OBSERVED_CONFIGURATION_MISMATCH"
+        return result
+      }
+      continue
+    }
+    if (observed.sha256 !== file.sha256 || Number(observed.size) !== Number(file.size)) {
+      result.reason = "OTHER_HASHED_SOURCE_MODIFIED"
+      return result
+    }
+  }
+  for (const filePath of actual.keys()) {
+    if (!expected.has(filePath)) {
+      result.reason = "SOURCE_FILE_ADDED"
+      return result
+    }
+  }
+  if (computedInventory.sourceDigest === committedInventory.sourceDigest) {
+    result.reason = "HOSTED_DIGEST_NOT_DISTINCT"
+    return result
+  }
+  result.otherHashedInputs = "MATCH"
+  result.accepted = true
+  result.reason = "PREVIEW_EXCEPTION_ACCEPTED"
+  return result
+}
+
+export function formatPreviewExceptionProvenance(verdict) {
+  return [
+    `[release-manifest] preview exception ${verdict.exceptionId}`,
+    `[release-manifest] exception scope ${verdict.scope}`,
+    `[release-manifest] approved checkout digest ${verdict.approvedCheckoutDigest}`,
+    `[release-manifest] observed hosted digest ${verdict.observedHostedDigest}`,
+    `[release-manifest] hosted source byte-identical FALSE`,
+    `[release-manifest] other hashed inputs ${verdict.otherHashedInputs}`,
+    `[release-manifest] writing component ${verdict.writingComponent}`,
+    `[release-manifest] transformation stage ${verdict.transformationStage}`,
+    `[release-manifest] exception verdict ${verdict.reason}`,
+  ].join("\n")
 }
 
 export function inspectCronIntegrity(config) {

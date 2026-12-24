@@ -15,8 +15,11 @@ import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import {
+  evaluatePreviewConfigurationException,
   formatConfigDiagnostic,
+  formatPreviewExceptionProvenance,
   inspectCheckoutVercelConfig,
+  readVercelJsonBytes,
 } from "./release-config-provenance.mjs"
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
@@ -212,6 +215,26 @@ if (isMain) {
         printPathDiff(diff)
         if (diff.modified.includes("vercel.json") || diff.removed.includes("vercel.json") || diff.added.includes("vercel.json")) {
           emitConfigDiagnostic(root, committedInventory)
+        }
+        const exception = evaluatePreviewConfigurationException({
+          observedBytes: readVercelJsonBytes(root),
+          committedInventory,
+          computedInventory: inventory,
+          env: process.env,
+        })
+        if (
+          exception.accepted &&
+          diff.added.length === 0 &&
+          diff.removed.length === 0 &&
+          diff.modified.length === 1 &&
+          diff.modified[0] === "vercel.json" &&
+          Number(committed.sourceFileCount) === manifest.sourceFileCount
+        ) {
+          console.error(formatPreviewExceptionProvenance(exception))
+          console.log(
+            `[release-manifest] preserved approved sourceDigest=${committed.sourceDigest} files=${committed.sourceFileCount}`,
+          )
+          process.exit(0)
         }
       } else {
         console.error("[release-manifest] committed inventory is absent; file-level diff unavailable")
