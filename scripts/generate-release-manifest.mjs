@@ -2,6 +2,13 @@
 /**
  * Build-generated release manifest from actual source inputs.
  * Does not read secrets. Does not treat supplied GitHub metadata as verification.
+ *
+ * Immutable source identity is the digest of the authorised hashed inputs.
+ * Generated build artifacts such as gamma/research/index.json, Prisma Client,
+ * and this manifest itself are outside that digest.
+ *
+ * Release builds must fail closed when the computed digest does not match the
+ * committed manifest. A matching file count is not source proof.
  */
 import { createHash } from "node:crypto"
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs"
@@ -10,6 +17,7 @@ import { fileURLToPath } from "node:url"
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const OUTPUT = path.join(repoRoot, "src/lib/release/release-manifest.json")
+const INVENTORY_OUTPUT = path.join(repoRoot, "release-source-inventory.json")
 
 const ROOT_FILES = [
   "middleware.ts",
@@ -25,6 +33,12 @@ const ROOT_FILES = [
 const ROOT_DIRS = ["app", "lib", "src"]
 
 const SKIP_NAMES = new Set(["release-manifest.json", "node_modules", ".next"])
+
+export const GENERATED_BUILD_ARTIFACTS = [
+  "src/lib/release/release-manifest.json",
+  "release-source-inventory.json",
+  "gamma/research/index.json",
+]
 
 function walk(root, relativeDir, files) {
   const abs = path.join(root, relativeDir)
@@ -51,18 +65,36 @@ export function listReleaseSourceFiles(root = repoRoot) {
   return [...new Set(files)].sort()
 }
 
-export function computeReleaseSourceDigest(root = repoRoot) {
+export function buildReleaseSourceInventory(root = repoRoot) {
   const files = listReleaseSourceFiles(root)
   const hash = createHash("sha256")
+  const inventoryFiles = []
   for (const relative of files) {
     const bytes = readFileSync(path.join(root, relative))
     const fileDigest = createHash("sha256").update(bytes).digest("hex")
+    inventoryFiles.push({
+      path: relative,
+      sha256: fileDigest,
+      size: bytes.length,
+    })
     hash.update(`${relative}\n${fileDigest}\n`)
   }
   return {
+    schemaVersion: 1,
+    kind: "release-source-inventory",
     sourceDigest: hash.digest("hex"),
     sourceFileCount: files.length,
-    files,
+    generatedArtifacts: GENERATED_BUILD_ARTIFACTS,
+    files: inventoryFiles,
+  }
+}
+
+export function computeReleaseSourceDigest(root = repoRoot) {
+  const inventory = buildReleaseSourceInventory(root)
+  return {
+    sourceDigest: inventory.sourceDigest,
+    sourceFileCount: inventory.sourceFileCount,
+    files: inventory.files.map((file) => file.path),
   }
 }
 
@@ -77,10 +109,83 @@ export function buildReleaseManifest(root = repoRoot) {
   }
 }
 
+export function compareReleaseSourceInventories(expected, actual) {
+  const expectedFiles = new Map((expected?.files || []).map((file) => [file.path, file]))
+  const actualFiles = new Map((actual?.files || []).map((file) => [file.path, file]))
+  const added = [...actualFiles.keys()].filter((file) => !expectedFiles.has(file)).sort()
+  const removed = [...expectedFiles.keys()].filter((file) => !actualFiles.has(file)).sort()
+  const modified = [...actualFiles.keys()]
+    .filter((file) => expectedFiles.has(file) && expectedFiles.get(file).sha256 !== actualFiles.get(file).sha256)
+    .sort()
+  return { added, removed, modified }
+}
+
+function readJsonIfPresent(filePath) {
+  if (!existsSync(filePath)) return null
+  return JSON.parse(readFileSync(filePath, "utf8"))
+}
+
+function argFlag(name) {
+  return process.argv.includes(name)
+}
+
+function argValue(name) {
+  const idx = process.argv.indexOf(name)
+  if (idx < 0 || idx + 1 >= process.argv.length) return null
+  return process.argv[idx + 1]
+}
+
+function printPathDiff(diff) {
+  for (const file of diff.added) console.error(`[release-manifest] added ${file}`)
+  for (const file of diff.removed) console.error(`[release-manifest] removed ${file}`)
+  for (const file of diff.modified) console.error(`[release-manifest] modified ${file}`)
+}
+
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
 if (isMain) {
-  const manifest = buildReleaseManifest()
-  writeFileSync(OUTPUT, `${JSON.stringify(manifest, null, 2)}\n`)
+  const root = argValue("--root") ? path.resolve(argValue("--root")) : repoRoot
+  const output = argValue("--output")
+    ? path.resolve(argValue("--output"))
+    : path.join(root, "src/lib/release/release-manifest.json")
+  const inventoryOutput = argValue("--inventory-output")
+    ? path.resolve(argValue("--inventory-output"))
+    : path.join(root, "release-source-inventory.json")
+  const requireCommittedMatch = argFlag("--require-committed-match")
+  const inventory = buildReleaseSourceInventory(root)
+  const manifest = {
+    schemaVersion: 1,
+    kind: "build-generated-release-manifest",
+    sourceDigest: inventory.sourceDigest,
+    sourceFileCount: inventory.sourceFileCount,
+    generatedBy: "scripts/generate-release-manifest.mjs",
+  }
+
+  if (requireCommittedMatch) {
+    const committed = readJsonIfPresent(output)
+    if (!committed || committed.kind !== "build-generated-release-manifest") {
+      console.error("[release-manifest] committed manifest is missing or invalid")
+      process.exit(1)
+    }
+    if (
+      committed.sourceDigest !== manifest.sourceDigest ||
+      Number(committed.sourceFileCount) !== manifest.sourceFileCount ||
+      Number(committed.schemaVersion) !== 1
+    ) {
+      console.error(
+        `[release-manifest] committed digest ${committed.sourceDigest} files=${committed.sourceFileCount} does not match computed digest ${manifest.sourceDigest} files=${manifest.sourceFileCount}`,
+      )
+      const committedInventory = readJsonIfPresent(inventoryOutput)
+      if (committedInventory?.files) {
+        printPathDiff(compareReleaseSourceInventories(committedInventory, inventory))
+      } else {
+        console.error("[release-manifest] committed inventory is absent; file-level diff unavailable")
+      }
+      process.exit(1)
+    }
+  }
+
+  writeFileSync(output, `${JSON.stringify(manifest, null, 2)}\n`)
+  writeFileSync(inventoryOutput, `${JSON.stringify(inventory, null, 2)}\n`)
   console.log(
     `[release-manifest] wrote sourceDigest=${manifest.sourceDigest} files=${manifest.sourceFileCount}`,
   )
