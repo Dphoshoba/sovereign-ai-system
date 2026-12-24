@@ -12,6 +12,12 @@ export const AUTHORISED_VERCEL_JSON_SHA256 =
   "aa42decb050d83c68e5df4a61b2b3ea84935b558c7f69a00d1487540429a4696"
 export const AUTHORISED_VERCEL_JSON_SIZE = 194
 
+/** Observed R4 and R5.2 Vercel build bytes. Recorded for classification only. Not accepted. */
+export const HISTORICAL_FAILED_BUILD_VERCEL_JSON_SHA256 =
+  "3f6c1a70a1a4224cd83f6b32143d13d7f8ddf3dcf59ccbdb305956d4f60d8778"
+export const HISTORICAL_FAILED_BUILD_VERCEL_JSON_SIZE = 178
+export const TRANSFORMATION_ACCEPTANCE = "NOT_ESTABLISHED"
+
 export const AUTHORISED_CRONS = [
   { path: "/api/cron/run-pipeline", schedule: "0 0 * * *" },
   { path: "/api/cron/publish-scheduled", schedule: "*/15 * * * *" },
@@ -90,6 +96,143 @@ export function parseJsonBytes(bytes) {
   } catch {
     return { ok: false, value: null }
   }
+}
+
+/**
+ * Detect duplicate object keys in raw JSON text.
+ * JSON.parse keeps the last duplicate and cannot be used for this check.
+ * Returns property paths only. Does not return values.
+ */
+export function findDuplicateJsonPropertyPaths(bytes) {
+  const text = Buffer.from(bytes).toString("utf8")
+  const duplicates = []
+  let index = 0
+
+  function peek() {
+    return text[index]
+  }
+
+  function skipWhitespace() {
+    while (index < text.length && /\s/.test(text[index])) index += 1
+  }
+
+  function parseString() {
+    if (peek() !== '"') throw new Error("JSON_STRING_EXPECTED")
+    index += 1
+    let value = ""
+    while (index < text.length) {
+      const char = text[index]
+      index += 1
+      if (char === '"') return value
+      if (char === "\\") {
+        const escaped = text[index]
+        index += 1
+        value += escaped === undefined ? "" : escaped
+        continue
+      }
+      value += char
+    }
+    throw new Error("JSON_STRING_UNTERMINATED")
+  }
+
+  function parseValue(prefix) {
+    skipWhitespace()
+    const char = peek()
+    if (char === "{") return parseObject(prefix)
+    if (char === "[") return parseArray(prefix)
+    if (char === '"') {
+      parseString()
+      return
+    }
+    if (char === "-" || (char >= "0" && char <= "9") || char === "t" || char === "f" || char === "n") {
+      while (index < text.length && /[0-9a-zA-Z+.\-]/.test(text[index])) index += 1
+      return
+    }
+    throw new Error("JSON_VALUE_EXPECTED")
+  }
+
+  function parseObject(prefix) {
+    index += 1
+    skipWhitespace()
+    const seen = new Set()
+    if (peek() === "}") {
+      index += 1
+      return
+    }
+    while (index < text.length) {
+      skipWhitespace()
+      const key = parseString()
+      const path = prefix ? `${prefix}.${key}` : key
+      if (seen.has(key)) duplicates.push(path)
+      seen.add(key)
+      skipWhitespace()
+      if (peek() !== ":") throw new Error("JSON_COLON_EXPECTED")
+      index += 1
+      parseValue(path)
+      skipWhitespace()
+      if (peek() === ",") {
+        index += 1
+        continue
+      }
+      if (peek() === "}") {
+        index += 1
+        return
+      }
+      throw new Error("JSON_OBJECT_END_EXPECTED")
+    }
+    throw new Error("JSON_OBJECT_UNTERMINATED")
+  }
+
+  function parseArray(prefix) {
+    index += 1
+    skipWhitespace()
+    let item = 0
+    if (peek() === "]") {
+      index += 1
+      return
+    }
+    while (index < text.length) {
+      parseValue(`${prefix}[${item}]`)
+      item += 1
+      skipWhitespace()
+      if (peek() === ",") {
+        index += 1
+        continue
+      }
+      if (peek() === "]") {
+        index += 1
+        return
+      }
+      throw new Error("JSON_ARRAY_END_EXPECTED")
+    }
+    throw new Error("JSON_ARRAY_UNTERMINATED")
+  }
+
+  try {
+    parseValue("")
+    skipWhitespace()
+    if (index !== text.length) return { ok: false, duplicates: [] }
+    return { ok: true, duplicates: [...new Set(duplicates)].sort() }
+  } catch {
+    return { ok: false, duplicates: [] }
+  }
+}
+
+export function classifyObservedVercelJsonBytes(observedSha256, observedSize) {
+  if (
+    observedSha256 === AUTHORISED_VERCEL_JSON_SHA256 &&
+    Number(observedSize) === AUTHORISED_VERCEL_JSON_SIZE
+  ) {
+    return "AUTHORISED"
+  }
+  if (
+    observedSha256 === HISTORICAL_FAILED_BUILD_VERCEL_JSON_SHA256 &&
+    Number(observedSize) === HISTORICAL_FAILED_BUILD_VERCEL_JSON_SIZE
+  ) {
+    return "HISTORICAL_FAILED_BUILD_BYTES"
+  }
+  if (observedSha256) return "OTHER"
+  return "UNOBSERVED"
 }
 
 export function inspectCronIntegrity(config) {
@@ -187,23 +330,29 @@ export function buildVercelConfigDiagnostic({
   const observedPresent = observedBytes != null
   const observed = observedPresent ? Buffer.from(observedBytes) : null
   const parsed = observed ? parseJsonBytes(observed) : { ok: false, value: null }
+  const duplicateScan = observed && parsed.ok ? findDuplicateJsonPropertyPaths(observed) : { ok: false, duplicates: [] }
   const semanticEquality =
     parsed.ok && expectedConfig != null && canonicalJson(parsed.value) === canonicalJson(expectedConfig)
   const paths = parsed.ok
     ? diffJsonPropertyPaths(expectedConfig, parsed.value)
     : { added: [], removed: propertyPaths(expectedConfig), modified: [] }
   const cronIntegrity = inspectCronIntegrity(parsed.ok ? parsed.value : null)
+  const observedSha256 = observed ? sha256Bytes(observed) : null
+  const observedSize = observed ? observed.length : null
   return {
     path: "vercel.json",
     expectedSize: expectedSize == null ? null : Number(expectedSize),
-    observedSize: observed ? observed.length : null,
+    observedSize,
     expectedSha256: expectedSha256 || null,
-    observedSha256: observed ? sha256Bytes(observed) : null,
+    observedSha256,
     jsonParseSuccess: parsed.ok,
     semanticEquality,
     addedPropertyPaths: paths.added,
     removedPropertyPaths: paths.removed,
     modifiedPropertyPaths: paths.modified,
+    duplicatePropertyPaths: duplicateScan.duplicates,
+    observedByteClass: classifyObservedVercelJsonBytes(observedSha256, observedSize),
+    transformationAcceptance: TRANSFORMATION_ACCEPTANCE,
     cronIntegrity: {
       ok: cronIntegrity.ok,
       missing: cronIntegrity.missing,
@@ -233,10 +382,17 @@ export function inspectCheckoutVercelConfig(root, expectedFile = null) {
     observedBytes,
   })
   const parsed = observedBytes ? parseJsonBytes(observedBytes) : { ok: false, value: null }
+  const duplicateScan = observedBytes && parsed.ok
+    ? findDuplicateJsonPropertyPaths(observedBytes)
+    : { ok: false, duplicates: [] }
   const enforce = shouldEnforceAuthorisedContract(expectedFile?.sha256, parsed.ok ? parsed.value : null)
   const validation = parsed.ok
     ? validateAuthorisedVercelConfig(parsed.value)
     : { ok: false, issues: ["JSON_PARSE_FAILED"], cronIntegrity: inspectCronIntegrity(null) }
+  if (duplicateScan.duplicates.length > 0) {
+    validation.ok = false
+    validation.issues = [...validation.issues, "DUPLICATE_JSON_PROPERTY"]
+  }
   return {
     enforce,
     present: observedBytes != null,
