@@ -21,6 +21,16 @@ export {
 } from "./auth-verification"
 export { createLiveGoogleAuthProvider } from "./live-google-provider"
 export {
+  AUTH_VERIFY_RUN_ATTEMPT_ENV,
+  classifyRunAttempt,
+  isFirstWorkflowAttempt,
+} from "./run-attempt"
+export {
+  evaluateVerificationJobAdmission,
+  type VerificationJobAdmissionInput,
+  type VerificationJobAdmissionResult,
+} from "./verification-job-admission"
+export {
   AUTH_VERIFY_AUTHORISED_BRANCH,
   AUTH_VERIFY_APPROVAL_PHRASE,
   AUTH_VERIFY_APPROVAL_NONCE,

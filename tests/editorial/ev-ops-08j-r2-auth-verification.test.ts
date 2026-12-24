@@ -186,6 +186,7 @@ describe("EV-OPS-08J-R2 durable approval consumption", () => {
       "utf8",
     )
     expect(verify).toContain("if: false")
+    expect(verify).toContain("github.run_attempt == 1 && false")
     expect(verify).toContain("needs: consume-approval")
     expect(verify).toContain("The consumption ref is not restored by a later cleanup commit.")
     expect(verify).not.toContain("actions/cache/")

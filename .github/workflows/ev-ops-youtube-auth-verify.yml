@@ -1,7 +1,7 @@
-# EV-OPS-08J-R2 controlled read-only YouTube authentication verification.
+# EV-OPS-08J-R3 controlled read-only YouTube authentication verification.
 # Disabled until a later Director GO. No schedule. No pull request trigger.
 # No upload. No publication. Cache is not used as the approval lock.
-# Credentials are mapped only after durable consumption succeeds.
+# The verification job refuses any run attempt other than 1 before credentials.
 name: EV-OPS YouTube auth verification (disabled)
 
 on:
@@ -42,6 +42,15 @@ jobs:
     outputs:
       consumption: ${{ steps.consumed-gate.outputs.consumption }}
     steps:
+      - name: Refuse any run attempt other than the first
+        env:
+          GITHUB_RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          if [ "${GITHUB_RUN_ATTEMPT}" != "1" ]; then
+            echo "Run attempt is not the first attempt."
+            exit 2
+          fi
+
       - name: Checkout pinned reviewed revision
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -107,13 +116,24 @@ jobs:
   youtube-auth-verify:
     name: Read-only YouTube auth verification
     needs: consume-approval
-    if: false
+    # Disabled for this engineering revision. The run-attempt condition remains
+    # so a later enablement cannot start this environment job on a rerun.
+    if: ${{ github.run_attempt == 1 && false }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: read
     environment: ev-ops-youtube-preview
     steps:
+      - name: Refuse verification job unless this is the first run attempt
+        env:
+          GITHUB_RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          if [ "${GITHUB_RUN_ATTEMPT}" != "1" ]; then
+            echo "Verification job rerun refused before credential mapping."
+            exit 2
+          fi
+
       - name: Refuse verification unless durable consumption succeeded
         env:
           CONSUMPTION_OUTPUT: ${{ needs.consume-approval.outputs.consumption }}
@@ -139,10 +159,34 @@ jobs:
       - name: Install dependencies without credentials
         run: npm ci
 
+      - name: Confirm durable consumption ref without creating it
+        id: confirm-ref
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          set +e
+          verdict="$(npx tsx scripts/ev-ops-08j-r3-confirm-consumption-ref.ts)"
+          code=$?
+          printf '%s\n' "$verdict"
+          present="$(printf '%s' "$verdict" | node -e "let s='';process.stdin.on('data',d=>s+=d);process.stdin.on('end',()=>{try{const v=JSON.parse(s).present;process.stdout.write(v===true?'true':v===false?'false':'unconfirmed')}catch{process.stdout.write('unconfirmed')}})")"
+          echo "present=${present}" >> "$GITHUB_OUTPUT"
+          if [ "$code" -ne 0 ] || [ "$present" != "true" ]; then
+            exit 2
+          fi
+
+      - name: Admit credential mapping only on the first attempt
+        env:
+          GITHUB_RUN_ATTEMPT: ${{ github.run_attempt }}
+          CONSUMPTION_OUTPUT: ${{ needs.consume-approval.outputs.consumption }}
+          CONSUMPTION_REF_PRESENT: ${{ steps.confirm-ref.outputs.present }}
+        run: npx tsx scripts/ev-ops-08j-r3-verification-job-gate.ts
+
       - name: Read-only verification remains disabled
         env:
           YOUTUBE_OAUTH_CLIENT_JSON: ${{ secrets.YOUTUBE_OAUTH_CLIENT_JSON }}
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          GITHUB_RUN_ATTEMPT: ${{ github.run_attempt }}
           EV_OPS_YOUTUBE_EXECUTOR_ARMED: "0"
           YOUTUBE_WORKER_ALLOW_LIVE: "0"
           EV_OPS_YOUTUBE_AUTH_VERIFY_LIVE: "0"
@@ -159,5 +203,5 @@ jobs:
           echo "EV_OPS_YOUTUBE_AUTH_VERIFY_LIVE=0"
           echo "EV_OPS_YOUTUBE_EXECUTOR_ARMED=0"
           echo "YOUTUBE_WORKER_ALLOW_LIVE=0"
-          echo "Durable consumption, not these printed flags, blocks a second attempt."
+          echo "A verification-job rerun is refused even if consumption output is retained."
           echo "The consumption ref is not restored by a later cleanup commit."

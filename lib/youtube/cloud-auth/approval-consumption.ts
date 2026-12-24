@@ -8,7 +8,7 @@
  */
 
 export const AUTH_VERIFY_CONSUMPTION_REF =
-  "refs/tags/ev-ops-08j-r2-auth-verify-consumed"
+  "refs/tags/ev-ops-08j-r3-auth-verify-consumed"
 export const AUTH_VERIFY_APPROVAL_CONSUMED_ENV =
   "EV_OPS_YOUTUBE_AUTH_VERIFY_APPROVAL_CONSUMED"
 

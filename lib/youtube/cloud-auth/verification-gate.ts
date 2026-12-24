@@ -8,10 +8,11 @@ import {
   credentialMappingAuthorised,
   type ApprovalConsumptionStatus,
 } from "./approval-consumption"
+import { classifyRunAttempt } from "./run-attempt"
 
 export const AUTH_VERIFY_AUTHORISED_BRANCH = "cursor/ev-ops-08e-r5-config-ad0f"
-export const AUTH_VERIFY_APPROVAL_PHRASE = "EV-OPS-08J-R2-LIVE-AUTH-VERIFY"
-export const AUTH_VERIFY_APPROVAL_NONCE = "08j-r2-single-use-1"
+export const AUTH_VERIFY_APPROVAL_PHRASE = "EV-OPS-08J-R3-LIVE-AUTH-VERIFY"
+export const AUTH_VERIFY_APPROVAL_NONCE = "08j-r3-single-use-1"
 export const AUTH_VERIFY_WORKFLOW_ENABLED_ENV = "EV_OPS_YOUTUBE_AUTH_VERIFY_WORKFLOW_ENABLED"
 
 export type VerificationGateInput = {
@@ -44,7 +45,14 @@ export function evaluateVerificationPreconditions(
   if (input.ref !== `refs/heads/${AUTH_VERIFY_AUTHORISED_BRANCH}`) {
     return { authorised: false, reason: "unauthorised_branch" }
   }
-  if (input.runAttempt !== "1") {
+  const attempt = classifyRunAttempt(input.runAttempt)
+  if (attempt === "missing") {
+    return { authorised: false, reason: "run_attempt_missing" }
+  }
+  if (attempt === "malformed") {
+    return { authorised: false, reason: "run_attempt_malformed" }
+  }
+  if (attempt !== "first") {
     return { authorised: false, reason: "rerun_refused" }
   }
   if (!SHA.test(input.pinnedRevision) || input.reviewedRevision !== input.pinnedRevision) {

@@ -2,9 +2,10 @@
  * EV-OPS-08J read-only YouTube authentication verification entrypoint.
  *
  * Default: offline inspection of environment JSON presence. No Google calls.
- * Live calls require a later Director GO, `--live`, and
- * EV_OPS_YOUTUBE_AUTH_VERIFY_LIVE=1. The disabled workflow sets that flag to
- * 0 and does not pass `--live`. This script never uploads or publishes.
+ * Live calls require a later Director GO, `--live`,
+ * EV_OPS_YOUTUBE_AUTH_VERIFY_LIVE=1, confirmed approval consumption, and
+ * GITHUB_RUN_ATTEMPT=1. The disabled workflow sets the live flags to 0 and
+ * does not pass `--live`. This script never uploads or publishes.
  *
  * Prints only the sanitised report. Never prints secret values.
  */

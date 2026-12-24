@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "kind": "release-source-inventory",
-  "sourceDigest": "4f521ae73be410fde4359a2849ab569d88f82e50562764a843626c713358827e",
-  "sourceFileCount": 2669,
+  "sourceDigest": "dc633dd417948e7bac45dbe0db2153e68e6db1cf23e800f2f5883c51aedc75db",
+  "sourceFileCount": 2671,
   "generatedArtifacts": [
     "src/lib/release/release-manifest.json",
     "release-source-inventory.json",
@@ -11311,13 +11311,13 @@
     },
     {
       "path": "lib/youtube/cloud-auth/approval-consumption.ts",
-      "sha256": "246b82ac020a268dc8e7c63d27d0318a26df2ef5852cb0501b69e4c415efc911",
+      "sha256": "2d4aca468f1cecabab552572547c82f6bf7f2b5296d587a66aa6fa7b9c0b638f",
       "size": 4394
     },
     {
       "path": "lib/youtube/cloud-auth/auth-verification.ts",
-      "sha256": "38b02210e1d2a42267096d4de65949021a5416837596fe5af925f76cf4177ee8",
-      "size": 9343
+      "sha256": "eb03c441e042b04c3d40d015746811050a5bad9a6b939b9582649b487fd6cd53",
+      "size": 9520
     },
     {
       "path": "lib/youtube/cloud-auth/env-oauth-json.ts",
@@ -11326,8 +11326,8 @@
     },
     {
       "path": "lib/youtube/cloud-auth/index.ts",
-      "sha256": "e4b4a4ffd6d6e0cb33f6e0edeb8a81336df1685209d9a2874a8e7c79bf1c0f0c",
-      "size": 1213
+      "sha256": "e783da75830194d0a0e8824727ebf49e75598958b7541b5776cd38ba06f7a9a0",
+      "size": 1484
     },
     {
       "path": "lib/youtube/cloud-auth/live-google-provider.ts",
@@ -11335,9 +11335,19 @@
       "size": 4108
     },
     {
+      "path": "lib/youtube/cloud-auth/run-attempt.ts",
+      "sha256": "59281e519994645254ba844b9b6ad8ea436eaa54f1645ed77019593694766fff",
+      "size": 692
+    },
+    {
       "path": "lib/youtube/cloud-auth/verification-gate.ts",
-      "sha256": "c0679696d6292d5030e3822068591c8ea02e67188446734194de2e3a5da071c1",
-      "size": 3014
+      "sha256": "4f97b95fa26325c2dd14998093935d62733e058a39dffcfcf57350c42b8b9553",
+      "size": 3317
+    },
+    {
+      "path": "lib/youtube/cloud-auth/verification-job-admission.ts",
+      "sha256": "c8b3b811e8ca6140ce055db9cf39bafb6831799bf0579306619b0d1439a77f47",
+      "size": 1931
     },
     {
       "path": "lib/youtube/cloud-executor/index.ts",

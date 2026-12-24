@@ -101,6 +101,7 @@ describe("EV-OPS-08J authentication verification", () => {
       env: envWithSecrets({
         EV_OPS_YOUTUBE_AUTH_VERIFY_LIVE: "1",
         EV_OPS_YOUTUBE_AUTH_VERIFY_APPROVAL_CONSUMED: "1",
+        GITHUB_RUN_ATTEMPT: "1",
       }),
       requestLive: true,
       provider: {
@@ -116,6 +117,7 @@ describe("EV-OPS-08J authentication verification", () => {
       env: envWithSecrets({
         EV_OPS_YOUTUBE_AUTH_VERIFY_LIVE: "1",
         EV_OPS_YOUTUBE_AUTH_VERIFY_APPROVAL_CONSUMED: "1",
+        GITHUB_RUN_ATTEMPT: "1",
       }),
       requestLive: true,
       provider: {
@@ -151,6 +153,7 @@ describe("EV-OPS-08J authentication verification", () => {
       "utf8",
     )
     expect(verify).toContain("if: false")
+    expect(verify).toContain("github.run_attempt == 1 && false")
     expect(verify).toContain("environment: ev-ops-youtube-preview")
     expect(verify).toContain("workflow_dispatch")
     expect(verify).not.toMatch(/^\s*schedule:/m)

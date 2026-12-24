@@ -10,9 +10,10 @@
 
 import { inspectEnvOAuthJson, type EnvOAuthJsonInspection } from "./env-oauth-json"
 import { AUTH_VERIFY_APPROVAL_CONSUMED_ENV } from "./approval-consumption"
+import { AUTH_VERIFY_RUN_ATTEMPT_ENV, isFirstWorkflowAttempt } from "./run-attempt"
 
 export const AUTH_VERIFY_LIVE_ENV = "EV_OPS_YOUTUBE_AUTH_VERIFY_LIVE"
-export { AUTH_VERIFY_APPROVAL_CONSUMED_ENV }
+export { AUTH_VERIFY_APPROVAL_CONSUMED_ENV, AUTH_VERIFY_RUN_ATTEMPT_ENV }
 
 export const DIRECTOR_NAMED_CHANNEL = "Echoes & Visions"
 export const HISTORICAL_CHANNEL_TITLE = "The Automation Architect"
@@ -81,7 +82,8 @@ export function isAuthVerifyLiveAuthorised(
 ): boolean {
   return (
     env[AUTH_VERIFY_LIVE_ENV] === "1" &&
-    env[AUTH_VERIFY_APPROVAL_CONSUMED_ENV] === "1"
+    env[AUTH_VERIFY_APPROVAL_CONSUMED_ENV] === "1" &&
+    isFirstWorkflowAttempt(env[AUTH_VERIFY_RUN_ATTEMPT_ENV])
   )
 }
 
