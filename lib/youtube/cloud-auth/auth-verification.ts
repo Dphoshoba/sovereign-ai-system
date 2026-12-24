@@ -2,14 +2,17 @@
  * Read-only YouTube authentication verification (EV-OPS-08J).
  *
  * Offline inspection is always available. Live Google/YouTube calls stay
- * refused unless a later Director GO sets EV_OPS_YOUTUBE_AUTH_VERIFY_LIVE=1
- * and supplies a provider. Default remains refused.
+ * refused unless a later Director GO sets EV_OPS_YOUTUBE_AUTH_VERIFY_LIVE=1,
+ * confirms durable approval consumption, and supplies a provider.
+ * Default remains refused.
  * Results never include tokens, client secrets, or raw provider payloads.
  */
 
 import { inspectEnvOAuthJson, type EnvOAuthJsonInspection } from "./env-oauth-json"
+import { AUTH_VERIFY_APPROVAL_CONSUMED_ENV } from "./approval-consumption"
 
 export const AUTH_VERIFY_LIVE_ENV = "EV_OPS_YOUTUBE_AUTH_VERIFY_LIVE"
+export { AUTH_VERIFY_APPROVAL_CONSUMED_ENV }
 
 export const DIRECTOR_NAMED_CHANNEL = "Echoes & Visions"
 export const HISTORICAL_CHANNEL_TITLE = "The Automation Architect"
@@ -76,7 +79,10 @@ export type AuthVerificationResult = {
 export function isAuthVerifyLiveAuthorised(
   env: NodeJS.ProcessEnv = process.env,
 ): boolean {
-  return env[AUTH_VERIFY_LIVE_ENV] === "1"
+  return (
+    env[AUTH_VERIFY_LIVE_ENV] === "1" &&
+    env[AUTH_VERIFY_APPROVAL_CONSUMED_ENV] === "1"
+  )
 }
 
 function offlineClasses(inspection: EnvOAuthJsonInspection): AuthFailureClass[] {

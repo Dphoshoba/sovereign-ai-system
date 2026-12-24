@@ -1,6 +1,7 @@
-# EV-OPS-08J-R1 controlled read-only YouTube authentication verification.
+# EV-OPS-08J-R2 controlled read-only YouTube authentication verification.
 # Disabled until a later Director GO. No schedule. No pull request trigger.
-# No upload. No publication. Credentials are mapped only on the verification step.
+# No upload. No publication. Cache is not used as the approval lock.
+# Credentials are mapped only after durable consumption succeeds.
 name: EV-OPS YouTube auth verification (disabled)
 
 on:
@@ -31,12 +32,15 @@ env:
   AUTHORISED_BRANCH: cursor/ev-ops-08e-r5-config-ad0f
 
 jobs:
-  youtube-auth-verify:
-    name: Read-only YouTube auth verification
+  consume-approval:
+    name: Consume single-use approval
     if: false
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    environment: ev-ops-youtube-preview
+    permissions:
+      contents: write
+    outputs:
+      consumption: ${{ steps.consumed-gate.outputs.consumption }}
     steps:
       - name: Checkout pinned reviewed revision
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -54,14 +58,38 @@ jobs:
       - name: Install dependencies without credentials
         run: npm ci
 
-      - name: Restore single-use approval marker
-        id: approval-marker
-        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: .ev-ops-auth-verify-consumed
-          key: ev-ops-youtube-auth-verify-${{ inputs.approval_nonce }}
+      - name: Refuse unauthorised dispatch before consumption
+        env:
+          GATE_MODE: preconditions
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GITHUB_REF: ${{ github.ref }}
+          GITHUB_RUN_ATTEMPT: ${{ github.run_attempt }}
+          INPUT_DIRECTOR_APPROVAL: ${{ inputs.director_approval }}
+          INPUT_REVIEWED_REVISION: ${{ inputs.reviewed_revision }}
+          INPUT_APPROVAL_NONCE: ${{ inputs.approval_nonce }}
+          PINNED_EXECUTION_REVISION: ${{ env.PINNED_EXECUTION_REVISION }}
+          EV_OPS_YOUTUBE_AUTH_VERIFY_WORKFLOW_ENABLED: "0"
+        run: npx tsx scripts/ev-ops-08j-r2-auth-verify-gate.ts
 
-      - name: Refuse unauthorised, repeated, or rerun verification
+      - name: Consume approval durably before any credential mapping
+        id: consume
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_SHA: ${{ github.sha }}
+        run: |
+          set +e
+          verdict="$(npx tsx scripts/ev-ops-08j-r2-consume-approval.ts)"
+          code=$?
+          printf '%s\n' "$verdict"
+          status="$(printf '%s' "$verdict" | node -e "let s='';process.stdin.on('data',d=>s+=d);process.stdin.on('end',()=>{try{process.stdout.write(JSON.parse(s).status||'ambiguous')}catch{process.stdout.write('ambiguous')}})")"
+          echo "status=${status}" >> "$GITHUB_OUTPUT"
+          if [ "$code" -ne 0 ] || [ "$status" != "consumed" ]; then
+            exit 2
+          fi
+
+      - name: Authorise credential mapping only after confirmed consumption
+        id: consumed-gate
         env:
           GITHUB_EVENT_NAME: ${{ github.event_name }}
           GITHUB_REF: ${{ github.ref }}
@@ -71,19 +99,45 @@ jobs:
           INPUT_APPROVAL_NONCE: ${{ inputs.approval_nonce }}
           PINNED_EXECUTION_REVISION: ${{ env.PINNED_EXECUTION_REVISION }}
           EV_OPS_YOUTUBE_AUTH_VERIFY_WORKFLOW_ENABLED: "0"
-          CONSUMED_APPROVAL_NONCE: ${{ steps.approval-marker.outputs.cache-hit == 'true' && inputs.approval_nonce || '' }}
-        run: npx tsx scripts/ev-ops-08j-r1-auth-verify-gate.ts
-
-      - name: Consume approval before any provider call
+          CONSUMPTION_STATUS: ${{ steps.consume.outputs.status }}
         run: |
-          mkdir -p .ev-ops-auth-verify-consumed
-          printf '%s\n' "consumed" > .ev-ops-auth-verify-consumed/marker
+          npx tsx scripts/ev-ops-08j-r2-auth-verify-gate.ts
+          echo "consumption=consumed" >> "$GITHUB_OUTPUT"
 
-      - name: Save single-use approval marker
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+  youtube-auth-verify:
+    name: Read-only YouTube auth verification
+    needs: consume-approval
+    if: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    environment: ev-ops-youtube-preview
+    steps:
+      - name: Refuse verification unless durable consumption succeeded
+        env:
+          CONSUMPTION_OUTPUT: ${{ needs.consume-approval.outputs.consumption }}
+        run: |
+          if [ "$CONSUMPTION_OUTPUT" != "consumed" ]; then
+            echo "Durable approval consumption was not confirmed."
+            exit 2
+          fi
+
+      - name: Checkout pinned reviewed revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          path: .ev-ops-auth-verify-consumed
-          key: ev-ops-youtube-auth-verify-${{ inputs.approval_nonce }}
+          ref: ${{ env.PINNED_EXECUTION_REVISION }}
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.x"
+          cache: npm
+
+      - name: Install dependencies without credentials
+        run: npm ci
 
       - name: Read-only verification remains disabled
         env:
@@ -92,15 +146,18 @@ jobs:
           EV_OPS_YOUTUBE_EXECUTOR_ARMED: "0"
           YOUTUBE_WORKER_ALLOW_LIVE: "0"
           EV_OPS_YOUTUBE_AUTH_VERIFY_LIVE: "0"
+          EV_OPS_YOUTUBE_AUTH_VERIFY_APPROVAL_CONSUMED: "0"
         run: |
           echo "EV-OPS YouTube auth verification is disabled."
           echo "No live Google or YouTube call is authorised by this workflow revision."
           npx tsx scripts/ev-ops-08j-youtube-auth-verify.ts
           exit 1
 
-      - name: Restore disabled live flags
+      - name: Record disabled live flags
         if: always()
         run: |
           echo "EV_OPS_YOUTUBE_AUTH_VERIFY_LIVE=0"
           echo "EV_OPS_YOUTUBE_EXECUTOR_ARMED=0"
           echo "YOUTUBE_WORKER_ALLOW_LIVE=0"
+          echo "Durable consumption, not these printed flags, blocks a second attempt."
+          echo "The consumption ref is not restored by a later cleanup commit."

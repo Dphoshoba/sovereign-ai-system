@@ -26,6 +26,17 @@ export {
   AUTH_VERIFY_APPROVAL_NONCE,
   AUTH_VERIFY_WORKFLOW_ENABLED_ENV,
   evaluateVerificationGate,
+  evaluateVerificationPreconditions,
   type VerificationGateInput,
   type VerificationGateResult,
 } from "./verification-gate"
+export {
+  AUTH_VERIFY_APPROVAL_CONSUMED_ENV,
+  AUTH_VERIFY_CONSUMPTION_REF,
+  consumeApprovalAtomically,
+  createGitHubRefClient,
+  credentialMappingAuthorised,
+  type ApprovalConsumptionResult,
+  type ApprovalConsumptionStatus,
+  type GitRefClient,
+} from "./approval-consumption"

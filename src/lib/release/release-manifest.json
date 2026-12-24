@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "kind": "build-generated-release-manifest",
-  "sourceDigest": "88805bc00bc10f19dcb237a8f383845bc7f3b6b698ae9ff6d376487c54590f9b",
-  "sourceFileCount": 2668,
+  "sourceDigest": "4f521ae73be410fde4359a2849ab569d88f82e50562764a843626c713358827e",
+  "sourceFileCount": 2669,
   "generatedBy": "scripts/generate-release-manifest.mjs"
 }

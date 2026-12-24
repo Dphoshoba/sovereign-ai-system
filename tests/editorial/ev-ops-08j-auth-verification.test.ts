@@ -86,8 +86,22 @@ describe("EV-OPS-08J authentication verification", () => {
     expect(refused.classes).toContain("live_verification_not_authorised")
     expect(refused.channelLiveConfirmed).toBe(false)
 
-    const invalid = await runYoutubeAuthVerification({
+    const liveWithoutConsumption = await runYoutubeAuthVerification({
       env: envWithSecrets({ EV_OPS_YOUTUBE_AUTH_VERIFY_LIVE: "1" }),
+      requestLive: true,
+      provider: {
+        refreshAccessToken: async () => ({ ok: true, scope: "unused" }),
+        readOwnChannel: async () => ({ ok: false, code: "provider_error" }),
+      },
+    })
+    expect(liveWithoutConsumption.liveCalled).toBe(false)
+    expect(liveWithoutConsumption.classes).toContain("live_verification_not_authorised")
+
+    const invalid = await runYoutubeAuthVerification({
+      env: envWithSecrets({
+        EV_OPS_YOUTUBE_AUTH_VERIFY_LIVE: "1",
+        EV_OPS_YOUTUBE_AUTH_VERIFY_APPROVAL_CONSUMED: "1",
+      }),
       requestLive: true,
       provider: {
         refreshAccessToken: async () => ({ ok: false, code: "invalid_grant" }),
@@ -99,7 +113,10 @@ describe("EV-OPS-08J authentication verification", () => {
     expect(formatAuthVerificationReport(invalid)).not.toContain(refreshMarker)
 
     const observed = await runYoutubeAuthVerification({
-      env: envWithSecrets({ EV_OPS_YOUTUBE_AUTH_VERIFY_LIVE: "1" }),
+      env: envWithSecrets({
+        EV_OPS_YOUTUBE_AUTH_VERIFY_LIVE: "1",
+        EV_OPS_YOUTUBE_AUTH_VERIFY_APPROVAL_CONSUMED: "1",
+      }),
       requestLive: true,
       provider: {
         refreshAccessToken: async () => ({

@@ -1,11 +1,17 @@
 /**
- * Single-use gate for read-only YouTube authentication verification (EV-OPS-08J-R1).
+ * Single-use gate for read-only YouTube authentication verification (EV-OPS-08J-R2).
  * Does not read credentials and does not call Google or YouTube.
+ * Cache state is ignored. Only a confirmed durable consumption can authorise.
  */
 
+import {
+  credentialMappingAuthorised,
+  type ApprovalConsumptionStatus,
+} from "./approval-consumption"
+
 export const AUTH_VERIFY_AUTHORISED_BRANCH = "cursor/ev-ops-08e-r5-config-ad0f"
-export const AUTH_VERIFY_APPROVAL_PHRASE = "EV-OPS-08J-R1-LIVE-AUTH-VERIFY"
-export const AUTH_VERIFY_APPROVAL_NONCE = "08j-r1-single-use-1"
+export const AUTH_VERIFY_APPROVAL_PHRASE = "EV-OPS-08J-R2-LIVE-AUTH-VERIFY"
+export const AUTH_VERIFY_APPROVAL_NONCE = "08j-r2-single-use-1"
 export const AUTH_VERIFY_WORKFLOW_ENABLED_ENV = "EV_OPS_YOUTUBE_AUTH_VERIFY_WORKFLOW_ENABLED"
 
 export type VerificationGateInput = {
@@ -17,7 +23,7 @@ export type VerificationGateInput = {
   approvalNonce: string
   pinnedRevision: string
   workflowEnabled: string
-  consumedNonce: string | null
+  consumptionStatus: ApprovalConsumptionStatus
 }
 
 export type VerificationGateResult =
@@ -26,7 +32,9 @@ export type VerificationGateResult =
 
 const SHA = /^[0-9a-f]{40}$/
 
-export function evaluateVerificationGate(input: VerificationGateInput): VerificationGateResult {
+export function evaluateVerificationPreconditions(
+  input: Omit<VerificationGateInput, "consumptionStatus">,
+): VerificationGateResult {
   if (input.workflowEnabled !== "1") {
     return { authorised: false, reason: "workflow_disabled" }
   }
@@ -48,8 +56,23 @@ export function evaluateVerificationGate(input: VerificationGateInput): Verifica
   if (input.approvalNonce !== AUTH_VERIFY_APPROVAL_NONCE) {
     return { authorised: false, reason: "approval_nonce_mismatch" }
   }
-  if (input.consumedNonce === AUTH_VERIFY_APPROVAL_NONCE) {
+  return { authorised: true, reason: "authorised" }
+}
+
+export function evaluateVerificationGate(input: VerificationGateInput): VerificationGateResult {
+  const preconditions = evaluateVerificationPreconditions(input)
+  if (!preconditions.authorised) return preconditions
+  if (input.consumptionStatus === "already_consumed") {
     return { authorised: false, reason: "approval_already_consumed" }
+  }
+  if (input.consumptionStatus === "unavailable") {
+    return { authorised: false, reason: "approval_consumption_unavailable" }
+  }
+  if (input.consumptionStatus === "ambiguous" || input.consumptionStatus === "not_attempted") {
+    return { authorised: false, reason: "approval_consumption_ambiguous" }
+  }
+  if (!credentialMappingAuthorised(input.consumptionStatus)) {
+    return { authorised: false, reason: "approval_consumption_ambiguous" }
   }
   return { authorised: true, reason: "authorised" }
 }

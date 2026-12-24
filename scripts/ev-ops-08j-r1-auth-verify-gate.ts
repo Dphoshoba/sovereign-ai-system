@@ -14,7 +14,12 @@ const result = evaluateVerificationGate({
   approvalNonce: process.env.INPUT_APPROVAL_NONCE || "",
   pinnedRevision: process.env.PINNED_EXECUTION_REVISION || "",
   workflowEnabled: process.env.EV_OPS_YOUTUBE_AUTH_VERIFY_WORKFLOW_ENABLED || "0",
-  consumedNonce: process.env.CONSUMED_APPROVAL_NONCE || null,
+  consumptionStatus: (process.env.CONSUMPTION_STATUS || "not_attempted") as
+    | "consumed"
+    | "already_consumed"
+    | "unavailable"
+    | "ambiguous"
+    | "not_attempted",
 })
 
 process.stdout.write(`${JSON.stringify(result)}\n`)

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "kind": "release-source-inventory",
-  "sourceDigest": "88805bc00bc10f19dcb237a8f383845bc7f3b6b698ae9ff6d376487c54590f9b",
-  "sourceFileCount": 2668,
+  "sourceDigest": "4f521ae73be410fde4359a2849ab569d88f82e50562764a843626c713358827e",
+  "sourceFileCount": 2669,
   "generatedArtifacts": [
     "src/lib/release/release-manifest.json",
     "release-source-inventory.json",
@@ -11310,9 +11310,14 @@
       "size": 3608
     },
     {
+      "path": "lib/youtube/cloud-auth/approval-consumption.ts",
+      "sha256": "246b82ac020a268dc8e7c63d27d0318a26df2ef5852cb0501b69e4c415efc911",
+      "size": 4394
+    },
+    {
       "path": "lib/youtube/cloud-auth/auth-verification.ts",
-      "sha256": "019c017ba7e34730bc480ddf210277a0d7e503bb83129d0f5756f4326aca0610",
-      "size": 9116
+      "sha256": "38b02210e1d2a42267096d4de65949021a5416837596fe5af925f76cf4177ee8",
+      "size": 9343
     },
     {
       "path": "lib/youtube/cloud-auth/env-oauth-json.ts",
@@ -11321,8 +11326,8 @@
     },
     {
       "path": "lib/youtube/cloud-auth/index.ts",
-      "sha256": "4213e083e2b91611d7fec111a7098ee85b8e3a6ce5df10d927a8f243e34e905f",
-      "size": 893
+      "sha256": "e4b4a4ffd6d6e0cb33f6e0edeb8a81336df1685209d9a2874a8e7c79bf1c0f0c",
+      "size": 1213
     },
     {
       "path": "lib/youtube/cloud-auth/live-google-provider.ts",
@@ -11331,8 +11336,8 @@
     },
     {
       "path": "lib/youtube/cloud-auth/verification-gate.ts",
-      "sha256": "9eb3e006249b86c973c7faf857380310159dcbb76511607501d679bb97fc7272",
-      "size": 2055
+      "sha256": "c0679696d6292d5030e3822068591c8ea02e67188446734194de2e3a5da071c1",
+      "size": 3014
     },
     {
       "path": "lib/youtube/cloud-executor/index.ts",
