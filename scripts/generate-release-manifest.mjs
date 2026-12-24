@@ -26,16 +26,16 @@ const ROOT_DIRS = ["app", "lib", "src"]
 
 const SKIP_NAMES = new Set(["release-manifest.json", "node_modules", ".next"])
 
-function walk(relativeDir, files) {
-  const abs = path.join(repoRoot, relativeDir)
+function walk(root, relativeDir, files) {
+  const abs = path.join(root, relativeDir)
   if (!existsSync(abs)) return
   for (const name of readdirSync(abs)) {
     if (SKIP_NAMES.has(name)) continue
     const relative = path.join(relativeDir, name)
-    const full = path.join(repoRoot, relative)
+    const full = path.join(root, relative)
     const stat = statSync(full)
     if (stat.isDirectory()) {
-      walk(relative, files)
+      walk(root, relative, files)
       continue
     }
     if (stat.isFile()) files.push(relative.split(path.sep).join("/"))
@@ -47,7 +47,7 @@ export function listReleaseSourceFiles(root = repoRoot) {
   for (const file of ROOT_FILES) {
     if (existsSync(path.join(root, file))) files.push(file)
   }
-  for (const dir of ROOT_DIRS) walk(dir, files)
+  for (const dir of ROOT_DIRS) walk(root, dir, files)
   return [...new Set(files)].sort()
 }
 

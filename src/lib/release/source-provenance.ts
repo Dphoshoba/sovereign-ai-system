@@ -3,10 +3,12 @@
  * Supplied GitHub metadata alone cannot establish independent source verification.
  */
 
-import { existsSync } from "node:fs"
 import path from "node:path"
-import { pathToFileURL } from "node:url"
 import releaseManifest from "./release-manifest.json"
+import {
+  computeReleaseSourceDigest,
+  releaseSourceTreeComplete,
+} from "./compute-release-source-digest"
 
 export const RELEASE_MANIFEST_SCHEMA_VERSION = 1
 export const RELEASE_MANIFEST_KIND = "build-generated-release-manifest"
@@ -67,16 +69,14 @@ export function readBuildGeneratedManifest(
 }
 
 export function releaseSourceTreePresent(cwd = process.cwd()): boolean {
-  return (
-    existsSync(path.join(cwd, "app")) &&
-    existsSync(path.join(cwd, "src")) &&
-    existsSync(path.join(cwd, "scripts/generate-release-manifest.mjs"))
-  )
+  return releaseSourceTreeComplete(cwd)
 }
 
 /**
  * Runtime consumption of the build-generated manifest.
- * When the authorised source tree is present, a recompute must match.
+ * The serverless package is not assumed to contain the complete authorised
+ * source tree. Recompute only when that complete tree is present.
+ * Independent verification remains an external checkout recompute.
  * Supplied GitHub metadata is never consulted here.
  */
 export async function consumeRuntimeReleaseManifest(input: {
@@ -112,7 +112,7 @@ export async function consumeRuntimeReleaseManifest(input: {
   try {
     const recomputed = input.recompute
       ? await input.recompute()
-      : await recomputeReleaseSourceDigest(cwd)
+      : recomputeReleaseSourceDigest(cwd)
     if (
       recomputed.sourceDigest !== manifest.sourceDigest ||
       recomputed.sourceFileCount !== manifest.sourceFileCount
@@ -130,15 +130,8 @@ export async function consumeRuntimeReleaseManifest(input: {
   }
 }
 
-async function recomputeReleaseSourceDigest(cwd: string) {
-  const generator = path.join(cwd, "scripts/generate-release-manifest.mjs")
-  const loaded = (await import(pathToFileURL(generator).href)) as {
-    computeReleaseSourceDigest: (root?: string) => {
-      sourceDigest: string
-      sourceFileCount: number
-    }
-  }
-  return loaded.computeReleaseSourceDigest(cwd)
+function recomputeReleaseSourceDigest(cwd: string) {
+  return computeReleaseSourceDigest(path.resolve(cwd))
 }
 
 export function classifyReleaseIdentity(input: {
