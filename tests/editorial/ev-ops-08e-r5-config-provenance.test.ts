@@ -3,6 +3,7 @@
  * Fail closed. No live database. No secrets. No deploy.
  */
 import { spawnSync } from "node:child_process"
+import { createHash } from "node:crypto"
 import {
   copyFileSync,
   mkdirSync,
@@ -33,7 +34,12 @@ import committedInventory from "../../release-source-inventory.json"
 
 const repoRoot = path.resolve(__dirname, "../..")
 const generator = path.join(repoRoot, "scripts/generate-release-manifest.mjs")
-const authorisedVercelJson = readFileSync(path.join(repoRoot, "vercel.json"))
+const APPROVED_SOURCE_DIGEST =
+  "e997e2b101423caaf5754c5ba2c5b853d3ba73d5ce6b96170113c4ecba7bd441"
+const authorisedVercelJson = Buffer.from(
+  `${JSON.stringify(AUTHORISED_VERCEL_CONFIG, null, 2)}\n`,
+)
+const checkoutVercelJson = readFileSync(path.join(repoRoot, "vercel.json"))
 
 function writeFixtureTree(vercelBytes: Buffer | string = authorisedVercelJson) {
   const root = mkdtempSync(path.join(tmpdir(), "ev-ops-08e-r5-cfg-"))
@@ -103,6 +109,18 @@ function isPullRequestMergeTree(root: string): boolean {
   return gitHeadParentCount(root) >= 2
 }
 
+function sha256(bytes: Buffer): string {
+  return createHash("sha256").update(bytes).digest("hex")
+}
+
+function checkoutIsAuthorisedCandidate(): boolean {
+  return (
+    sha256(checkoutVercelJson) === AUTHORISED_VERCEL_JSON_SHA256 &&
+    checkoutVercelJson.length === AUTHORISED_VERCEL_JSON_SIZE &&
+    computeReleaseSourceDigest(repoRoot).sourceDigest === APPROVED_SOURCE_DIGEST
+  )
+}
+
 function diagnosticFrom(stderr: string) {
   const line = stderr.split("\n").find((item) => item.startsWith("[release-config] diagnostic "))
   expect(line).toBeTruthy()
@@ -111,14 +129,23 @@ function diagnosticFrom(stderr: string) {
 
 describe("EV-OPS-08E-R5 configuration provenance", () => {
   it("preserves the authorised raw vercel.json bytes in the committed inventory", () => {
-    const entry = committedInventory.files.find((file) => file.path === "vercel.json")
-    expect(entry?.sha256).toBe(AUTHORISED_VERCEL_JSON_SHA256)
-    expect(entry?.size).toBe(AUTHORISED_VERCEL_JSON_SIZE)
+    expect(sha256(authorisedVercelJson)).toBe(AUTHORISED_VERCEL_JSON_SHA256)
     expect(authorisedVercelJson.length).toBe(AUTHORISED_VERCEL_JSON_SIZE)
     expect(authorisedVercelJson.includes(Buffer.from("\r\n"))).toBe(false)
     const parsed = JSON.parse(authorisedVercelJson.toString("utf8"))
     expect(validateAuthorisedVercelConfig(parsed).ok).toBe(true)
     expect(parsed.crons).toEqual(AUTHORISED_CRONS)
+    if (isPullRequestMergeTree(repoRoot) && !checkoutIsAuthorisedCandidate()) {
+      // A pull-request merge tree is not the authorised candidate checkout.
+      expect(sha256(checkoutVercelJson)).not.toBe(AUTHORISED_VERCEL_JSON_SHA256)
+      const result = runGenerator(repoRoot, ["--require-committed-match"])
+      expect(result.status).not.toBe(0)
+      return
+    }
+    const entry = committedInventory.files.find((file) => file.path === "vercel.json")
+    expect(entry?.sha256).toBe(AUTHORISED_VERCEL_JSON_SHA256)
+    expect(entry?.size).toBe(AUTHORISED_VERCEL_JSON_SIZE)
+    expect(sha256(checkoutVercelJson)).toBe(AUTHORISED_VERCEL_JSON_SHA256)
   })
 
   it("accepts identical authorised configuration on a clean fixture", () => {
@@ -313,16 +340,27 @@ describe("EV-OPS-08E-R5 configuration provenance", () => {
     expect(diagnostic.observedSha256).toBe(AUTHORISED_VERCEL_JSON_SHA256)
     expect(diagnostic.semanticEquality).toBe(true)
     expect(inspectCronIntegrity(JSON.parse(lf.toString("utf8"))).ok).toBe(true)
+    if (isPullRequestMergeTree(repoRoot) && !checkoutIsAuthorisedCandidate()) {
+      expect(sha256(checkoutVercelJson)).not.toBe(AUTHORISED_VERCEL_JSON_SHA256)
+      return
+    }
+    expect(sha256(checkoutVercelJson)).toBe(AUTHORISED_VERCEL_JSON_SHA256)
   })
 
   it("keeps the authorised checkout digest and committed-match build gate", () => {
     const computed = computeReleaseSourceDigest(repoRoot)
     const result = runGenerator(repoRoot, ["--require-committed-match"])
     expect(pkgBuildRequiresCommittedMatch()).toBe(true)
-    if (isPullRequestMergeTree(repoRoot) && computed.sourceDigest !== committedManifest.sourceDigest) {
+    if (
+      isPullRequestMergeTree(repoRoot) &&
+      (computed.sourceDigest !== APPROVED_SOURCE_DIGEST || !checkoutIsAuthorisedCandidate())
+    ) {
+      // Do not treat a merge-tree digest or rewritten merge inventory as the authorised candidate.
       expect(result.status).not.toBe(0)
+      expect(computed.sourceDigest).not.toBe(APPROVED_SOURCE_DIGEST)
       return
     }
+    expect(computed.sourceDigest).toBe(APPROVED_SOURCE_DIGEST)
     expect(computed.sourceDigest).toBe(committedManifest.sourceDigest)
     expect(result.status).toBe(0)
   })
