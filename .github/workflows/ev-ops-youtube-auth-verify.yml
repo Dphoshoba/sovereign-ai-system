@@ -1,0 +1,199 @@
+# PROPOSED enabled candidate-branch workflow for a later Director GO.
+# NOT APPLIED. Do not dispatch this workflow from EV-OPS-08J-R3.
+# Dispatch ref must be cursor/ev-ops-08e-r5-config-ad0f.
+# Execution revision remains pinned to 868aa6dd798641cb108726f3ec7f31b8b9a4132a.
+# The verification job starts only when github.run_attempt == 1.
+name: EV-OPS YouTube auth verification
+
+on:
+  workflow_dispatch:
+    inputs:
+      director_approval:
+        description: "Director approval phrase for one single-use verification."
+        required: true
+      reviewed_revision:
+        description: "Must equal the pinned reviewed execution revision."
+        required: true
+      approval_nonce:
+        description: "Single-use approval nonce."
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ev-ops-youtube-auth-verify
+  cancel-in-progress: false
+
+env:
+  PINNED_EXECUTION_REVISION: "868aa6dd798641cb108726f3ec7f31b8b9a4132a"
+  AUTHORISED_BRANCH: cursor/ev-ops-08e-r5-config-ad0f
+
+jobs:
+  consume-approval:
+    name: Consume single-use approval
+    if: ${{ github.run_attempt == 1 }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      consumption: ${{ steps.consumed-gate.outputs.consumption }}
+    steps:
+      - name: Refuse any run attempt other than the first
+        env:
+          GITHUB_RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          if [ "${GITHUB_RUN_ATTEMPT}" != "1" ]; then
+            echo "Run attempt is not the first attempt."
+            exit 2
+          fi
+
+      - name: Checkout pinned reviewed revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.PINNED_EXECUTION_REVISION }}
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.x"
+          cache: npm
+
+      - name: Install dependencies without credentials
+        run: npm ci
+
+      - name: Refuse unauthorised dispatch before consumption
+        env:
+          GATE_MODE: preconditions
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GITHUB_REF: ${{ github.ref }}
+          GITHUB_RUN_ATTEMPT: ${{ github.run_attempt }}
+          INPUT_DIRECTOR_APPROVAL: ${{ inputs.director_approval }}
+          INPUT_REVIEWED_REVISION: ${{ inputs.reviewed_revision }}
+          INPUT_APPROVAL_NONCE: ${{ inputs.approval_nonce }}
+          PINNED_EXECUTION_REVISION: ${{ env.PINNED_EXECUTION_REVISION }}
+          EV_OPS_YOUTUBE_AUTH_VERIFY_WORKFLOW_ENABLED: "1"
+        run: npx tsx scripts/ev-ops-08j-r2-auth-verify-gate.ts
+
+      - name: Consume approval durably before any credential mapping
+        id: consume
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_SHA: ${{ github.sha }}
+        run: |
+          set +e
+          verdict="$(npx tsx scripts/ev-ops-08j-r2-consume-approval.ts)"
+          code=$?
+          printf '%s\n' "$verdict"
+          status="$(printf '%s' "$verdict" | node -e "let s='';process.stdin.on('data',d=>s+=d);process.stdin.on('end',()=>{try{process.stdout.write(JSON.parse(s).status||'ambiguous')}catch{process.stdout.write('ambiguous')}})")"
+          echo "status=${status}" >> "$GITHUB_OUTPUT"
+          if [ "$code" -ne 0 ] || [ "$status" != "consumed" ]; then
+            exit 2
+          fi
+
+      - name: Authorise credential mapping only after confirmed consumption
+        id: consumed-gate
+        env:
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GITHUB_REF: ${{ github.ref }}
+          GITHUB_RUN_ATTEMPT: ${{ github.run_attempt }}
+          INPUT_DIRECTOR_APPROVAL: ${{ inputs.director_approval }}
+          INPUT_REVIEWED_REVISION: ${{ inputs.reviewed_revision }}
+          INPUT_APPROVAL_NONCE: ${{ inputs.approval_nonce }}
+          PINNED_EXECUTION_REVISION: ${{ env.PINNED_EXECUTION_REVISION }}
+          EV_OPS_YOUTUBE_AUTH_VERIFY_WORKFLOW_ENABLED: "1"
+          CONSUMPTION_STATUS: ${{ steps.consume.outputs.status }}
+        run: |
+          npx tsx scripts/ev-ops-08j-r2-auth-verify-gate.ts
+          echo "consumption=consumed" >> "$GITHUB_OUTPUT"
+
+  youtube-auth-verify:
+    name: Read-only YouTube auth verification
+    needs: consume-approval
+    if: ${{ github.run_attempt == 1 }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    environment: ev-ops-youtube-preview
+    steps:
+      - name: Refuse verification job unless this is the first run attempt
+        env:
+          GITHUB_RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          if [ "${GITHUB_RUN_ATTEMPT}" != "1" ]; then
+            echo "Verification job rerun refused before credential mapping."
+            exit 2
+          fi
+
+      - name: Refuse verification unless durable consumption succeeded
+        env:
+          CONSUMPTION_OUTPUT: ${{ needs.consume-approval.outputs.consumption }}
+        run: |
+          if [ "$CONSUMPTION_OUTPUT" != "consumed" ]; then
+            echo "Durable approval consumption was not confirmed."
+            exit 2
+          fi
+
+      - name: Checkout pinned reviewed revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.PINNED_EXECUTION_REVISION }}
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.x"
+          cache: npm
+
+      - name: Install dependencies without credentials
+        run: npm ci
+
+      - name: Confirm durable consumption ref without creating it
+        id: confirm-ref
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          set +e
+          verdict="$(npx tsx scripts/ev-ops-08j-r3-confirm-consumption-ref.ts)"
+          code=$?
+          printf '%s\n' "$verdict"
+          present="$(printf '%s' "$verdict" | node -e "let s='';process.stdin.on('data',d=>s+=d);process.stdin.on('end',()=>{try{const v=JSON.parse(s).present;process.stdout.write(v===true?'true':v===false?'false':'unconfirmed')}catch{process.stdout.write('unconfirmed')}})")"
+          echo "present=${present}" >> "$GITHUB_OUTPUT"
+          if [ "$code" -ne 0 ] || [ "$present" != "true" ]; then
+            exit 2
+          fi
+
+      - name: Admit credential mapping only on the first attempt
+        env:
+          GITHUB_RUN_ATTEMPT: ${{ github.run_attempt }}
+          CONSUMPTION_OUTPUT: ${{ needs.consume-approval.outputs.consumption }}
+          CONSUMPTION_REF_PRESENT: ${{ steps.confirm-ref.outputs.present }}
+        run: npx tsx scripts/ev-ops-08j-r3-verification-job-gate.ts
+
+      - name: Read-only live verification
+        env:
+          YOUTUBE_OAUTH_CLIENT_JSON: ${{ secrets.YOUTUBE_OAUTH_CLIENT_JSON }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          GITHUB_RUN_ATTEMPT: ${{ github.run_attempt }}
+          EV_OPS_YOUTUBE_EXECUTOR_ARMED: "0"
+          YOUTUBE_WORKER_ALLOW_LIVE: "0"
+          EV_OPS_YOUTUBE_AUTH_VERIFY_LIVE: "1"
+          EV_OPS_YOUTUBE_AUTH_VERIFY_APPROVAL_CONSUMED: "1"
+        run: npx tsx scripts/ev-ops-08j-youtube-auth-verify.ts --live
+
+      - name: Record disabled live flags
+        if: always()
+        run: |
+          echo "EV_OPS_YOUTUBE_AUTH_VERIFY_LIVE=0"
+          echo "EV_OPS_YOUTUBE_EXECUTOR_ARMED=0"
+          echo "YOUTUBE_WORKER_ALLOW_LIVE=0"
+          echo "A verification-job rerun is refused even if consumption output is retained."
+          echo "The consumption ref is not restored by a later cleanup commit."

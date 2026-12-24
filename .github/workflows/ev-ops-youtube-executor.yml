@@ -1,0 +1,25 @@
+# EV-OPS-08G unarmed YouTube executor.
+# Live uploads stay disabled. This workflow cannot be armed from this file.
+# A later Director GO is required before any live executor change.
+name: EV-OPS YouTube executor (unarmed)
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_unarmed:
+        description: "Leave unused. This workflow is disabled and unarmed."
+        required: false
+        default: "unarmed"
+
+jobs:
+  youtube-executor:
+    name: Unarmed YouTube executor
+    if: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Refuse live execution
+        run: |
+          echo "EV-OPS YouTube executor is disabled and unarmed."
+          echo "No checkout secrets, uploads, or provider calls are authorised."
+          exit 1
