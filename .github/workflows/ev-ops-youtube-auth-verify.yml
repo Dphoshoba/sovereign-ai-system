@@ -1,18 +1,34 @@
-# EV-OPS-08J read-only YouTube authentication verification.
-# Disabled until a later Director GO. This file must not be dispatched live
-# from the 08J settlement. No schedule. No upload. No publication.
+# EV-OPS-08J-R1 controlled read-only YouTube authentication verification.
+# Disabled until a later Director GO. No schedule. No pull request trigger.
+# No upload. No publication. Credentials are mapped only on the verification step.
 name: EV-OPS YouTube auth verification (disabled)
 
 on:
   workflow_dispatch:
     inputs:
-      confirm_readonly:
-        description: "Leave unused. This workflow is disabled until a later Director GO."
+      director_approval:
+        description: "Leave empty. Live verification requires a later Director GO."
         required: false
-        default: "disabled"
+        default: ""
+      reviewed_revision:
+        description: "Pinned reviewed execution revision. Leave empty while disabled."
+        required: false
+        default: ""
+      approval_nonce:
+        description: "Single-use approval nonce. Leave empty while disabled."
+        required: false
+        default: ""
 
 permissions:
   contents: read
+
+concurrency:
+  group: ev-ops-youtube-auth-verify
+  cancel-in-progress: false
+
+env:
+  PINNED_EXECUTION_REVISION: "PIN_PENDING"
+  AUTHORISED_BRANCH: cursor/ev-ops-08e-r5-config-ad0f
 
 jobs:
   youtube-auth-verify:
@@ -22,19 +38,54 @@ jobs:
     timeout-minutes: 10
     environment: ev-ops-youtube-preview
     steps:
-      - name: Checkout reviewed candidate
-        uses: actions/checkout@v4
+      - name: Checkout pinned reviewed revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.PINNED_EXECUTION_REVISION }}
+          persist-credentials: false
+          fetch-depth: 1
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: "22.x"
           cache: npm
 
-      - name: Install dependencies
+      - name: Install dependencies without credentials
         run: npm ci
 
-      - name: Refuse live verification while disabled
+      - name: Restore single-use approval marker
+        id: approval-marker
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: .ev-ops-auth-verify-consumed
+          key: ev-ops-youtube-auth-verify-${{ inputs.approval_nonce }}
+
+      - name: Refuse unauthorised, repeated, or rerun verification
+        env:
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GITHUB_REF: ${{ github.ref }}
+          GITHUB_RUN_ATTEMPT: ${{ github.run_attempt }}
+          INPUT_DIRECTOR_APPROVAL: ${{ inputs.director_approval }}
+          INPUT_REVIEWED_REVISION: ${{ inputs.reviewed_revision }}
+          INPUT_APPROVAL_NONCE: ${{ inputs.approval_nonce }}
+          PINNED_EXECUTION_REVISION: ${{ env.PINNED_EXECUTION_REVISION }}
+          EV_OPS_YOUTUBE_AUTH_VERIFY_WORKFLOW_ENABLED: "0"
+          CONSUMED_APPROVAL_NONCE: ${{ steps.approval-marker.outputs.cache-hit == 'true' && inputs.approval_nonce || '' }}
+        run: npx tsx scripts/ev-ops-08j-r1-auth-verify-gate.ts
+
+      - name: Consume approval before any provider call
+        run: |
+          mkdir -p .ev-ops-auth-verify-consumed
+          printf '%s\n' "consumed" > .ev-ops-auth-verify-consumed/marker
+
+      - name: Save single-use approval marker
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: .ev-ops-auth-verify-consumed
+          key: ev-ops-youtube-auth-verify-${{ inputs.approval_nonce }}
+
+      - name: Read-only verification remains disabled
         env:
           YOUTUBE_OAUTH_CLIENT_JSON: ${{ secrets.YOUTUBE_OAUTH_CLIENT_JSON }}
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
@@ -46,3 +97,10 @@ jobs:
           echo "No live Google or YouTube call is authorised by this workflow revision."
           npx tsx scripts/ev-ops-08j-youtube-auth-verify.ts
           exit 1
+
+      - name: Restore disabled live flags
+        if: always()
+        run: |
+          echo "EV_OPS_YOUTUBE_AUTH_VERIFY_LIVE=0"
+          echo "EV_OPS_YOUTUBE_EXECUTOR_ARMED=0"
+          echo "YOUTUBE_WORKER_ALLOW_LIVE=0"

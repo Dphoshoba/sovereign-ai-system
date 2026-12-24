@@ -40,7 +40,7 @@ export type PublicChannelObservation = {
 
 export type AuthVerificationProvider = {
   refreshAccessToken: () => Promise<
-    | { ok: true; scope: string }
+    | { ok: true; scope: string | null }
     | { ok: false; code: "invalid_grant" | "insufficient_permission" | "provider_error" }
   >
   readOwnChannel: () => Promise<
@@ -62,8 +62,15 @@ export type AuthVerificationResult = {
   inspection: EnvOAuthJsonInspection
   classes: AuthFailureClass[]
   observedChannel: PublicChannelObservation | null
+  intendedChannelAccepted: false
   matchesDirectorNamedTitle: boolean | null
   matchesHistoricalRecord: boolean | null
+  storedScopeSource: "token_metadata"
+  storedScopeHasUpload: boolean
+  storedScopeHasReadonly: boolean
+  liveScopeSource: "refresh_response" | "unconfirmed" | "not_called"
+  liveScopeHasUpload: boolean | null
+  liveScopeHasReadonly: boolean | null
 }
 
 export function isAuthVerifyLiveAuthorised(
@@ -127,8 +134,15 @@ export async function runYoutubeAuthVerification(input: {
     inspection,
     classes,
     observedChannel: null,
+    intendedChannelAccepted: false,
     matchesDirectorNamedTitle: null,
     matchesHistoricalRecord: null,
+    storedScopeSource: "token_metadata",
+    storedScopeHasUpload: inspection.scopeHasUpload,
+    storedScopeHasReadonly: inspection.scopeHasReadonly,
+    liveScopeSource: "not_called",
+    liveScopeHasUpload: null,
+    liveScopeHasReadonly: null,
   }
 
   if (input.requestLive !== true) return base
@@ -156,24 +170,42 @@ export async function runYoutubeAuthVerification(input: {
       ...base,
       liveCalled: true,
       liveCredentialValidity: "FAIL",
+      liveScopeSource: "unconfirmed",
       classes: [failure],
     }
   }
 
   const refreshedScope = refreshed.scope
-  if (!refreshedScope.includes("youtube.upload")) {
+  if (refreshedScope == null || refreshedScope.trim() === "") {
     return {
       ...base,
       liveCalled: true,
       liveCredentialValidity: "FAIL",
+      liveScopeSource: "unconfirmed",
       classes: ["upload_scope_missing"],
     }
   }
-  if (!refreshedScope.includes("youtube.readonly")) {
+  const liveScopeHasUpload = refreshedScope.includes("youtube.upload")
+  const liveScopeHasReadonly = refreshedScope.includes("youtube.readonly")
+  if (!liveScopeHasUpload) {
     return {
       ...base,
       liveCalled: true,
       liveCredentialValidity: "FAIL",
+      liveScopeSource: "refresh_response",
+      liveScopeHasUpload,
+      liveScopeHasReadonly,
+      classes: ["upload_scope_missing"],
+    }
+  }
+  if (!liveScopeHasReadonly) {
+    return {
+      ...base,
+      liveCalled: true,
+      liveCredentialValidity: "FAIL",
+      liveScopeSource: "refresh_response",
+      liveScopeHasUpload,
+      liveScopeHasReadonly,
       classes: ["readonly_scope_missing"],
     }
   }
@@ -184,6 +216,9 @@ export async function runYoutubeAuthVerification(input: {
       ...base,
       liveCalled: true,
       liveCredentialValidity: "FAIL",
+      liveScopeSource: "refresh_response",
+      liveScopeHasUpload: true,
+      liveScopeHasReadonly: true,
       classes: [
         channelResult.code === "insufficient_permission"
           ? "insufficient_permission"
@@ -203,8 +238,12 @@ export async function runYoutubeAuthVerification(input: {
     ...base,
     liveCalled: true,
     liveCredentialValidity: "PASS",
+    liveScopeSource: "refresh_response",
+    liveScopeHasUpload: true,
+    liveScopeHasReadonly: true,
     classes: ["channel_identity_recorded_unconfirmed"],
     observedChannel: observed,
+    intendedChannelAccepted: false,
     matchesDirectorNamedTitle: matchesDirector,
     matchesHistoricalRecord: matchesHistorical,
   }
@@ -220,7 +259,14 @@ export function formatAuthVerificationReport(result: AuthVerificationResult): st
     inspection: result.inspection,
     classes: result.classes,
     observedChannel: result.observedChannel,
+    intendedChannelAccepted: result.intendedChannelAccepted,
     matchesDirectorNamedTitle: result.matchesDirectorNamedTitle,
     matchesHistoricalRecord: result.matchesHistoricalRecord,
+    storedScopeSource: result.storedScopeSource,
+    storedScopeHasUpload: result.storedScopeHasUpload,
+    storedScopeHasReadonly: result.storedScopeHasReadonly,
+    liveScopeSource: result.liveScopeSource,
+    liveScopeHasUpload: result.liveScopeHasUpload,
+    liveScopeHasReadonly: result.liveScopeHasReadonly,
   })
 }

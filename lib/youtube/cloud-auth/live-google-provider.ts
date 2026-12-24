@@ -70,9 +70,7 @@ export function createLiveGoogleAuthProvider(
         const scope =
           typeof refreshed.credentials.scope === "string" && refreshed.credentials.scope.trim() !== ""
             ? refreshed.credentials.scope
-            : typeof tokens.scope === "string"
-              ? tokens.scope
-              : ""
+            : null
         return { ok: true as const, scope }
       } catch (error) {
         return { ok: false as const, code: classifyProviderError(error) }
@@ -82,7 +80,7 @@ export function createLiveGoogleAuthProvider(
       try {
         const youtube = google.youtube({ version: "v3", auth: oauth2Client })
         const response = await youtube.channels.list({
-          part: ["snippet"],
+          part: ["id", "snippet"],
           mine: true,
           maxResults: 1,
         })

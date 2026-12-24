@@ -1,0 +1,55 @@
+/**
+ * Single-use gate for read-only YouTube authentication verification (EV-OPS-08J-R1).
+ * Does not read credentials and does not call Google or YouTube.
+ */
+
+export const AUTH_VERIFY_AUTHORISED_BRANCH = "cursor/ev-ops-08e-r5-config-ad0f"
+export const AUTH_VERIFY_APPROVAL_PHRASE = "EV-OPS-08J-R1-LIVE-AUTH-VERIFY"
+export const AUTH_VERIFY_APPROVAL_NONCE = "08j-r1-single-use-1"
+export const AUTH_VERIFY_WORKFLOW_ENABLED_ENV = "EV_OPS_YOUTUBE_AUTH_VERIFY_WORKFLOW_ENABLED"
+
+export type VerificationGateInput = {
+  eventName: string
+  ref: string
+  runAttempt: string
+  directorApproval: string
+  reviewedRevision: string
+  approvalNonce: string
+  pinnedRevision: string
+  workflowEnabled: string
+  consumedNonce: string | null
+}
+
+export type VerificationGateResult =
+  | { authorised: true; reason: "authorised" }
+  | { authorised: false; reason: string }
+
+const SHA = /^[0-9a-f]{40}$/
+
+export function evaluateVerificationGate(input: VerificationGateInput): VerificationGateResult {
+  if (input.workflowEnabled !== "1") {
+    return { authorised: false, reason: "workflow_disabled" }
+  }
+  if (input.eventName !== "workflow_dispatch") {
+    return { authorised: false, reason: "dispatch_required" }
+  }
+  if (input.ref !== `refs/heads/${AUTH_VERIFY_AUTHORISED_BRANCH}`) {
+    return { authorised: false, reason: "unauthorised_branch" }
+  }
+  if (input.runAttempt !== "1") {
+    return { authorised: false, reason: "rerun_refused" }
+  }
+  if (!SHA.test(input.pinnedRevision) || input.reviewedRevision !== input.pinnedRevision) {
+    return { authorised: false, reason: "revision_mismatch" }
+  }
+  if (input.directorApproval !== AUTH_VERIFY_APPROVAL_PHRASE) {
+    return { authorised: false, reason: "director_approval_missing" }
+  }
+  if (input.approvalNonce !== AUTH_VERIFY_APPROVAL_NONCE) {
+    return { authorised: false, reason: "approval_nonce_mismatch" }
+  }
+  if (input.consumedNonce === AUTH_VERIFY_APPROVAL_NONCE) {
+    return { authorised: false, reason: "approval_already_consumed" }
+  }
+  return { authorised: true, reason: "authorised" }
+}
