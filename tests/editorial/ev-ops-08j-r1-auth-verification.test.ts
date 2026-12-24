@@ -142,6 +142,8 @@ describe("EV-OPS-08J-R1 controlled verification", () => {
     expect(verify).not.toContain("actions/checkout@v4")
     expect(verify).not.toContain("actions/setup-node@v4")
     expect(verify).toContain("persist-credentials: false")
+    expect(verify).toMatch(/PINNED_EXECUTION_REVISION: "[0-9a-f]{40}"/)
+    expect(verify).not.toContain("PIN_PENDING")
     expect(verify).toContain('EV_OPS_YOUTUBE_AUTH_VERIFY_WORKFLOW_ENABLED: "0"')
     expect(verify).toContain('EV_OPS_YOUTUBE_AUTH_VERIFY_LIVE: "0"')
     const secretIndex = verify.indexOf("secrets.YOUTUBE_OAUTH_CLIENT_JSON")
