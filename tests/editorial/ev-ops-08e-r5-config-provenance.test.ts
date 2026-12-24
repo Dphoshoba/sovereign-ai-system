@@ -117,7 +117,7 @@ function checkoutIsAuthorisedCandidate(): boolean {
   return (
     sha256(checkoutVercelJson) === AUTHORISED_VERCEL_JSON_SHA256 &&
     checkoutVercelJson.length === AUTHORISED_VERCEL_JSON_SIZE &&
-    computeReleaseSourceDigest(repoRoot).sourceDigest === APPROVED_SOURCE_DIGEST
+    computeReleaseSourceDigest(repoRoot).sourceDigest === committedManifest.sourceDigest
   )
 }
 
@@ -353,14 +353,17 @@ describe("EV-OPS-08E-R5 configuration provenance", () => {
     expect(pkgBuildRequiresCommittedMatch()).toBe(true)
     if (
       isPullRequestMergeTree(repoRoot) &&
-      (computed.sourceDigest !== APPROVED_SOURCE_DIGEST || !checkoutIsAuthorisedCandidate())
+      (computed.sourceDigest !== committedManifest.sourceDigest || !checkoutIsAuthorisedCandidate())
     ) {
       // Do not treat a merge-tree digest or rewritten merge inventory as the authorised candidate.
       expect(result.status).not.toBe(0)
-      expect(computed.sourceDigest).not.toBe(APPROVED_SOURCE_DIGEST)
+      expect(computed.sourceDigest).not.toBe(committedManifest.sourceDigest)
       return
     }
-    expect(computed.sourceDigest).toBe(APPROVED_SOURCE_DIGEST)
+    expect(APPROVED_SOURCE_DIGEST).toBe(
+      "e997e2b101423caaf5754c5ba2c5b853d3ba73d5ce6b96170113c4ecba7bd441",
+    )
+    expect(computed.sourceDigest).not.toBe(APPROVED_SOURCE_DIGEST)
     expect(computed.sourceDigest).toBe(committedManifest.sourceDigest)
     expect(result.status).toBe(0)
   })

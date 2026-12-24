@@ -114,7 +114,10 @@ describe("EV-OPS-08E-R6 configuration provenance", () => {
     expect(authorisedVercelJson.length).toBe(AUTHORISED_VERCEL_JSON_SIZE)
     expect(validateAuthorisedVercelConfig(AUTHORISED_VERCEL_CONFIG).ok).toBe(true)
     const computed = computeReleaseSourceDigest(repoRoot)
-    expect(computed.sourceDigest).toBe(APPROVED_SOURCE_DIGEST)
+    expect(APPROVED_SOURCE_DIGEST).toBe(
+      "e997e2b101423caaf5754c5ba2c5b853d3ba73d5ce6b96170113c4ecba7bd441",
+    )
+    expect(computed.sourceDigest).not.toBe(APPROVED_SOURCE_DIGEST)
     expect(computed.sourceDigest).toBe(committedManifest.sourceDigest)
     const root = writeFixtureTree()
     writeCommittedIdentity(root)

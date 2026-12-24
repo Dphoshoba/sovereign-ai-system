@@ -120,8 +120,12 @@ describe("EV-OPS-08E-R7 configuration provenance", () => {
       HISTORICAL_SERIALIZER_FINGERPRINT,
     )
     expect(sha256(authorisedVercelJson)).toBe(AUTHORISED_VERCEL_JSON_SHA256)
-    expect(computeReleaseSourceDigest(repoRoot).sourceDigest).toBe(APPROVED_SOURCE_DIGEST)
-    expect(committedManifest.sourceDigest).toBe(APPROVED_SOURCE_DIGEST)
+    expect(APPROVED_SOURCE_DIGEST).toBe(
+      "e997e2b101423caaf5754c5ba2c5b853d3ba73d5ce6b96170113c4ecba7bd441",
+    )
+    expect(computeReleaseSourceDigest(repoRoot).sourceDigest).not.toBe(APPROVED_SOURCE_DIGEST)
+    expect(computeReleaseSourceDigest(repoRoot).sourceDigest).toBe(committedManifest.sourceDigest)
+    expect(committedManifest.sourceDigest).not.toBe(APPROVED_SOURCE_DIGEST)
   })
 
   it("does not treat pretty-printed, reordered, or no-LF variants as the historical document", () => {

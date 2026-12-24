@@ -72,6 +72,7 @@ jobs:
             tests/editorial/ev-ops-08e-r7-config-provenance.test.ts \
             tests/editorial/ev-ops-08e-r8-preview-exception.test.ts \
             tests/editorial/ev-ops-08e-bound-fingerprint.test.ts \
+            tests/editorial/ev-ops-08f-operational-acceptance.test.ts \
             tests/editorial/publish-due-articles.test.ts \
             tests/editorial/r4a-unified-publishing.test.ts
 

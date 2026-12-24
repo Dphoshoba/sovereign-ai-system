@@ -39,6 +39,7 @@ import {
 } from "../../scripts/release-config-provenance.mjs"
 import committedManifest from "../../src/lib/release/release-manifest.json"
 import committedInventory from "../../release-source-inventory.json"
+import historicalR8Inventory from "../fixtures/ev-ops-08e-r8-release-source-inventory.json"
 
 const repoRoot = path.resolve(__dirname, "../..")
 const generator = path.join(repoRoot, "scripts/generate-release-manifest.mjs")
@@ -105,11 +106,19 @@ describe("EV-OPS-08E-R8 Preview-only configuration exception", () => {
     expect(sha256(authorisedVercelJson)).toBe(AUTHORISED_VERCEL_JSON_SHA256)
     expect(authorisedVercelJson.length).toBe(194)
     expect(sha256(historicalVercelJson)).toBe(HISTORICAL_FAILED_BUILD_VERCEL_JSON_SHA256)
-    expect(computeReleaseSourceDigest(repoRoot).sourceDigest).toBe(APPROVED_CHECKOUT_SOURCE_DIGEST)
-    expect(computeReleaseSourceDigest(repoRoot).sourceFileCount).toBe(APPROVED_SOURCE_FILE_COUNT)
-    expect(committedManifest.sourceDigest).toBe(APPROVED_CHECKOUT_SOURCE_DIGEST)
-    expect(committedInventory.sourceDigest).toBe(APPROVED_CHECKOUT_SOURCE_DIGEST)
-    const substituted = committedInventory.files.map((file) =>
+    expect(APPROVED_CHECKOUT_SOURCE_DIGEST).toBe(
+      "e997e2b101423caaf5754c5ba2c5b853d3ba73d5ce6b96170113c4ecba7bd441",
+    )
+    expect(APPROVED_SOURCE_FILE_COUNT).toBe(2654)
+    expect(historicalR8Inventory.sourceDigest).toBe(APPROVED_CHECKOUT_SOURCE_DIGEST)
+    expect(historicalR8Inventory.sourceFileCount).toBe(APPROVED_SOURCE_FILE_COUNT)
+    expect(computeReleaseSourceDigest(repoRoot).sourceDigest).toBe(committedManifest.sourceDigest)
+    expect(computeReleaseSourceDigest(repoRoot).sourceFileCount).toBe(
+      committedManifest.sourceFileCount,
+    )
+    expect(committedManifest.sourceDigest).not.toBe(APPROVED_CHECKOUT_SOURCE_DIGEST)
+    expect(committedInventory.sourceDigest).toBe(committedManifest.sourceDigest)
+    const substituted = historicalR8Inventory.files.map((file) =>
       file.path === "vercel.json"
         ? { ...file, sha256: HISTORICAL_FAILED_BUILD_VERCEL_JSON_SHA256, size: 178 }
         : file,

@@ -169,3 +169,7 @@ export {
   runControlledPreviewE2eSimulation,
   EIGHT_DESTINATION_NAMES,
 } from "./controlled-preview-e2e-sim"
+export {
+  buildLaptopIndependentYoutubePlan,
+  type LaptopIndependentYoutubePlan,
+} from "./laptop-independent-youtube"
