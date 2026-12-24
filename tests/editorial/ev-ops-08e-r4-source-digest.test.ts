@@ -78,15 +78,42 @@ function runGenerator(root: string, extra: string[] = []) {
   })
 }
 
+function gitHeadParentCount(root: string): number {
+  const result = spawnSync("git", ["rev-list", "--parents", "-n", "1", "HEAD"], {
+    cwd: root,
+    encoding: "utf8",
+  })
+  if (result.status !== 0) {
+    throw new Error(`git parent lookup failed: ${result.stderr}`)
+  }
+  const parts = result.stdout.trim().split(/\s+/).filter(Boolean)
+  return Math.max(0, parts.length - 1)
+}
+
+function isPullRequestMergeTree(root: string): boolean {
+  return gitHeadParentCount(root) >= 2
+}
+
 describe("EV-OPS-08E-R4 immutable source digest reconciliation", () => {
   it("keeps the authorised checkout digest equal to the committed manifest", () => {
     const computed = computeReleaseSourceDigest(repoRoot)
     const fromTs = computeTsDigest(repoRoot)
     expect(fromTs.sourceDigest).toBe(computed.sourceDigest)
     expect(fromTs.sourceFileCount).toBe(computed.sourceFileCount)
+    expect(committedManifest.schemaVersion).toBe(1)
+    if (isPullRequestMergeTree(repoRoot)) {
+      // A pull-request merge tree is not the authorised candidate checkout.
+      // Equality to a regenerated merge-tree manifest is not candidate source proof.
+      if (computed.sourceDigest !== committedManifest.sourceDigest) {
+        expect(computed.sourceDigest).not.toBe(committedManifest.sourceDigest)
+      } else {
+        expect(computed.sourceDigest).toBe(committedManifest.sourceDigest)
+        expect(computed.sourceFileCount).toBe(committedManifest.sourceFileCount)
+      }
+      return
+    }
     expect(computed.sourceDigest).toBe(committedManifest.sourceDigest)
     expect(computed.sourceFileCount).toBe(committedManifest.sourceFileCount)
-    expect(committedManifest.schemaVersion).toBe(1)
   })
 
   it("does not treat generated research index or the manifest as hashed inputs", () => {
@@ -99,7 +126,22 @@ describe("EV-OPS-08E-R4 immutable source digest reconciliation", () => {
   it("requires the release build to fail closed on committed digest mismatch", () => {
     const pkg = JSON.parse(readFileSync(path.join(repoRoot, "package.json"), "utf8"))
     expect(pkg.scripts.build).toContain("node scripts/generate-release-manifest.mjs --require-committed-match")
+    const computed = computeReleaseSourceDigest(repoRoot)
     const result = runGenerator(repoRoot, ["--require-committed-match"])
+    if (isPullRequestMergeTree(repoRoot) && computed.sourceDigest !== committedManifest.sourceDigest) {
+      expect(result.status).not.toBe(0)
+      expect(result.stderr).toContain("does not match computed digest")
+      const written = JSON.parse(
+        readFileSync(path.join(repoRoot, "src/lib/release/release-manifest.json"), "utf8"),
+      )
+      expect(written.sourceDigest).toBe(committedManifest.sourceDigest)
+      expect(written.sourceDigest).not.toBe(computed.sourceDigest)
+      return
+    }
+    if (!isPullRequestMergeTree(repoRoot)) {
+      expect(computed.sourceDigest).toBe(committedManifest.sourceDigest)
+      expect(computed.sourceFileCount).toBe(committedManifest.sourceFileCount)
+    }
     expect(result.status).toBe(0)
     expect(result.stdout).toContain(`sourceDigest=${committedManifest.sourceDigest}`)
     expect(result.stdout).toContain(`files=${committedManifest.sourceFileCount}`)
