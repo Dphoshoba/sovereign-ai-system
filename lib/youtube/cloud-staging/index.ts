@@ -173,3 +173,16 @@ export {
   buildLaptopIndependentYoutubePlan,
   type LaptopIndependentYoutubePlan,
 } from "./laptop-independent-youtube"
+export {
+  MockR2MediaStagingStore,
+  PREVIEW_R2_STAGING_FLAG,
+  isPreviewR2StagingArmed,
+  refuseLiveR2Provision,
+  MOCK_R2_DEFAULT_MAX_BYTES,
+  MOCK_R2_DEFAULT_CHUNK_BYTES,
+  type MockR2ObjectRecord,
+  type MockR2MultipartSession,
+  type MockR2AccessGrant,
+  type MockR2CleanupResult,
+  type MockR2ReconcileResult,
+} from "./mock-r2-staging"
