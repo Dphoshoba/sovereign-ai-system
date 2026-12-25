@@ -71,19 +71,19 @@ export default function DataDeletionPage() {
         <LegalUl>
           <li>
             Deauthorize:{" "}
-            <code>
+            <code style={{ overflowWrap: "break-word" }}>
               POST https://www.echoesandvisions.com/api/social/oauth/threads/deauthorize
             </code>
           </li>
           <li>
             Data deletion:{" "}
-            <code>
+            <code style={{ overflowWrap: "break-word" }}>
               POST https://www.echoesandvisions.com/api/social/oauth/threads/data-deletion
             </code>
           </li>
           <li>
             Status check:{" "}
-            <code>
+            <code style={{ overflowWrap: "break-word" }}>
               GET https://www.echoesandvisions.com/api/social/oauth/threads/data-deletion/status?code=YOUR_CODE
             </code>
           </li>
@@ -114,12 +114,13 @@ export default function DataDeletionPage() {
       <LegalSection title="YouTube / Google revocation and deletion">
         <LegalP>
           Echoes &amp; Visions uses YouTube API Services with the scopes{" "}
-          <code>youtube.upload</code> and <code>youtube.readonly</code>. To
-          revoke access:
+          <code>youtube.upload</code> and <code>youtube.readonly</code>.
+          Revocation, a user deletion request, and retention deadlines are
+          separate.
         </LegalP>
         <LegalUl>
           <li>
-            Open{" "}
+            To revoke access, open{" "}
             <a
               href="https://security.google.com/settings/security/permissions"
               style={{ color: "#e7c27d" }}
@@ -127,22 +128,32 @@ export default function DataDeletionPage() {
               Google security settings
             </a>{" "}
             and remove Echoes &amp; Visions access for the connected Google
-            account.
+            account. Revocation does not require a second deletion request.
           </li>
           <li>
-            After revocation, request deletion of stored YouTube OAuth tokens
-            and related operator channel identifiers by contacting the site
-            operator through the channels published for Echoes &amp; Visions, or
-            by following the privacy contact path on{" "}
-            <Link href="/privacy" style={{ color: "#e7c27d" }}>
-              /privacy
-            </Link>
-            .
+            After a Google security-settings revocation, stored YouTube API data
+            related to that grant must be deleted within 30 calendar days. This
+            website does not yet automatically detect that revocation or delete
+            stored YouTube OAuth material, channel identifiers, or other stored
+            Authorised Data. This page does not claim that those deletions
+            already happen automatically.
           </li>
           <li>
-            Revocation and deletion of stored operator credentials do not delete
-            videos already published on YouTube. Those videos remain subject to
-            YouTube&apos;s controls.
+            Separately, you may request deletion of stored YouTube operator data
+            by replying to an Echoes &amp; Visions newsletter email you received
+            and asking for that deletion. A deletion request is not required
+            for revocation, and revocation is not required for a deletion
+            request.
+          </li>
+          <li>
+            For a YouTube privacy question, use the same reply route and state
+            that you have a YouTube privacy question.
+          </li>
+          <li>
+            Deleting data stored by this application does not delete videos or
+            other data stored on YouTube. To delete data on YouTube, use a
+            YouTube application or an authorised client that can delete that
+            data.
           </li>
         </LegalUl>
       </LegalSection>
@@ -156,10 +167,9 @@ export default function DataDeletionPage() {
         <LegalP>
           To request removal of the stored email record itself (beyond
           unsubscribe), reply to a newsletter you received and ask for deletion of
-          your subscriber record, or contact the site operator through the channels
-          published for Echoes &amp; Visions. We do not claim an anonymous
-          self-serve hard-delete endpoint for newsletter rows beyond the
-          unsubscribe flow described here.
+          your subscriber record. We do not claim an anonymous self-serve
+          hard-delete endpoint for newsletter rows beyond the unsubscribe flow
+          described here.
         </LegalP>
       </LegalSection>
 
@@ -167,7 +177,9 @@ export default function DataDeletionPage() {
         <LegalP>
           If you need confirmation for newsletter record removal beyond
           unsubscribe, reply to an Echoes &amp; Visions newsletter email and
-          include the email address to delete. For Threads outcomes, keep the Meta
+          include the email address to delete. YouTube privacy questions and
+          YouTube deletion requests use the same reply route, as described in
+          the YouTube section above. For Threads outcomes, keep the Meta
           confirmation code and open the status URL returned by the data-deletion
           callback.
         </LegalP>

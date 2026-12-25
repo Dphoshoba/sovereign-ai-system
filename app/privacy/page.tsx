@@ -157,8 +157,23 @@ export default function PrivacyPage() {
           >
             Google security settings
           </a>
-          . After revocation, we stop using the revoked grant. Stored YouTube
-          OAuth tokens can then be deleted using the instructions at{" "}
+          . Revoking access there does not require a second deletion request.
+          After that revocation, we must stop using the revoked grant. This
+          website does not yet provide an in-client YouTube revoke control, and
+          it does not yet automatically detect a Google-settings revocation or
+          delete stored YouTube OAuth material. This page does not claim that
+          those deletions already happen automatically.
+        </LegalP>
+        <LegalP>
+          Separately from revocation, you may request deletion of stored YouTube
+          operator data related to you. Reply to an Echoes &amp; Visions
+          newsletter email you received and state that you are requesting
+          deletion of stored YouTube operator data. That reply is the contact
+          route for the deletion request. Deleting data stored by this
+          application does not delete videos or other data stored on YouTube. To
+          delete data on YouTube, use a YouTube application or an authorised
+          client that can delete that data. The related deletion instructions
+          are also published at{" "}
           <Link href="/data-deletion" style={{ color: "#e7c27d" }}>
             /data-deletion
           </Link>
@@ -202,11 +217,16 @@ export default function PrivacyPage() {
           Newsletter emails are retained while subscribed or until removed after an
           unsubscribe / deletion request. Revoked social tokens are cleared from
           the live integration config when a matching Meta callback succeeds.
-          YouTube OAuth tokens are retained while the operator connection remains
-          authorised, and are deleted after a completed revocation and deletion
-          request. Operational confirmation records for deletion requests may be
-          kept so we can show status for the confirmation code Meta returns to
-          the user.
+          YouTube OAuth tokens may be stored while the operator connection
+          remains authorised. Other stored YouTube Authorised Data that is not
+          in a longer-retention category must be deleted or refreshed within 30
+          calendar days. After a Google security-settings revocation, stored
+          YouTube API data related to that grant must be deleted within 30
+          calendar days. A separate user request to delete stored YouTube data
+          is not the same as revocation. This website does not yet automatically
+          complete those YouTube deletions. Operational confirmation records for
+          deletion requests may be kept so we can show status for the
+          confirmation code Meta returns to the user.
         </LegalP>
       </LegalSection>
 
@@ -258,12 +278,15 @@ export default function PrivacyPage() {
             .
           </li>
           <li>
-            YouTube / Google: revoke access in Google security settings, then
-            request deletion of stored YouTube OAuth tokens using{" "}
-            <Link href="/data-deletion" style={{ color: "#e7c27d" }}>
-              /data-deletion
-            </Link>
-            .
+            YouTube / Google privacy questions: reply to an Echoes &amp; Visions
+            newsletter email you received and state that you have a YouTube
+            privacy question. Revocation at Google security settings does not
+            require a deletion request.
+          </li>
+          <li>
+            YouTube / Google deletion requests: reply to an Echoes &amp; Visions
+            newsletter email you received and request deletion of stored YouTube
+            operator data. This is separate from revocation.
           </li>
         </LegalUl>
       </LegalSection>
