@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <LegalDoc title="Terms of Service" updated="11 December 2026">
+    <LegalDoc title="Terms of Service" updated="25 December 2026">
       <LegalSection title="Agreement">
         <LegalP>
           By using{" "}
@@ -71,6 +71,18 @@ export default function TermsPage() {
           <Link href="/data-deletion" style={{ color: "#e7c27d" }}>
             Data deletion instructions
           </Link>
+          .
+        </LegalP>
+      </LegalSection>
+
+      <LegalSection title="YouTube Terms of Service">
+        <LegalP>
+          Echoes &amp; Visions uses YouTube API Services to publish
+          operator-approved videos and to confirm the connected YouTube channel.
+          By using this YouTube API client, you agree to be bound by the{" "}
+          <a href="https://www.youtube.com/t/terms" style={{ color: "#e7c27d" }}>
+            YouTube Terms of Service
+          </a>
           .
         </LegalP>
       </LegalSection>
