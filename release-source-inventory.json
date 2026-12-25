@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "kind": "release-source-inventory",
-  "sourceDigest": "d5e749f752db98585e2255b05bca6a1767c13981aa346e758e608d048ef46198",
+  "sourceDigest": "8ec1defd3e4521fdb11e85555bff6e0c03f23009373f602e4736d23a4318846c",
   "sourceFileCount": 2672,
   "generatedArtifacts": [
     "src/lib/release/release-manifest.json",
@@ -11321,8 +11321,8 @@
     },
     {
       "path": "lib/youtube/cloud-auth/client-identity-comparison.ts",
-      "sha256": "3319d19e41d9223177d16093805618385bc692fbcc9284cb0221c25ba6313bff",
-      "size": 10360
+      "sha256": "eb561067f6c4af1bcc44f103f857ffd1e8aeb10b16089556b0660f40a8667e3e",
+      "size": 13844
     },
     {
       "path": "lib/youtube/cloud-auth/env-oauth-json.ts",
@@ -11331,8 +11331,8 @@
     },
     {
       "path": "lib/youtube/cloud-auth/index.ts",
-      "sha256": "1fe0b605fc4bb578972bc86dcda83243c8201496d8b5cd2ec206728306b2c025",
-      "size": 2024
+      "sha256": "7fc3ee906635059c30beec54f4f708b1a13022a18463a7c989dde90881bfb99c",
+      "size": 2086
     },
     {
       "path": "lib/youtube/cloud-auth/live-google-provider.ts",

@@ -67,5 +67,7 @@ export {
   clientIdFingerprint,
   type ClientIdentityComparison,
   type ClientIdentityComparisonInput,
+  type ClientIdentityVerdict,
+  type IdentityClassifications,
   type SanitisedClientIdentity,
 } from "./client-identity-comparison"

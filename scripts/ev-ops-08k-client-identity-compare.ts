@@ -1,10 +1,11 @@
 /**
- * EV-OPS-08K local read-only OAuth client identity comparison.
+ * EV-OPS-08K / 08K-R1 local read-only OAuth client identity comparison.
  *
  * Usage:
- *   npx tsx scripts/ev-ops-08k-client-identity-compare.ts --client PATH [--token PATH]
+ *   npx tsx scripts/ev-ops-08k-client-identity-compare.ts --client PATH --token PATH
  *
- * Prints MATCH or MISMATCH and sanitised identity fields only.
+ * Prints MATCH, MISMATCH, or UNVERIFIED and sanitised identity fields only.
+ * A paired MATCH requires positive client/token pairing evidence.
  * Does not print credentials, tokens, client secrets, or full client IDs.
  * Does not call Google or YouTube.
  * Does not use default credential paths.

@@ -55,18 +55,18 @@ function assertSanitised(output: string, clientJson: string, tokens?: string): v
 }
 
 describe("EV-OPS-08K local client identity comparison", () => {
-  it("returns MATCH for a Desktop client paired with the same token client", () => {
+  it("returns a paired MATCH only with positive client/token pairing evidence", () => {
     const clientJson = desktopClient()
     const tokens = tokenJson()
     const comparison = compareLocalClientIdentity({ clientJson, tokenJson: tokens })
     expect(comparison.result).toBe("MATCH")
-    expect(comparison.reason).toBeNull()
+    expect(comparison.classifications.localClientIdentity).toBe("MATCH")
+    expect(comparison.classifications.tokenPairing).toBe("MATCH")
+    expect(comparison.classifications.googleCloudProjectIdentity).toBe("UNVERIFIED")
+    expect(comparison.classifications.channelIdentity).toBe("UNKNOWN")
     expect(comparison.identity.observedClientType).toBe("Desktop")
-    expect(comparison.identity.observedClientKind).toBe("installed")
     expect(comparison.identity.clientTokenPaired).toBe(true)
-    expect(comparison.identity.clientIdFingerprint).toHaveLength(12)
     expect(comparison.identity.youtubeChannelConfirmed).toBe(false)
-    expect(comparison.identity.expectedClientName).toBe("Echoes & Visions")
     expect(clientIdentityExitCode(comparison)).toBe(0)
     assertSanitised(formatClientIdentityComparison(comparison), clientJson, tokens)
   })
@@ -79,12 +79,12 @@ describe("EV-OPS-08K local client identity comparison", () => {
         redirect_uris: ["http://localhost"],
       },
     })
-    const comparison = compareLocalClientIdentity({ clientJson })
+    const comparison = compareLocalClientIdentity({ clientJson, tokenJson: tokenJson() })
     expect(comparison.result).toBe("MISMATCH")
     expect(comparison.reason).toBe("client_kind_not_desktop")
-    expect(comparison.identity.observedClientType).toBe("Web")
+    expect(comparison.classifications.localClientIdentity).toBe("MISMATCH")
     expect(clientIdentityExitCode(comparison)).toBe(2)
-    assertSanitised(formatClientIdentityComparison(comparison), clientJson)
+    assertSanitised(formatClientIdentityComparison(comparison), clientJson, tokenJson())
   })
 
   it("returns MISMATCH when the token client is unpaired", () => {
@@ -93,38 +93,49 @@ describe("EV-OPS-08K local client identity comparison", () => {
     const comparison = compareLocalClientIdentity({ clientJson, tokenJson: tokens })
     expect(comparison.result).toBe("MISMATCH")
     expect(comparison.reason).toBe("token_client_unpaired")
+    expect(comparison.classifications.tokenPairing).toBe("MISMATCH")
     expect(comparison.identity.clientTokenPaired).toBe(false)
     assertSanitised(formatClientIdentityComparison(comparison), clientJson, tokens)
   })
 
   it("returns MISMATCH when a local client name is present and is not Echoes & Visions", () => {
     const clientJson = desktopClient({ client_name: "GWS CLI" })
-    const comparison = compareLocalClientIdentity({ clientJson })
+    const comparison = compareLocalClientIdentity({ clientJson, tokenJson: tokenJson() })
     expect(comparison.result).toBe("MISMATCH")
     expect(comparison.reason).toBe("local_client_name_mismatch")
-    expect(comparison.identity.localClientNameMatchesExpected).toBe(false)
-    assertSanitised(formatClientIdentityComparison(comparison), clientJson)
+    assertSanitised(formatClientIdentityComparison(comparison), clientJson, tokenJson())
   })
 
-  it("returns MATCH for a Desktop client when the token has no client_id", () => {
+  it("returns UNVERIFIED, never MATCH, when the token has no client_id", () => {
     const clientJson = desktopClient()
     const tokens = JSON.stringify({
       refresh_token: refreshToken,
       access_token: accessToken,
     })
     const comparison = compareLocalClientIdentity({ clientJson, tokenJson: tokens })
-    expect(comparison.result).toBe("MATCH")
+    expect(comparison.result).toBe("UNVERIFIED")
+    expect(comparison.result).not.toBe("MATCH")
+    expect(comparison.reason).toBe("token_client_id_absent")
+    expect(comparison.classifications.tokenPairing).toBe("UNVERIFIED")
     expect(comparison.identity.tokenClientIdPresent).toBe(false)
     expect(comparison.identity.clientTokenPaired).toBeNull()
+    expect(clientIdentityExitCode(comparison)).toBe(2)
     assertSanitised(formatClientIdentityComparison(comparison), clientJson, tokens)
   })
 
-  it("returns MISMATCH for missing or malformed client JSON", () => {
-    expect(compareLocalClientIdentity({}).result).toBe("MISMATCH")
-    expect(compareLocalClientIdentity({ clientJson: "{" }).reason).toBe("client_malformed")
+  it("returns UNVERIFIED for missing client JSON", () => {
+    const comparison = compareLocalClientIdentity({})
+    expect(comparison.result).toBe("UNVERIFIED")
+    expect(comparison.reason).toBe("client_absent")
+    expect(comparison.classifications.localClientIdentity).toBe("UNVERIFIED")
   })
 
-  it("prints only MATCH or MISMATCH from the CLI and does not read default credential files", () => {
+  it("returns MISMATCH for malformed client JSON", () => {
+    expect(compareLocalClientIdentity({ clientJson: "{" }).reason).toBe("client_malformed")
+    expect(compareLocalClientIdentity({ clientJson: "{" }).result).toBe("MISMATCH")
+  })
+
+  it("prints MATCH, MISMATCH, or UNVERIFIED from the CLI and does not read default credential files", () => {
     const dir = mkdtempSync(path.join(tmpdir(), "ev-ops-08k-identity-"))
     const clientPath = path.join(dir, "client.json")
     const tokenPath = path.join(dir, "token.json")
@@ -147,7 +158,7 @@ describe("EV-OPS-08K local client identity comparison", () => {
       encoding: "utf8",
     })
     expect(missing.status).toBe(2)
-    expect(JSON.parse(missing.stdout).result).toBe("MISMATCH")
+    expect(JSON.parse(missing.stdout).result).toBe("UNVERIFIED")
     expect(missing.stdout).not.toContain("credentials/youtube-oauth.json")
   })
 })

@@ -1,8 +1,9 @@
 /**
- * Local, read-only OAuth client identity comparison (EV-OPS-08K).
+ * Local, read-only OAuth client identity comparison (EV-OPS-08K / 08K-R1).
  *
- * Compares local client JSON with Director-confirmed non-secret identity.
- * Returns MATCH or MISMATCH plus sanitised identity fields only.
+ * Distinguishes local client identity, token pairing, Google Cloud project
+ * identity, and YouTube channel identity. A paired MATCH requires positive
+ * client/token pairing evidence. Missing pairing evidence is UNVERIFIED.
  * Never returns credentials, tokens, client secrets, or full client IDs.
  * Does not call Google or YouTube.
  */
@@ -17,11 +18,14 @@ export const DIRECTOR_CONFIRMED_PUBLISHING_STATUS = "Testing"
 export const DIRECTOR_CONFIRMED_USER_TYPE = "External"
 export const DIRECTOR_CONFIRMED_CLIENT_CREATED = "2026-05-24"
 export const DIRECTOR_CONFIRMED_SHARED_CLIENT_COUNT = 8
+export const PLANNED_DEDICATED_PROJECT_NAME = "Echoes & Visions"
 
 const GOOGLE_CLIENT_ID_SUFFIX = ".apps.googleusercontent.com"
 const FINGERPRINT_HEX_LENGTH = 12
 
-export type ClientIdentityVerdict = "MATCH" | "MISMATCH"
+export type ClientIdentityVerdict = "MATCH" | "MISMATCH" | "UNVERIFIED"
+export type IdentityClass = "MATCH" | "MISMATCH" | "UNVERIFIED"
+export type ChannelIdentityClass = "UNKNOWN"
 
 export type ClientIdentityReason =
   | "client_absent"
@@ -30,14 +34,25 @@ export type ClientIdentityReason =
   | "client_id_absent"
   | "client_id_format_unexpected"
   | "local_client_name_mismatch"
+  | "token_absent"
   | "token_malformed"
+  | "token_client_id_absent"
   | "token_client_unpaired"
+  | "project_id_absent"
   | "secret_or_identifier_would_leak"
+
+export type IdentityClassifications = {
+  localClientIdentity: IdentityClass
+  tokenPairing: IdentityClass
+  googleCloudProjectIdentity: IdentityClass
+  channelIdentity: ChannelIdentityClass
+}
 
 export type SanitisedClientIdentity = {
   expectedClientName: typeof DIRECTOR_CONFIRMED_OAUTH_CLIENT_NAME
   expectedClientType: typeof DIRECTOR_CONFIRMED_CLIENT_TYPE
   expectedCloudProjectName: typeof DIRECTOR_CONFIRMED_CLOUD_PROJECT_NAME
+  plannedDedicatedProjectName: typeof PLANNED_DEDICATED_PROJECT_NAME
   expectedBranding: typeof DIRECTOR_CONFIRMED_OAUTH_BRANDING
   expectedPublishingStatus: typeof DIRECTOR_CONFIRMED_PUBLISHING_STATUS
   expectedUserType: typeof DIRECTOR_CONFIRMED_USER_TYPE
@@ -48,6 +63,7 @@ export type SanitisedClientIdentity = {
   clientIdPresent: boolean
   clientIdGoogleFormat: boolean
   clientIdFingerprint: string | null
+  tokenClientIdFingerprint: string | null
   projectIdPresent: boolean
   localClientNamePresent: boolean
   localClientNameMatchesExpected: boolean | null
@@ -55,7 +71,7 @@ export type SanitisedClientIdentity = {
   tokenClientIdPresent: boolean
   clientTokenPaired: boolean | null
   consoleNameLocallyObservable: boolean
-  consoleProjectLocallyObservable: boolean
+  consoleProjectLocallyObservable: false
   brandingLocallyObservable: false
   publishingStatusLocallyObservable: false
   youtubeChannelConfirmed: false
@@ -64,6 +80,7 @@ export type SanitisedClientIdentity = {
 export type ClientIdentityComparison = {
   result: ClientIdentityVerdict
   reason: ClientIdentityReason | null
+  classifications: IdentityClassifications
   identity: SanitisedClientIdentity
 }
 
@@ -119,6 +136,7 @@ function emptyIdentity(): SanitisedClientIdentity {
     expectedClientName: DIRECTOR_CONFIRMED_OAUTH_CLIENT_NAME,
     expectedClientType: DIRECTOR_CONFIRMED_CLIENT_TYPE,
     expectedCloudProjectName: DIRECTOR_CONFIRMED_CLOUD_PROJECT_NAME,
+    plannedDedicatedProjectName: PLANNED_DEDICATED_PROJECT_NAME,
     expectedBranding: DIRECTOR_CONFIRMED_OAUTH_BRANDING,
     expectedPublishingStatus: DIRECTOR_CONFIRMED_PUBLISHING_STATUS,
     expectedUserType: DIRECTOR_CONFIRMED_USER_TYPE,
@@ -129,6 +147,7 @@ function emptyIdentity(): SanitisedClientIdentity {
     clientIdPresent: false,
     clientIdGoogleFormat: false,
     clientIdFingerprint: null,
+    tokenClientIdFingerprint: null,
     projectIdPresent: false,
     localClientNamePresent: false,
     localClientNameMatchesExpected: null,
@@ -140,6 +159,15 @@ function emptyIdentity(): SanitisedClientIdentity {
     brandingLocallyObservable: false,
     publishingStatusLocallyObservable: false,
     youtubeChannelConfirmed: false,
+  }
+}
+
+function emptyClassifications(): IdentityClassifications {
+  return {
+    localClientIdentity: "UNVERIFIED",
+    tokenPairing: "UNVERIFIED",
+    googleCloudProjectIdentity: "UNVERIFIED",
+    channelIdentity: "UNKNOWN",
   }
 }
 
@@ -183,15 +211,22 @@ export function comparisonOutputLeaksSecrets(
 function finish(
   result: ClientIdentityVerdict,
   reason: ClientIdentityReason | null,
+  classifications: IdentityClassifications,
   identity: SanitisedClientIdentity,
   input: ClientIdentityComparisonInput,
 ): ClientIdentityComparison {
-  const comparison = { result, reason, identity }
+  const comparison = { result, reason, classifications, identity }
   const serialised = JSON.stringify(comparison)
   if (comparisonOutputLeaksSecrets(serialised, input.clientJson, input.tokenJson)) {
     return {
       result: "MISMATCH",
       reason: "secret_or_identifier_would_leak",
+      classifications: {
+        localClientIdentity: "MISMATCH",
+        tokenPairing: "UNVERIFIED",
+        googleCloudProjectIdentity: "UNVERIFIED",
+        channelIdentity: "UNKNOWN",
+      },
       identity: {
         ...emptyIdentity(),
         tokenSupplied: identity.tokenSupplied,
@@ -203,26 +238,32 @@ function finish(
 
 /**
  * Compare local OAuth JSON with the Director-confirmed Desktop client.
- * MATCH means the local file is a Desktop Google client and, when a token
- * client_id is present, that token is paired with the same client.
- * MATCH is not YouTube channel confirmation and does not prove Console
- * branding, publishing status, or project display name from the JSON file.
+ *
+ * Overall MATCH is a paired MATCH: local Desktop client identity MATCH and
+ * positive token client_id pairing MATCH. Missing token, missing token
+ * client_id, or any other absent pairing evidence is UNVERIFIED, never MATCH.
+ * Google Cloud project identity stays UNVERIFIED from local JSON because the
+ * Console display name is not in the downloaded client file. Channel identity
+ * stays UNKNOWN. This tool never confirms a YouTube channel.
  */
 export function compareLocalClientIdentity(
   input: ClientIdentityComparisonInput,
 ): ClientIdentityComparison {
   const identity = emptyIdentity()
+  const classifications = emptyClassifications()
   const clientParsed = parseObject(input.clientJson)
   const tokenSupplied = input.tokenJson != null && input.tokenJson.trim() !== ""
   identity.tokenSupplied = tokenSupplied
 
   if (clientParsed === "absent") {
-    return finish("MISMATCH", "client_absent", identity, input)
+    classifications.localClientIdentity = "UNVERIFIED"
+    return finish("UNVERIFIED", "client_absent", classifications, identity, input)
   }
   if (clientParsed === "malformed") {
     identity.observedClientKind = "unknown"
     identity.observedClientType = "unknown"
-    return finish("MISMATCH", "client_malformed", identity, input)
+    classifications.localClientIdentity = "MISMATCH"
+    return finish("MISMATCH", "client_malformed", classifications, identity, input)
   }
 
   const { kind, block } = clientBlock(clientParsed)
@@ -240,35 +281,80 @@ export function compareLocalClientIdentity(
   identity.consoleNameLocallyObservable = localName !== null
   identity.localClientNameMatchesExpected =
     localName === null ? null : localName === DIRECTOR_CONFIRMED_OAUTH_CLIENT_NAME
-  identity.consoleProjectLocallyObservable = false
-
-  if (tokenSupplied) {
-    const tokenParsed = parseObject(input.tokenJson)
-    if (tokenParsed === "malformed" || tokenParsed === "absent") {
-      return finish("MISMATCH", "token_malformed", identity, input)
-    }
-    identity.tokenClientIdPresent = presentString(tokenParsed.client_id)
-    if (identity.tokenClientIdPresent && identity.clientIdPresent) {
-      identity.clientTokenPaired = tokenParsed.client_id === block.client_id
-    }
-  }
 
   if (kind !== "installed") {
-    return finish("MISMATCH", "client_kind_not_desktop", identity, input)
+    classifications.localClientIdentity = "MISMATCH"
+  } else if (!identity.clientIdPresent) {
+    classifications.localClientIdentity = "UNVERIFIED"
+  } else if (!identity.clientIdGoogleFormat) {
+    classifications.localClientIdentity = "MISMATCH"
+  } else if (identity.localClientNameMatchesExpected === false) {
+    classifications.localClientIdentity = "MISMATCH"
+  } else {
+    classifications.localClientIdentity = "MATCH"
   }
-  if (!identity.clientIdPresent) {
-    return finish("MISMATCH", "client_id_absent", identity, input)
+
+  classifications.googleCloudProjectIdentity = "UNVERIFIED"
+  classifications.channelIdentity = "UNKNOWN"
+
+  if (!tokenSupplied) {
+    classifications.tokenPairing = "UNVERIFIED"
+  } else {
+    const tokenParsed = parseObject(input.tokenJson)
+    if (tokenParsed === "malformed" || tokenParsed === "absent") {
+      classifications.tokenPairing = "UNVERIFIED"
+      if (classifications.localClientIdentity === "MISMATCH") {
+        return finish(
+          "MISMATCH",
+          kind !== "installed"
+            ? "client_kind_not_desktop"
+            : identity.localClientNameMatchesExpected === false
+              ? "local_client_name_mismatch"
+              : "client_id_format_unexpected",
+          classifications,
+          identity,
+          input,
+        )
+      }
+      return finish("UNVERIFIED", "token_malformed", classifications, identity, input)
+    }
+    identity.tokenClientIdPresent = presentString(tokenParsed.client_id)
+    identity.tokenClientIdFingerprint = identity.tokenClientIdPresent
+      ? clientIdFingerprint(String(tokenParsed.client_id))
+      : null
+    if (identity.tokenClientIdPresent && identity.clientIdPresent) {
+      identity.clientTokenPaired = tokenParsed.client_id === block.client_id
+      classifications.tokenPairing = identity.clientTokenPaired ? "MATCH" : "MISMATCH"
+    } else {
+      classifications.tokenPairing = "UNVERIFIED"
+    }
   }
-  if (!identity.clientIdGoogleFormat) {
-    return finish("MISMATCH", "client_id_format_unexpected", identity, input)
+
+  if (classifications.localClientIdentity === "MISMATCH") {
+    const reason: ClientIdentityReason =
+      kind !== "installed"
+        ? "client_kind_not_desktop"
+        : identity.localClientNameMatchesExpected === false
+          ? "local_client_name_mismatch"
+          : "client_id_format_unexpected"
+    return finish("MISMATCH", reason, classifications, identity, input)
   }
-  if (identity.localClientNameMatchesExpected === false) {
-    return finish("MISMATCH", "local_client_name_mismatch", identity, input)
+  if (classifications.tokenPairing === "MISMATCH") {
+    return finish("MISMATCH", "token_client_unpaired", classifications, identity, input)
   }
-  if (identity.clientTokenPaired === false) {
-    return finish("MISMATCH", "token_client_unpaired", identity, input)
+  if (classifications.localClientIdentity !== "MATCH") {
+    return finish("UNVERIFIED", "client_id_absent", classifications, identity, input)
   }
-  return finish("MATCH", null, identity, input)
+  if (!tokenSupplied) {
+    return finish("UNVERIFIED", "token_absent", classifications, identity, input)
+  }
+  if (!identity.tokenClientIdPresent) {
+    return finish("UNVERIFIED", "token_client_id_absent", classifications, identity, input)
+  }
+  if (classifications.tokenPairing !== "MATCH") {
+    return finish("UNVERIFIED", "token_client_id_absent", classifications, identity, input)
+  }
+  return finish("MATCH", null, classifications, identity, input)
 }
 
 export function formatClientIdentityComparison(comparison: ClientIdentityComparison): string {
