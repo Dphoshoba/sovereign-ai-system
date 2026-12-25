@@ -23,8 +23,36 @@ function parseRecord(raw: string | undefined): Record<string, unknown> {
   return parsed as Record<string, unknown>
 }
 
-function classifyProviderError(error: unknown): "invalid_grant" | "insufficient_permission" | "provider_error" {
-  const text = error instanceof Error ? error.message : ""
+export type ClassifiedGoogleAuthError =
+  | "invalid_grant"
+  | "revoked_credentials"
+  | "insufficient_permission"
+  | "provider_error"
+
+function errorText(error: unknown): string {
+  const parts: string[] = []
+  if (error instanceof Error) parts.push(error.message)
+  if (error && typeof error === "object") {
+    const record = error as {
+      message?: unknown
+      response?: { data?: { error?: unknown; error_description?: unknown } }
+    }
+    if (typeof record.message === "string") parts.push(record.message)
+    const data = record.response?.data
+    if (typeof data?.error === "string") parts.push(data.error)
+    if (typeof data?.error_description === "string") parts.push(data.error_description)
+  }
+  return parts.join(" ")
+}
+
+/**
+ * Classify a Google OAuth or YouTube error without returning the raw payload.
+ * Google uses invalid_grant for expired and revoked refresh tokens. When the
+ * provider text names revocation, the class is revoked_credentials.
+ */
+export function classifyGoogleAuthError(error: unknown): ClassifiedGoogleAuthError {
+  const text = errorText(error)
+  if (/revoked/i.test(text)) return "revoked_credentials"
   if (/invalid_grant/i.test(text)) return "invalid_grant"
   const status =
     typeof error === "object" && error && "code" in error
@@ -35,6 +63,10 @@ function classifyProviderError(error: unknown): "invalid_grant" | "insufficient_
   if (status === 401 || status === 403) return "insufficient_permission"
   if (/insufficient|forbidden|unauthorized/i.test(text)) return "insufficient_permission"
   return "provider_error"
+}
+
+function classifyProviderError(error: unknown): ClassifiedGoogleAuthError {
+  return classifyGoogleAuthError(error)
 }
 
 export function createLiveGoogleAuthProvider(
@@ -100,7 +132,10 @@ export function createLiveGoogleAuthProvider(
         const code = classifyProviderError(error)
         return {
           ok: false as const,
-          code: code === "invalid_grant" ? "provider_error" : code,
+          code:
+            code === "invalid_grant" || code === "revoked_credentials"
+              ? "provider_error"
+              : code,
         }
       }
     },
