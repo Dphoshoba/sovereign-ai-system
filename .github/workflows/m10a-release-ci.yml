@@ -31,6 +31,8 @@ jobs:
         run: npx tsc --noEmit
       - name: Lint atlas surfaces (hard gate)
         run: ./node_modules/.bin/eslint content/biblical-atlas tests/biblical-atlas app/biblical-atlas components/biblical-atlas lib/biblical-atlas scripts/atlas
+      - name: Public-site YouTube compliance pages
+        run: npx vitest run tests/editorial/ev-ops-08k-r4-website-compliance.test.ts
 
   b12-full-suite:
     runs-on: ubuntu-latest

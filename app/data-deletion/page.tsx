@@ -9,19 +9,20 @@ import LegalDoc, {
 export const metadata: Metadata = {
   title: "User Data Deletion Instructions | Echoes & Visions",
   description:
-    "How to request deletion of Echoes & Visions data related to Threads/Meta connections and newsletter subscriptions.",
+    "How to request deletion of Echoes & Visions data related to Threads/Meta connections, YouTube/Google operator credentials, and newsletter subscriptions.",
 }
 
 export default function DataDeletionPage() {
   return (
-    <LegalDoc title="User Data Deletion Instructions" updated="11 December 2026">
+    <LegalDoc title="User Data Deletion Instructions" updated="25 December 2026">
       <LegalSection title="Purpose">
         <LegalP>
           This page explains how to request deletion of personal data associated
-          with Echoes &amp; Visions, including Meta Threads connections used by our
-          publishing integration. It is the human-readable instructions URL for
-          Meta app settings. It is separate from Meta&apos;s automated callback
-          endpoints listed below.
+          with Echoes &amp; Visions, including Meta Threads connections and
+          YouTube / Google operator credentials used by our publishing
+          integration. It is the human-readable instructions URL for Meta app
+          settings. It is separate from Meta&apos;s automated callback endpoints
+          listed below.
         </LegalP>
       </LegalSection>
 
@@ -106,6 +107,42 @@ export default function DataDeletionPage() {
           <li>
             Facebook Page or YouTube operator credentials, unless a separate
             disconnect or deletion process is completed for those integrations.
+          </li>
+        </LegalUl>
+      </LegalSection>
+
+      <LegalSection title="YouTube / Google revocation and deletion">
+        <LegalP>
+          Echoes &amp; Visions uses YouTube API Services with the scopes{" "}
+          <code>youtube.upload</code> and <code>youtube.readonly</code>. To
+          revoke access:
+        </LegalP>
+        <LegalUl>
+          <li>
+            Open{" "}
+            <a
+              href="https://security.google.com/settings/security/permissions"
+              style={{ color: "#e7c27d" }}
+            >
+              Google security settings
+            </a>{" "}
+            and remove Echoes &amp; Visions access for the connected Google
+            account.
+          </li>
+          <li>
+            After revocation, request deletion of stored YouTube OAuth tokens
+            and related operator channel identifiers by contacting the site
+            operator through the channels published for Echoes &amp; Visions, or
+            by following the privacy contact path on{" "}
+            <Link href="/privacy" style={{ color: "#e7c27d" }}>
+              /privacy
+            </Link>
+            .
+          </li>
+          <li>
+            Revocation and deletion of stored operator credentials do not delete
+            videos already published on YouTube. Those videos remain subject to
+            YouTube&apos;s controls.
           </li>
         </LegalUl>
       </LegalSection>

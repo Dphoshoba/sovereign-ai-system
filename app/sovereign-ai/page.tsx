@@ -43,16 +43,27 @@ export default function SovereignAIPage() {
           <div className="hidden gap-6 text-sm text-white/70 md:flex">
             <a href="#video">Video</a>
             <a href="#framework">Framework</a>
+            <a href="#youtube">YouTube</a>
             <a href="#download">Download</a>
             <a href="#newsletter">Newsletter</a>
+            <Link href="/privacy">Privacy</Link>
+            <Link href="/terms">Terms</Link>
           </div>
 
-          <a
-            href="#download"
-            className="rounded-full bg-white px-5 py-2 text-sm font-semibold text-black"
-          >
-            Get Template
-          </a>
+          <div className="flex items-center gap-3 text-sm">
+            <Link href="/privacy" className="text-white/70 hover:text-white md:hidden">
+              Privacy
+            </Link>
+            <Link href="/terms" className="text-white/70 hover:text-white md:hidden">
+              Terms
+            </Link>
+            <a
+              href="#download"
+              className="rounded-full bg-white px-5 py-2 text-sm font-semibold text-black"
+            >
+              Get Template
+            </a>
+          </div>
         </div>
       </nav>
 
@@ -260,8 +271,55 @@ export default function SovereignAIPage() {
         </div>
       </section>
 
+      <section id="youtube" className="border-t border-white/10 bg-white/[0.03]">
+        <div className="mx-auto max-w-4xl px-6 py-20">
+          <p className="mb-4 text-sm uppercase tracking-[0.3em] text-white/40">
+            Echoes &amp; Visions
+          </p>
+          <h2 className="text-3xl font-bold md:text-4xl">
+            YouTube publication for Bible teachings and reflections
+          </h2>
+          <p className="mt-5 leading-8 text-white/70">
+            Echoes &amp; Visions publishes Bible teachings, reflections, and
+            related articles on this website. After operator approval, the same
+            work can also be published on the Echoes &amp; Visions YouTube
+            channel. The site uses YouTube API Services so an authorised
+            operator can upload approved videos and confirm the connected
+            channel. Public readers are not asked to connect a YouTube account.
+          </p>
+          <p className="mt-4 leading-8 text-white/70">
+            Read the{" "}
+            <Link href="/blog" className="text-white underline underline-offset-4">
+              published articles
+            </Link>
+            , the{" "}
+            <Link href="/privacy" className="text-white underline underline-offset-4">
+              Privacy Policy
+            </Link>
+            , and the{" "}
+            <Link href="/terms" className="text-white underline underline-offset-4">
+              Terms of Service
+            </Link>
+            .
+          </p>
+        </div>
+      </section>
+
       <footer className="border-t border-white/10 px-6 py-10 text-center text-sm text-white/45">
-        © {new Date().getFullYear()} Echoes & Visions. Governed Intelligence for Human Flourishing.
+        <p>
+          © {new Date().getFullYear()} Echoes & Visions. Governed Intelligence for Human Flourishing.
+        </p>
+        <p className="mt-4 flex flex-wrap items-center justify-center gap-4">
+          <Link href="/privacy" className="text-white/70 hover:text-white">
+            Privacy Policy
+          </Link>
+          <Link href="/terms" className="text-white/70 hover:text-white">
+            Terms of Service
+          </Link>
+          <Link href="/data-deletion" className="text-white/70 hover:text-white">
+            Data deletion
+          </Link>
+        </p>
       </footer>
     </main>
   )

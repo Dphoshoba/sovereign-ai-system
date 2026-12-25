@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <LegalDoc title="Privacy Policy" updated="11 December 2026">
+    <LegalDoc title="Privacy Policy" updated="25 December 2026">
       <LegalSection title="Who we are">
         <LegalP>
           This policy describes how Echoes &amp; Visions (&quot;we&quot;, &quot;us&quot;)
@@ -50,9 +50,18 @@ export default function PrivacyPage() {
             Facebook Page publishing may store user and Page tokens and selected
             Page metadata under scopes such as{" "}
             <code>pages_show_list</code>, <code>pages_manage_posts</code>, and{" "}
-            <code>pages_read_engagement</code>. YouTube OAuth material used by the
-            local media worker is stored as operator credentials for that worker,
-            not as public reader data.
+            <code>pages_read_engagement</code>. YouTube API Services store
+            operator OAuth material for the connected YouTube channel, not as
+            public reader data. The requested YouTube scopes are{" "}
+            <code>youtube.upload</code> (
+            <code style={{ overflowWrap: "break-word" }}>
+              https://www.googleapis.com/auth/youtube.upload
+            </code>
+            ) and <code>youtube.readonly</code> (
+            <code style={{ overflowWrap: "break-word" }}>
+              https://www.googleapis.com/auth/youtube.readonly
+            </code>
+            ).
           </li>
           <li>
             <strong>Operational logs.</strong> We may record operational events and
@@ -103,6 +112,70 @@ export default function PrivacyPage() {
         </LegalP>
       </LegalSection>
 
+      <LegalSection title="YouTube API Services and Google user data">
+        <LegalP>
+          Echoes &amp; Visions uses YouTube API Services so an authorised
+          operator can publish approved videos to the Echoes &amp; Visions
+          YouTube channel and confirm that channel. This application accesses
+          Google user data only for that operator-connected YouTube publication
+          function.
+        </LegalP>
+        <LegalP>Depending on the connected operator grant, we may access, use, store, or share:</LegalP>
+        <LegalUl>
+          <li>
+            OAuth access and refresh tokens, token expiry, and the granted
+            scopes <code>youtube.upload</code> and <code>youtube.readonly</code>.
+          </li>
+          <li>
+            YouTube channel identifiers and public channel title needed to
+            confirm the destination channel before publication.
+          </li>
+          <li>
+            Video metadata and upload status for operator-approved publication
+            jobs.
+          </li>
+        </LegalUl>
+        <LegalP>
+          We use this Google user data only to provide, secure, and audit the
+          YouTube publication features described here. We do not sell Google
+          user data. We do not use Google user data for advertising. We do not
+          transfer Google user data except as needed to operate YouTube API
+          Services, to secure the service, or to comply with law.
+        </LegalP>
+        <LegalP>
+          Google&apos;s handling of Google account data is described in the{" "}
+          <a
+            href="https://www.google.com/policies/privacy"
+            style={{ color: "#e7c27d" }}
+          >
+            Google Privacy Policy
+          </a>
+          . You can revoke Echoes &amp; Visions access to your Google account at{" "}
+          <a
+            href="https://security.google.com/settings/security/permissions"
+            style={{ color: "#e7c27d" }}
+          >
+            Google security settings
+          </a>
+          . After revocation, we stop using the revoked grant. Stored YouTube
+          OAuth tokens can then be deleted using the instructions at{" "}
+          <Link href="/data-deletion" style={{ color: "#e7c27d" }}>
+            /data-deletion
+          </Link>
+          .
+        </LegalP>
+        <LegalP>
+          Use of information received from Google APIs adheres to the{" "}
+          <a
+            href="https://developers.google.com/terms/api-services-user-data-policy"
+            style={{ color: "#e7c27d" }}
+          >
+            Google API Services User Data Policy
+          </a>
+          , including the Limited Use requirements.
+        </LegalP>
+      </LegalSection>
+
       <LegalSection title="Threads / Meta social data">
         <LegalP>
           Threads OAuth is used so Echoes &amp; Visions can identify the connected
@@ -129,8 +202,11 @@ export default function PrivacyPage() {
           Newsletter emails are retained while subscribed or until removed after an
           unsubscribe / deletion request. Revoked social tokens are cleared from
           the live integration config when a matching Meta callback succeeds.
-          Operational confirmation records for deletion requests may be kept so we
-          can show status for the confirmation code Meta returns to the user.
+          YouTube OAuth tokens are retained while the operator connection remains
+          authorised, and are deleted after a completed revocation and deletion
+          request. Operational confirmation records for deletion requests may be
+          kept so we can show status for the confirmation code Meta returns to
+          the user.
         </LegalP>
       </LegalSection>
 
@@ -140,6 +216,16 @@ export default function PrivacyPage() {
           <li>
             Disconnect Threads via Meta&apos;s app settings (triggers our
             deauthorize callback when configured and deployed).
+          </li>
+          <li>
+            Revoke YouTube / Google access at{" "}
+            <a
+              href="https://security.google.com/settings/security/permissions"
+              style={{ color: "#e7c27d" }}
+            >
+              Google security settings
+            </a>
+            .
           </li>
           <li>
             Request data deletion using the instructions at{" "}
@@ -166,6 +252,14 @@ export default function PrivacyPage() {
             Threads / Meta: use Meta&apos;s in-app remove-app / data-deletion
             controls for this application (triggers our signed callbacks), or
             follow{" "}
+            <Link href="/data-deletion" style={{ color: "#e7c27d" }}>
+              /data-deletion
+            </Link>
+            .
+          </li>
+          <li>
+            YouTube / Google: revoke access in Google security settings, then
+            request deletion of stored YouTube OAuth tokens using{" "}
             <Link href="/data-deletion" style={{ color: "#e7c27d" }}>
               /data-deletion
             </Link>
