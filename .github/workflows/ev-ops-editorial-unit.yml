@@ -1,0 +1,77 @@
+# EV-OPS-08C-V — Isolated editorial unit CI for draft cursor/* work.
+# No deploy jobs. No Production secrets. Missing Actions ≠ PASS historically
+# because only gamma-ci.yml targeted the gamma branch; this workflow closes
+# that gap for PR unit evidence on main-targeted PRs and cursor pushes.
+name: EV-OPS editorial unit
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - "cursor/**"
+
+concurrency:
+  group: ev-ops-editorial-unit-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  editorial-unit:
+    name: Editorial vitest + tsc
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          # Match package engines (≥22 for unpdf / prisma streams local).
+          node-version: "22.x"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate Prisma client
+        # publish-due-articles suite imports @prisma/client; without generate,
+        # CI fails with Cannot find module '.prisma/client/default'.
+        run: npx prisma generate
+
+      - name: Generate release manifest from checked-out source
+        # pull_request checkouts are merge refs. The committed branch-tip
+        # digest is not the digest of that merged tree.
+        run: node scripts/generate-release-manifest.mjs
+
+      - name: Editorial unit suites (mocked; no live providers)
+        env:
+          NODE_OPTIONS: --max-old-space-size=8192
+          # CI placeholders only — not Production credentials.
+          NEXT_PUBLIC_SUPABASE_URL: https://ci-build-placeholder.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-build-placeholder-anon-key-not-a-secret
+        run: |
+          npx vitest run \
+            tests/editorial/ev-ops-08a-foundation.test.ts \
+            tests/editorial/ev-ops-08b-integration.test.ts \
+            tests/editorial/ev-ops-08c-pre.test.ts \
+            tests/editorial/ev-ops-08c-yt-staging.test.ts \
+            tests/editorial/ev-ops-08c-v.test.ts \
+            tests/editorial/ev-ops-08c-v2.test.ts \
+            tests/editorial/ev-ops-08c-activation.test.ts \
+            tests/editorial/ev-ops-08c-controlled-preview.test.ts \
+            tests/editorial/ev-ops-08c-r1-hardening.test.ts \
+            tests/editorial/ev-ops-08e-preview-identity.test.ts \
+            tests/editorial/ev-ops-08e-source-provenance.test.ts \
+            tests/editorial/ev-ops-08e-r1-runtime-evidence.test.ts \
+            tests/editorial/ev-ops-08e-r3-packaged-runtime.test.ts \
+            tests/editorial/ev-ops-08e-r4-source-digest.test.ts \
+            tests/editorial/ev-ops-08e-bound-fingerprint.test.ts \
+            tests/editorial/publish-due-articles.test.ts \
+            tests/editorial/r4a-unified-publishing.test.ts
+
+      - name: Typecheck
+        env:
+          NODE_OPTIONS: --max-old-space-size=8192
+        run: npx tsc --noEmit -p tsconfig.json

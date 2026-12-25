@@ -23,6 +23,24 @@ export function isNonResearchNavigationUrl(url: string): boolean {
   }
 }
 
+/**
+ * Named predicate for the closing website invitation (homepage / apex twin).
+ * Permanent form of the promotional exclusion; /blog/{slug} citations stay sources.
+ */
+export function isPromotionalSiteInvitationUrl(url: string): boolean {
+  try {
+    const parsed = new URL(url)
+    const host = parsed.hostname.toLowerCase()
+    if (host !== "www.echoesandvisions.com" && host !== "echoesandvisions.com") {
+      return false
+    }
+    const path = parsed.pathname === "" ? "/" : parsed.pathname
+    return path === "/" || path === ""
+  } catch {
+    return false
+  }
+}
+
 export type StoredArticleSource = {
   title?: string | null
   url?: string | null
@@ -67,6 +85,7 @@ export function extractArticleSourceLinks(input: {
   const add = (source: SourceRecord) => {
     const url = stripTrailingPunctuation(source.url.trim())
     if (!isUsableSourceUrl(url, input.featuredImage)) return
+    if (isPromotionalSiteInvitationUrl(url)) return
     if (isNonResearchNavigationUrl(url)) return
     if (seen.has(url)) return
     seen.add(url)

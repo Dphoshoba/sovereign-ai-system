@@ -4,9 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "node --max-old-space-size=8192 ./node_modules/next/dist/bin/next dev --webpack",
-    "build": "prisma generate && tsx scripts/generate-research-index.ts && node --max-old-space-size=8192 ./node_modules/next/dist/bin/next build",
+    "build": "prisma generate && tsx scripts/generate-research-index.ts && node scripts/generate-release-manifest.mjs --require-committed-match && node --max-old-space-size=8192 ./node_modules/next/dist/bin/next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
@@ -76,9 +76,10 @@
     "resend": "^6.12.3",
     "sharp": "^0.34.5",
     "srt-parser-2": "^1.2.3",
+    "tus-js-client": "^4.3.1",
     "twitter-api-v2": "^1.29.0",
-    "zod": "^4.1.13",
-    "unpdf": "1.8.1"
+    "unpdf": "1.8.1",
+    "zod": "^4.1.13"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",

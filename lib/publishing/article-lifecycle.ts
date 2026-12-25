@@ -3,6 +3,12 @@ import {
   publicBodyPublicationBlockReason,
   researchPublicationBlockReason,
 } from "./publication-guard";
+import { websiteInvitationGateReason } from "../editorial/website-invitation";
+import {
+  boundScheduleReviewNoteCreateData,
+  isBoundSchedulePersistenceEnabled,
+  type BoundSchedulePersistInput,
+} from "./bound-schedule";
 import { resolveArticleAuditState } from "../research/current-article-audit";
 import { computeArticleAuditFingerprint } from "../research/article-audit-fingerprint";
 import { parseArticleAuditAssociation } from "../research/article-audit-association";
@@ -126,6 +132,20 @@ export type ArticleLifecycleInput = {
   now?: Date;
   requireDueAt?: Date;
   queueId?: string;
+  /**
+   * When set and bound-schedule persistence is enabled (env flag or
+   * persistBoundSchedule=true), writes an append-only bound-schedule note
+   * inside the same schedule transaction.
+   */
+  boundSchedule?: Omit<BoundSchedulePersistInput, "articleId" | "scheduledFor" | "boundBy"> & {
+    destinations: string[];
+    contentFingerprint: string;
+    packageFingerprint: string;
+    adelaideWallClock?: string;
+    note?: string;
+  };
+  /** Explicit override to persist bound-schedule even when env flag is off (tests / Preview). */
+  persistBoundSchedule?: boolean;
 };
 
 export type ArticleLifecycleFailure = {
@@ -137,6 +157,7 @@ export type ArticleLifecycleFailure = {
     | "stale_audit"
     | "research_not_publishable"
     | "public_body_leak"
+    | "website_invitation"
     | "not_due"
     | "published_immutable";
   error: string;
@@ -310,6 +331,11 @@ export async function transitionArticleLifecycle(
         return failure("public_body_leak", approveBodyLeak);
       }
 
+      const approveInvitation = websiteInvitationGateReason(article.content);
+      if (approveInvitation) {
+        return failure("website_invitation", approveInvitation);
+      }
+
       const updated = await tx.article.update({
         where: { id: article.id },
         data: {
@@ -370,6 +396,11 @@ export async function transitionArticleLifecycle(
       if (publishBodyLeak) {
         return failure("public_body_leak", publishBodyLeak);
       }
+
+      const publishInvitation = websiteInvitationGateReason(article.content);
+      if (publishInvitation) {
+        return failure("website_invitation", publishInvitation);
+      }
     }
 
     if (input.transition === "schedule") {
@@ -384,6 +415,27 @@ export async function transitionArticleLifecycle(
           publishedAt: null,
         },
       });
+
+      const shouldPersistBoundSchedule =
+        Boolean(input.boundSchedule) &&
+        (input.persistBoundSchedule === true ||
+          isBoundSchedulePersistenceEnabled());
+      if (shouldPersistBoundSchedule && input.boundSchedule) {
+        // Same transaction as the schedule write — rolls back together on failure.
+        await tx.articleReviewNote.create({
+          data: boundScheduleReviewNoteCreateData({
+            articleId: article.id,
+            scheduledFor: input.scheduledFor,
+            adelaideWallClock: input.boundSchedule.adelaideWallClock,
+            contentFingerprint: input.boundSchedule.contentFingerprint,
+            packageFingerprint: input.boundSchedule.packageFingerprint,
+            destinations: input.boundSchedule.destinations,
+            boundBy: actor,
+            note: input.boundSchedule.note,
+          }),
+        });
+      }
+
       return {
         ok: true,
         article: updated,
@@ -863,6 +915,16 @@ export async function revisePublishedArticleContent(
         ok: false,
         code: "public_body_leak",
         error: bodyLeak,
+        articleUnchanged: true,
+      };
+    }
+
+    const invitationBlock = websiteInvitationGateReason(input.content);
+    if (invitationBlock) {
+      return {
+        ok: false,
+        code: "website_invitation",
+        error: invitationBlock,
         articleUnchanged: true,
       };
     }
