@@ -78,6 +78,7 @@ jobs:
             tests/editorial/ev-ops-08j-r1-auth-verification.test.ts \
             tests/editorial/ev-ops-08j-r2-auth-verification.test.ts \
             tests/editorial/ev-ops-08j-r3-auth-verification.test.ts \
+            tests/editorial/ev-ops-08k-auth-fail-closed.test.ts \
             tests/editorial/publish-due-articles.test.ts \
             tests/editorial/r4a-unified-publishing.test.ts
 

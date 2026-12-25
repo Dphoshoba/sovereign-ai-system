@@ -14,12 +14,18 @@ export {
   isAuthVerifyLiveAuthorised,
   runYoutubeAuthVerification,
   formatAuthVerificationReport,
+  authVerificationExitCode,
+  sanitisedAuthReportRequiresFailure,
   type AuthFailureClass,
   type AuthVerificationProvider,
   type AuthVerificationResult,
   type PublicChannelObservation,
 } from "./auth-verification"
-export { createLiveGoogleAuthProvider } from "./live-google-provider"
+export {
+  createLiveGoogleAuthProvider,
+  classifyGoogleAuthError,
+  type ClassifiedGoogleAuthError,
+} from "./live-google-provider"
 export {
   AUTH_VERIFY_RUN_ATTEMPT_ENV,
   classifyRunAttempt,

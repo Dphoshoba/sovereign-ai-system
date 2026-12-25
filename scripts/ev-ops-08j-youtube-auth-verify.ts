@@ -8,9 +8,11 @@
  * does not pass `--live`. This script never uploads or publishes.
  *
  * Prints only the sanitised report. Never prints secret values.
+ * Authentication FAIL exits 2 so a GitHub job cannot conclude success.
  */
 
 import {
+  authVerificationExitCode,
   createLiveGoogleAuthProvider,
   formatAuthVerificationReport,
   isAuthVerifyLiveAuthorised,
@@ -26,9 +28,7 @@ async function main(): Promise<void> {
     provider: liveReady ? createLiveGoogleAuthProvider(process.env) : undefined,
   })
   process.stdout.write(`${formatAuthVerificationReport(result)}\n`)
-  if (result.classes.includes("live_verification_not_authorised")) {
-    process.exitCode = 2
-  }
+  process.exitCode = authVerificationExitCode(result, requestLive)
 }
 
 void main()

@@ -31,6 +31,7 @@ export type AuthFailureClass =
   | "upload_scope_missing"
   | "readonly_scope_missing"
   | "invalid_grant"
+  | "revoked_credentials"
   | "insufficient_permission"
   | "live_verification_not_authorised"
   | "provider_error_suppressed"
@@ -45,7 +46,14 @@ export type PublicChannelObservation = {
 export type AuthVerificationProvider = {
   refreshAccessToken: () => Promise<
     | { ok: true; scope: string | null }
-    | { ok: false; code: "invalid_grant" | "insufficient_permission" | "provider_error" }
+    | {
+        ok: false
+        code:
+          | "invalid_grant"
+          | "revoked_credentials"
+          | "insufficient_permission"
+          | "provider_error"
+      }
   >
   readOwnChannel: () => Promise<
     | { ok: true; channel: PublicChannelObservation }
@@ -171,9 +179,11 @@ export async function runYoutubeAuthVerification(input: {
     const failure: AuthFailureClass =
       refreshed.code === "invalid_grant"
         ? "invalid_grant"
-        : refreshed.code === "insufficient_permission"
-          ? "insufficient_permission"
-          : "provider_error_suppressed"
+        : refreshed.code === "revoked_credentials"
+          ? "revoked_credentials"
+          : refreshed.code === "insufficient_permission"
+            ? "insufficient_permission"
+            : "provider_error_suppressed"
     return {
       ...base,
       liveCalled: true,
@@ -255,6 +265,39 @@ export async function runYoutubeAuthVerification(input: {
     matchesDirectorNamedTitle: matchesDirector,
     matchesHistoricalRecord: matchesHistorical,
   }
+}
+
+/**
+ * GitHub job conclusion for a sanitised verification result.
+ * Authentication FAIL, unauthorised live requests, and a live call that did
+ * not reach PASS must produce an unsuccessful conclusion. Offline inspection
+ * that never requested live verification may still exit 0.
+ */
+export function authVerificationExitCode(
+  result: AuthVerificationResult,
+  requestLive = false,
+): number {
+  if (result.classes.includes("live_verification_not_authorised")) return 2
+  if (result.liveCredentialValidity === "FAIL") return 2
+  if (requestLive && result.liveCalled && result.liveCredentialValidity !== "PASS") {
+    return 2
+  }
+  return 0
+}
+
+export function sanitisedAuthReportRequiresFailure(report: unknown): boolean {
+  if (!report || typeof report !== "object" || Array.isArray(report)) return true
+  const value = report as {
+    liveCalled?: unknown
+    liveCredentialValidity?: unknown
+    classes?: unknown
+  }
+  if (value.liveCredentialValidity === "FAIL") return true
+  if (value.liveCalled === true && value.liveCredentialValidity !== "PASS") return true
+  if (Array.isArray(value.classes) && value.classes.includes("live_verification_not_authorised")) {
+    return true
+  }
+  return false
 }
 
 export function formatAuthVerificationReport(result: AuthVerificationResult): string {

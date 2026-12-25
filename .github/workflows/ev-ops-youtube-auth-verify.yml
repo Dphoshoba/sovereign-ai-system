@@ -1,22 +1,26 @@
-# PROPOSED enabled candidate-branch workflow for a later Director GO.
-# NOT APPLIED. Do not dispatch this workflow from EV-OPS-08J-R3.
-# Dispatch ref must be cursor/ev-ops-08e-r5-config-ad0f.
-# Execution revision remains pinned to 868aa6dd798641cb108726f3ec7f31b8b9a4132a.
-# The verification job starts only when github.run_attempt == 1.
-name: EV-OPS YouTube auth verification
+# EV-OPS-08K controlled read-only YouTube authentication verification.
+# Disabled until a later Director GO. No schedule. No pull request trigger.
+# No upload. No publication. Cache is not used as the approval lock.
+# The verification job refuses any run attempt other than 1 before credentials.
+# Authentication FAIL must produce an unsuccessful job conclusion.
+# Sanitised diagnostic evidence is printed before that unsuccessful conclusion.
+name: EV-OPS YouTube auth verification (disabled)
 
 on:
   workflow_dispatch:
     inputs:
       director_approval:
-        description: "Director approval phrase for one single-use verification."
-        required: true
+        description: "Leave empty. Live verification requires a later Director GO."
+        required: false
+        default: ""
       reviewed_revision:
-        description: "Must equal the pinned reviewed execution revision."
-        required: true
+        description: "Pinned reviewed execution revision. Leave empty while disabled."
+        required: false
+        default: ""
       approval_nonce:
-        description: "Single-use approval nonce."
-        required: true
+        description: "Single-use approval nonce. Leave empty while disabled."
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -32,7 +36,7 @@ env:
 jobs:
   consume-approval:
     name: Consume single-use approval
-    if: ${{ github.run_attempt == 1 }}
+    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -75,7 +79,7 @@ jobs:
           INPUT_REVIEWED_REVISION: ${{ inputs.reviewed_revision }}
           INPUT_APPROVAL_NONCE: ${{ inputs.approval_nonce }}
           PINNED_EXECUTION_REVISION: ${{ env.PINNED_EXECUTION_REVISION }}
-          EV_OPS_YOUTUBE_AUTH_VERIFY_WORKFLOW_ENABLED: "1"
+          EV_OPS_YOUTUBE_AUTH_VERIFY_WORKFLOW_ENABLED: "0"
         run: npx tsx scripts/ev-ops-08j-r2-auth-verify-gate.ts
 
       - name: Consume approval durably before any credential mapping
@@ -105,7 +109,7 @@ jobs:
           INPUT_REVIEWED_REVISION: ${{ inputs.reviewed_revision }}
           INPUT_APPROVAL_NONCE: ${{ inputs.approval_nonce }}
           PINNED_EXECUTION_REVISION: ${{ env.PINNED_EXECUTION_REVISION }}
-          EV_OPS_YOUTUBE_AUTH_VERIFY_WORKFLOW_ENABLED: "1"
+          EV_OPS_YOUTUBE_AUTH_VERIFY_WORKFLOW_ENABLED: "0"
           CONSUMPTION_STATUS: ${{ steps.consume.outputs.status }}
         run: |
           npx tsx scripts/ev-ops-08j-r2-auth-verify-gate.ts
@@ -114,7 +118,9 @@ jobs:
   youtube-auth-verify:
     name: Read-only YouTube auth verification
     needs: consume-approval
-    if: ${{ github.run_attempt == 1 }}
+    # Disabled for this engineering revision. The run-attempt condition remains
+    # so a later enablement cannot start this environment job on a rerun.
+    if: ${{ github.run_attempt == 1 && false }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -178,16 +184,32 @@ jobs:
           CONSUMPTION_REF_PRESENT: ${{ steps.confirm-ref.outputs.present }}
         run: npx tsx scripts/ev-ops-08j-r3-verification-job-gate.ts
 
-      - name: Read-only live verification
+      - name: Read-only verification remains disabled
         env:
           YOUTUBE_OAUTH_CLIENT_JSON: ${{ secrets.YOUTUBE_OAUTH_CLIENT_JSON }}
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
           GITHUB_RUN_ATTEMPT: ${{ github.run_attempt }}
           EV_OPS_YOUTUBE_EXECUTOR_ARMED: "0"
           YOUTUBE_WORKER_ALLOW_LIVE: "0"
-          EV_OPS_YOUTUBE_AUTH_VERIFY_LIVE: "1"
-          EV_OPS_YOUTUBE_AUTH_VERIFY_APPROVAL_CONSUMED: "1"
-        run: npx tsx scripts/ev-ops-08j-youtube-auth-verify.ts --live
+          EV_OPS_YOUTUBE_AUTH_VERIFY_LIVE: "0"
+          EV_OPS_YOUTUBE_AUTH_VERIFY_APPROVAL_CONSUMED: "0"
+        run: |
+          echo "EV-OPS YouTube auth verification is disabled."
+          echo "No live Google or YouTube call is authorised by this workflow revision."
+          set +e
+          report="$(npx tsx scripts/ev-ops-08j-youtube-auth-verify.ts)"
+          code=$?
+          printf '%s\n' "$report"
+          printf '%s' "$report" | npx tsx scripts/ev-ops-08k-fail-closed-auth-job.ts
+          fail=$?
+          if [ "$fail" -ne 0 ]; then
+            echo "Authentication verification failed closed after sanitised evidence."
+            exit 2
+          fi
+          if [ "$code" -ne 0 ]; then
+            exit "$code"
+          fi
+          exit 1
 
       - name: Record disabled live flags
         if: always()
@@ -197,3 +219,4 @@ jobs:
           echo "YOUTUBE_WORKER_ALLOW_LIVE=0"
           echo "A verification-job rerun is refused even if consumption output is retained."
           echo "The consumption ref is not restored by a later cleanup commit."
+          echo "Authentication FAIL produces an unsuccessful job conclusion."
