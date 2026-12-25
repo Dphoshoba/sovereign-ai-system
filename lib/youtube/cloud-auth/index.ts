@@ -56,3 +56,16 @@ export {
   type ApprovalConsumptionStatus,
   type GitRefClient,
 } from "./approval-consumption"
+export {
+  DIRECTOR_CONFIRMED_OAUTH_CLIENT_NAME,
+  DIRECTOR_CONFIRMED_CLIENT_TYPE,
+  DIRECTOR_CONFIRMED_CLOUD_PROJECT_NAME,
+  compareLocalClientIdentity,
+  formatClientIdentityComparison,
+  clientIdentityExitCode,
+  comparisonOutputLeaksSecrets,
+  clientIdFingerprint,
+  type ClientIdentityComparison,
+  type ClientIdentityComparisonInput,
+  type SanitisedClientIdentity,
+} from "./client-identity-comparison"

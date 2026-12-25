@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "kind": "release-source-inventory",
-  "sourceDigest": "7bb64b594dfd9738ba37b14a13a6552c09bbee00dd7056b0c20630ae5cf36af5",
-  "sourceFileCount": 2671,
+  "sourceDigest": "d5e749f752db98585e2255b05bca6a1767c13981aa346e758e608d048ef46198",
+  "sourceFileCount": 2672,
   "generatedArtifacts": [
     "src/lib/release/release-manifest.json",
     "release-source-inventory.json",
@@ -11320,14 +11320,19 @@
       "size": 10932
     },
     {
+      "path": "lib/youtube/cloud-auth/client-identity-comparison.ts",
+      "sha256": "3319d19e41d9223177d16093805618385bc692fbcc9284cb0221c25ba6313bff",
+      "size": 10360
+    },
+    {
       "path": "lib/youtube/cloud-auth/env-oauth-json.ts",
       "sha256": "32fcd802e84ac5303a9dda04fda9ea451319ed6cbb55a5e8b8b3e70050585d6e",
       "size": 3941
     },
     {
       "path": "lib/youtube/cloud-auth/index.ts",
-      "sha256": "8c6395ccba5b8620420ed84a44cda51d84941a8dcf6986d31d998b3fe8cc0451",
-      "size": 1614
+      "sha256": "1fe0b605fc4bb578972bc86dcda83243c8201496d8b5cd2ec206728306b2c025",
+      "size": 2024
     },
     {
       "path": "lib/youtube/cloud-auth/live-google-provider.ts",
