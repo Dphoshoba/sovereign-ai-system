@@ -166,14 +166,24 @@ export default function PrivacyPage() {
         </LegalP>
         <LegalP>
           Separately from revocation, you may request deletion of stored YouTube
-          operator data related to you. Reply to an Echoes &amp; Visions
-          newsletter email you received and state that you are requesting
-          deletion of stored YouTube operator data. That reply is the contact
-          route for the deletion request. Deleting data stored by this
-          application does not delete videos or other data stored on YouTube. To
-          delete data on YouTube, use a YouTube application or an authorised
-          client that can delete that data. The related deletion instructions
-          are also published at{" "}
+          operator data related to you. Email{" "}
+          <a
+            href="mailto:privacy@echoesandvisions.com"
+            style={{ color: "#e7c27d" }}
+          >
+            privacy@echoesandvisions.com
+          </a>{" "}
+          and state that you are requesting deletion of stored YouTube operator
+          data. That address is the direct monitored contact for YouTube privacy
+          questions and deletion requests. You do not need to have received a
+          newsletter in order to use it. A direct user deletion request must be
+          completed within 7 calendar days. This website does not yet
+          automatically complete that deletion. This page does not claim that
+          those deletions already happen automatically. Deleting data stored by
+          this application does not delete videos or other data stored on
+          YouTube. To delete data on YouTube, use a YouTube application or an
+          authorised client that can delete that data. The related deletion
+          instructions are also published at{" "}
           <Link href="/data-deletion" style={{ color: "#e7c27d" }}>
             /data-deletion
           </Link>
@@ -222,8 +232,10 @@ export default function PrivacyPage() {
           in a longer-retention category must be deleted or refreshed within 30
           calendar days. After a Google security-settings revocation, stored
           YouTube API data related to that grant must be deleted within 30
-          calendar days. A separate user request to delete stored YouTube data
-          is not the same as revocation. This website does not yet automatically
+          calendar days. A direct user request to delete stored YouTube data
+          must be completed within 7 calendar days. That 7-day deletion-request
+          obligation is separate from the 30-day Google security-settings
+          revocation obligation. This website does not yet automatically
           complete those YouTube deletions. Operational confirmation records for
           deletion requests may be kept so we can show status for the
           confirmation code Meta returns to the user.
@@ -278,15 +290,29 @@ export default function PrivacyPage() {
             .
           </li>
           <li>
-            YouTube / Google privacy questions: reply to an Echoes &amp; Visions
-            newsletter email you received and state that you have a YouTube
-            privacy question. Revocation at Google security settings does not
-            require a deletion request.
+            YouTube / Google privacy questions: email{" "}
+            <a
+              href="mailto:privacy@echoesandvisions.com"
+              style={{ color: "#e7c27d" }}
+            >
+              privacy@echoesandvisions.com
+            </a>{" "}
+            and state that you have a YouTube privacy question. Revocation at
+            Google security settings does not require a deletion request.
           </li>
           <li>
-            YouTube / Google deletion requests: reply to an Echoes &amp; Visions
-            newsletter email you received and request deletion of stored YouTube
-            operator data. This is separate from revocation.
+            YouTube / Google deletion requests: email{" "}
+            <a
+              href="mailto:privacy@echoesandvisions.com"
+              style={{ color: "#e7c27d" }}
+            >
+              privacy@echoesandvisions.com
+            </a>{" "}
+            and request deletion of stored YouTube operator data. A direct
+            deletion request must be completed within 7 calendar days. This is
+            separate from revocation. After a Google security-settings
+            revocation, stored YouTube API data must be deleted within 30
+            calendar days.
           </li>
         </LegalUl>
       </LegalSection>

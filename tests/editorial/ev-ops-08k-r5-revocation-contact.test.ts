@@ -2,6 +2,11 @@
  * EV-OPS-08K-R5 — Privacy / Data Deletion contact and revocation wording.
  * Reads source files only. Does not call Google, send mail, deploy, or touch
  * credentials or Article.content.
+ *
+ * R6 replaced the newsletter-dependent YouTube contact path with the
+ * Director-verified privacy address. Remaining R5 contracts stay here:
+ * no circular Privacy / Data Deletion contact loop, revocation independent
+ * of a later deletion request, and no unimplemented automatic-deletion claim.
  */
 import fs from "node:fs"
 import path from "node:path"
@@ -13,33 +18,30 @@ function read(rel: string): string {
   return fs.readFileSync(path.join(cwd, rel), "utf8").replace(/\s+/g, " ")
 }
 
-const NEWSLETTER_REPLY =
-  "Reply to an Echoes &amp; Visions newsletter email you received"
-
 describe("EV-OPS-08K-R5 revocation, deletion, and contact corrections", () => {
-  it("gives Privacy a direct YouTube contact route and does not invent an email", () => {
+  it("gives Privacy a direct YouTube contact route and does not invent an unsupported email", () => {
     const privacy = read("app/privacy/page.tsx")
-    expect(privacy).toContain(NEWSLETTER_REPLY)
     expect(privacy).toContain("YouTube privacy question")
-    expect(privacy).toContain("requesting deletion of stored YouTube operator data")
-    expect(privacy).not.toContain("mailto:")
+    expect(privacy).toContain("requesting deletion of stored YouTube operator")
     expect(privacy).not.toContain("support@sovereign-ai.com")
     expect(privacy).not.toContain("following the privacy contact path")
     expect(privacy).not.toContain(
       "Stored YouTube OAuth tokens can then be deleted using the instructions",
     )
+    expect(privacy).not.toContain(
+      "Reply to an Echoes &amp; Visions newsletter email you received",
+    )
   })
 
   it("does not make Data Deletion contact depend on the Privacy page", () => {
     const deletion = read("app/data-deletion/page.tsx")
-    expect(deletion).toContain(
-      "replying to an Echoes &amp; Visions newsletter email you received",
-    )
     expect(deletion).toContain("YouTube privacy question")
     expect(deletion).not.toContain("following the privacy contact path")
     expect(deletion).not.toContain("channels published for Echoes")
-    expect(deletion).not.toContain("mailto:")
     expect(deletion).not.toContain("support@sovereign-ai.com")
+    expect(deletion).not.toContain(
+      "replying to an Echoes &amp; Visions newsletter email you received",
+    )
   })
 
   it("separates revocation from a later deletion request", () => {
@@ -69,7 +71,6 @@ describe("EV-OPS-08K-R5 revocation, deletion, and contact corrections", () => {
       expect(source).toContain(
         "Deleting data stored by this application does not delete videos",
       )
-      expect(source).not.toContain("within 7 calendar days")
     }
     expect(privacy).toContain("within 30 calendar days")
     expect(deletion).toContain("within 30 calendar days")

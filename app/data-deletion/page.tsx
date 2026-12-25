@@ -140,14 +140,32 @@ export default function DataDeletionPage() {
           </li>
           <li>
             Separately, you may request deletion of stored YouTube operator data
-            by replying to an Echoes &amp; Visions newsletter email you received
-            and asking for that deletion. A deletion request is not required
-            for revocation, and revocation is not required for a deletion
-            request.
+            by emailing{" "}
+            <a
+              href="mailto:privacy@echoesandvisions.com"
+              style={{ color: "#e7c27d" }}
+            >
+              privacy@echoesandvisions.com
+            </a>{" "}
+            and asking for that deletion. That address is the direct monitored
+            contact for YouTube privacy questions and deletion requests. You do
+            not need to have received a newsletter in order to use it. A direct
+            user deletion request must be completed within 7 calendar days.
+            That 7-day obligation is separate from the 30-day Google
+            security-settings revocation obligation. This website does not yet
+            automatically complete that deletion. A deletion request is not
+            required for revocation, and revocation is not required for a
+            deletion request.
           </li>
           <li>
-            For a YouTube privacy question, use the same reply route and state
-            that you have a YouTube privacy question.
+            For a YouTube privacy question, email{" "}
+            <a
+              href="mailto:privacy@echoesandvisions.com"
+              style={{ color: "#e7c27d" }}
+            >
+              privacy@echoesandvisions.com
+            </a>{" "}
+            and state that you have a YouTube privacy question.
           </li>
           <li>
             Deleting data stored by this application does not delete videos or
@@ -178,10 +196,16 @@ export default function DataDeletionPage() {
           If you need confirmation for newsletter record removal beyond
           unsubscribe, reply to an Echoes &amp; Visions newsletter email and
           include the email address to delete. YouTube privacy questions and
-          YouTube deletion requests use the same reply route, as described in
-          the YouTube section above. For Threads outcomes, keep the Meta
-          confirmation code and open the status URL returned by the data-deletion
-          callback.
+          YouTube deletion requests use{" "}
+          <a
+            href="mailto:privacy@echoesandvisions.com"
+            style={{ color: "#e7c27d" }}
+          >
+            privacy@echoesandvisions.com
+          </a>
+          , as described in the YouTube section above. For Threads outcomes,
+          keep the Meta confirmation code and open the status URL returned by
+          the data-deletion callback.
         </LegalP>
       </LegalSection>
 
