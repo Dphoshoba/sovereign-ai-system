@@ -4,6 +4,8 @@ This note is the repository operating contract for the isolated Google OAuth dem
 
 Production publication automation remains **NO-GO**.
 
+OAUTH-02A authorises an isolated offline rehearsal only.
+
 ## What this path is for
 
 Google needs a later screen recording of the desktop operator workflow:
@@ -16,7 +18,7 @@ Google needs a later screen recording of the desktop operator workflow:
 6. Studio confirmation that the video is private and unscheduled.
 7. Privacy, revocation, and deletion instructions.
 
-This milestone prepares the path and stops at demonstration readiness.
+This milestone prepares the path and stops at Director acceptance readiness.
 
 ## Hard boundaries
 
@@ -26,6 +28,7 @@ This milestone prepares the path and stops at demonstration readiness.
 - Do not use `src/lib/youtube/upload.local.ts` for the demonstration. That path loads a stored `YouTubePost` and can send `publishAt` when `scheduledFor` is set.
 - Do not use a mocked provider response as proof of a live upload.
 - Do not film credentials, callback codes, token files, private email, password entry, or notifications.
+- Do not pass `--dry-run` and `--execute-live` together. That combination is refused before credential access or provider calls.
 
 ## Why a separate upload path exists
 
@@ -36,41 +39,109 @@ This milestone prepares the path and stops at demonstration readiness.
 
 and identifies the signed-in channel with `channels.list` and `mine: true`.
 
-`--verify` now reports both granted scopes, the channel title, and the public channel id. Optional `--expected-channel-title` and `--expected-channel-id` fail closed on mismatch.
+`--verify` reports both granted scopes, the channel title, and the public channel id. Optional `--expected-channel-title` and `--expected-channel-id` fail closed on mismatch.
 
-The production local uploader remains unchanged. The demonstration uses:
+The production local uploader remains unchanged.
+
+## Isolated directory structure
+
+Use a separate desktop user profile and a clean checkout. Required layout after later authorised placement:
+
+```text
+<isolated-checkout>/
+  .ev-oauth-02-isolated
+  demo-media/EV-private-test.mp4
+  credentials/youtube-oauth.json     # placed later; never print
+  credentials/youtube-token.json     # written later by youtube-auth.js; never print
+  docs/operations/EV-OPS-OAUTH-02-approval-record.template.json
+  scripts/youtube-auth.js
+  scripts/youtube-oauth-02-prepare-isolated.ts
+  scripts/youtube-oauth-02-private-upload.ts
+  scripts/youtube-oauth-02-offline-rehearsal.ts
+```
+
+Keep production secrets, production token files, workers, and queues out of this tree.
+
+## Operator commands
+
+Confirm isolation and the sample hash:
 
 ```bash
-npx tsx scripts/youtube-oauth-02-prepare-isolated.ts --inspect
+npx tsx scripts/youtube-oauth-02-prepare-isolated.ts --prepare \
+  --file /absolute/path/EV-private-test.mp4
+npx tsx scripts/youtube-oauth-02-prepare-isolated.ts --inspect \
+  --file /absolute/path/EV-private-test.mp4
+```
+
+Dry-run, unsigned template allowed:
+
+```bash
 npx tsx scripts/youtube-oauth-02-private-upload.ts --dry-run \
   --file /absolute/path/EV-private-test.mp4 \
   --approval-record docs/operations/EV-OPS-OAUTH-02-approval-record.template.json
 ```
 
-The dry-run accepts only `EV-private-test.mp4` with SHA-256 `364839f1fea5cfd1d8891e30d40b8e65ad180a2ab557ff4d8c1be98ecce249bd`. It sends private visibility and omits `publishAt`. It never claims a job.
-
-Live transfer stays blocked unless all of the following are later supplied:
-
-- isolated checkout marker `.ev-oauth-02-isolated`
-- `--execute-live`
-- `EV_OAUTH_02_ALLOW_LIVE_UPLOAD=DIRECTOR_AUTHORISED`
-- a signed Director approval record
-- a Director-confirmed intended channel id
-- isolated desktop client and token files in that checkout only
-
-The unsigned template is `docs/operations/EV-OPS-OAUTH-02-approval-record.template.json`. The hash alone does not grant approval.
-
-## Isolated environment
-
-Use a separate desktop user profile and a clean checkout. Keep production secrets, token files, workers, and queues out of that environment. Confirm isolation before connecting:
+Offline mocked rehearsal, signed approval required:
 
 ```bash
-npx tsx scripts/youtube-oauth-02-prepare-isolated.ts --prepare \
+npx tsx scripts/youtube-oauth-02-offline-rehearsal.ts \
   --file /absolute/path/EV-private-test.mp4
 ```
 
-The prepare command reports credential-file presence only. It does not read credential values. It refuses to continue if a token file is already present, if a production database URL is present, or if worker live/production-job flags are armed.
+Channel identification after a later authorised consent:
+
+```bash
+node scripts/youtube-auth.js --verify \
+  --expected-channel-title "Echoes & Visions" \
+  --expected-channel-id <Director-confirmed-public-channel-id>
+```
+
+A live upload remains unauthorised in this milestone.
+
+## Approval enforcement
+
+A signed approval must bind:
+
+- unique `approvalId`
+- Director `approvedBy` and `approvedAt`
+- `expiresAt`
+- intended channel title and id
+- media SHA-256 `364839f1fea5cfd1d8891e30d40b8e65ad180a2ab557ff4d8c1be98ecce249bd`
+- `approvalDigest` of the canonical bound fields
+
+The demonstration path consumes an approval once. An ambiguous provider outcome is recorded and automatic retry is refused. Reconcile in Studio before any later decision.
+
+The unsigned template is `docs/operations/EV-OPS-OAUTH-02-approval-record.template.json`. The hash alone does not grant approval.
+
+## Safe credential placement, later and separately authorised
+
+This note does not authorise placement.
+
+When a later Director decision authorises placement:
+
+1. Work only in the isolated checkout on the isolated desktop profile.
+2. Confirm `credentials/` is absent or empty of production files.
+3. Copy the assigned Desktop client file to `credentials/youtube-oauth.json` using the operating system's file manager or a local copy command. Do not open, print, paste, or screenshot the file contents.
+4. Do not copy a production token file into this checkout.
+5. Run `node scripts/youtube-auth.js` so the isolated checkout writes its own `credentials/youtube-token.json`.
+6. Hide the terminal before any token path or callback output can be captured.
+7. Never revoke the production grant.
+
+## Recording sequence
+
+Do not film until a later Director recording authorisation. Use English. Window capture. Keep Google consent steps visible.
+
+1. Homepage and privacy section.
+2. Isolated desktop app, then browser sign-in from `node scripts/youtube-auth.js`.
+3. Test-account warning, full English consent screen, expanded permissions.
+4. Safe `--verify` output and channel comparison.
+5. Signed approval record, sample title, file, intended channel, private visibility, no schedule.
+6. Only after separate authorisation, one real application upload and returned video id.
+7. Studio match: Private, no schedule.
+8. Privacy, revocation, and deletion instructions.
+
+If the warning or consent flow is missing, pause. If an upload result is unclear, reconcile against Studio before considering a retry.
 
 ## Recording stop
 
-Do not film a live upload until the Director separately authorises recording, channel confirmation, isolated credential placement, and the private test upload. If the Google warning or consent screens are missing, pause. Never revoke the production grant.
+Do not film a live upload under OAUTH-02A. Mocked rehearsal is not proof of a live upload.

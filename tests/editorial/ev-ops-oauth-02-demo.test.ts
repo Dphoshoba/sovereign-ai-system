@@ -7,15 +7,19 @@ import {
   EV_OAUTH_02_FILE_NAME,
   EV_OAUTH_02_SHA256,
   EV_OAUTH_02_TITLE,
+  assertExclusiveDemoMode,
   assertPrivateUnscheduledBody,
   buildPrivateUnscheduledInsertBody,
+  computeApprovalDigest,
   executePrivateDemoUpload,
   forbiddenDemoArgs,
+  isolationMarkerPath,
   liveUploadAuthorised,
   preparePrivateDemoDryRun,
   productionEnvironmentBlockers,
   validateApprovalRecord,
   validateSampleFile,
+  type Oauth02ApprovalRecord,
 } from "../../lib/youtube/demo/oauth-02-private-upload"
 
 const cwd = process.cwd()
@@ -33,12 +37,18 @@ const identity = require("../../scripts/youtube-auth-identity") as {
   ) => string[]
 }
 
-const APPROVED_SAMPLE = path.join(
+const FIXTURE_SAMPLE = path.join(
+  process.cwd(),
+  "tests/fixtures/ev-oauth-02",
+  EV_OAUTH_02_FILE_NAME,
+)
+const STORE_SAMPLE = path.join(
   "/cursor/stores/bc-981b874d-c1e8-4d64-b551-e458f746e420/internal/ev-ops-oauth-02",
   EV_OAUTH_02_FILE_NAME,
 )
+const APPROVED_SAMPLE = fs.existsSync(FIXTURE_SAMPLE) ? FIXTURE_SAMPLE : STORE_SAMPLE
 
-function unsignedApproval() {
+function unsignedApproval(): Oauth02ApprovalRecord {
   return {
     milestone: "EV-OPS-OAUTH-02",
     approved: false,
@@ -54,6 +64,32 @@ function unsignedApproval() {
     intendedChannelTitle: "Echoes & Visions",
     intendedChannelId: null,
   }
+}
+
+function signedApproval(
+  overrides: Partial<Oauth02ApprovalRecord> = {},
+): Oauth02ApprovalRecord {
+  const record: Oauth02ApprovalRecord = {
+    ...unsignedApproval(),
+    approvalId: "oauth-02a-test-001",
+    approved: true,
+    approvedBy: "Director",
+    approvedAt: "2026-12-27T00:00:00.000Z",
+    expiresAt: "2026-12-28T00:00:00.000Z",
+    intendedChannelId: "UCconfirmedDemoChannel",
+    ...overrides,
+  }
+  record.approvalDigest = computeApprovalDigest(record)
+  return record
+}
+
+function makeIsolatedCwd() {
+  const isolated = fs.mkdtempSync(path.join(os.tmpdir(), "ev-oauth-02a-"))
+  fs.writeFileSync(
+    isolationMarkerPath(isolated),
+    '{"milestone":"EV-OPS-OAUTH-02","isolated":true}\n',
+  )
+  return isolated
 }
 
 describe("EV-OPS-OAUTH-02 demonstration readiness", () => {
@@ -133,6 +169,25 @@ describe("EV-OPS-OAUTH-02 demonstration readiness", () => {
       expect(cli).not.toMatch(/prisma|youTubePost|aiJob|claimNextYoutubeWorkerJob/)
       expect(demo).toContain('privacyStatus: "private"')
       expect(demo).not.toMatch(/publishAt:\s*post/)
+      expect(cli).toContain("assertExclusiveDemoMode")
+    })
+  })
+
+  describe("execution safety", () => {
+    it("rejects simultaneous --dry-run and --execute-live before provider work", () => {
+      const result = assertExclusiveDemoMode(["--dry-run", "--execute-live"])
+      expect(result.ok).toBe(false)
+      if (!result.ok) {
+        expect(result.code).toBe("conflicting_mode_flags")
+      }
+      const dry = preparePrivateDemoDryRun({
+        cwd,
+        filePath: APPROVED_SAMPLE,
+        approval: unsignedApproval(),
+        argv: ["--dry-run", "--execute-live"],
+        env: {},
+      })
+      expect(dry.ok).toBe(false)
     })
   })
 
@@ -148,6 +203,17 @@ describe("EV-OPS-OAUTH-02 demonstration readiness", () => {
       const wrongName = path.join(os.tmpdir(), "other-sample.mp4")
       fs.copyFileSync(APPROVED_SAMPLE, wrongName)
       expect(validateSampleFile(wrongName).ok).toBe(false)
+    })
+
+    it("rejects media whose bytes do not match the approved hash", () => {
+      const wrongDir = fs.mkdtempSync(path.join(os.tmpdir(), "ev-oauth-02a-media-"))
+      const wrongFile = path.join(wrongDir, EV_OAUTH_02_FILE_NAME)
+      fs.writeFileSync(wrongFile, "incorrect-media")
+      const result = validateSampleFile(wrongFile)
+      expect(result.ok).toBe(false)
+      if (!result.ok) {
+        expect(result.code).toBe("file_hash")
+      }
     })
 
     it("builds a private insert body with publishAt absent", () => {
@@ -199,6 +265,40 @@ describe("EV-OPS-OAUTH-02 demonstration readiness", () => {
       }
     })
 
+    it("rejects missing, expired, tampered, and unbound approvals", () => {
+      expect(
+        validateApprovalRecord(unsignedApproval(), {
+          requireDirectorApproval: true,
+        }).ok,
+      ).toBe(false)
+
+      const expired = signedApproval({ expiresAt: "2026-12-26T00:00:00.000Z" })
+      const expiredResult = validateApprovalRecord(expired, {
+        requireDirectorApproval: true,
+        now: new Date("2026-12-27T00:00:00.000Z"),
+      })
+      expect(expiredResult.ok).toBe(false)
+      if (!expiredResult.ok) {
+        expect(expiredResult.code).toBe("approval_expired")
+      }
+
+      const tampered = signedApproval()
+      tampered.title = "tampered title"
+      const tamperedResult = validateApprovalRecord(tampered, {
+        requireDirectorApproval: true,
+        now: new Date("2026-12-27T01:00:00.000Z"),
+      })
+      expect(tamperedResult.ok).toBe(false)
+
+      const unbound = signedApproval({ sha256: "0".repeat(64) })
+      expect(
+        validateApprovalRecord(unbound, {
+          requireDirectorApproval: true,
+          fileSha256: EV_OAUTH_02_SHA256,
+        }).ok,
+      ).toBe(false)
+    })
+
     it("blocks live upload without Director gates and keeps production workers disarmed", () => {
       const blocked = liveUploadAuthorised({
         argv: ["--dry-run"],
@@ -226,46 +326,149 @@ describe("EV-OPS-OAUTH-02 demonstration readiness", () => {
           ],
         },
       })
-      const marker = path.join(cwd, ".ev-oauth-02-isolated")
-      const markerExisted = fs.existsSync(marker)
-      if (!markerExisted) {
-        fs.writeFileSync(marker, '{"milestone":"EV-OPS-OAUTH-02","isolated":true}\n')
+      const isolated = makeIsolatedCwd()
+      const result = await executePrivateDemoUpload({
+        cwd: isolated,
+        filePath: APPROVED_SAMPLE,
+        argv: ["--rehearse-mocked"],
+        env: {},
+        now: new Date("2026-12-27T01:00:00.000Z"),
+        approval: signedApproval(),
+        youtube: {
+          channels: { list },
+          videos: { insert },
+        },
+      })
+
+      expect(result.ok).toBe(true)
+      expect(list).toHaveBeenCalledWith({ part: ["snippet"], mine: true })
+      expect(insert).toHaveBeenCalledTimes(1)
+      const insertArg = insert.mock.calls[0]?.[0]
+      expect(insertArg.requestBody.status).toEqual({ privacyStatus: "private" })
+      expect(insertArg.requestBody.status.publishAt).toBeUndefined()
+      if (result.ok) {
+        expect(result.videoId).toBe("mockPrivateVideo")
+        expect(result.jobClaimed).toBe(false)
+        expect(result.liveUpload).toBe(false)
+      }
+    })
+
+    it("rejects a mocked channel mismatch and a reused approval", async () => {
+      const isolated = makeIsolatedCwd()
+      const mismatch = await executePrivateDemoUpload({
+        cwd: isolated,
+        filePath: APPROVED_SAMPLE,
+        argv: ["--rehearse-mocked"],
+        now: new Date("2026-12-27T01:00:00.000Z"),
+        approval: signedApproval({ approvalId: "oauth-02a-mismatch" }),
+        youtube: {
+          channels: {
+            list: async () => ({
+              data: {
+                items: [
+                  {
+                    id: "UCwrong",
+                    snippet: { title: "The Automation Architect" },
+                  },
+                ],
+              },
+            }),
+          },
+          videos: {
+            insert: vi.fn(),
+          },
+        },
+      })
+      expect(mismatch.ok).toBe(false)
+      if (!mismatch.ok) {
+        expect(mismatch.code).toBe("channel_title_mismatch")
       }
 
-      try {
-        const result = await executePrivateDemoUpload({
-          cwd,
-          filePath: APPROVED_SAMPLE,
-          argv: ["--execute-live"],
-          env: { EV_OAUTH_02_ALLOW_LIVE_UPLOAD: "DIRECTOR_AUTHORISED" },
-          approval: {
-            ...unsignedApproval(),
-            approved: true,
-            approvedBy: "Director",
-            approvedAt: "2026-12-27T00:00:00.000Z",
-            intendedChannelId: "UCconfirmedDemoChannel",
-          },
-          youtube: {
-            channels: { list },
-            videos: { insert },
-          },
-        })
-
-        expect(result.ok).toBe(true)
-        expect(list).toHaveBeenCalledWith({ part: ["snippet"], mine: true })
-        expect(insert).toHaveBeenCalledTimes(1)
-        const insertArg = insert.mock.calls[0]?.[0]
-        expect(insertArg.requestBody.status).toEqual({ privacyStatus: "private" })
-        expect(insertArg.requestBody.status.publishAt).toBeUndefined()
-        if (result.ok) {
-          expect(result.videoId).toBe("mockPrivateVideo")
-          expect(result.jobClaimed).toBe(false)
-        }
-      } finally {
-        if (!markerExisted && fs.existsSync(marker)) {
-          fs.unlinkSync(marker)
-        }
+      const isolatedHappy = makeIsolatedCwd()
+      const youtube = {
+        channels: {
+          list: async () => ({
+            data: {
+              items: [
+                {
+                  id: "UCconfirmedDemoChannel",
+                  snippet: { title: "Echoes & Visions" },
+                },
+              ],
+            },
+          }),
+        },
+        videos: {
+          insert: vi.fn().mockResolvedValue({ data: { id: "mockPrivateVideo" } }),
+        },
       }
+      const first = await executePrivateDemoUpload({
+        cwd: isolatedHappy,
+        filePath: APPROVED_SAMPLE,
+        argv: ["--rehearse-mocked"],
+        now: new Date("2026-12-27T01:00:00.000Z"),
+        approval: signedApproval({ approvalId: "oauth-02a-once" }),
+        youtube,
+      })
+      expect(first.ok).toBe(true)
+      const second = await executePrivateDemoUpload({
+        cwd: isolatedHappy,
+        filePath: APPROVED_SAMPLE,
+        argv: ["--rehearse-mocked"],
+        now: new Date("2026-12-27T01:00:00.000Z"),
+        approval: signedApproval({ approvalId: "oauth-02a-once" }),
+        youtube,
+      })
+      expect(second.ok).toBe(false)
+      if (!second.ok) {
+        expect(second.code).toBe("approval_already_used")
+      }
+    })
+
+    it("refuses automatic retry after an ambiguous provider outcome", async () => {
+      const isolated = makeIsolatedCwd()
+      const youtube = {
+        channels: {
+          list: async () => ({
+            data: {
+              items: [
+                {
+                  id: "UCconfirmedDemoChannel",
+                  snippet: { title: "Echoes & Visions" },
+                },
+              ],
+            },
+          }),
+        },
+        videos: {
+          insert: vi.fn().mockRejectedValue(new Error("socket hang up")),
+        },
+      }
+      const first = await executePrivateDemoUpload({
+        cwd: isolated,
+        filePath: APPROVED_SAMPLE,
+        argv: ["--rehearse-mocked"],
+        now: new Date("2026-12-27T01:00:00.000Z"),
+        approval: signedApproval({ approvalId: "oauth-02a-ambiguous" }),
+        youtube,
+      })
+      expect(first.ok).toBe(false)
+      if (!first.ok) {
+        expect(first.code).toBe("upload_unclear")
+      }
+      const retry = await executePrivateDemoUpload({
+        cwd: isolated,
+        filePath: APPROVED_SAMPLE,
+        argv: ["--rehearse-mocked"],
+        now: new Date("2026-12-27T01:00:00.000Z"),
+        approval: signedApproval({ approvalId: "oauth-02a-ambiguous" }),
+        youtube,
+      })
+      expect(retry.ok).toBe(false)
+      if (!retry.ok) {
+        expect(retry.code).toBe("ambiguous_outcome_no_retry")
+      }
+      expect(youtube.videos.insert).toHaveBeenCalledTimes(1)
     })
   })
 })

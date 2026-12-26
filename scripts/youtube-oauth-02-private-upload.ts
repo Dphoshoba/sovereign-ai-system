@@ -2,20 +2,28 @@
  * Isolated EV-OPS-OAUTH-02 private demonstration upload CLI.
  *
  * Default mode is dry-run. This command never claims a production job and
- * never applies a schedule. Live transfer stays blocked until a later
- * Director authorisation supplies every live gate.
+ * never applies a schedule. Simultaneous --dry-run and --execute-live flags
+ * are refused before credential access or provider calls.
  *
  * Dry-run:
  *   npx tsx scripts/youtube-oauth-02-private-upload.ts \
  *     --dry-run \
  *     --file /absolute/path/EV-private-test.mp4 \
  *     --approval-record /absolute/path/approval.json
+ *
+ * Offline mocked rehearsal:
+ *   npx tsx scripts/youtube-oauth-02-private-upload.ts \
+ *     --rehearse-mocked \
+ *     --file /absolute/path/EV-private-test.mp4 \
+ *     --approval-record /absolute/path/signed-approval.json
  */
 
 import fs from "node:fs"
 import path from "node:path"
 import { google } from "googleapis"
 import {
+  assertExclusiveDemoMode,
+  createMockYouTubeClient,
   credentialPresence,
   executePrivateDemoUpload,
   liveUploadAuthorised,
@@ -52,10 +60,14 @@ function fail(code: string, reason: string): never {
 async function main() {
   const argv = process.argv.slice(2)
   const cwd = process.cwd()
+
+  const mode = assertExclusiveDemoMode(argv)
+  if (!mode.ok) {
+    fail(mode.code, mode.reason)
+  }
+
   const filePath = argValue(argv, "--file")
   const approvalPath = argValue(argv, "--approval-record")
-  const wantsLive = argv.includes("--execute-live")
-  const dryRun = argv.includes("--dry-run") || !wantsLive
 
   if (!filePath || !approvalPath) {
     fail(
@@ -80,12 +92,53 @@ async function main() {
     fail(prepared.code, prepared.reason)
   }
 
-  if (dryRun && !wantsLive) {
+  if (mode.mode === "dry-run") {
     console.log(
       JSON.stringify(
         {
           event: "ev-oauth-02-private-upload-dry-run",
           ...prepared,
+        },
+        null,
+        2,
+      ),
+    )
+    return
+  }
+
+  if (mode.mode === "rehearse-mocked") {
+    const mockedChannelId =
+      argValue(argv, "--mock-channel-id") ||
+      approval.intendedChannelId ||
+      "UCrehearsalChannel"
+    const mockedChannelTitle =
+      argValue(argv, "--mock-channel-title") || "Echoes & Visions"
+    const result = await executePrivateDemoUpload({
+      cwd,
+      filePath: path.resolve(filePath),
+      approval,
+      argv,
+      youtube: createMockYouTubeClient({
+        channelId: mockedChannelId,
+        channelTitle: mockedChannelTitle,
+      }),
+    })
+    if (!result.ok) {
+      fail(result.code, result.reason)
+    }
+    console.log(
+      JSON.stringify(
+        {
+          event: "ev-oauth-02-private-upload-rehearse-mocked",
+          ok: true,
+          mocked: true,
+          liveUpload: false,
+          videoId: result.videoId,
+          channelId: result.channelId,
+          channelTitle: result.channelTitle,
+          privacyStatus: result.privacyStatus,
+          publishAt: result.publishAt,
+          jobClaimed: false,
         },
         null,
         2,

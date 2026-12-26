@@ -38,6 +38,7 @@ yarn-error.log*
 
 # EV-OPS-OAUTH-02 isolated demonstration workspace (local only)
 /.ev-oauth-02-isolated
+/.ev-oauth-02-approval-ledger.json
 /demo-media/
 
 # vercel

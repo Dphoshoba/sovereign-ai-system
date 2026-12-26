@@ -23,6 +23,7 @@ export const EV_OAUTH_02_SHA256 =
   "364839f1fea5cfd1d8891e30d40b8e65ad180a2ab557ff4d8c1be98ecce249bd"
 export const EV_OAUTH_02_INTENDED_CHANNEL_TITLE = "Echoes & Visions"
 export const EV_OAUTH_02_ISOLATION_MARKER = ".ev-oauth-02-isolated"
+export const EV_OAUTH_02_LEDGER_FILE = ".ev-oauth-02-approval-ledger.json"
 export const EV_OAUTH_02_LIVE_ENV = "EV_OAUTH_02_ALLOW_LIVE_UPLOAD"
 export const EV_OAUTH_02_LIVE_ENV_VALUE = "DIRECTOR_AUTHORISED"
 
@@ -43,11 +44,16 @@ const FORBIDDEN_ARG_FLAGS = [
   "--worker",
 ]
 
+const MODE_FLAGS = ["--dry-run", "--execute-live", "--rehearse-mocked"] as const
+
 export type Oauth02ApprovalRecord = {
   milestone?: string
+  approvalId?: string | null
   approved?: boolean
   approvedBy?: string | null
   approvedAt?: string | null
+  expiresAt?: string | null
+  approvalDigest?: string | null
   title?: string
   description?: string
   privacyStatus?: string
@@ -90,12 +96,32 @@ export type Oauth02DryRunSuccess = {
   }
 }
 
+export type Oauth02LedgerStatus = "in_flight" | "consumed" | "ambiguous"
+
+export type Oauth02LedgerEntry = {
+  approvalId: string
+  sha256: string
+  channelId: string | null
+  status: Oauth02LedgerStatus
+  videoId?: string | null
+  recordedAt: string
+}
+
+export type Oauth02Ledger = {
+  milestone: "EV-OPS-OAUTH-02"
+  entries: Oauth02LedgerEntry[]
+}
+
 export function sha256File(filePath: string): string {
   return createHash("sha256").update(fs.readFileSync(filePath)).digest("hex")
 }
 
 export function isolationMarkerPath(cwd: string): string {
   return path.join(cwd, EV_OAUTH_02_ISOLATION_MARKER)
+}
+
+export function approvalLedgerPath(cwd: string): string {
+  return path.join(cwd, EV_OAUTH_02_LEDGER_FILE)
 }
 
 export function credentialPresence(cwd: string): {
@@ -114,6 +140,31 @@ export function credentialPresence(cwd: string): {
 
 export function forbiddenDemoArgs(argv: string[]): string[] {
   return FORBIDDEN_ARG_FLAGS.filter((flag) => argv.includes(flag))
+}
+
+export function selectedDemoModes(argv: string[]): string[] {
+  return MODE_FLAGS.filter((flag) => argv.includes(flag))
+}
+
+export function assertExclusiveDemoMode(
+  argv: string[],
+): Oauth02GuardFailure | { ok: true; mode: "dry-run" | "execute-live" | "rehearse-mocked" } {
+  const modes = selectedDemoModes(argv)
+  if (modes.length > 1) {
+    return {
+      ok: false,
+      code: "conflicting_mode_flags",
+      reason:
+        "Simultaneous demonstration mode flags are refused before credential access or provider calls.",
+    }
+  }
+  if (modes[0] === "--execute-live") {
+    return { ok: true, mode: "execute-live" }
+  }
+  if (modes[0] === "--rehearse-mocked") {
+    return { ok: true, mode: "rehearse-mocked" }
+  }
+  return { ok: true, mode: "dry-run" }
 }
 
 export function productionEnvironmentBlockers(
@@ -140,9 +191,38 @@ export function parseApprovalRecord(raw: string): Oauth02ApprovalRecord {
   return JSON.parse(raw) as Oauth02ApprovalRecord
 }
 
+export function canonicalApprovalBinding(record: Oauth02ApprovalRecord) {
+  return {
+    approvalId: record.approvalId ?? null,
+    approved: record.approved === true,
+    approvedAt: record.approvedAt ?? null,
+    approvedBy: record.approvedBy ?? null,
+    description: record.description ?? null,
+    expiresAt: record.expiresAt ?? null,
+    fileName: record.fileName ?? null,
+    intendedChannelId: record.intendedChannelId ?? null,
+    intendedChannelTitle: record.intendedChannelTitle ?? null,
+    milestone: record.milestone ?? null,
+    privacyStatus: record.privacyStatus ?? null,
+    publishAt: record.publishAt ?? null,
+    sha256: record.sha256 ?? null,
+    title: record.title ?? null,
+  }
+}
+
+export function computeApprovalDigest(record: Oauth02ApprovalRecord): string {
+  return createHash("sha256")
+    .update(JSON.stringify(canonicalApprovalBinding(record)))
+    .digest("hex")
+}
+
 export function validateApprovalRecord(
   record: Oauth02ApprovalRecord,
-  options: { requireDirectorApproval: boolean },
+  options: {
+    requireDirectorApproval: boolean
+    now?: Date
+    fileSha256?: string
+  },
 ): Oauth02GuardFailure | { ok: true } {
   if (record.milestone !== "EV-OPS-OAUTH-02") {
     return {
@@ -200,6 +280,13 @@ export function validateApprovalRecord(
       reason: "Approval record hash does not match the approved sample.",
     }
   }
+  if (options.fileSha256 && record.sha256 !== options.fileSha256) {
+    return {
+      ok: false,
+      code: "approval_media_mismatch",
+      reason: "Approval record SHA-256 is not bound to the supplied media file.",
+    }
+  }
   if (record.intendedChannelTitle !== EV_OAUTH_02_INTENDED_CHANNEL_TITLE) {
     return {
       ok: false,
@@ -213,6 +300,43 @@ export function validateApprovalRecord(
         ok: false,
         code: "approval_missing",
         reason: "Live upload requires a Director approval record. The hash alone does not grant approval.",
+      }
+    }
+    if (!record.approvalId) {
+      return {
+        ok: false,
+        code: "approval_id_missing",
+        reason: "Director approval requires a unique approval id for single-use protection.",
+      }
+    }
+    if (!record.intendedChannelId) {
+      return {
+        ok: false,
+        code: "channel_id_unconfirmed",
+        reason: "Live upload requires a Director-confirmed intended channel id.",
+      }
+    }
+    if (!record.expiresAt || Number.isNaN(Date.parse(record.expiresAt))) {
+      return {
+        ok: false,
+        code: "approval_expiry_missing",
+        reason: "Director approval requires a valid expiresAt timestamp.",
+      }
+    }
+    const now = options.now ?? new Date()
+    if (now.getTime() >= Date.parse(record.expiresAt)) {
+      return {
+        ok: false,
+        code: "approval_expired",
+        reason: "Director approval has expired.",
+      }
+    }
+    const expectedDigest = computeApprovalDigest(record)
+    if (!record.approvalDigest || record.approvalDigest !== expectedDigest) {
+      return {
+        ok: false,
+        code: "approval_unauthentic",
+        reason: "Approval digest does not match the bound approval fields.",
       }
     }
   }
@@ -282,6 +406,60 @@ export function assertPrivateUnscheduledBody(body: {
   return { ok: true }
 }
 
+export function readApprovalLedger(cwd: string): Oauth02Ledger {
+  const ledgerPath = approvalLedgerPath(cwd)
+  if (!fs.existsSync(ledgerPath)) {
+    return { milestone: "EV-OPS-OAUTH-02", entries: [] }
+  }
+  const parsed = JSON.parse(fs.readFileSync(ledgerPath, "utf8")) as Oauth02Ledger
+  return {
+    milestone: "EV-OPS-OAUTH-02",
+    entries: Array.isArray(parsed.entries) ? parsed.entries : [],
+  }
+}
+
+export function writeApprovalLedger(cwd: string, ledger: Oauth02Ledger) {
+  fs.writeFileSync(approvalLedgerPath(cwd), `${JSON.stringify(ledger, null, 2)}\n`)
+}
+
+export function findLedgerEntry(
+  ledger: Oauth02Ledger,
+  approvalId: string,
+): Oauth02LedgerEntry | undefined {
+  return ledger.entries.find((entry) => entry.approvalId === approvalId)
+}
+
+export function assertApprovalUnused(
+  cwd: string,
+  approvalId: string,
+): Oauth02GuardFailure | { ok: true } {
+  const existing = findLedgerEntry(readApprovalLedger(cwd), approvalId)
+  if (!existing) return { ok: true }
+  if (existing.status === "ambiguous" || existing.status === "in_flight") {
+    return {
+      ok: false,
+      code: "ambiguous_outcome_no_retry",
+      reason:
+        "A previous demonstration upload outcome is ambiguous. Reconcile in Studio before any retry.",
+    }
+  }
+  return {
+    ok: false,
+    code: "approval_already_used",
+    reason: "This Director approval has already been consumed. Duplicate uploads are refused.",
+  }
+}
+
+export function recordLedgerStatus(
+  cwd: string,
+  entry: Oauth02LedgerEntry,
+) {
+  const ledger = readApprovalLedger(cwd)
+  const next = ledger.entries.filter((item) => item.approvalId !== entry.approvalId)
+  next.push(entry)
+  writeApprovalLedger(cwd, { milestone: "EV-OPS-OAUTH-02", entries: next })
+}
+
 export function preparePrivateDemoDryRun(input: {
   cwd: string
   filePath: string
@@ -289,6 +467,9 @@ export function preparePrivateDemoDryRun(input: {
   argv?: string[]
   env?: NodeJS.ProcessEnv
 }): Oauth02GuardFailure | Oauth02DryRunSuccess {
+  const mode = assertExclusiveDemoMode(input.argv || [])
+  if (!mode.ok) return mode
+
   const forbidden = forbiddenDemoArgs(input.argv || [])
   if (forbidden.length > 0) {
     return {
@@ -307,13 +488,14 @@ export function preparePrivateDemoDryRun(input: {
     }
   }
 
-  const approval = validateApprovalRecord(input.approval, {
-    requireDirectorApproval: false,
-  })
-  if (!approval.ok) return approval
-
   const sample = validateSampleFile(input.filePath)
   if (!sample.ok) return sample
+
+  const approval = validateApprovalRecord(input.approval, {
+    requireDirectorApproval: false,
+    fileSha256: sample.sha256,
+  })
+  if (!approval.ok) return approval
 
   const requestBody = buildPrivateUnscheduledInsertBody()
   const bodyCheck = assertPrivateUnscheduledBody(requestBody)
@@ -342,8 +524,12 @@ export function liveUploadAuthorised(input: {
   env?: NodeJS.ProcessEnv
   approval: Oauth02ApprovalRecord
   cwd: string
+  now?: Date
+  fileSha256?: string
 }): Oauth02GuardFailure | { ok: true } {
-  if (!input.argv.includes("--execute-live")) {
+  const mode = assertExclusiveDemoMode(input.argv)
+  if (!mode.ok) return mode
+  if (mode.mode !== "execute-live" && mode.mode !== "rehearse-mocked") {
     return {
       ok: false,
       code: "live_flag_absent",
@@ -351,7 +537,10 @@ export function liveUploadAuthorised(input: {
     }
   }
   const env = input.env || process.env
-  if (env[EV_OAUTH_02_LIVE_ENV] !== EV_OAUTH_02_LIVE_ENV_VALUE) {
+  if (
+    mode.mode === "execute-live" &&
+    env[EV_OAUTH_02_LIVE_ENV] !== EV_OAUTH_02_LIVE_ENV_VALUE
+  ) {
     return {
       ok: false,
       code: "live_env_absent",
@@ -367,16 +556,11 @@ export function liveUploadAuthorised(input: {
   }
   const approval = validateApprovalRecord(input.approval, {
     requireDirectorApproval: true,
+    now: input.now,
+    fileSha256: input.fileSha256,
   })
   if (!approval.ok) return approval
-  if (!input.approval.intendedChannelId) {
-    return {
-      ok: false,
-      code: "channel_id_unconfirmed",
-      reason: "Live upload requires a Director-confirmed intended channel id.",
-    }
-  }
-  return { ok: true }
+  return assertApprovalUnused(input.cwd, String(input.approval.approvalId))
 }
 
 export type Oauth02YouTubeClient = {
@@ -409,12 +593,13 @@ export async function executePrivateDemoUpload(input: {
   argv: string[]
   env?: NodeJS.ProcessEnv
   youtube: Oauth02YouTubeClient
+  now?: Date
 }): Promise<
   | Oauth02GuardFailure
   | {
       ok: true
-      mode: "live"
-      liveUpload: true
+      mode: "live" | "rehearse-mocked"
+      liveUpload: boolean
       jobClaimed: false
       privacyStatus: "private"
       publishAt: null
@@ -423,6 +608,9 @@ export async function executePrivateDemoUpload(input: {
       channelTitle: string
     }
 > {
+  const mode = assertExclusiveDemoMode(input.argv)
+  if (!mode.ok) return mode
+
   const prepared = preparePrivateDemoDryRun({
     cwd: input.cwd,
     filePath: input.filePath,
@@ -437,65 +625,160 @@ export async function executePrivateDemoUpload(input: {
     env: input.env,
     approval: input.approval,
     cwd: input.cwd,
+    now: input.now,
+    fileSha256: prepared.sha256,
   })
   if (!live.ok) return live
 
-  const channels = await input.youtube.channels.list({
-    part: ["snippet"],
-    mine: true,
-  })
-  const channel = channels.data.items?.[0]
-  const channelId = channel?.id ? String(channel.id) : ""
-  const channelTitle = channel?.snippet?.title
-    ? String(channel.snippet.title)
-    : ""
-
-  if (!channelId || !channelTitle) {
-    return {
-      ok: false,
-      code: "channel_unidentified",
-      reason: "Authorised channel identity could not be read.",
-    }
-  }
-  if (channelTitle !== EV_OAUTH_02_INTENDED_CHANNEL_TITLE) {
-    return {
-      ok: false,
-      code: "channel_title_mismatch",
-      reason: "Authorised channel title does not match Echoes & Visions.",
-    }
-  }
-  if (channelId !== input.approval.intendedChannelId) {
-    return {
-      ok: false,
-      code: "channel_id_mismatch",
-      reason: "Authorised channel id does not match the Director-confirmed destination.",
-    }
-  }
-
-  const response = await input.youtube.videos.insert({
-    part: ["snippet", "status"],
-    requestBody: prepared.requestBody,
-    media: { body: fs.createReadStream(input.filePath) },
+  const approvalId = String(input.approval.approvalId)
+  recordLedgerStatus(input.cwd, {
+    approvalId,
+    sha256: prepared.sha256,
+    channelId: input.approval.intendedChannelId ?? null,
+    status: "in_flight",
+    recordedAt: (input.now ?? new Date()).toISOString(),
   })
 
-  const videoId = response.data.id ? String(response.data.id) : ""
-  if (!videoId) {
+  try {
+    const channels = await input.youtube.channels.list({
+      part: ["snippet"],
+      mine: true,
+    })
+    const channel = channels.data.items?.[0]
+    const channelId = channel?.id ? String(channel.id) : ""
+    const channelTitle = channel?.snippet?.title
+      ? String(channel.snippet.title)
+      : ""
+
+    if (!channelId || !channelTitle) {
+      recordLedgerStatus(input.cwd, {
+        approvalId,
+        sha256: prepared.sha256,
+        channelId: channelId || null,
+        status: "ambiguous",
+        recordedAt: (input.now ?? new Date()).toISOString(),
+      })
+      return {
+        ok: false,
+        code: "channel_unidentified",
+        reason: "Authorised channel identity could not be read.",
+      }
+    }
+    if (channelTitle !== EV_OAUTH_02_INTENDED_CHANNEL_TITLE) {
+      recordLedgerStatus(input.cwd, {
+        approvalId,
+        sha256: prepared.sha256,
+        channelId,
+        status: "consumed",
+        recordedAt: (input.now ?? new Date()).toISOString(),
+      })
+      return {
+        ok: false,
+        code: "channel_title_mismatch",
+        reason: "Authorised channel title does not match Echoes & Visions.",
+      }
+    }
+    if (channelId !== input.approval.intendedChannelId) {
+      recordLedgerStatus(input.cwd, {
+        approvalId,
+        sha256: prepared.sha256,
+        channelId,
+        status: "consumed",
+        recordedAt: (input.now ?? new Date()).toISOString(),
+      })
+      return {
+        ok: false,
+        code: "channel_id_mismatch",
+        reason: "Authorised channel id does not match the Director-confirmed destination.",
+      }
+    }
+
+    const response = await input.youtube.videos.insert({
+      part: ["snippet", "status"],
+      requestBody: prepared.requestBody,
+      media: { body: fs.createReadStream(input.filePath) },
+    })
+
+    const videoId = response.data.id ? String(response.data.id) : ""
+    if (!videoId) {
+      recordLedgerStatus(input.cwd, {
+        approvalId,
+        sha256: prepared.sha256,
+        channelId,
+        status: "ambiguous",
+        recordedAt: (input.now ?? new Date()).toISOString(),
+      })
+      return {
+        ok: false,
+        code: "upload_unclear",
+        reason: "YouTube did not return a video id. Reconcile in Studio before any retry.",
+      }
+    }
+
+    recordLedgerStatus(input.cwd, {
+      approvalId,
+      sha256: prepared.sha256,
+      channelId,
+      status: "consumed",
+      videoId,
+      recordedAt: (input.now ?? new Date()).toISOString(),
+    })
+
+    return {
+      ok: true,
+      mode: mode.mode === "rehearse-mocked" ? "rehearse-mocked" : "live",
+      liveUpload: mode.mode === "execute-live",
+      jobClaimed: false,
+      privacyStatus: "private",
+      publishAt: null,
+      videoId,
+      channelId,
+      channelTitle,
+    }
+  } catch (error) {
+    recordLedgerStatus(input.cwd, {
+      approvalId,
+      sha256: prepared.sha256,
+      channelId: input.approval.intendedChannelId ?? null,
+      status: "ambiguous",
+      recordedAt: (input.now ?? new Date()).toISOString(),
+    })
     return {
       ok: false,
       code: "upload_unclear",
-      reason: "YouTube did not return a video id. Reconcile in Studio before any retry.",
+      reason:
+        error instanceof Error
+          ? `Provider outcome is ambiguous: ${error.message}. Reconcile in Studio before any retry.`
+          : "Provider outcome is ambiguous. Reconcile in Studio before any retry.",
     }
   }
+}
 
+export function createMockYouTubeClient(input: {
+  channelId: string
+  channelTitle: string
+  videoId?: string | null
+  insertImpl?: Oauth02YouTubeClient["videos"]["insert"]
+}): Oauth02YouTubeClient {
   return {
-    ok: true,
-    mode: "live",
-    liveUpload: true,
-    jobClaimed: false,
-    privacyStatus: "private",
-    publishAt: null,
-    videoId,
-    channelId,
-    channelTitle,
+    channels: {
+      list: async () => ({
+        data: {
+          items: [
+            {
+              id: input.channelId,
+              snippet: { title: input.channelTitle },
+            },
+          ],
+        },
+      }),
+    },
+    videos: {
+      insert:
+        input.insertImpl ||
+        (async () => ({
+          data: { id: input.videoId === undefined ? "mockPrivateVideo" : input.videoId },
+        })),
+    },
   }
 }

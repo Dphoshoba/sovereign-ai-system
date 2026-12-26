@@ -19,6 +19,7 @@
     "youtube:oauth-02:inspect": "tsx scripts/youtube-oauth-02-prepare-isolated.ts --inspect",
     "youtube:oauth-02:prepare": "tsx scripts/youtube-oauth-02-prepare-isolated.ts --prepare",
     "youtube:oauth-02:dry-run": "tsx scripts/youtube-oauth-02-private-upload.ts --dry-run",
+    "youtube:oauth-02:rehearse": "tsx scripts/youtube-oauth-02-offline-rehearsal.ts",
     "youtube:worker": "tsx scripts/youtube-media-worker.ts",
     "youtube:worker:health": "tsx scripts/youtube-media-worker.ts --health",
     "youtube:worker:verify": "tsx scripts/youtube-media-worker.ts --verify-only",
