@@ -36,6 +36,10 @@ yarn-error.log*
 # OAuth / API credentials (never commit)
 /credentials/
 
+# EV-OPS-OAUTH-02 isolated demonstration workspace (local only)
+/.ev-oauth-02-isolated
+/demo-media/
+
 # vercel
 .vercel
 

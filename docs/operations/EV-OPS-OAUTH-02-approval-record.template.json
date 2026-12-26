@@ -1,0 +1,16 @@
+{
+  "milestone": "EV-OPS-OAUTH-02",
+  "approved": false,
+  "approvedBy": null,
+  "approvedAt": null,
+  "title": "EV-OAUTH-02 private upload test",
+  "description": "Sample media for the Echoes & Visions operator demonstration.",
+  "privacyStatus": "private",
+  "publishAt": null,
+  "schedule": null,
+  "fileName": "EV-private-test.mp4",
+  "sha256": "364839f1fea5cfd1d8891e30d40b8e65ad180a2ab557ff4d8c1be98ecce249bd",
+  "intendedChannelTitle": "Echoes & Visions",
+  "intendedChannelId": null,
+  "notes": "Unsigned template. The hash alone does not grant approval. Live upload remains unauthorised until the Director signs a later record."
+}
