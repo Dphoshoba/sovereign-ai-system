@@ -19,10 +19,28 @@ import path from "node:path"
 export const EV_OAUTH_02_TITLE = "EV-OAUTH-02 private upload test"
 export const EV_OAUTH_02_DESCRIPTION =
   "Sample media for the Echoes & Visions operator demonstration."
+export const EV_OAUTH_02_OAUTH_APP_NAME = "Echoes & Visions"
 export const EV_OAUTH_02_FILE_NAME = "EV-private-test.mp4"
 export const EV_OAUTH_02_SHA256 =
   "364839f1fea5cfd1d8891e30d40b8e65ad180a2ab557ff4d8c1be98ecce249bd"
-export const EV_OAUTH_02_INTENDED_CHANNEL_TITLE = "Echoes & Visions"
+export const EV_OAUTH_02_INTENDED_CHANNEL_TITLE = "The Automation Architect"
+export const EV_OAUTH_02_INTENDED_CHANNEL_HANDLE = "@AutomationArchitectLab"
+export const EV_OAUTH_02_INTENDED_CHANNEL_ID = "UCmbd1bGgHpnV7RNXd6qG5hg"
+
+export function normaliseChannelTitle(title: string): string {
+  return title.trim().replace(/\s+/g, " ")
+}
+
+export function channelHandleMatches(
+  observed: string | null | undefined,
+  expected = EV_OAUTH_02_INTENDED_CHANNEL_HANDLE,
+): boolean {
+  if (!observed) return false
+  const left = observed.replace(/^@/, "").toLowerCase()
+  const right = expected.replace(/^@/, "").toLowerCase()
+  return left === right
+}
+
 export const EV_OAUTH_02_ISOLATION_MARKER = ".ev-oauth-02-isolated"
 export const EV_OAUTH_02_LEDGER_FILE = ".ev-oauth-02-approval-ledger.json"
 export const EV_OAUTH_02_LIVE_ENV = "EV_OAUTH_02_ALLOW_LIVE_UPLOAD"
@@ -293,7 +311,15 @@ export function validateApprovalRecord(
     return {
       ok: false,
       code: "approval_channel",
-      reason: "Approval record intended channel title must be Echoes & Visions.",
+      reason: "Approval record intended channel title must be The Automation Architect.",
+    }
+  }
+  if (record.intendedChannelId !== EV_OAUTH_02_INTENDED_CHANNEL_ID) {
+    return {
+      ok: false,
+      code: "channel_id_unconfirmed",
+      reason:
+        "Approval record intended channel id must be the Director-confirmed destination UCmbd1bGgHpnV7RNXd6qG5hg.",
     }
   }
   if (options.requireDirectorApproval) {
@@ -311,11 +337,11 @@ export function validateApprovalRecord(
         reason: "Director approval requires a unique approval id for single-use protection.",
       }
     }
-    if (!record.intendedChannelId) {
+    if (record.intendedChannelId !== EV_OAUTH_02_INTENDED_CHANNEL_ID) {
       return {
         ok: false,
         code: "channel_id_unconfirmed",
-        reason: "Live upload requires a Director-confirmed intended channel id.",
+        reason: "Live upload requires the Director-confirmed intended channel id.",
       }
     }
     if (!record.expiresAt || Number.isNaN(Date.parse(record.expiresAt))) {
@@ -680,7 +706,7 @@ export async function executePrivateDemoUpload(input: {
         reason: "Authorised channel identity could not be read.",
       }
     }
-    if (channelTitle !== EV_OAUTH_02_INTENDED_CHANNEL_TITLE) {
+    if (normaliseChannelTitle(channelTitle) !== EV_OAUTH_02_INTENDED_CHANNEL_TITLE) {
       recordLedgerStatus(input.cwd, {
         approvalId,
         sha256: prepared.sha256,
@@ -691,10 +717,13 @@ export async function executePrivateDemoUpload(input: {
       return {
         ok: false,
         code: "channel_title_mismatch",
-        reason: "Authorised channel title does not match Echoes & Visions.",
+        reason: "Authorised channel title does not match The Automation Architect.",
       }
     }
-    if (channelId !== input.approval.intendedChannelId) {
+    if (
+      channelId !== EV_OAUTH_02_INTENDED_CHANNEL_ID ||
+      channelId !== input.approval.intendedChannelId
+    ) {
       recordLedgerStatus(input.cwd, {
         approvalId,
         sha256: prepared.sha256,
@@ -706,6 +735,23 @@ export async function executePrivateDemoUpload(input: {
         ok: false,
         code: "channel_id_mismatch",
         reason: "Authorised channel id does not match the Director-confirmed destination.",
+      }
+    }
+    const customUrl = channel?.snippet && "customUrl" in channel.snippet
+      ? channel.snippet.customUrl
+      : null
+    if (customUrl && !channelHandleMatches(String(customUrl))) {
+      recordLedgerStatus(input.cwd, {
+        approvalId,
+        sha256: prepared.sha256,
+        channelId,
+        status: "consumed",
+        recordedAt: (input.now ?? new Date()).toISOString(),
+      })
+      return {
+        ok: false,
+        code: "channel_handle_mismatch",
+        reason: "Authorised channel handle does not match @AutomationArchitectLab.",
       }
     }
 
@@ -773,6 +819,7 @@ export async function executePrivateDemoUpload(input: {
 export function createMockYouTubeClient(input: {
   channelId: string
   channelTitle: string
+  customUrl?: string | null
   videoId?: string | null
   insertImpl?: Oauth02YouTubeClient["videos"]["insert"]
 }): Oauth02YouTubeClient {
@@ -783,7 +830,13 @@ export function createMockYouTubeClient(input: {
           items: [
             {
               id: input.channelId,
-              snippet: { title: input.channelTitle },
+              snippet: {
+                title: input.channelTitle,
+                customUrl:
+                  input.customUrl === undefined
+                    ? EV_OAUTH_02_INTENDED_CHANNEL_HANDLE
+                    : input.customUrl,
+              },
             },
           ],
         },

@@ -44,8 +44,8 @@ function signedApproval(
     schedule: null,
     fileName: EV_OAUTH_02_FILE_NAME,
     sha256: EV_OAUTH_02_SHA256,
-    intendedChannelTitle: "Echoes & Visions",
-    intendedChannelId: "UCrehearsalChannel",
+    intendedChannelTitle: "The Automation Architect",
+    intendedChannelId: "UCmbd1bGgHpnV7RNXd6qG5hg",
     ...overrides,
   }
   record.approvalDigest = computeApprovalDigest(record)
@@ -81,8 +81,8 @@ async function main() {
     approval: unsigned,
     argv: ["--rehearse-mocked"],
     youtube: createMockYouTubeClient({
-      channelId: "UCrehearsalChannel",
-      channelTitle: "Echoes & Visions",
+      channelId: "UCmbd1bGgHpnV7RNXd6qG5hg",
+      channelTitle: "The  Automation Architect",
     }),
     now,
   })
@@ -115,8 +115,8 @@ async function main() {
     approval: signedApproval({ approvalId: "oauth-02a-rehearsal-happy" }),
     argv: ["--rehearse-mocked"],
     youtube: createMockYouTubeClient({
-      channelId: "UCrehearsalChannel",
-      channelTitle: "Echoes & Visions",
+      channelId: "UCmbd1bGgHpnV7RNXd6qG5hg",
+      channelTitle: "The  Automation Architect",
     }),
     now,
   })
@@ -127,8 +127,8 @@ async function main() {
     approval: signedApproval({ approvalId: "oauth-02a-rehearsal-happy" }),
     argv: ["--rehearse-mocked"],
     youtube: createMockYouTubeClient({
-      channelId: "UCrehearsalChannel",
-      channelTitle: "Echoes & Visions",
+      channelId: "UCmbd1bGgHpnV7RNXd6qG5hg",
+      channelTitle: "The  Automation Architect",
     }),
     now,
   })

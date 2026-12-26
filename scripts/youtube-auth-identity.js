@@ -38,6 +38,18 @@ function readChannelIdentity(channel) {
   return { id, title, customUrl }
 }
 
+function normaliseChannelTitle(title) {
+  return String(title || "")
+    .trim()
+    .replace(/\s+/g, " ")
+}
+
+function normaliseHandle(value) {
+  return String(value || "")
+    .replace(/^@/, "")
+    .toLowerCase()
+}
+
 function channelIdentityMismatches(identity, expected) {
   const mismatches = []
   if (!identity) {
@@ -45,7 +57,7 @@ function channelIdentityMismatches(identity, expected) {
   }
 
   if (expected && expected.title) {
-    if (identity.title !== expected.title) {
+    if (normaliseChannelTitle(identity.title) !== normaliseChannelTitle(expected.title)) {
       mismatches.push("channel title")
     }
   }
@@ -53,6 +65,12 @@ function channelIdentityMismatches(identity, expected) {
   if (expected && expected.id) {
     if (identity.id !== expected.id) {
       mismatches.push("channel id")
+    }
+  }
+
+  if (expected && expected.handle) {
+    if (!identity.customUrl || normaliseHandle(identity.customUrl) !== normaliseHandle(expected.handle)) {
+      mismatches.push("channel handle")
     }
   }
 
@@ -74,4 +92,6 @@ module.exports = {
   readChannelIdentity,
   channelIdentityMismatches,
   formatSafeChannelReport,
+  normaliseChannelTitle,
+  normaliseHandle,
 }

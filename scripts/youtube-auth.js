@@ -7,8 +7,10 @@
 //   node scripts/youtube-auth.js --code <code> -> exchange a manually copied code
 //   node scripts/youtube-auth.js --no-open     -> print URL only (don't launch browser)
 //   node scripts/youtube-auth.js --verify      -> check saved token without re-consenting
-//   node scripts/youtube-auth.js --verify --expected-channel-title "Echoes & Visions"
-//   node scripts/youtube-auth.js --verify --expected-channel-id <public-channel-id>
+//   node scripts/youtube-auth.js --verify --expected-channel-title "The Automation Architect"
+//   node scripts/youtube-auth.js --verify --expected-channel-id UCmbd1bGgHpnV7RNXd6qG5hg
+//   node scripts/youtube-auth.js --verify --expected-channel-handle @AutomationArchitectLab
+// OAuth application name remains Echoes & Visions.
 
 const fs = require("fs")
 const path = require("path")
@@ -148,11 +150,16 @@ async function verifyToken() {
       console.log(`✓ Channel custom URL: ${identity.customUrl}`)
     }
 
-    const expectedTitle = argValue("--expected-channel-title")
-    const expectedId = argValue("--expected-channel-id")
+    const expectedTitle =
+      argValue("--expected-channel-title") || "The Automation Architect"
+    const expectedId =
+      argValue("--expected-channel-id") || "UCmbd1bGgHpnV7RNXd6qG5hg"
+    const expectedHandle =
+      argValue("--expected-channel-handle") || "@AutomationArchitectLab"
     const mismatches = channelIdentityMismatches(identity, {
       title: expectedTitle,
       id: expectedId,
+      handle: expectedHandle,
     })
     if (mismatches.length > 0) {
       console.error(
@@ -160,9 +167,7 @@ async function verifyToken() {
       )
       process.exit(1)
     }
-    if (expectedTitle || expectedId) {
-      console.log("✓ Channel identity matches the expected destination")
-    }
+    console.log("✓ Channel identity matches the expected destination")
   } catch (error) {
     console.error(`✗ YouTube API call failed: ${error.message}`)
     console.error("\nToken is invalid. Run: node scripts/youtube-auth.js")

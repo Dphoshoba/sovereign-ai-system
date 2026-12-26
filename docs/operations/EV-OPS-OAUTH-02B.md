@@ -2,6 +2,8 @@
 
 This supersedes any earlier instruction suggesting a digest and environment flag authorise a live upload. No live grant, recording, upload, submission, production change or merge is approved.
 
+OAUTH-02C updates the publishing destination to The Automation Architect (`UCmbd1bGgHpnV7RNXd6qG5hg`). Echoes & Visions remains the OAuth application name. Live execution stays disabled while `directorPolicy()` returns null.
+
 ## Director identity
 
 Live mode refuses to run before OAuth credential access while directorPolicy returns null. The record cannot choose its own trust anchor. A separate reviewed change would have to pin the independently authenticated Director Ed25519 public key (SPKI PEM) and one absolute, persistent reservation directory. Never place a signing key in the repository, operator checkout or CI. The unit tests use disposable in-memory keys.

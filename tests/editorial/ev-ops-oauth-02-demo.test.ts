@@ -61,8 +61,8 @@ function unsignedApproval(): Oauth02ApprovalRecord {
     schedule: null,
     fileName: EV_OAUTH_02_FILE_NAME,
     sha256: EV_OAUTH_02_SHA256,
-    intendedChannelTitle: "Echoes & Visions",
-    intendedChannelId: null,
+    intendedChannelTitle: "The Automation Architect",
+    intendedChannelId: "UCmbd1bGgHpnV7RNXd6qG5hg",
   }
 }
 
@@ -76,7 +76,7 @@ function signedApproval(
     approvedBy: "Director",
     approvedAt: "2026-12-27T00:00:00.000Z",
     expiresAt: "2026-12-28T00:00:00.000Z",
-    intendedChannelId: "UCconfirmedDemoChannel",
+    intendedChannelId: "UCmbd1bGgHpnV7RNXd6qG5hg",
     ...overrides,
   }
   record.approvalDigest = computeApprovalDigest(record)
@@ -123,25 +123,44 @@ describe("EV-OPS-OAUTH-02 demonstration readiness", () => {
 
     it("reads public channel title and id and blocks a destination mismatch", () => {
       const observed = identity.readChannelIdentity({
-        id: "UCdemoChannelId0001",
-        snippet: { title: "Echoes & Visions", customUrl: "@echoes" },
+        id: "UCmbd1bGgHpnV7RNXd6qG5hg",
+        snippet: {
+          title: "The  Automation Architect",
+          customUrl: "@AutomationArchitectLab",
+        },
       })
       expect(observed).toEqual({
-        id: "UCdemoChannelId0001",
-        title: "Echoes & Visions",
-        customUrl: "@echoes",
+        id: "UCmbd1bGgHpnV7RNXd6qG5hg",
+        title: "The  Automation Architect",
+        customUrl: "@AutomationArchitectLab",
       })
       expect(
         identity.channelIdentityMismatches(observed!, {
-          title: "Echoes & Visions",
-          id: "UCdemoChannelId0001",
+          title: "The Automation Architect",
+          id: "UCmbd1bGgHpnV7RNXd6qG5hg",
+          handle: "@AutomationArchitectLab",
         }),
       ).toEqual([])
       expect(
         identity.channelIdentityMismatches(observed!, {
-          title: "The Automation Architect",
+          id: "UCwrongChannel",
         }),
-      ).toEqual(["channel title"])
+      ).toEqual(["channel id"])
+      expect(
+        identity.channelIdentityMismatches(
+          identity.readChannelIdentity({
+            id: "UCmbd1bGgHpnV7RNXd6qG5hg",
+            snippet: { title: "Echoes & Visions", customUrl: "@echoes" },
+          })!,
+          {
+            title: "The Automation Architect",
+            handle: "@AutomationArchitectLab",
+          },
+        ),
+      ).toEqual(["channel title", "channel handle"])
+      expect(fs.readFileSync(path.join(cwd, "scripts/youtube-auth.js"), "utf8")).toContain(
+        "Echoes & Visions",
+      )
     })
   })
 
@@ -265,6 +284,20 @@ describe("EV-OPS-OAUTH-02 demonstration readiness", () => {
       }
     })
 
+    it("rejects an approval whose channel id is not the confirmed destination", () => {
+      const result = validateApprovalRecord(
+        signedApproval({ intendedChannelId: "UCwrongChannel" }),
+        {
+          requireDirectorApproval: true,
+          now: new Date("2026-12-27T01:00:00.000Z"),
+        },
+      )
+      expect(result.ok).toBe(false)
+      if (!result.ok) {
+        expect(result.code).toBe("channel_id_unconfirmed")
+      }
+    })
+
     it("rejects missing, expired, tampered, and unbound approvals", () => {
       expect(
         validateApprovalRecord(unsignedApproval(), {
@@ -320,8 +353,8 @@ describe("EV-OPS-OAUTH-02 demonstration readiness", () => {
         data: {
           items: [
             {
-              id: "UCconfirmedDemoChannel",
-              snippet: { title: "Echoes & Visions" },
+              id: "UCmbd1bGgHpnV7RNXd6qG5hg",
+              snippet: { title: "The  Automation Architect" },
             },
           ],
         },
@@ -350,7 +383,43 @@ describe("EV-OPS-OAUTH-02 demonstration readiness", () => {
         expect(result.videoId).toBe("mockPrivateVideo")
         expect(result.jobClaimed).toBe(false)
         expect(result.liveUpload).toBe(false)
+        expect(result.channelId).toBe("UCmbd1bGgHpnV7RNXd6qG5hg")
       }
+    })
+
+    it("rejects a matching title when the authorised channel id differs", async () => {
+      const isolated = makeIsolatedCwd()
+      const insert = vi.fn()
+      const result = await executePrivateDemoUpload({
+        cwd: isolated,
+        filePath: APPROVED_SAMPLE,
+        argv: ["--rehearse-mocked"],
+        now: new Date("2026-12-27T01:00:00.000Z"),
+        approval: signedApproval({ approvalId: "oauth-02c-wrong-id" }),
+        youtube: {
+          channels: {
+            list: async () => ({
+              data: {
+                items: [
+                  {
+                    id: "UCwrongChannel",
+                    snippet: {
+                      title: "The Automation Architect",
+                      customUrl: "@AutomationArchitectLab",
+                    },
+                  },
+                ],
+              },
+            }),
+          },
+          videos: { insert },
+        },
+      })
+      expect(result.ok).toBe(false)
+      if (!result.ok) {
+        expect(result.code).toBe("channel_id_mismatch")
+      }
+      expect(insert).not.toHaveBeenCalled()
     })
 
     it("rejects a mocked channel mismatch and a reused approval", async () => {
@@ -381,7 +450,7 @@ describe("EV-OPS-OAUTH-02 demonstration readiness", () => {
       })
       expect(mismatch.ok).toBe(false)
       if (!mismatch.ok) {
-        expect(mismatch.code).toBe("channel_title_mismatch")
+        expect(mismatch.code).toBe("channel_id_mismatch")
       }
 
       const isolatedHappy = makeIsolatedCwd()
@@ -391,8 +460,8 @@ describe("EV-OPS-OAUTH-02 demonstration readiness", () => {
             data: {
               items: [
                 {
-                  id: "UCconfirmedDemoChannel",
-                  snippet: { title: "Echoes & Visions" },
+                  id: "UCmbd1bGgHpnV7RNXd6qG5hg",
+                  snippet: { title: "The  Automation Architect" },
                 },
               ],
             },
@@ -433,8 +502,8 @@ describe("EV-OPS-OAUTH-02 demonstration readiness", () => {
             data: {
               items: [
                 {
-                  id: "UCconfirmedDemoChannel",
-                  snippet: { title: "Echoes & Visions" },
+                  id: "UCmbd1bGgHpnV7RNXd6qG5hg",
+                  snippet: { title: "The  Automation Architect" },
                 },
               ],
             },

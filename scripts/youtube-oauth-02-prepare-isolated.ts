@@ -9,7 +9,11 @@
 import fs from "node:fs"
 import path from "node:path"
 import {
+  EV_OAUTH_02_INTENDED_CHANNEL_HANDLE,
+  EV_OAUTH_02_INTENDED_CHANNEL_ID,
+  EV_OAUTH_02_INTENDED_CHANNEL_TITLE,
   EV_OAUTH_02_ISOLATION_MARKER,
+  EV_OAUTH_02_OAUTH_APP_NAME,
   credentialPresence,
   isolationMarkerPath,
   productionEnvironmentBlockers,
@@ -38,6 +42,10 @@ function inspect(cwd: string, filePath: string | null) {
   return {
     event: "ev-oauth-02-isolated-inspect",
     cwd,
+    oauthAppName: EV_OAUTH_02_OAUTH_APP_NAME,
+    intendedChannelTitle: EV_OAUTH_02_INTENDED_CHANNEL_TITLE,
+    intendedChannelHandle: EV_OAUTH_02_INTENDED_CHANNEL_HANDLE,
+    intendedChannelId: EV_OAUTH_02_INTENDED_CHANNEL_ID,
     isolationMarkerPresent: markerPresent,
     credentialsFilePresent: presence.credentialsFilePresent,
     tokenFilePresent: presence.tokenFilePresent,

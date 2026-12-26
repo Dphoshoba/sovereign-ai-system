@@ -110,9 +110,9 @@ async function main() {
     const mockedChannelId =
       argValue(argv, "--mock-channel-id") ||
       approval.intendedChannelId ||
-      "UCrehearsalChannel"
+      "UCmbd1bGgHpnV7RNXd6qG5hg"
     const mockedChannelTitle =
-      argValue(argv, "--mock-channel-title") || "Echoes & Visions"
+      argValue(argv, "--mock-channel-title") || "The Automation Architect"
     const result = await executePrivateDemoUpload({
       cwd,
       filePath: path.resolve(filePath),

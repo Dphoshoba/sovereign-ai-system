@@ -6,6 +6,8 @@ Production publication automation remains **NO-GO**.
 
 OAUTH-02A authorises an isolated offline rehearsal only.
 
+OAUTH-02C pins the publishing destination. The OAuth application name remains **Echoes & Visions**. The YouTube channel is **The Automation Architect**, handle **@AutomationArchitectLab**, channel ID **UCmbd1bGgHpnV7RNXd6qG5hg**. Exact channel ID matching is required. See `docs/operations/EV-OPS-OAUTH-02C.md`.
+
 ## What this path is for
 
 Google needs a later screen recording of the desktop operator workflow:
@@ -39,7 +41,7 @@ This milestone prepares the path and stops at Director acceptance readiness.
 
 and identifies the signed-in channel with `channels.list` and `mine: true`.
 
-`--verify` reports both granted scopes, the channel title, and the public channel id. Optional `--expected-channel-title` and `--expected-channel-id` fail closed on mismatch.
+`--verify` reports both granted scopes, the channel title, handle, and public channel id. It compares those values to The Automation Architect / `@AutomationArchitectLab` / `UCmbd1bGgHpnV7RNXd6qG5hg` and fails closed on mismatch. Echoes & Visions remains the OAuth application name, not the publishing channel title.
 
 The production local uploader remains unchanged.
 
@@ -92,8 +94,9 @@ Channel identification after a later authorised consent:
 
 ```bash
 node scripts/youtube-auth.js --verify \
-  --expected-channel-title "Echoes & Visions" \
-  --expected-channel-id <Director-confirmed-public-channel-id>
+  --expected-channel-title "The Automation Architect" \
+  --expected-channel-handle "@AutomationArchitectLab" \
+  --expected-channel-id UCmbd1bGgHpnV7RNXd6qG5hg
 ```
 
 A live upload remains unauthorised in this milestone.
@@ -105,7 +108,7 @@ A signed approval must bind:
 - unique `approvalId`
 - Director `approvedBy` and `approvedAt`
 - `expiresAt`
-- intended channel title and id
+- intended channel title `The Automation Architect` and exact id `UCmbd1bGgHpnV7RNXd6qG5hg`
 - media SHA-256 `364839f1fea5cfd1d8891e30d40b8e65ad180a2ab557ff4d8c1be98ecce249bd`
 - `approvalDigest` of the canonical bound fields
 
