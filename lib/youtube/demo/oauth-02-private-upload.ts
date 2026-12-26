@@ -11,6 +11,7 @@
  * Dry-run construction does not call YouTube and does not read credential files.
  */
 
+import { directorPolicy, reserveOnce, verifyDirectorSignature } from "./oauth-02-authority"
 import { createHash } from "node:crypto"
 import fs, { type ReadStream } from "node:fs"
 import path from "node:path"
@@ -53,6 +54,7 @@ export type Oauth02ApprovalRecord = {
   approvedBy?: string | null
   approvedAt?: string | null
   expiresAt?: string | null
+  directorSignature?: string | null
   approvalDigest?: string | null
   title?: string
   description?: string
@@ -560,6 +562,15 @@ export function liveUploadAuthorised(input: {
     fileSha256: input.fileSha256,
   })
   if (!approval.ok) return approval
+  if (mode.mode === "execute-live") {
+    const policy = directorPolicy()
+    const record = input.approval
+    if (!policy || typeof record.approvalId !== "string" || !record.approvalId.trim() ||
+        !verifyDirectorSignature(computeApprovalDigest(record), record.directorSignature, policy.publicKeyPem)) {
+      return { ok: false, code: "director_signature_required",
+        reason: "Live approval requires a trusted Director signature." }
+    }
+  }
   return assertApprovalUnused(input.cwd, String(input.approval.approvalId))
 }
 
@@ -631,6 +642,11 @@ export async function executePrivateDemoUpload(input: {
   if (!live.ok) return live
 
   const approvalId = String(input.approval.approvalId)
+  const root = mode.mode === "execute-live" ? directorPolicy()?.reservationRoot : input.cwd
+  if (!root || !reserveOnce(root, approvalId)) {
+    return { ok: false, code: "reservation_refused",
+      reason: "Approval already reserved or storage unavailable. Stop and reconcile." }
+  }
   recordLedgerStatus(input.cwd, {
     approvalId,
     sha256: prepared.sha256,

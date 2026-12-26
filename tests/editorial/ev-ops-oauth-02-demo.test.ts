@@ -472,3 +472,14 @@ describe("EV-OPS-OAUTH-02 demonstration readiness", () => {
     })
   })
 })
+
+it("refuses a self-computed digest even when the live environment flag is present", () => {
+  const result = liveUploadAuthorised({
+    cwd: makeIsolatedCwd(),
+    argv: ["--execute-live"],
+    env: { EV_OAUTH_02_ALLOW_LIVE_UPLOAD: "DIRECTOR_AUTHORISED" },
+    approval: signedApproval(),
+    now: new Date("2026-12-27T01:00:00.000Z"),
+  })
+  expect(result).toMatchObject({ ok: false, code: "director_signature_required" })
+})
