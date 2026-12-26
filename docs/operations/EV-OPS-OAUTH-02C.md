@@ -56,7 +56,13 @@ Copy only `director-public.pem` for review. Confirm the SHA-256 fingerprint inde
 
 Choose one controlled operator desktop and one persistent absolute local directory outside every checkout. Only the intended operator may write there. All live checkouts on that machine must share it. Do not use temporary, synced, or network storage.
 
-A later reviewed change must pin both the independently authenticated Director public key and that reservation directory together. This milestone prepares the directory instructions and an offline rehearsal directory on the agent VM. It does not enable `directorPolicy()`.
+## 02E update — offline pin only
+
+The reviewed public key and Windows reservation path are paired in REVIEWED_DIRECTOR. The SPKI DER SHA-256 is `8d4245a21883575f8de2659a00437e51352b053b07e311b20c21228bc36b7f65`. The pinned folder is `C:\Users\David\AppData\Local\EchoesVisions-OAuth02D\Reservations`. Never redirect it through an approval, environment variable or command-line argument.
+
+The Windows operator reported these values. The public key matches the fingerprint. This does not prove private-key possession or local folder permissions. Before any activation, verify an offline challenge distinct from an upload approval and inspect the existing folder on the designated PC. Confirm the channel in Studio. Keep the private key outside the checkout and CI.
+
+A valid signature alone cannot enable uploads. The active policy still returns null. No desktop credential placement, OAuth grant, recording, live upload, submission, production promotion or merge is authorised by this update. Mock runs use temporary files only.
 
 Markers survive errors and are never released automatically. Never remove them to retry. This is not a distributed lock across machines.
 

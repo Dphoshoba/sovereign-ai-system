@@ -1,3 +1,4 @@
+import * as directorAuthority from "../../lib/youtube/demo/oauth-02-authority"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
@@ -551,4 +552,21 @@ it("refuses a self-computed digest even when the live environment flag is presen
     now: new Date("2026-12-27T01:00:00.000Z"),
   })
   expect(result).toMatchObject({ ok: false, code: "director_signature_required" })
+})
+
+it("keeps the live gate closed even when signature verification succeeds", () => {
+  const verifier = vi.spyOn(directorAuthority, "verifyPinnedApproval").mockReturnValue(true)
+  try {
+    const result = liveUploadAuthorised({
+      cwd: makeIsolatedCwd(),
+      argv: ["--execute-live"],
+      env: { EV_OAUTH_02_ALLOW_LIVE_UPLOAD: "DIRECTOR_AUTHORISED" },
+      approval: signedApproval(),
+      now: new Date("2026-12-27T01:00:00.000Z"),
+    })
+    expect(verifier).toHaveBeenCalledOnce()
+    expect(result).toMatchObject({ ok: false, code: "live_policy_disabled" })
+  } finally {
+    verifier.mockRestore()
+  }
 })

@@ -11,7 +11,7 @@
  * Dry-run construction does not call YouTube and does not read credential files.
  */
 
-import { directorPolicy, reserveOnce, verifyDirectorSignature } from "./oauth-02-authority"
+import { directorPolicy, reserveOnce, verifyPinnedApproval } from "./oauth-02-authority"
 import { createHash } from "node:crypto"
 import fs, { type ReadStream } from "node:fs"
 import path from "node:path"
@@ -589,12 +589,15 @@ export function liveUploadAuthorised(input: {
   })
   if (!approval.ok) return approval
   if (mode.mode === "execute-live") {
-    const policy = directorPolicy()
     const record = input.approval
-    if (!policy || typeof record.approvalId !== "string" || !record.approvalId.trim() ||
-        !verifyDirectorSignature(computeApprovalDigest(record), record.directorSignature, policy.publicKeyPem)) {
+    if (typeof record.approvalId !== "string" || !record.approvalId.trim() ||
+        !verifyPinnedApproval(computeApprovalDigest(record), record.directorSignature)) {
       return { ok: false, code: "director_signature_required",
         reason: "Live approval requires a trusted Director signature." }
+    }
+    if (!directorPolicy()) {
+      return { ok: false, code: "live_policy_disabled",
+        reason: "Director identity is pinned for offline review only. Live execution is disabled." }
     }
   }
   return assertApprovalUnused(input.cwd, String(input.approval.approvalId))

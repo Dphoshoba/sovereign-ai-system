@@ -4,6 +4,27 @@ import path from "node:path"
 
 // Provision only by separate review. Never trust a key or directory from a request.
 export type DirectorPolicy = { publicKeyPem: string; reservationRoot: string }
+// Offline review only. Pin both values together, independently of the live gate.
+export const REVIEWED_DIRECTOR = Object.freeze({
+  publicKeyPem: `-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VwAyEAzhPk7wo4ApstcxhUssw9O3IG3I/rgr7HVcD14hmWuvo=
+-----END PUBLIC KEY-----`,
+  reservationRoot: String.raw`C:\Users\David\AppData\Local\EchoesVisions-OAuth02D\Reservations`,
+  fingerprint: "8d4245a21883575f8de2659a00437e51352b053b07e311b20c21228bc36b7f65",
+})
+
+export function verifyPinnedApproval(digest: string, signature: unknown): boolean {
+  const { publicKeyPem, fingerprint } = REVIEWED_DIRECTOR
+  try {
+    const der = createPublicKey(publicKeyPem).export({ type: "spki", format: "der" })
+    return createHash("sha256").update(der).digest("hex") === fingerprint &&
+      verifyDirectorSignature(digest, signature, publicKeyPem)
+  } catch {
+    return false
+  }
+}
+
+// Even a valid signature cannot activate the operator policy during 02E.
 export function directorPolicy(): DirectorPolicy | null {
   return null
 }

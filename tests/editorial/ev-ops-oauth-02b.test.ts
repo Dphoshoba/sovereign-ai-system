@@ -1,9 +1,9 @@
-import { generateKeyPairSync, sign } from "node:crypto"
+import { createHash, createPublicKey, generateKeyPairSync, sign } from "node:crypto"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { expect, it } from "vitest"
-import { directorPolicy, reserveOnce, signaturePayload, verifyDirectorSignature } from "../../lib/youtube/demo/oauth-02-authority"
+import { REVIEWED_DIRECTOR, verifyPinnedApproval, directorPolicy, reserveOnce, signaturePayload, verifyDirectorSignature } from "../../lib/youtube/demo/oauth-02-authority"
 
 it("keeps live authority unprovisioned", () => {
   expect(directorPolicy()).toBeNull()
@@ -33,4 +33,26 @@ it("retains a reservation even without a ledger and refuses unavailable storage"
   } finally {
     fs.rmSync(root, { recursive: true, force: true })
   }
+})
+
+it("binds the reviewed Windows root and SPKI without activating live authority", () => {
+  const key = createPublicKey(REVIEWED_DIRECTOR.publicKeyPem)
+  expect(key.asymmetricKeyType).toBe("ed25519")
+  const der = key.export({ type: "spki", format: "der" })
+  const fingerprint = createHash("sha256").update(der).digest("hex")
+  expect(fingerprint).toBe("8d4245a21883575f8de2659a00437e51352b053b07e311b20c21228bc36b7f65")
+  expect(REVIEWED_DIRECTOR.fingerprint).toBe(fingerprint)
+  expect(Object.isFrozen(REVIEWED_DIRECTOR)).toBe(true)
+  expect(REVIEWED_DIRECTOR.reservationRoot).toBe(
+    path.win32.join("C:/Users/David/AppData/Local", "EchoesVisions-OAuth02D", "Reservations"),
+  )
+  expect(directorPolicy()).toBeNull()
+})
+
+it("rejects a valid signature from an unrelated disposable test signer", () => {
+  const digest = "c".repeat(64)
+  const signer = generateKeyPairSync("ed25519")
+  const signature = sign(null, signaturePayload(digest), signer.privateKey).toString("base64")
+  expect(verifyPinnedApproval(digest, signature)).toBe(false)
+  expect(verifyPinnedApproval(digest, null)).toBe(false)
 })
