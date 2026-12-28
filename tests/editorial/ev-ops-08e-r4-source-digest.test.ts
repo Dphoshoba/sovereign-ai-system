@@ -138,6 +138,16 @@ describe("EV-OPS-08E-R4 immutable source digest reconciliation", () => {
       expect(written.sourceDigest).not.toBe(computed.sourceDigest)
       return
     }
+    if (isPullRequestMergeTree(repoRoot)) {
+      // CI may regenerate the merge-tree manifest before this suite runs.
+      // A merge tree is still not the authorised candidate checkout.
+      const approved = "e997e2b101423caaf5754c5ba2c5b853d3ba73d5ce6b96170113c4ecba7bd441"
+      if (computed.sourceDigest !== approved) {
+        expect(result.status).not.toBe(0)
+        expect(computed.sourceDigest).not.toBe(approved)
+        return
+      }
+    }
     if (!isPullRequestMergeTree(repoRoot)) {
       expect(computed.sourceDigest).toBe(committedManifest.sourceDigest)
       expect(computed.sourceFileCount).toBe(committedManifest.sourceFileCount)

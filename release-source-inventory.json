@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "kind": "release-source-inventory",
-  "sourceDigest": "e997e2b101423caaf5754c5ba2c5b853d3ba73d5ce6b96170113c4ecba7bd441",
-  "sourceFileCount": 2654,
+  "sourceDigest": "dc633dd417948e7bac45dbe0db2153e68e6db1cf23e800f2f5883c51aedc75db",
+  "sourceFileCount": 2671,
   "generatedArtifacts": [
     "src/lib/release/release-manifest.json",
     "release-source-inventory.json",
@@ -10355,6 +10355,11 @@
       "size": 6021
     },
     {
+      "path": "lib/publishing/bound-media-integrity.ts",
+      "sha256": "01d0094ab15e6e1897671f2392f9c0584c83993b2073b9911c8261dcee803c0e",
+      "size": 1545
+    },
+    {
       "path": "lib/publishing/bound-schedule.ts",
       "sha256": "459944b54103df1aa134782900d1c04bd8139076ee39aa9f54d02ecf03669ea5",
       "size": 6454
@@ -10378,6 +10383,11 @@
       "path": "lib/publishing/cron-auth.ts",
       "sha256": "c4718fcc2a2bf22dc33162acf7aad307bc8d58c0fb41673e4ad60c3753d1044f",
       "size": 1491
+    },
+    {
+      "path": "lib/publishing/destination-outcome.ts",
+      "sha256": "65c481d79cf907752c6bf15fed04ff168df34683913d293d717685c042c4b552",
+      "size": 2418
     },
     {
       "path": "lib/publishing/director-checklist-monitoring.ts",
@@ -10445,6 +10455,11 @@
       "size": 7000
     },
     {
+      "path": "lib/publishing/partial-destination-recovery.ts",
+      "sha256": "91f2fbf254a4e2d347ff44ccc6460715c925e0be33016cfa63120d79694f9348",
+      "size": 1764
+    },
+    {
       "path": "lib/publishing/post-approval-image-prep.ts",
       "sha256": "0e648a15153481c0e48fae8fc8b923c864062d25f720502f7119120c627f7e67",
       "size": 6738
@@ -10483,6 +10498,11 @@
       "path": "lib/publishing/publishing-calendar-policy.ts",
       "sha256": "a41873e507425a7b1a02e3bc10846cab13ca5a12ade8fdecbd85a9bb15312de4",
       "size": 4607
+    },
+    {
+      "path": "lib/publishing/report-ab-gate.ts",
+      "sha256": "9975c274e1ae922eafa5bf4c45d1c0e5856e4f2ba63aad7d462a1d73c6275b0f",
+      "size": 3293
     },
     {
       "path": "lib/publishing/reports/index.ts",
@@ -10533,6 +10553,11 @@
       "path": "lib/publishing/trusted-internal-origin.ts",
       "sha256": "9e0e804150be445c14a9e7ea6940f8d105653934f41f67060e4d126cdf24d3e6",
       "size": 1150
+    },
+    {
+      "path": "lib/publishing/unattended-schedule.ts",
+      "sha256": "2c1367e60cc6425f9259415c07439260146297e44e2348470e5b55edaf880b32",
+      "size": 1513
     },
     {
       "path": "lib/query-engine/mock-data.ts",
@@ -11171,8 +11196,8 @@
     },
     {
       "path": "lib/social/x-publish-policy.ts",
-      "sha256": "882853b34d8533efbfb396c284f040501523764c09bfb07710bdfbd517424714",
-      "size": 1844
+      "sha256": "49f846144fb06660c8e3845a9781c6318c903791e62eafe06101a3ac233ce9d0",
+      "size": 2704
     },
     {
       "path": "lib/sovereign-core/mock-data.ts",
@@ -11285,6 +11310,56 @@
       "size": 3608
     },
     {
+      "path": "lib/youtube/cloud-auth/approval-consumption.ts",
+      "sha256": "2d4aca468f1cecabab552572547c82f6bf7f2b5296d587a66aa6fa7b9c0b638f",
+      "size": 4394
+    },
+    {
+      "path": "lib/youtube/cloud-auth/auth-verification.ts",
+      "sha256": "eb03c441e042b04c3d40d015746811050a5bad9a6b939b9582649b487fd6cd53",
+      "size": 9520
+    },
+    {
+      "path": "lib/youtube/cloud-auth/env-oauth-json.ts",
+      "sha256": "32fcd802e84ac5303a9dda04fda9ea451319ed6cbb55a5e8b8b3e70050585d6e",
+      "size": 3941
+    },
+    {
+      "path": "lib/youtube/cloud-auth/index.ts",
+      "sha256": "e783da75830194d0a0e8824727ebf49e75598958b7541b5776cd38ba06f7a9a0",
+      "size": 1484
+    },
+    {
+      "path": "lib/youtube/cloud-auth/live-google-provider.ts",
+      "sha256": "c2dbb27548f2451064d299f7a87f1acf5f134ec957ad6082b33be095f2b4dc6b",
+      "size": 4108
+    },
+    {
+      "path": "lib/youtube/cloud-auth/run-attempt.ts",
+      "sha256": "59281e519994645254ba844b9b6ad8ea436eaa54f1645ed77019593694766fff",
+      "size": 692
+    },
+    {
+      "path": "lib/youtube/cloud-auth/verification-gate.ts",
+      "sha256": "4f97b95fa26325c2dd14998093935d62733e058a39dffcfcf57350c42b8b9553",
+      "size": 3317
+    },
+    {
+      "path": "lib/youtube/cloud-auth/verification-job-admission.ts",
+      "sha256": "c8b3b811e8ca6140ce055db9cf39bafb6831799bf0579306619b0d1439a77f47",
+      "size": 1931
+    },
+    {
+      "path": "lib/youtube/cloud-executor/index.ts",
+      "sha256": "5c382cd1afd0901e801f96120bec5a0b956bc51be9b9c8e85be08d70b316c9d0",
+      "size": 310
+    },
+    {
+      "path": "lib/youtube/cloud-executor/unarmed-youtube-executor.ts",
+      "sha256": "ef0c81be24ea90980ccae6ad232863becf59cc29095c1ea75f7a4b3182e2097a",
+      "size": 9256
+    },
+    {
       "path": "lib/youtube/cloud-jobs/claim.ts",
       "sha256": "85e417e2651d503b0b38a9ec1ade993342243e62fd4659a6188475ce48a86aa6",
       "size": 13363
@@ -11336,13 +11411,23 @@
     },
     {
       "path": "lib/youtube/cloud-staging/index.ts",
-      "sha256": "07758a5b834f9d1a6dafae7a612ef15b4bed9e8e4bdd417c1f618c5416391b5f",
-      "size": 4854
+      "sha256": "11a40d4157a34d67e5a15cb3710260089923a64542ac5bc799455e608d15ca3f",
+      "size": 5319
+    },
+    {
+      "path": "lib/youtube/cloud-staging/laptop-independent-youtube.ts",
+      "sha256": "102d2892642d3f73dc3e7ff75ec22e74686e460d8381d9024cd9e67c9a134f99",
+      "size": 2210
     },
     {
       "path": "lib/youtube/cloud-staging/memory-staging.ts",
       "sha256": "ef040ccce5ad77e321295867187d336a2e371a2a61ac7468692853f0bb1b18dc",
       "size": 4055
+    },
+    {
+      "path": "lib/youtube/cloud-staging/mock-r2-staging.ts",
+      "sha256": "14787114f067b7b8844048559f0cdceda6ad4ca1416a643aaeb79af58c780ed7",
+      "size": 13353
     },
     {
       "path": "lib/youtube/cloud-staging/object-keys.ts",

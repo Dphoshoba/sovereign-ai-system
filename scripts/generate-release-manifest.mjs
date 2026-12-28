@@ -14,6 +14,13 @@ import { createHash } from "node:crypto"
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
+import {
+  evaluatePreviewConfigurationException,
+  formatConfigDiagnostic,
+  formatPreviewExceptionProvenance,
+  inspectCheckoutVercelConfig,
+  readVercelJsonBytes,
+} from "./release-config-provenance.mjs"
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const OUTPUT = path.join(repoRoot, "src/lib/release/release-manifest.json")
@@ -141,6 +148,34 @@ function printPathDiff(diff) {
   for (const file of diff.modified) console.error(`[release-manifest] modified ${file}`)
 }
 
+function expectedVercelInventoryFile(inventory) {
+  return (inventory?.files || []).find((file) => file.path === "vercel.json") || null
+}
+
+function writeConfigDiagnostic(root, diagnostic) {
+  const outputPath = path.join(root, "release-config-diagnostic.json")
+  writeFileSync(outputPath, `${JSON.stringify(diagnostic, null, 2)}\n`)
+}
+
+function emitConfigDiagnostic(root, inventory) {
+  const inspection = inspectCheckoutVercelConfig(root, expectedVercelInventoryFile(inventory))
+  console.error(formatConfigDiagnostic(inspection.diagnostic))
+  writeConfigDiagnostic(root, inspection.diagnostic)
+  return inspection
+}
+
+function enforceAuthorisedConfiguration(root, inventory) {
+  const inspection = inspectCheckoutVercelConfig(root, expectedVercelInventoryFile(inventory))
+  if (!inspection.enforce) return inspection
+  if (!inspection.present || !inspection.validation.ok || !inspection.byteMatch) {
+    console.error("[release-config] authorised vercel.json contract failed")
+    console.error(formatConfigDiagnostic(inspection.diagnostic))
+    writeConfigDiagnostic(root, inspection.diagnostic)
+    process.exit(1)
+  }
+  return inspection
+}
+
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
 if (isMain) {
   const root = argValue("--root") ? path.resolve(argValue("--root")) : repoRoot
@@ -176,12 +211,39 @@ if (isMain) {
       )
       const committedInventory = readJsonIfPresent(inventoryOutput)
       if (committedInventory?.files) {
-        printPathDiff(compareReleaseSourceInventories(committedInventory, inventory))
+        const diff = compareReleaseSourceInventories(committedInventory, inventory)
+        printPathDiff(diff)
+        if (diff.modified.includes("vercel.json") || diff.removed.includes("vercel.json") || diff.added.includes("vercel.json")) {
+          emitConfigDiagnostic(root, committedInventory)
+        }
+        const exception = evaluatePreviewConfigurationException({
+          observedBytes: readVercelJsonBytes(root),
+          committedInventory,
+          computedInventory: inventory,
+          env: process.env,
+        })
+        if (
+          exception.accepted &&
+          diff.added.length === 0 &&
+          diff.removed.length === 0 &&
+          diff.modified.length === 1 &&
+          diff.modified[0] === "vercel.json" &&
+          Number(committed.sourceFileCount) === manifest.sourceFileCount
+        ) {
+          console.error(formatPreviewExceptionProvenance(exception))
+          console.log(
+            `[release-manifest] preserved approved sourceDigest=${committed.sourceDigest} files=${committed.sourceFileCount}`,
+          )
+          process.exit(0)
+        }
       } else {
         console.error("[release-manifest] committed inventory is absent; file-level diff unavailable")
+        emitConfigDiagnostic(root, null)
       }
       process.exit(1)
     }
+    const committedInventory = readJsonIfPresent(inventoryOutput)
+    enforceAuthorisedConfiguration(root, committedInventory)
   }
 
   writeFileSync(output, `${JSON.stringify(manifest, null, 2)}\n`)
