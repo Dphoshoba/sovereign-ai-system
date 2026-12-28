@@ -9,6 +9,8 @@
 | r2-1 | Director | Accept R2 in principle as preferred Preview video-storage fallback | No | No | accepted_in_principle |
 | r2-2 | Director | Designate Cloudflare account / enable R2 (separate GO before billing) | No* | Yes | pending_human |
 | r2-3 | Operator | Create private bucket `ev-preview-youtube-masters` (no public ACL) after GO | No | Yes | pending_human |
+
+EV-R11 Preview rehearsal still needs this Preview bucket and Preview-only tokens. Production bucket credentials must not be used in Preview. See `docs/operations/EV-R11-R2-YOUTUBE.md`.
 | r2-4 | Operator | Mint least-privilege token scoped to `youtube-masters/` for Preview only | No | Yes | pending_human |
 | r2-5 | Operator | Bind credentials via Apps > App Secrets / Preview env — never paste into chat | No | No | pending_human |
 | r2-6 | Operator | Keep approvals / AiJob / publishing records in Supabase | No | No | pending_human |

@@ -4,8 +4,8 @@
 | --- | --- |
 | Authority | Director — David George |
 | Programme | Echoes & Visions |
-| Decision | GO for final readiness assessment |
-| Production activation | **HOLD** |
+| Decision | GO for controlled Preview readiness |
+| Production activation | **HOLD / NO-GO** |
 | PR | [#38](https://github.com/Dphoshoba/sovereign-ai-system/pull/38) |
 | Base | EV-OPS-08K `9abff466` plus the EV-OPS-09 R7 executor candidate from `codex-ev-ops-09-r3-review` (`ae40ff5d`) |
 
@@ -78,14 +78,21 @@ These statements are Director confirmations. They are recorded separately from i
 | SHA-256 comparison | PASS |
 | Temporary verification file cleanup | PASS |
 
-The matching local and remote digests show that the Downloads copy and the R2 object are the same bytes. They do not establish an approved publication fingerprint.
+## 3b. Test-fixture classification (M15)
 
-Provenance check:
+The Director confirmed that `youtube-masters/r11-test/long.mp4` is a test-only infrastructure verification fixture. It demonstrated private R2 storage, large-object support, authenticated retrieval and media integrity. It is not a publication master and is not retrospectively approved.
 
-- No EV-R11 package, upload record, GitHub issue, repository file or Project-store record independently established this digest before retrieval.
-- The only independently approved masters on record remain the Price of Purpose Long and Shorts masters, whose size and digest differ.
-- The local path is under `Downloads`. A downloaded copy is not treated as the approved source.
-- The approved fingerprint gate therefore remains **closed**. The test object is still ineligible for publication.
+| Item | Record |
+| --- | --- |
+| Classification | `TEST_ONLY` |
+| Publication eligibility | `PROHIBITED` |
+| Size | 127926272 bytes |
+| Verified SHA-256 | `f53d55831da449d56002bbf0bcd958b8581e36bf2276143421bf60aa7bf3348a` |
+| Local and remote byte equivalence | PASS |
+| Infrastructure integrity verification | PASS |
+| Approved publication fingerprint | Not applicable |
+
+The provenance blocker is closed by this classification. The integrity contract is unchanged. Every genuine publication master still needs an independently approved SHA-256, exact byte length, object identity and Director signatures. `validateApprovedBaseline` refuses this object key and this digest.
 
 ## 4. Approved media integrity (M02)
 
@@ -96,7 +103,7 @@ The only independently approved masters on record are the Price of Purpose maste
 | Long cinematic-v5 | `834dcc8868afd9b58e6072967819fb65b8bddaf12d3adc070e79a48328c6eb68` | 122,479,306 |
 | Shorts cinematic-v3 | `dc981de6c62735525df7ee5e180cbba4521892c4ecf688bdf311dfd3b93c31a1` | 5,788,664 |
 
-The stored Shorts master was re-hashed and matches. The Long master bytes are not present in the Project store. The Director later confirmed that a local Downloads copy of `youtube-masters/r11-test/long.mp4` matches the R2 object. That comparison is recorded in section 3a. No package or upload record independently established the digest, so the test object remains **not approved for publication** and the retrieved digest is not used as a baseline.
+The stored Shorts master was re-hashed and matches. The Long master bytes are not present in the Project store. The R11 object is classified `TEST_ONLY` in section 3b. Its digest is an infrastructure observation, not an approved publication fingerprint.
 
 `lib/youtube/ev-r11/integrity.ts` applies one contract to Long and Shorts. A baseline must name the kind, article, canonical object key (`youtube-masters/<articleId>/long.mp4` or `shorts.mp4`), SHA-256, exact byte length, `video/mp4` and the approval record it came from. Missing or mismatched baselines fail closed.
 
@@ -230,6 +237,52 @@ Rollback:
 ## 12. Cost
 
 No paid service was activated. On the public repository, GitHub Actions standard runners are free. One retained Long master of 127926272 bytes is about 0.119 GiB and fits the R2 Standard free tier of 10 GB-month. From 1 January 2027 the published R2 storage rate for new pay-as-you-go use is USD 0.0185 per GB-month if the free tier is already exhausted. YouTube uploads remain inside the documented daily quota for ordinary volume. Account-specific remaining allowance is unobserved.
+
+## 14. Connected Preview readiness (M16)
+
+Controlled Preview readiness is authorised. Production remains NO-GO. A connected Preview rehearsal may use only Preview credentials and must not upload or publish to YouTube.
+
+Observed on 29 December 2026:
+
+| Check | Result |
+| --- | --- |
+| Preview database identity | `EV_PREVIEW_DATABASE_URL` resolves to project `emmzoeeaznhpwevqprkn` on port 5432. The Production project ref is absent. |
+| Executor database binding | The available Preview URL uses the owner role. The executor parser rejects it with `database_binding_rejected`. |
+| Claim columns | `claimedBy`, `claimedAt` and `AiJob_claimedBy_idx` are present on Preview. This was a read-only catalog check. |
+| Executor role | `ev_r11_executor` is absent. No EV-R11 policies or grants exist. |
+| Row-level security | Enabled on `AiJob`, `YouTubePost` and `OperationalEvent`. Force RLS is off. The tables are owned by `postgres`. |
+| Preview R2 credentials | Not present in this environment. |
+| Preview YouTube OAuth credentials | Not present in this environment. |
+| GitHub environments `ev-r11-youtube-preview` and `ev-r11-youtube-production` | Not found. |
+| Live YouTube upload | Not attempted. |
+| Production credentials in Preview | Not used. |
+
+Connected retrieval of the test fixture, live R2 authentication, and read-only YouTube channel verification could not run. Offline rehearsal remains the evidence for claiming, concurrency, duplicate prevention, scheduling, recovery and temporary-file cleanup.
+
+## 15. Integration sequence (M17)
+
+Do not merge without separate authorisation.
+
+1. PR #26, `cursor/ev-ops-08a-foundation-aeb7` into `main`.
+2. PR #29, `cursor/ev-ops-08e-r5-config-ad0f` into the 08A branch. Its latest editorial check on the recorded head failed; re-check before any merge.
+3. PR #30, `cursor/ev-ops-08k-auth-fail-closed-f259` into the 08E branch.
+4. PR #38, `cursor/ev-r11-r2-youtube-19ea` into the 08K branch. This merge is clean.
+5. Reconcile `main`. The branch is 45 commits ahead and 80 commits behind `main`. The only merge conflict found is `.github/workflows/ev-ops-youtube-auth-verify.yml`, an add/add conflict between the disabled default-branch copy and the 08K verification workflow.
+
+Claim-column SQL is additive and compatible with the Preview schema already observed. Production schema was not inspected.
+
+## 16. Production provisioning package (M18)
+
+No credential is created here. Manual actions, when separately authorised:
+
+1. Create GitHub environment `ev-r11-youtube-production`, restricted to `main`, and Preview environment `ev-r11-youtube-preview` if a connected Preview rehearsal is authorised.
+2. Create an R2 Account API Token with Object Read only, scoped to `ev-youtube-masters-prod`. Store the access key ID and secret as `EV_R11_R2_READ_ACCESS_KEY_ID` and `EV_R11_R2_READ_SECRET_ACCESS_KEY`. Store expiry as variable `EV_R11_R2_READ_EXPIRES_AT`.
+3. Create a separate R2 Account API Token with Object Read & Write, scoped to the same bucket. Store it only in the staging worker as `EV_R11_R2_STAGING_ACCESS_KEY_ID`, `EV_R11_R2_STAGING_SECRET_ACCESS_KEY` and `EV_R11_R2_STAGING_EXPIRES_AT`. Never place staging credentials in the executor environment.
+4. Store `EV_R11_DATABASE_URL`, `YOUTUBE_OAUTH_CLIENT_JSON` and `YOUTUBE_TOKEN_JSON` in the executor environment. The database URL must use `ev_r11_executor` on the bound project and port 5432.
+5. After a separate migration authorisation, apply the additive claim-column SQL if the target database lacks those columns, then apply `R11_DATABASE_ROLE_SQL`. Confirm first that existing non-owner roles still work with row-level security.
+6. Leave `R11_LIVE_ACTIVATION` false and the executor workflow disabled until a separate activation decision.
+
+Expected cost remains within existing free tiers for ordinary volume. No paid resource is authorised. Monitoring, recovery and rollback remain sections 10 and 11.
 
 ## 13. Post-activation checklist
 

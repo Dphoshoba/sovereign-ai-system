@@ -13,6 +13,14 @@ import { VIDEO_MASTERS_DESIGN_LIMIT_BYTES } from "../cloud-staging/storage-limit
 export const R11_CONTENT_TYPE = "video/mp4"
 export const R11_MAX_MEDIA_BYTES = VIDEO_MASTERS_DESIGN_LIMIT_BYTES
 
+/** Infrastructure fixture. It may be retrieved for verification and must never be published. */
+export const R11_TEST_ONLY_OBJECT_KEY = "youtube-masters/r11-test/long.mp4"
+export const R11_TEST_ONLY_SHA256 = "f53d55831da449d56002bbf0bcd958b8581e36bf2276143421bf60aa7bf3348a"
+
+export function isPublicationProhibitedMedia(objectKey: string, sha256?: string): boolean {
+  return objectKey === R11_TEST_ONLY_OBJECT_KEY || sha256 === R11_TEST_ONLY_SHA256
+}
+
 export type ApprovedMediaBaseline = {
   kind: YoutubeUploadJobKind
   articleId: string
@@ -71,7 +79,8 @@ export function validateApprovedBaseline(
     b.contentType !== R11_CONTENT_TYPE ||
     typeof b.baselineSource !== "string" ||
     !/^[\w.:/-]{3,160}$/.test(b.baselineSource) ||
-    b.baselineSource.toLowerCase().startsWith("retrieved")
+    b.baselineSource.toLowerCase().startsWith("retrieved") ||
+    isPublicationProhibitedMedia(b.objectKey, String(b.approvedSha256))
   ) {
     return { ok: false, code: "approved_baseline_invalid" }
   }

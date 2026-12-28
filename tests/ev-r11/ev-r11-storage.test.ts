@@ -21,7 +21,9 @@ import {
   evaluateApprovedFingerprintGate,
   evaluateDirectorR2Evidence,
   HISTORICAL_APPROVED_MASTERS,
+  isTestOnlyPublicationObject,
   R11_PRODUCTION_BUCKET,
+  R11_TEST_FIXTURE,
 } from "../../lib/youtube/ev-r11/evidence"
 import { scheduleWindow } from "../../lib/youtube/ev-r11/executor"
 import { allowlistedRequest, checkLiveGate, R11_LIVE_ACTIVATION } from "../../lib/youtube/ev-r11/host"
@@ -62,9 +64,16 @@ describe("EV-R11 approved media integrity", () => {
     expect(historical.byteLength).not.toBe(DIRECTOR_R2_EVIDENCE.retrievedBytes)
     expect(DIRECTOR_ACCEPTANCE_CONFIRMATIONS.credentialRotation).toBe("director_confirmed")
     expect(DIRECTOR_ACCEPTANCE_CONFIRMATIONS.localAndRemoteSha256).toBe(DIRECTOR_R2_EVIDENCE.retrievedSha256)
+    expect(R11_TEST_FIXTURE).toMatchObject({
+      classification: "TEST_ONLY",
+      publicationEligibility: "PROHIBITED",
+      approvedPublicationFingerprint: "not_applicable",
+      byteLength: 127_926_272,
+    })
+    expect(isTestOnlyPublicationObject(DIRECTOR_R2_EVIDENCE.objectKey, DIRECTOR_R2_EVIDENCE.retrievedSha256)).toBe(true)
     expect(evaluateApprovedFingerprintGate()).toMatchObject({
       gate: "closed",
-      code: "downloaded_copy_not_original_source",
+      code: "test_only_fixture",
     })
     expect(
       evaluateApprovedFingerprintGate({
@@ -72,10 +81,10 @@ describe("EV-R11 approved media integrity", () => {
           objectKey: DIRECTOR_R2_EVIDENCE.objectKey,
           sha256: DIRECTOR_R2_EVIDENCE.retrievedSha256,
           byteLength: DIRECTOR_R2_EVIDENCE.retrievedBytes,
-          source: "retrieved-from-r2",
+          source: "director-package",
         },
-      }).gate,
-    ).toBe("closed")
+      }),
+    ).toMatchObject({ gate: "closed", code: "test_only_fixture" })
   })
 
   it.each(["youtube-upload-long", "youtube-upload-shorts"] as const)("applies one contract to %s", (kind) => {
@@ -88,6 +97,23 @@ describe("EV-R11 approved media integrity", () => {
     expect(verifyApprovedMedia(b, { ...seen, sha256: "0".repeat(64) })).toEqual({ ok: false, code: "sha256_mismatch" })
     expect(verifyApprovedMedia(b, { ...seen, contentType: "application/octet-stream" })).toEqual({ ok: false, code: "content_type_mismatch" })
     expect(verifyApprovedMedia(b, { ...seen, objectKey: "youtube-masters/other/long.mp4" })).toEqual({ ok: false, code: "object_identity_mismatch" })
+    expect(
+      verifyApprovedMedia(
+        {
+          ...b,
+          articleId: "r11-test",
+          objectKey: "youtube-masters/r11-test/long.mp4",
+          approvedSha256: "f53d55831da449d56002bbf0bcd958b8581e36bf2276143421bf60aa7bf3348a",
+          byteLength: 127_926_272,
+        },
+        {
+          objectKey: "youtube-masters/r11-test/long.mp4",
+          sha256: "f53d55831da449d56002bbf0bcd958b8581e36bf2276143421bf60aa7bf3348a",
+          byteLength: 127_926_272,
+          contentType: "video/mp4",
+        },
+      ),
+    ).toEqual({ ok: false, code: "approved_baseline_invalid" })
   })
 
   it("rejects a media attestation signed by any other key", () => {

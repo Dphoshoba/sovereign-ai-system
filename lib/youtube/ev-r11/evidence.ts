@@ -3,7 +3,14 @@
  * the independently approved masters on record.
  */
 
-import { verifyApprovedMedia, type ApprovedMediaBaseline, type IntegrityResult } from "./integrity"
+import {
+  R11_TEST_ONLY_OBJECT_KEY,
+  R11_TEST_ONLY_SHA256,
+  isPublicationProhibitedMedia,
+  verifyApprovedMedia,
+  type ApprovedMediaBaseline,
+  type IntegrityResult,
+} from "./integrity"
 
 export const R11_R2_ENDPOINT = "https://0d9bf0488e8094702dd0d4d49466eada.r2.cloudflarestorage.com"
 export const R11_PRODUCTION_BUCKET = "ev-youtube-masters-prod"
@@ -66,10 +73,23 @@ export const DIRECTOR_ACCEPTANCE_CONFIRMATIONS = Object.freeze({
   temporaryFileCleanup: "PASS",
 })
 
+/** Director classification of the R11 test object. It is not a publication master. */
+export const R11_TEST_FIXTURE = Object.freeze({
+  objectKey: R11_TEST_ONLY_OBJECT_KEY,
+  classification: "TEST_ONLY",
+  publicationEligibility: "PROHIBITED",
+  byteLength: DIRECTOR_R2_EVIDENCE.retrievedBytes,
+  sha256: R11_TEST_ONLY_SHA256,
+  localRemoteByteEquivalence: "PASS",
+  infrastructureIntegrityVerification: "PASS",
+  approvedPublicationFingerprint: "not_applicable",
+})
+
 export type ProvenanceVerdict = {
   gate: "closed" | "open"
   code:
     | "approved"
+    | "test_only_fixture"
     | "package_or_upload_record_missing"
     | "downloaded_copy_not_original_source"
     | "local_remote_mismatch"
@@ -77,10 +97,14 @@ export type ProvenanceVerdict = {
   detail: string
 }
 
+export function isTestOnlyPublicationObject(objectKey: string, sha256?: string): boolean {
+  return isPublicationProhibitedMedia(objectKey, sha256)
+}
+
 /**
- * Close the approved fingerprint gate only when an EV-R11 package or upload
- * record independently established the same size and digest before retrieval.
- * A Downloads copy, or a digest first observed from R2, is not that record.
+ * The R11 test object is closed by Director classification. A later record
+ * cannot reopen it for publication. Genuine masters still need an independent
+ * approved fingerprint; a retrieved or downloaded digest is not that record.
  */
 export function evaluateApprovedFingerprintGate(input?: {
   packageOrUploadRecord?: {
@@ -103,38 +127,27 @@ export function evaluateApprovedFingerprintGate(input?: {
       detail: "Director-confirmed local and remote observations do not match the recorded R2 evidence.",
     }
   }
-  const historical = HISTORICAL_APPROVED_MASTERS.find((b) => b.approvedSha256 === c.localAndRemoteSha256)
-  if (historical) {
+  if (isTestOnlyPublicationObject(e.objectKey, c.localAndRemoteSha256)) {
     return {
       gate: "closed",
-      code: "historical_master_mismatch",
-      detail: "The R11 digest unexpectedly matched a historical master; refuse automatic acceptance.",
-    }
-  }
-  if (HISTORICAL_APPROVED_MASTERS.some((b) => b.byteLength === c.localBytes)) {
-    return {
-      gate: "closed",
-      code: "historical_master_mismatch",
-      detail: "The R11 size unexpectedly matched a historical master; refuse automatic acceptance.",
+      code: "test_only_fixture",
+      detail: "youtube-masters/r11-test/long.mp4 is TEST_ONLY. Publication is prohibited and no approved publication fingerprint applies.",
     }
   }
   const record = input?.packageOrUploadRecord
   if (!record) {
-    const downloaded = /(?:^|[\\/])Downloads(?:[\\/]|$)/i.test(c.localSourcePath)
     return {
       gate: "closed",
-      code: downloaded ? "downloaded_copy_not_original_source" : "package_or_upload_record_missing",
-      detail: downloaded
-        ? "The Director local path is under Downloads. No EV-R11 package or upload record independently establishes this digest, so the retrieved and local hashes cannot close the approved fingerprint gate."
-        : "No EV-R11 package or upload record independently establishes this digest.",
+      code: "package_or_upload_record_missing",
+      detail: "No independent approval record establishes this digest.",
     }
   }
   if (
-    record.objectKey !== e.objectKey ||
     record.sha256 !== c.localAndRemoteSha256 ||
     record.byteLength !== c.localBytes ||
     !record.source ||
-    /^(retrieved|download|r2)/i.test(record.source)
+    /^(retrieved|download|r2)/i.test(record.source) ||
+    isTestOnlyPublicationObject(record.objectKey, record.sha256)
   ) {
     return {
       gate: "closed",

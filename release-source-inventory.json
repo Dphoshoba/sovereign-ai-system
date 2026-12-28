@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "kind": "release-source-inventory",
-  "sourceDigest": "90712b668be7f999c891d76cea6ef7e5b34b83556d398eaafa52b4f2736054ef",
+  "sourceDigest": "da058b43f21893bb62b20e5a02d366031ce1242c012dae84a2d2154aa8e2e84a",
   "sourceFileCount": 2691,
   "generatedArtifacts": [
     "src/lib/release/release-manifest.json",
@@ -11591,8 +11591,8 @@
     },
     {
       "path": "lib/youtube/ev-r11/evidence.ts",
-      "sha256": "6b8a6e44e579985459427b809193dba3d354d37b0d4d7495648870e50964b5bf",
-      "size": 6083
+      "sha256": "6bcd5ca6d15c4bf245ffb073b10f1af531b7c2908709b88fa6ad572b4b8354f4",
+      "size": 6174
     },
     {
       "path": "lib/youtube/ev-r11/executor.ts",
@@ -11606,8 +11606,8 @@
     },
     {
       "path": "lib/youtube/ev-r11/integrity.ts",
-      "sha256": "8880f0e90a46e37bff83cfcf4d1b055f470adc9ab84bda142e873f4d992afb6f",
-      "size": 3992
+      "sha256": "50fe29a3865c6d61ea48a767d5b1e5d2f7226feba5fb8f76447d04d967973f79",
+      "size": 4522
     },
     {
       "path": "lib/youtube/ev-r11/r2-storage.ts",
