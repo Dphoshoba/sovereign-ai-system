@@ -1,0 +1,73 @@
+name: EV09 R6 offline build
+on:
+  push:
+    branches: [codex-ev-ops-09-r3-review]
+    paths: [.github/workflows/ev09-r6-build.yml]
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 28
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      DATABASE_URL: postgresql://fixture:fixture@127.0.0.1:1/unused
+      BASE_URL: http://127.0.0.1:3100
+      BASE: 9abff4669d9bb8644ea72d8e4c22cf09166ade4c
+      REVIEW: 652410a85e8aecfa2cf7cfcf37efc13486821cc1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Rebuild candidate on the pinned base without review infrastructure
+        run: |
+          set -euo pipefail
+          git worktree add --detach "$RUNNER_TEMP/r5" "$BASE"
+          git diff --binary "$BASE" "$REVIEW" -- lib/youtube/cloud-executor/approved-dispatch.ts lib/youtube/cloud-executor/isolated-runner.ts lib/youtube/cloud-executor/monitor.ts lib/youtube/cloud-executor/queue-pass.ts lib/youtube/cloud-executor/reservation.ts lib/youtube/cloud-executor/scheduled-provider.ts lib/youtube/cloud-executor/signed-review.ts lib/youtube/cloud-executor/staged-reader.ts lib/youtube/worker/media-worker.ts tests/ev09/dispatch.ts tests/ev09/pg/package-lock.json tests/ev09/pg/package.json tests/ev09/pg/rehearsal.cjs tests/ev09/pg/run.sh tests/ev09/queue.ts > "$RUNNER_TEMP/code.patch"
+          git diff --binary "$BASE" 30c64a453ac267c3d7736b3d3a4656641b743cc9 -- tests/editorial/newsletter-subscribe-response.test.ts tests/editorial/research-audit-article-3-evidence-coverage.test.ts tests/editorial/research-audit-article-3-source-identity.test.ts tests/editorial/youtube-r1-recovery.test.ts >> "$RUNNER_TEMP/code.patch"
+          cd "$RUNNER_TEMP/r5"
+          node scripts/generate-release-manifest.mjs --require-committed-match
+          git diff --exit-code
+          git apply --index "$RUNNER_TEMP/code.patch"
+          test "$(git diff --cached --name-only | wc -l)" -eq 19
+          node scripts/generate-release-manifest.mjs
+          git add release-source-inventory.json src/lib/release/release-manifest.json
+          git diff --cached --exit-code -- vercel.json scripts .github
+          git diff --cached --stat
+          git diff --cached --binary > "$RUNNER_TEMP/EV-OPS-09-R5.patch"
+          echo "50ee603195b81f6e97813d0d607dc529d58c162a7af18f5959bf13fa99a581f3  $RUNNER_TEMP/EV-OPS-09-R5.patch" | sha256sum -c -
+      - name: Apply the exact review patch to a second clean checkout
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/check" "$BASE"
+          cd "$RUNNER_TEMP/check"
+          git apply --index "$RUNNER_TEMP/EV-OPS-09-R5.patch"
+          node scripts/generate-release-manifest.mjs --require-committed-match
+          git diff --exit-code
+          git diff --cached --exit-code -- vercel.json scripts .github
+      - name: Install locked dependencies and validate governance
+        run: |
+          cd "$RUNNER_TEMP/check"
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run governance:executive-data
+      - name: Build without deployment
+        run: |
+          cd "$RUNNER_TEMP/check"
+          npm run build
+          git diff --exit-code -- lib app src scripts .github vercel.json release-source-inventory.json
+      - name: Verify deterministic output
+        if: success() || failure()
+        run: |
+          cd "$RUNNER_TEMP/check"
+          npm run test:determinism
+      - name: Smoke test loopback only
+        run: |
+          cd "$RUNNER_TEMP/check"
+          node_modules/.bin/next start -H 127.0.0.1 -p 3100 > "$RUNNER_TEMP/site.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          curl --retry 12 --retry-connrefused --retry-delay 2 -sS -o /dev/null "$BASE_URL"
+          npm run smoke:v1
