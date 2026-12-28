@@ -9,11 +9,25 @@ jobs:
   candidate:
     runs-on: ubuntu-24.04
     timeout-minutes: 28
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: fixture
+          POSTGRES_PASSWORD: fixture
+          POSTGRES_DB: unused
+        ports:
+          - 127.0.0.1:55432:5432
+        options: >-
+          --health-cmd "pg_isready -U fixture -d unused"
+          --health-interval 5s --health-timeout 5s --health-retries 10
     env:
       NEXT_TELEMETRY_DISABLED: "1"
       NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
       NEXT_PUBLIC_SUPABASE_ANON_KEY: offline-build-placeholder
-      DATABASE_URL: postgresql://fixture:fixture@127.0.0.1:1/unused
+      DATABASE_URL: postgresql://fixture:fixture@127.0.0.1:55432/unused
+      NEXT_PUBLIC_APP_URL: http://127.0.0.1:3100
+      SUPABASE_SERVICE_ROLE_KEY: offline-build-placeholder
       BASE_URL: http://127.0.0.1:3100
       BASE: 9abff4669d9bb8644ea72d8e4c22cf09166ade4c
       REVIEW: 652410a85e8aecfa2cf7cfcf37efc13486821cc1
@@ -65,11 +79,39 @@ jobs:
         run: |
           cd "$RUNNER_TEMP/check"
           npm run test:determinism
-      - name: Smoke test loopback only
+      - name: Anonymous boundary test on disposable services
         run: |
           cd "$RUNNER_TEMP/check"
           node_modules/.bin/next start -H 127.0.0.1 -p 3100 > "$RUNNER_TEMP/site.log" 2>&1 &
           server=$!
           trap 'kill "$server" || true' EXIT
           curl --retry 12 --retry-connrefused --retry-delay 2 -sS -o /dev/null "$BASE_URL"
-          npm run smoke:v1
+          node_modules/.bin/tsx -e '
+          import {getGammaStage5SmokeRoutes} from "./src/lib/gamma-2/stage-5-surface-registry"
+          import assert from "node:assert/strict"
+          async function run(){
+            const routes=getGammaStage5SmokeRoutes()
+            assert.equal(new Set(routes.map(row=>row.path)).size,68)
+            let denied=0, pages=0, healthy=0
+            for(const {path} of routes){
+              const url=new URL(path,process.env.BASE_URL)
+              assert.equal(url.origin,process.env.BASE_URL)
+              const res=await fetch(url,{redirect:"manual",signal:AbortSignal.timeout(20000)})
+              if(path==="/api/health"){
+                assert.equal(res.status,200,path)
+                assert.equal((await res.json()).ok,true)
+                healthy++
+              }else if(path.startsWith("/api/")){
+                assert.equal(res.status,401,path)
+                denied++
+              }else{
+                assert.ok([200,302,303,307,308].includes(res.status),path)
+                if(res.status!==200)assert.equal(new URL(res.headers.get("location"),url).origin,url.origin)
+                pages++
+              }
+              await res.body?.cancel().catch(()=>{})
+            }
+            assert.deepEqual([healthy,denied,pages],[1,55,12])
+            console.log("PASS anonymous boundaries",{healthy,denied,pages})
+          }
+          run().catch(e=>{console.error(e);process.exitCode=1})'
