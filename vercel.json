@@ -8,5 +8,10 @@
       "path": "/api/cron/publish-scheduled",
       "schedule": "*/15 * * * *"
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "codex-ev-ops-09-r3-review": false
+    }
+  }
 }
