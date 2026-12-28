@@ -54,7 +54,7 @@ describe("POST /api/newsletter/subscribe", () => {
       data: {
         email: "reader@example.com",
         status: "active",
-        source: "newsletter",
+        source: "newsletter|consent:ev-newsletter-consent-v1",
       },
     })
     expect(update).not.toHaveBeenCalled()
@@ -75,7 +75,7 @@ describe("POST /api/newsletter/subscribe", () => {
     expect(createdBody).toEqual(PUBLIC_ACK)
     expect(update).toHaveBeenCalledWith({
       where: { email: "reader@example.com" },
-      data: { status: "active", source: "footer" },
+      data: { status: "active", source: "footer|consent:ev-newsletter-consent-v1" },
     })
     expect(JSON.stringify(existingBody)).not.toContain("reader@example.com")
   })
