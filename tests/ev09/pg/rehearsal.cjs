@@ -79,6 +79,42 @@ async function main(){
       await db.query('INSERT INTO "YouTubePost"(id,"articleId","scheduledFor") VALUES ($1,$2,$3) ON CONFLICT(id) DO UPDATE SET "scheduledFor"=excluded."scheduledFor"',['post','article',record.approval.publishAt])
     }
     await seed('a','youtube-upload-long')
+    const {preflight,mounts,identityOnly}=require('../../../ops/ev09/preflight.cjs')
+    const fs=require('node:fs')
+    const put=(name,value)=>fs.writeFileSync(path.join(tmp,name),JSON.stringify(value),{mode:0o600})
+    for(const dir of ['reviews','urls'])fs.mkdirSync(path.join(tmp,dir))
+    const key=record.approval.objectKey
+    const urlFile='urls/'+crypto.createHash('sha256').update(key).digest('hex')+'.json'
+    const link={key,url:origin+'/'+key+'?fixture=1',expiresAt:new Date(Date.now()+300000).toISOString()}
+    put('reviews/a.json',record)
+    put('oauth.json',await host(db).load())
+    put(urlFile,link)
+    const {assertReader}=require('../../../ops/ev09/check-one.cjs')
+    await assert.rejects(assertReader(other))
+    await db.query('CREATE ROLE rehearsal_reader; GRANT SELECT ON "AiJob","YouTubePost" TO rehearsal_reader')
+    await other.query('SET ROLE rehearsal_reader')
+    await other.query('SET default_transaction_read_only=on')
+    await assertReader(other)
+    const binding={...host(other),...mounts(tmp),db:other}
+    const before=async()=>JSON.stringify((await db.query('SELECT * FROM "AiJob" ORDER BY id')).rows)
+    const snapshot=await before()
+    await assert.rejects(identityOnly(mock)('https://www.googleapis.com/upload/youtube/v3/videos',{method:'POST',redirect:'error'}),/network_policy/)
+    await assert.rejects(preflight('a',{...binding,storageRequest:async()=>new Response('bad',{headers:{'content-length':'3'}})}),/media_digest/)
+    await assert.rejects(preflight('a',{...binding,readCurrent:async()=>null}),/approval/)
+    await assert.rejects(preflight('a',{...binding,signObject:async()=> 'https://wrong.invalid/'+key}),/wrong_object/)
+    put(urlFile,{...link,expiresAt:new Date(0).toISOString()})
+    await assert.rejects(preflight('a',binding),/url_binding/)
+    put(urlFile,link)
+    assert.equal(refreshes,0)
+    const safe=await preflight('a',binding)
+    assert.deepEqual(safe,{code:'preflight_only',publishing:false,claimed:false,bytes:data.length})
+    assert.equal(await before(),snapshot)
+    assert.equal(sends,0)
+    assert.equal(refreshes,1)
+    await other.query('RESET default_transaction_read_only')
+    await other.query('RESET ROLE')
+    refreshes=0
+    console.log('PASS read-only R7, signed mounts, identity only, bad digest, missing review, wrong origin and expiry blocked, zero claims or uploads')
     const firstTime=record.approval.publishAt
     const reports=await Promise.all([run(db),run(other)])
     assert.equal(reports.flat().filter(r=>r.code==='scheduled_accepted').length,1,JSON.stringify(reports))
