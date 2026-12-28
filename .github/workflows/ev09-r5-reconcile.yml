@@ -1,0 +1,74 @@
+name: EV09 R5 isolated release reconciliation
+on:
+  push:
+    branches: [codex-ev-ops-09-r3-review]
+    paths: [.github/workflows/ev09-r5-reconcile.yml]
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 28
+    env:
+      BASE: 9abff4669d9bb8644ea72d8e4c22cf09166ade4c
+      REVIEW: 652410a85e8aecfa2cf7cfcf37efc13486821cc1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Rebuild candidate on the pinned base without review infrastructure
+        run: |
+          set -euo pipefail
+          git worktree add --detach "$RUNNER_TEMP/r5" "$BASE"
+          git diff --binary "$BASE" "$REVIEW" -- lib/youtube/cloud-executor/approved-dispatch.ts lib/youtube/cloud-executor/isolated-runner.ts lib/youtube/cloud-executor/monitor.ts lib/youtube/cloud-executor/queue-pass.ts lib/youtube/cloud-executor/reservation.ts lib/youtube/cloud-executor/scheduled-provider.ts lib/youtube/cloud-executor/signed-review.ts lib/youtube/cloud-executor/staged-reader.ts lib/youtube/worker/media-worker.ts tests/ev09/dispatch.ts tests/ev09/pg/package-lock.json tests/ev09/pg/package.json tests/ev09/pg/rehearsal.cjs tests/ev09/pg/run.sh tests/ev09/queue.ts > "$RUNNER_TEMP/code.patch"
+          git diff --binary "$BASE" "$GITHUB_SHA" -- tests/editorial/newsletter-subscribe-response.test.ts tests/editorial/research-audit-article-3-evidence-coverage.test.ts tests/editorial/research-audit-article-3-source-identity.test.ts tests/editorial/youtube-r1-recovery.test.ts >> "$RUNNER_TEMP/code.patch"
+          cd "$RUNNER_TEMP/r5"
+          node scripts/generate-release-manifest.mjs --require-committed-match
+          git diff --exit-code
+          git apply --index "$RUNNER_TEMP/code.patch"
+          test "$(git diff --cached --name-only | wc -l)" -eq 19
+          node scripts/generate-release-manifest.mjs
+          git add release-source-inventory.json src/lib/release/release-manifest.json
+          git diff --cached --exit-code -- vercel.json scripts .github
+          git diff --cached --stat
+          git diff --cached --binary > "$RUNNER_TEMP/EV-OPS-09-R5.patch"
+          sha256sum "$RUNNER_TEMP/EV-OPS-09-R5.patch"
+      - name: Apply the exact review patch to a second clean checkout
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/check" "$BASE"
+          cd "$RUNNER_TEMP/check"
+          git apply --index "$RUNNER_TEMP/EV-OPS-09-R5.patch"
+          node scripts/generate-release-manifest.mjs --require-committed-match
+          git diff --exit-code
+          git diff --cached --exit-code -- vercel.json scripts .github
+      - name: Check release integrity and isolated executor
+        env:
+          DATABASE_URL: postgresql://fixture:fixture@127.0.0.1:1/unused
+        run: |
+          cd "$RUNNER_TEMP/check"
+          if ! command -v ffmpeg; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          npm ci --ignore-scripts --no-audit --no-fund
+          node_modules/.bin/prisma generate
+          npm test -- tests/editorial/newsletter-subscribe-response.test.ts tests/editorial/research-audit-article-3-evidence-coverage.test.ts tests/editorial/research-audit-article-3-source-identity.test.ts tests/editorial/youtube-r1-recovery.test.ts
+          node_modules/.bin/tsc --noEmit --incremental false
+          node_modules/.bin/tsc --strict --skipLibCheck --target es2022 --module commonjs --esModuleInterop --outDir build lib/youtube/cloud-executor/approved-dispatch.ts tests/ev09/*.ts
+          node --test build/tests/ev09/*.js
+          npm ci --prefix tests/ev09/pg --ignore-scripts --no-audit --no-fund
+          bash tests/ev09/pg/run.sh
+          git diff --exit-code -- vercel.json scripts .github src/lib/release/release-manifest.json release-source-inventory.json
+          npm test
+          node scripts/generate-release-manifest.mjs --require-committed-match
+          git diff --exit-code -- lib app src scripts .github vercel.json release-source-inventory.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EV-OPS-09-R5-review
+          path: ${{ runner.temp }}/EV-OPS-09-R5.patch
+          if-no-files-found: error
+          retention-days: 14
