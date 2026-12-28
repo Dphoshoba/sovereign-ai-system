@@ -4,7 +4,7 @@
 | --- | --- |
 | Authority | Director — David George |
 | Programme | Echoes & Visions |
-| Decision | GO for controlled Preview readiness |
+| Decision | GO for controlled Preview provisioning |
 | Production activation | **HOLD / NO-GO** |
 | PR | [#38](https://github.com/Dphoshoba/sovereign-ai-system/pull/38) |
 | Base | EV-OPS-08K `9abff466` plus the EV-OPS-09 R7 executor candidate from `codex-ev-ops-09-r3-review` (`ae40ff5d`) |
@@ -60,6 +60,12 @@ Those records remain in place. EV-R11 adds R2 as a further provider and keeps ev
 | M07 Verification | EV-OPS-09 rehearsal | Full non-publishing scenario set |
 | M08 Readiness | Editorial CI | EV-R11 CI, build and rollback plan |
 | M09 Report | — | Consolidated Director report in the Project store |
+| M20 Preview provisioning | M16 name-only re-check | Preview role created; remaining consent listed in section 17 |
+| M21 Fixture classification | M15 `TEST_ONLY` object | Dedicated Preview fixture fingerprint recorded before staging |
+| M22 Integration blockers | M17 sequence | PR #29 successor restores the disabled verification workflow |
+| M23 Connected certification | Offline rehearsal | Connected checks remain blocked on Preview credentials |
+| M24 Production preparation | M18 package | Prepared and not executed |
+| M25 Director report | M09 store reports | Consolidated acceptance report; Production remains NO-GO |
 
 ## 3a. Director acceptance confirmations (M10)
 
@@ -93,6 +99,25 @@ The Director confirmed that `youtube-masters/r11-test/long.mp4` is a test-only i
 | Approved publication fingerprint | Not applicable |
 
 The provenance blocker is closed by this classification. The integrity contract is unchanged. Every genuine publication master still needs an independently approved SHA-256, exact byte length, object identity and Director signatures. `validateApprovedBaseline` refuses this object key and this digest.
+
+## 3c. Dedicated Preview fixture (M21)
+
+A separate Preview fixture was generated locally for connected rehearsal. Its SHA-256 was recorded before any staging attempt. The Production bucket was not used and was not read.
+
+| Item | Record |
+| --- | --- |
+| Object key | `youtube-masters/r11-preview-fixture/long.mp4` |
+| Classification | `PREVIEW_TEST_ONLY` |
+| Publication eligibility | `PROHIBITED` |
+| Size | 225894587 bytes |
+| Independently recorded SHA-256 | `6101e9ae4b2e95c2c95f83c9a5e6577ec05a822df298a60ea2a78eaa74caea71` |
+| MP4 signature | PASS |
+| Fingerprint recorded before staging | Yes |
+| Staging | Blocked. The private Preview bucket and Preview credentials are not available to this environment. |
+| Approved publication fingerprint | Not applicable |
+| Production bucket | Not used |
+
+This digest demonstrates local byte identity only. It is not publication approval. `validateApprovedBaseline` refuses this object key and this digest, including when the digest is copied onto a genuine master key. Genuine masters still require an independent approved fingerprint. The `TEST_ONLY` classification of `youtube-masters/r11-test/long.mp4` is unchanged.
 
 ## 4. Approved media integrity (M02)
 
@@ -238,43 +263,45 @@ Rollback:
 
 No paid service was activated. On the public repository, GitHub Actions standard runners are free. One retained Long master of 127926272 bytes is about 0.119 GiB and fits the R2 Standard free tier of 10 GB-month. From 1 January 2027 the published R2 storage rate for new pay-as-you-go use is USD 0.0185 per GB-month if the free tier is already exhausted. YouTube uploads remain inside the documented daily quota for ordinary volume. Account-specific remaining allowance is unobserved.
 
-## 14. Connected Preview readiness (M16)
+## 14. Connected Preview readiness (M16 and M20)
 
-Controlled Preview readiness is authorised. Production remains NO-GO. A connected Preview rehearsal may use only Preview credentials and must not upload or publish to YouTube.
+Controlled Preview provisioning is authorised. Production remains NO-GO. A connected Preview rehearsal may use only Preview credentials and must not upload or publish to YouTube.
 
-Observed on 29 December 2026, then re-checked by name on the same day at 5:52 am ACDT:
+Observed on 29 December 2026. The latest re-check was at 6:05 am ACDT:
 
 | Check | Result |
 | --- | --- |
-| Preview database identity | `EV_PREVIEW_DATABASE_URL` resolves to project `emmzoeeaznhpwevqprkn` on port 5432. The Production project ref is absent. |
+| Preview database identity | `EV_PREVIEW_DATABASE_URL` resolves to project `emmzoeeaznhpwevqprkn` on port 5432. The Production project ref is absent. Production project `kqptdgbttfuqkzxzbazw` was not contacted. |
 | Executor database binding | The available Preview URL uses the owner role. The executor parser rejects it with `database_binding_rejected`. |
-| Claim columns | `claimedBy`, `claimedAt` and `AiJob_claimedBy_idx` are present on Preview. This was a read-only catalog check. |
-| Executor role | Re-checked read-only at 5:52 am ACDT. `ev_r11_executor` remains absent. No EV-R11 policies or grants exist. The role was not created. |
+| Claim columns | `claimedBy`, `claimedAt` and `AiJob_claimedBy_idx` are present on Preview. No claim migration was applied. |
+| Executor role | `ev_r11_executor` is present on Preview only. Login is enabled. The role is not a superuser and cannot bypass row-level security, create roles or create databases. `NOINHERIT` is set. No password is set. |
+| Executor grants | `AiJob` SELECT/INSERT/UPDATE; `YouTubePost` SELECT/UPDATE; `OperationalEvent` INSERT. DELETE is absent. |
+| Executor policies | Six policies exist for `ev_r11_executor` only. |
 | Row-level security | Enabled on `AiJob`, `YouTubePost` and `OperationalEvent`. Force RLS is off. The tables are owned by `postgres`. |
-| Preview R2 credentials | Names `EV_R11_R2_READ_ACCESS_KEY_ID`, `EV_R11_R2_READ_SECRET_ACCESS_KEY` and the staging pair are absent from this environment and from the bound app-secret names. |
-| Preview YouTube OAuth credentials | Names `YOUTUBE_OAUTH_CLIENT_JSON` and `YOUTUBE_TOKEN_JSON` are absent from this environment and from the bound app-secret names. |
+| Preview R2 credentials | Names `EV_R11_R2_READ_ACCESS_KEY_ID`, `EV_R11_R2_READ_SECRET_ACCESS_KEY` and the staging pair are absent. No Cloudflare API token is present. |
+| Preview YouTube OAuth credentials | Names `YOUTUBE_OAUTH_CLIENT_JSON` and `YOUTUBE_TOKEN_JSON` are absent. |
 | Bound app-secret names | `EV_PREVIEW_DATABASE_URL`, `EV_PREVIEW_SUPABASE_URL` and `EV_PREVIEW_SUPABASE_SERVICE_ROLE_KEY` only. |
-| GitHub environments `ev-r11-youtube-preview` and `ev-r11-youtube-production` | Not found. Lookup returned HTTP 404. |
+| GitHub environment `ev-r11-youtube-preview` | Lookup returned HTTP 404. Create returned HTTP 403. |
+| GitHub environment `ev-r11-youtube-production` | Not found. It was not created. |
 | Other GitHub environment | `ev-ops-youtube-preview` exists. It is not an EV-R11 environment and was not used. |
-| GitHub Actions secret names | Repository and environment secret-name listing returned HTTP 403. Values were not requested. |
-| Vercel environment names | Not listable here. No Vercel token is present. |
+| GitHub Actions secret names | Repository secret-name listing returned HTTP 403. Values were not requested. |
+| Preview bucket `ev-preview-youtube-masters` | Unsigned request returned HTTP 400. That is a rejection observation, not proof that the bucket exists. |
+| Dedicated Preview fixture | Generated locally. SHA-256 recorded before staging. Not staged. |
 | Live YouTube upload | Not attempted. |
 | Production credentials in Preview | Not used. |
 | Production bucket `ev-youtube-masters-prod` | Not read. |
 
-Connected retrieval of the test fixture, live R2 authentication, and read-only YouTube channel verification could not run. No token, bucket, role, GitHub environment or paid resource was created. Offline rehearsal remains the evidence for claiming, concurrency, duplicate prevention, scheduling, recovery and temporary-file cleanup.
-
-A connected Preview retrieval still needs a separately authorised private Preview bucket `ev-preview-youtube-masters`, a Preview-only read token, and a Preview copy of a test fixture. The classified `r11-test` object resides in the Production bucket and remains `TEST_ONLY`.
+Connected retrieval, live R2 authentication, and read-only YouTube channel verification could not run. Offline rehearsal remains the simulated evidence for claiming, concurrency, duplicate prevention, scheduling, recovery and temporary-file cleanup. The classified `r11-test` object remains `TEST_ONLY`. The dedicated Preview fixture remains `PREVIEW_TEST_ONLY`.
 
 ## 15. Integration sequence (M17)
 
 Do not merge without separate authorisation.
 
 1. PR #26, `cursor/ev-ops-08a-foundation-aeb7` into `main`. Head `94d0b599`. Draft, mergeable, editorial and gates checks successful.
-2. PR #29, `cursor/ev-ops-08e-r5-config-ad0f` into the 08A branch. Head `d8c61845`. Draft. Editorial check on that head still failed. Re-check before any merge.
-3. PR #30, `cursor/ev-ops-08k-auth-fail-closed-f259` into the 08E branch. Head `9abff466`. Draft, mergeable, editorial check successful.
+2. PR #29, `cursor/ev-ops-08e-r5-config-ad0f` into the 08A branch. Head `d8c61845`. Draft. Editorial check on that head failed because the enablement commit removed the disabled-workflow markers required by the editorial tests. Do not merge PR #29. The successor branch `cursor/ev-r11-pr29-disabled-verify-19ea` restores the sealed disabled workflow from `57d247e1` without changing the tests.
+3. PR #30, `cursor/ev-ops-08k-auth-fail-closed-f259` into the 08E branch. Head `9abff466`. Draft, mergeable, editorial check successful. This head already contains the fail-closed disabled verification workflow.
 4. PR #38, `cursor/ev-r11-r2-youtube-19ea` into the 08K branch. This merge is clean.
-5. Reconcile `main` at `1fdf95b2`. The previously verified head `a9e4118d` is 46 commits ahead and 80 commits behind `main`. Later documentation on this branch does not change the only merge conflict found: `.github/workflows/ev-ops-youtube-auth-verify.yml`, an add/add conflict between the disabled default-branch copy and the 08K verification workflow.
+5. Reconcile `main` at `1fdf95b2`. Head `fecfa5ed` is 48 commits ahead and 80 commits behind `main`. Later documentation commits change the live count and do not change the only merge conflict: `.github/workflows/ev-ops-youtube-auth-verify.yml`, an add/add conflict between the disabled default-branch copy and the 08K verification workflow. A local merge rehearsal kept the 08K disabled fail-closed workflow and then aborted. Nothing was merged.
 
 Claim-column SQL is additive and compatible with the Preview schema already observed. Production schema was not inspected.
 
@@ -290,6 +317,56 @@ No credential is created here. Manual actions, when separately authorised:
 6. Leave `R11_LIVE_ACTIVATION` false and the executor workflow disabled until a separate activation decision.
 
 Expected cost remains within existing free tiers for ordinary volume. No paid resource is authorised. Monitoring, recovery and rollback remain sections 10 and 11.
+
+## 17. Director action package (M20 remaining consent)
+
+Complete these Preview-only actions together. Do not paste secret values into chat, logs or pull requests. Production remains closed.
+
+1. Cloudflare account owner: create private bucket `ev-preview-youtube-masters` with public access disabled and no custom public domain. Do not use `ev-youtube-masters-prod`.
+2. Cloudflare account owner: mint a Preview executor token with Object Read only, scoped to `ev-preview-youtube-masters`, and a separate Preview staging token with Object Read & Write, scoped to the same bucket. Store them only as Preview secrets.
+3. After those credentials exist, stage the dedicated Preview fixture `youtube-masters/r11-preview-fixture/long.mp4` whose SHA-256 is already recorded as `6101e9ae4b2e95c2c95f83c9a5e6577ec05a822df298a60ea2a78eaa74caea71`. Re-hash after retrieval and refuse any mismatch.
+4. GitHub account owner: create environment `ev-r11-youtube-preview`. Do not create or modify `ev-r11-youtube-production` in this step.
+5. GitHub account owner: store Preview secrets `EV_R11_R2_READ_ACCESS_KEY_ID`, `EV_R11_R2_READ_SECRET_ACCESS_KEY`, `EV_R11_DATABASE_URL`, `YOUTUBE_OAUTH_CLIENT_JSON` and `YOUTUBE_TOKEN_JSON`, plus variables `EV_R11_R2_READ_EXPIRES_AT` and `EV_R11_EXECUTOR_ENABLED=0`. Keep staging credentials out of the executor environment.
+6. YouTube account owner: complete Preview OAuth consent for read-only channel verification against The Automation Architect (`UCmbd1bGgHpnV7RNXd6qG5hg`). Do not upload or publish.
+7. Preview database owner: set a login password for `ev_r11_executor` on project `emmzoeeaznhpwevqprkn` only, then store `EV_R11_DATABASE_URL` with that role, the Preview project ref and port 5432. Do not set a password on Production.
+
+## 18. Connected Preview certification (M23)
+
+Connected GitHub Actions rehearsal waits for section 17. Until then, the offline rehearsal is simulated evidence only:
+
+| Requirement | Simulated offline result | Connected result |
+| --- | --- | --- |
+| Private R2 authentication | Fake R2 adapter | Not run |
+| Large media retrieval | 127926272-byte rehearsal object | Not run. Preview fixture is 225894587 bytes and is not staged |
+| Independent SHA-256 verification | PASS, including mismatch refusal | Not run |
+| YouTube Long and Shorts executor paths | Simulated upload boundary | Not run |
+| Read-only YouTube authentication | Simulated credential failures | Not run |
+| Atomic job claiming and concurrent execution protection | PASS | Not run |
+| Duplicate-publication prevention | PASS | Not run |
+| Scheduling enforcement | PASS | Not run |
+| Bounded retries and recovery | PASS | Not run |
+| Temporary media cleanup | PASS | Not run |
+| Preview/Production isolation | Binding and bucket checks | Preview database identity confirmed. Production untouched |
+| Laptop-independent execution | Workflow remains disabled | Not run |
+
+No live YouTube upload endpoint was called.
+
+## 19. Production activation preparation (M24)
+
+Prepared and not executed:
+
+1. Production R2 credential provisioning remains section 16.
+2. GitHub environment `ev-r11-youtube-production` remains uncreated.
+3. Production database role and migration remain unapplied. Preview role creation does not authorise Production.
+4. Integration sequence remains section 15. Do not merge PR #26, #29, #30 or #38 without a separate decision. Resolve the workflow conflict by keeping the 08K disabled fail-closed file.
+5. Deployment and rollback remain section 11. `R11_LIVE_ACTIVATION` stays false and the executor workflow stays disabled.
+6. Monitoring and alerting remain section 10.
+7. Controlled first-publication acceptance requires a signed genuine master, independent SHA-256, Preview certification, Production credentials, and a separate Director GO.
+8. Cost: one Preview fixture of 225894587 bytes is about 0.210 GiB and fits the R2 Standard free tier together with ordinary retained masters. No paid resource is authorised.
+
+## 20. Final recommendation (M25)
+
+**NO-GO** for Production. HOLD remains in force.
 
 ## 13. Post-activation checklist
 

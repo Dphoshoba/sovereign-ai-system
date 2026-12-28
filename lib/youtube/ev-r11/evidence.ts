@@ -4,6 +4,9 @@
  */
 
 import {
+  R11_PREVIEW_FIXTURE_BYTES,
+  R11_PREVIEW_FIXTURE_OBJECT_KEY,
+  R11_PREVIEW_FIXTURE_SHA256,
   R11_TEST_ONLY_OBJECT_KEY,
   R11_TEST_ONLY_SHA256,
   isPublicationProhibitedMedia,
@@ -83,6 +86,23 @@ export const R11_TEST_FIXTURE = Object.freeze({
   localRemoteByteEquivalence: "PASS",
   infrastructureIntegrityVerification: "PASS",
   approvedPublicationFingerprint: "not_applicable",
+})
+
+/**
+ * Dedicated Preview fixture. Fingerprint recorded before staging.
+ * Publication remains prohibited. Staging waits for the private Preview bucket.
+ */
+export const R11_PREVIEW_FIXTURE = Object.freeze({
+  objectKey: R11_PREVIEW_FIXTURE_OBJECT_KEY,
+  classification: "PREVIEW_TEST_ONLY",
+  publicationEligibility: "PROHIBITED",
+  byteLength: R11_PREVIEW_FIXTURE_BYTES,
+  sha256: R11_PREVIEW_FIXTURE_SHA256,
+  contentType: "video/mp4",
+  fingerprintRecordedBeforeStaging: true,
+  stagingStatus: "blocked_pending_preview_r2",
+  approvedPublicationFingerprint: "not_applicable",
+  productionBucket: "not_used",
 })
 
 export type ProvenanceVerdict = {

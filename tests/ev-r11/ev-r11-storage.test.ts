@@ -22,12 +22,20 @@ import {
   evaluateDirectorR2Evidence,
   HISTORICAL_APPROVED_MASTERS,
   isTestOnlyPublicationObject,
+  R11_PREVIEW_FIXTURE,
   R11_PRODUCTION_BUCKET,
   R11_TEST_FIXTURE,
 } from "../../lib/youtube/ev-r11/evidence"
 import { scheduleWindow } from "../../lib/youtube/ev-r11/executor"
 import { allowlistedRequest, checkLiveGate, R11_LIVE_ACTIVATION } from "../../lib/youtube/ev-r11/host"
-import { verifyApprovedMedia, type ApprovedMediaBaseline } from "../../lib/youtube/ev-r11/integrity"
+import {
+  R11_PREVIEW_FIXTURE_BYTES,
+  R11_PREVIEW_FIXTURE_OBJECT_KEY,
+  R11_PREVIEW_FIXTURE_SHA256,
+  validateApprovedBaseline,
+  verifyApprovedMedia,
+  type ApprovedMediaBaseline,
+} from "../../lib/youtube/ev-r11/integrity"
 import { createR2ExecutorReader, createR2StagingWriter, type R2ClientOptions } from "../../lib/youtube/ev-r11/r2-storage"
 import { attestationFields } from "../../lib/youtube/ev-r11/review-store"
 import { EMPTY_SHA256, presignUrl, signRequest } from "../../lib/youtube/ev-r11/sigv4"
@@ -85,6 +93,62 @@ describe("EV-R11 approved media integrity", () => {
         },
       }),
     ).toMatchObject({ gate: "closed", code: "test_only_fixture" })
+  })
+
+  it("keeps the dedicated Preview fixture out of the publication pipeline", () => {
+    expect(R11_PREVIEW_FIXTURE).toMatchObject({
+      classification: "PREVIEW_TEST_ONLY",
+      publicationEligibility: "PROHIBITED",
+      approvedPublicationFingerprint: "not_applicable",
+      fingerprintRecordedBeforeStaging: true,
+      stagingStatus: "blocked_pending_preview_r2",
+      byteLength: 225_894_587,
+      sha256: R11_PREVIEW_FIXTURE_SHA256,
+    })
+    expect(R11_PREVIEW_FIXTURE.sha256).not.toBe(R11_TEST_FIXTURE.sha256)
+    expect(isTestOnlyPublicationObject(R11_PREVIEW_FIXTURE_OBJECT_KEY, R11_PREVIEW_FIXTURE_SHA256)).toBe(true)
+    expect(isTestOnlyPublicationObject("youtube-masters/cmxhcire7000008l729wh2syr/long.mp4", R11_PREVIEW_FIXTURE_SHA256)).toBe(true)
+    expect(isTestOnlyPublicationObject(R11_TEST_FIXTURE.objectKey, R11_TEST_FIXTURE.sha256)).toBe(true)
+    const previewBaseline = {
+      kind: "youtube-upload-long" as const,
+      articleId: "r11-preview-fixture",
+      objectKey: R11_PREVIEW_FIXTURE_OBJECT_KEY,
+      approvedSha256: R11_PREVIEW_FIXTURE_SHA256,
+      byteLength: R11_PREVIEW_FIXTURE_BYTES,
+      contentType: "video/mp4",
+      baselineSource: "preview-fixture-local-fingerprint",
+    }
+    expect(validateApprovedBaseline(previewBaseline)).toEqual({ ok: false, code: "approved_baseline_invalid" })
+    expect(
+      verifyApprovedMedia(previewBaseline, {
+        objectKey: R11_PREVIEW_FIXTURE_OBJECT_KEY,
+        sha256: R11_PREVIEW_FIXTURE_SHA256,
+        byteLength: R11_PREVIEW_FIXTURE_BYTES,
+        contentType: "video/mp4",
+      }),
+    ).toEqual({ ok: false, code: "approved_baseline_invalid" })
+    expect(
+      evaluateApprovedFingerprintGate({
+        packageOrUploadRecord: {
+          objectKey: R11_PREVIEW_FIXTURE_OBJECT_KEY,
+          sha256: R11_PREVIEW_FIXTURE_SHA256,
+          byteLength: R11_PREVIEW_FIXTURE_BYTES,
+          source: "preview-fixture-local-fingerprint",
+        },
+      }),
+    ).toMatchObject({ gate: "closed" })
+    for (const master of HISTORICAL_APPROVED_MASTERS) {
+      expect(validateApprovedBaseline(master).ok).toBe(true)
+      expect(isTestOnlyPublicationObject(master.objectKey, master.approvedSha256)).toBe(false)
+    }
+    expect(
+      verifyApprovedMedia(HISTORICAL_APPROVED_MASTERS[0], {
+        objectKey: HISTORICAL_APPROVED_MASTERS[0].objectKey,
+        sha256: R11_PREVIEW_FIXTURE_SHA256,
+        byteLength: HISTORICAL_APPROVED_MASTERS[0].byteLength,
+        contentType: "video/mp4",
+      }),
+    ).toEqual({ ok: false, code: "sha256_mismatch" })
   })
 
   it.each(["youtube-upload-long", "youtube-upload-shorts"] as const)("applies one contract to %s", (kind) => {

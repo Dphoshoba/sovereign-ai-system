@@ -17,8 +17,21 @@ export const R11_MAX_MEDIA_BYTES = VIDEO_MASTERS_DESIGN_LIMIT_BYTES
 export const R11_TEST_ONLY_OBJECT_KEY = "youtube-masters/r11-test/long.mp4"
 export const R11_TEST_ONLY_SHA256 = "f53d55831da449d56002bbf0bcd958b8581e36bf2276143421bf60aa7bf3348a"
 
+/**
+ * Dedicated Preview fixture. SHA-256 was recorded from local bytes before any
+ * staging attempt. The digest is an integrity observation, not publication approval.
+ */
+export const R11_PREVIEW_FIXTURE_OBJECT_KEY = "youtube-masters/r11-preview-fixture/long.mp4"
+export const R11_PREVIEW_FIXTURE_SHA256 = "6101e9ae4b2e95c2c95f83c9a5e6577ec05a822df298a60ea2a78eaa74caea71"
+export const R11_PREVIEW_FIXTURE_BYTES = 225_894_587
+
 export function isPublicationProhibitedMedia(objectKey: string, sha256?: string): boolean {
-  return objectKey === R11_TEST_ONLY_OBJECT_KEY || sha256 === R11_TEST_ONLY_SHA256
+  return (
+    objectKey === R11_TEST_ONLY_OBJECT_KEY ||
+    sha256 === R11_TEST_ONLY_SHA256 ||
+    objectKey === R11_PREVIEW_FIXTURE_OBJECT_KEY ||
+    sha256 === R11_PREVIEW_FIXTURE_SHA256
+  )
 }
 
 export type ApprovedMediaBaseline = {
