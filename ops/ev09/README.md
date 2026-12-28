@@ -49,3 +49,7 @@ authenticated routes in a separately approved environment. Require a fresh signe
 decision per publication. Any activation requires separate final approval.
 Rollback preparation by removing the inspection mount and stopping the host.
 Never clear reservations or automatically retry an ambiguous provider response.
+
+## EV-R11 follow-on
+
+The Cloudflare R2 adapter and GitHub Actions YouTube executor are described in `docs/operations/EV-R11-R2-YOUTUBE.md`. The decisions recorded above are unchanged.

@@ -18,3 +18,7 @@
 \*Enabling R2 may later incur usage; **this checklist does not authorise spend**.
 
 Code mirror: `buildR2HumanActionsChecklist()` in `lib/youtube/cloud-staging/r2-human-actions-checklist.ts`.
+
+## EV-R11 follow-on
+
+The Cloudflare R2 adapter and GitHub Actions YouTube executor are described in `docs/operations/EV-R11-R2-YOUTUBE.md`. The decisions recorded above are unchanged.

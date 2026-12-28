@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "kind": "release-source-inventory",
-  "sourceDigest": "fb342bf3766d2d2f781627368c402ba56c3d476e2289cbc05438965bb87ccd0a",
-  "sourceFileCount": 2679,
+  "sourceDigest": "f7834875dbeaa4db7bf95984c92a23fbb2d5eae4ef8e7c5e39a7ebd4b6ea7d6c",
+  "sourceFileCount": 2691,
   "generatedArtifacts": [
     "src/lib/release/release-manifest.json",
     "release-source-inventory.json",
@@ -1646,8 +1646,8 @@
     },
     {
       "path": "app/api/ai/jobs/run/route.ts",
-      "sha256": "0498a1ecc2301ba82cbd21a65f7886b6742a170c4c9281cc4ad44822821bf4dc",
-      "size": 4637
+      "sha256": "b5165cb651310ca47a0139d8605edafa52d1a645dfa025b28024175c60657505",
+      "size": 4785
     },
     {
       "path": "app/api/ai/kernel/route.ts",
@@ -11386,8 +11386,8 @@
     },
     {
       "path": "lib/youtube/cloud-executor/signed-review.ts",
-      "sha256": "0bc7a965ec8197447c5cdd367ccf2a70a50caee3ee9d4d3c7147d64bddd60cfd",
-      "size": 1696
+      "sha256": "496633a9551afcdf2b421391186e19562dee936a1b55cd1acd9c65ee1adde3af",
+      "size": 2215
     },
     {
       "path": "lib/youtube/cloud-executor/staged-reader.ts",
@@ -11568,6 +11568,66 @@
       "path": "lib/youtube/credential-readiness.ts",
       "sha256": "018498e9df525d1ef6ba679e5f9c1ea22d3d346693241fb57198108d65b33348",
       "size": 3532
+    },
+    {
+      "path": "lib/youtube/ev-r11/audit.ts",
+      "sha256": "2b72920f193f831cd970c6a9cbee399d1845a4345bf029707baaf2a58855dbf2",
+      "size": 3176
+    },
+    {
+      "path": "lib/youtube/ev-r11/credentials.ts",
+      "sha256": "d73280846fe1e6bb9cab2f9c0b6a133e0066b28cbdf79d5618dcc48f7eada376",
+      "size": 6555
+    },
+    {
+      "path": "lib/youtube/ev-r11/database-guard.ts",
+      "sha256": "8d703c99f317f3702b1755f51d1fa31e58c868e6522e6449f9b0781cd5096f4f",
+      "size": 3322
+    },
+    {
+      "path": "lib/youtube/ev-r11/enqueue.ts",
+      "sha256": "f703b9fca50654f5e2ea125e30cb194bb4613a4088352ef01e0da3693221a5d2",
+      "size": 3038
+    },
+    {
+      "path": "lib/youtube/ev-r11/evidence.ts",
+      "sha256": "c42814598c7c55a07225cad2e13f2d4c7c446347f39e97dcf90a1f471067c1f5",
+      "size": 2625
+    },
+    {
+      "path": "lib/youtube/ev-r11/executor.ts",
+      "sha256": "48d1ade2af4fb0f744b83cf22fb1ce5b57c9dce3e2bdf400c3cefdf86dc9cca5",
+      "size": 9261
+    },
+    {
+      "path": "lib/youtube/ev-r11/host.ts",
+      "sha256": "a8dcfee70adfa8b704cfd26cb0564931572ce414e391b69eb4b810944eeacf4b",
+      "size": 2967
+    },
+    {
+      "path": "lib/youtube/ev-r11/integrity.ts",
+      "sha256": "8880f0e90a46e37bff83cfcf4d1b055f470adc9ab84bda142e873f4d992afb6f",
+      "size": 3992
+    },
+    {
+      "path": "lib/youtube/ev-r11/r2-storage.ts",
+      "sha256": "6185848972498f02688b6cc97010b7b42332c41cb85fd0b5e60703b6816b6f4c",
+      "size": 17410
+    },
+    {
+      "path": "lib/youtube/ev-r11/review-store.ts",
+      "sha256": "aa266624bf878924b343eaa2527bb769a537b486b5f2456a07e87fd90f1fbf61",
+      "size": 2643
+    },
+    {
+      "path": "lib/youtube/ev-r11/sigv4.ts",
+      "sha256": "d6265931eb1eb44d7b2f8028b418a2df53571f7440a15fe1521ce07a0eeb1127",
+      "size": 4268
+    },
+    {
+      "path": "lib/youtube/ev-r11/storage-providers.ts",
+      "sha256": "c82fbd1eadec449125cdffbeeaf6f8e81c9f282bf6dc38b5ac67d36f4cfafbdf",
+      "size": 1570
     },
     {
       "path": "lib/youtube/publish-at-strategy.ts",

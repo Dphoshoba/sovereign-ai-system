@@ -10,3 +10,7 @@ On-branch mirrors:
 
 - `preview-aijob-claim-migration.sql` — exact SQL, not applied  
 - `video-masters-bucket-instructions.md` — create instructions, not created  
+
+## EV-R11 follow-on
+
+The Cloudflare R2 adapter and GitHub Actions YouTube executor are described in `docs/operations/EV-R11-R2-YOUTUBE.md`. The decisions recorded above are unchanged.

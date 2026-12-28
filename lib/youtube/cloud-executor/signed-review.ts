@@ -4,6 +4,14 @@ import type { Approved, Host } from "./queue-pass";
 const director = createPublicKey(`-----BEGIN PUBLIC KEY-----
 MCowBQYDK2VwAyEAzhPk7wo4ApstcxhUssw9O3IG3I/rgr7HVcD14hmWuvo=
 -----END PUBLIC KEY-----`);
+// EV-R11 media attestation shares the pinned Director key under its own domain.
+export function verifyDirectorMediaAttestation(fields: readonly (string | number)[], signature: unknown): boolean {
+    if (typeof signature !== "string")
+        return false;
+    const bytes = Buffer.from(signature, "base64");
+    const message = Buffer.from("EV-R11/media-attestation/v1\n" + JSON.stringify(fields));
+    return bytes.length === 64 && bytes.toString("base64") === signature && verify(null, message, director, bytes);
+}
 export interface Envelope {
     approval: Approved;
     validFrom: string;
