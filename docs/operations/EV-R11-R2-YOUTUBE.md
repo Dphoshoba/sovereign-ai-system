@@ -242,32 +242,39 @@ No paid service was activated. On the public repository, GitHub Actions standard
 
 Controlled Preview readiness is authorised. Production remains NO-GO. A connected Preview rehearsal may use only Preview credentials and must not upload or publish to YouTube.
 
-Observed on 29 December 2026:
+Observed on 29 December 2026, then re-checked by name on the same day at 5:52 am ACDT:
 
 | Check | Result |
 | --- | --- |
 | Preview database identity | `EV_PREVIEW_DATABASE_URL` resolves to project `emmzoeeaznhpwevqprkn` on port 5432. The Production project ref is absent. |
 | Executor database binding | The available Preview URL uses the owner role. The executor parser rejects it with `database_binding_rejected`. |
 | Claim columns | `claimedBy`, `claimedAt` and `AiJob_claimedBy_idx` are present on Preview. This was a read-only catalog check. |
-| Executor role | `ev_r11_executor` is absent. No EV-R11 policies or grants exist. |
+| Executor role | Re-checked read-only at 5:52 am ACDT. `ev_r11_executor` remains absent. No EV-R11 policies or grants exist. The role was not created. |
 | Row-level security | Enabled on `AiJob`, `YouTubePost` and `OperationalEvent`. Force RLS is off. The tables are owned by `postgres`. |
-| Preview R2 credentials | Not present in this environment. |
-| Preview YouTube OAuth credentials | Not present in this environment. |
-| GitHub environments `ev-r11-youtube-preview` and `ev-r11-youtube-production` | Not found. |
+| Preview R2 credentials | Names `EV_R11_R2_READ_ACCESS_KEY_ID`, `EV_R11_R2_READ_SECRET_ACCESS_KEY` and the staging pair are absent from this environment and from the bound app-secret names. |
+| Preview YouTube OAuth credentials | Names `YOUTUBE_OAUTH_CLIENT_JSON` and `YOUTUBE_TOKEN_JSON` are absent from this environment and from the bound app-secret names. |
+| Bound app-secret names | `EV_PREVIEW_DATABASE_URL`, `EV_PREVIEW_SUPABASE_URL` and `EV_PREVIEW_SUPABASE_SERVICE_ROLE_KEY` only. |
+| GitHub environments `ev-r11-youtube-preview` and `ev-r11-youtube-production` | Not found. Lookup returned HTTP 404. |
+| Other GitHub environment | `ev-ops-youtube-preview` exists. It is not an EV-R11 environment and was not used. |
+| GitHub Actions secret names | Repository and environment secret-name listing returned HTTP 403. Values were not requested. |
+| Vercel environment names | Not listable here. No Vercel token is present. |
 | Live YouTube upload | Not attempted. |
 | Production credentials in Preview | Not used. |
+| Production bucket `ev-youtube-masters-prod` | Not read. |
 
-Connected retrieval of the test fixture, live R2 authentication, and read-only YouTube channel verification could not run. Offline rehearsal remains the evidence for claiming, concurrency, duplicate prevention, scheduling, recovery and temporary-file cleanup.
+Connected retrieval of the test fixture, live R2 authentication, and read-only YouTube channel verification could not run. No token, bucket, role, GitHub environment or paid resource was created. Offline rehearsal remains the evidence for claiming, concurrency, duplicate prevention, scheduling, recovery and temporary-file cleanup.
+
+A connected Preview retrieval still needs a separately authorised private Preview bucket `ev-preview-youtube-masters`, a Preview-only read token, and a Preview copy of a test fixture. The classified `r11-test` object resides in the Production bucket and remains `TEST_ONLY`.
 
 ## 15. Integration sequence (M17)
 
 Do not merge without separate authorisation.
 
-1. PR #26, `cursor/ev-ops-08a-foundation-aeb7` into `main`.
-2. PR #29, `cursor/ev-ops-08e-r5-config-ad0f` into the 08A branch. Its latest editorial check on the recorded head failed; re-check before any merge.
-3. PR #30, `cursor/ev-ops-08k-auth-fail-closed-f259` into the 08E branch.
+1. PR #26, `cursor/ev-ops-08a-foundation-aeb7` into `main`. Head `94d0b599`. Draft, mergeable, editorial and gates checks successful.
+2. PR #29, `cursor/ev-ops-08e-r5-config-ad0f` into the 08A branch. Head `d8c61845`. Draft. Editorial check on that head still failed. Re-check before any merge.
+3. PR #30, `cursor/ev-ops-08k-auth-fail-closed-f259` into the 08E branch. Head `9abff466`. Draft, mergeable, editorial check successful.
 4. PR #38, `cursor/ev-r11-r2-youtube-19ea` into the 08K branch. This merge is clean.
-5. Reconcile `main`. The branch is 45 commits ahead and 80 commits behind `main`. The only merge conflict found is `.github/workflows/ev-ops-youtube-auth-verify.yml`, an add/add conflict between the disabled default-branch copy and the 08K verification workflow.
+5. Reconcile `main` at `1fdf95b2`. The branch is 46 commits ahead and 80 commits behind `main`. The only merge conflict found is `.github/workflows/ev-ops-youtube-auth-verify.yml`, an add/add conflict between the disabled default-branch copy and the 08K verification workflow.
 
 Claim-column SQL is additive and compatible with the Preview schema already observed. Production schema was not inspected.
 
