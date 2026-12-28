@@ -1,0 +1,36 @@
+name: EV09 isolated preview
+on:
+  push:
+    branches: [codex-ev-ops-09-r3-review]
+    paths:
+      - .github/workflows/ev09-r3-preview.yml
+permissions:
+  contents: read
+jobs:
+  rehearsal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install locked dependencies
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm ci --prefix tests/ev09/pg --ignore-scripts --no-audit --no-fund
+      - name: Compile and run isolated executor tests
+        run: |
+          node_modules/.bin/tsc --strict --skipLibCheck --target es2022 --module commonjs --esModuleInterop --outDir build lib/youtube/cloud-executor/approved-dispatch.ts tests/ev09/*.ts
+          node --test build/tests/ev09/*.js
+      - name: Exercise temporary PostgreSQL and loopback HTTPS
+        run: /usr/bin/time -v bash tests/ev09/pg/run.sh
+      - name: Check repository types and test suite
+        env:
+          DATABASE_URL: postgresql://fixture:fixture@127.0.0.1:1/unused
+        run: |
+          node_modules/.bin/prisma generate
+          node_modules/.bin/tsc --noEmit --incremental false
+          npm test
