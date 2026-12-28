@@ -11,6 +11,8 @@ jobs:
     timeout-minutes: 28
     env:
       NEXT_TELEMETRY_DISABLED: "1"
+      NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: offline-build-placeholder
       DATABASE_URL: postgresql://fixture:fixture@127.0.0.1:1/unused
       BASE_URL: http://127.0.0.1:3100
       BASE: 9abff4669d9bb8644ea72d8e4c22cf09166ade4c
