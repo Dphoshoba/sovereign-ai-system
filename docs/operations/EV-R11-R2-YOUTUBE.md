@@ -4,8 +4,9 @@
 | --- | --- |
 | Authority | Director — David George |
 | Programme | Echoes & Visions |
-| Decision | Proceed with engineering and verification |
+| Decision | GO for final readiness assessment |
 | Production activation | **HOLD** |
+| PR | [#38](https://github.com/Dphoshoba/sovereign-ai-system/pull/38) |
 | Base | EV-OPS-08K `9abff466` plus the EV-OPS-09 R7 executor candidate from `codex-ev-ops-09-r3-review` (`ae40ff5d`) |
 
 This is the canonical EV-R11 programme document. No earlier EV-R11 document existed in the repository, its branches, GitHub issues or the Project store, so this document was created and the earlier EV-OPS-08 and EV-OPS-09 decisions are carried forward below unchanged.
@@ -60,6 +61,32 @@ Those records remain in place. EV-R11 adds R2 as a further provider and keeps ev
 | M08 Readiness | Editorial CI | EV-R11 CI, build and rollback plan |
 | M09 Report | — | Consolidated Director report in the Project store |
 
+## 3a. Director acceptance confirmations (M10)
+
+These statements are Director confirmations. They are recorded separately from independently re-observed evidence.
+
+| Confirmation | Record |
+| --- | --- |
+| Credential rotation | Director confirmed that the previously exposed Cloudflare R2 credentials were rotated. No previous or replacement credential is reproduced here. |
+| Local source path | `C:\Users\David\Downloads\EV-R11\EV-R11\youtube-masters\r11-test\long.mp4` |
+| Remote object | `youtube-masters/r11-test/long.mp4` in `ev-youtube-masters-prod` |
+| Local size | 127926272 bytes |
+| Remote size | 127926272 bytes |
+| Local and remote SHA-256 | `f53d55831da449d56002bbf0bcd958b8581e36bf2276143421bf60aa7bf3348a` |
+| Authenticated retrieval | PASS |
+| Byte-size comparison | PASS |
+| SHA-256 comparison | PASS |
+| Temporary verification file cleanup | PASS |
+
+The matching local and remote digests show that the Downloads copy and the R2 object are the same bytes. They do not establish an approved publication fingerprint.
+
+Provenance check:
+
+- No EV-R11 package, upload record, GitHub issue, repository file or Project-store record independently established this digest before retrieval.
+- The only independently approved masters on record remain the Price of Purpose Long and Shorts masters, whose size and digest differ.
+- The local path is under `Downloads`. A downloaded copy is not treated as the approved source.
+- The approved fingerprint gate therefore remains **closed**. The test object is still ineligible for publication.
+
 ## 4. Approved media integrity (M02)
 
 The only independently approved masters on record are the Price of Purpose masters:
@@ -69,7 +96,7 @@ The only independently approved masters on record are the Price of Purpose maste
 | Long cinematic-v5 | `834dcc8868afd9b58e6072967819fb65b8bddaf12d3adc070e79a48328c6eb68` | 122,479,306 |
 | Shorts cinematic-v3 | `dc981de6c62735525df7ee5e180cbba4521892c4ecf688bdf311dfd3b93c31a1` | 5,788,664 |
 
-The stored Shorts master was re-hashed and matches. The Long master bytes are not present in the Project store. No approval record exists for `youtube-masters/r11-test/long.mp4`, and its size and digest differ from the approved Long master. The test object is therefore **not approved for publication**, and the retrieved digest is not used as a baseline.
+The stored Shorts master was re-hashed and matches. The Long master bytes are not present in the Project store. The Director later confirmed that a local Downloads copy of `youtube-masters/r11-test/long.mp4` matches the R2 object. That comparison is recorded in section 3a. No package or upload record independently established the digest, so the test object remains **not approved for publication** and the retrieved digest is not used as a baseline.
 
 `lib/youtube/ev-r11/integrity.ts` applies one contract to Long and Shorts. A baseline must name the kind, article, canonical object key (`youtube-masters/<articleId>/long.mp4` or `shorts.mp4`), SHA-256, exact byte length, `video/mp4` and the approval record it came from. Missing or mismatched baselines fail closed.
 
@@ -80,7 +107,7 @@ Each package carries two Director signatures made with the pinned EV-OPS-09 Ed25
 
 ## 5. Credential security (M03)
 
-No record of the previously exposed temporary R2 credentials or of their revocation was found. The earlier EV-SEC-03 incident concerned other credentials and was closed in EV-SEC-04. Revocation of the temporary R2 credentials is **unconfirmed** and needs Director confirmation.
+The Director confirmed on 29 December 2026 that the previously exposed Cloudflare R2 credentials were rotated. This is a Director confirmation. The credentials themselves were not read, printed or rotated by this programme. Production still needs the dedicated bucket-scoped tokens described below.
 
 | Role | Token | Permission | Scope | Stored in |
 | --- | --- | --- | --- | --- |
@@ -159,7 +186,28 @@ bash tests/ev-r11/run-rehearsal.sh
 
 The rehearsal uses disposable PostgreSQL, a signature-checking R2 fixture and a simulated YouTube API.
 
-## 10. Activation, deployment and rollback
+## 10. Monitoring, recovery and maintenance
+
+Operators can maintain the executor without a Director decision for ordinary failures.
+
+| Signal | Where | Operator action |
+| --- | --- | --- |
+| Failed GitHub Actions job | `EV-R11 YouTube executor` workflow | Read the job log. Audit events are JSON lines with allowlisted fields only. |
+| `ev-r11.audit` rows | `OperationalEvent` | Inspect `event`, `code`, `jobId` and `publishAt`. |
+| `reconcile_required` or `abandoned_claim` | `AiJob` | Compare the job with YouTube Studio. Do not clear reservation rows. |
+| `schedule_window_closed` | Audit and job result | The job stays queued. A new signed package is required. |
+| Credential or expiry failure | Audit `credential_rejected` or `credential_expired` | Replace the affected token through the approved secret store. Do not paste values into chat or logs. |
+
+Recovery:
+
+1. Disable the workflow or set `EV_R11_EXECUTOR_ENABLED=0`.
+2. Revoke any pending approval.
+3. Leave reservations in place.
+4. Re-enable only after the hold cause is understood.
+
+Maintenance that does not need the Director: reading audit rows, disabling the workflow, rotating an already authorised token into the existing secret names, and re-running the offline rehearsal. Maintenance that still needs the Director: signing a publication package, creating production credentials, migrating the production database, merging, and activating production.
+
+## 11. Activation, deployment and rollback
 
 Activation requires a separate explicit Director decision.
 
@@ -178,3 +226,16 @@ Rollback:
 4. Inspect any `running` or `reconcile_required` jobs against YouTube Studio before taking further action. Keep reservation rows.
 5. Videos already scheduled on YouTube remain scheduled until changed in YouTube Studio.
 6. Revoke the R2 tokens and disable the database role if compromise is suspected.
+
+## 12. Cost
+
+No paid service was activated. On the public repository, GitHub Actions standard runners are free. One retained Long master of 127926272 bytes is about 0.119 GiB and fits the R2 Standard free tier of 10 GB-month. From 1 January 2027 the published R2 storage rate for new pay-as-you-go use is USD 0.0185 per GB-month if the free tier is already exhausted. YouTube uploads remain inside the documented daily quota for ordinary volume. Account-specific remaining allowance is unobserved.
+
+## 13. Post-activation checklist
+
+1. Confirm the workflow ran on `main` and that `EV_R11_EXECUTOR_ENABLED=1`.
+2. Confirm the executor role can read jobs and cannot write review rows.
+3. Confirm one signed Preview package retrieves, verifies and schedules without a laptop.
+4. Confirm website, newsletter and social publication still succeed when a YouTube job fails.
+5. Confirm audit rows contain no credential values.
+6. Confirm temporary media directories are absent after the run.

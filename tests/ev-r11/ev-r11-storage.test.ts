@@ -16,7 +16,9 @@ import {
   R11_SECRET_NAMES,
 } from "../../lib/youtube/ev-r11/credentials"
 import {
+  DIRECTOR_ACCEPTANCE_CONFIRMATIONS,
   DIRECTOR_R2_EVIDENCE,
+  evaluateApprovedFingerprintGate,
   evaluateDirectorR2Evidence,
   HISTORICAL_APPROVED_MASTERS,
   R11_PRODUCTION_BUCKET,
@@ -58,6 +60,22 @@ describe("EV-R11 approved media integrity", () => {
     const historical = HISTORICAL_APPROVED_MASTERS[0]
     expect(historical.approvedSha256).not.toBe(DIRECTOR_R2_EVIDENCE.retrievedSha256)
     expect(historical.byteLength).not.toBe(DIRECTOR_R2_EVIDENCE.retrievedBytes)
+    expect(DIRECTOR_ACCEPTANCE_CONFIRMATIONS.credentialRotation).toBe("director_confirmed")
+    expect(DIRECTOR_ACCEPTANCE_CONFIRMATIONS.localAndRemoteSha256).toBe(DIRECTOR_R2_EVIDENCE.retrievedSha256)
+    expect(evaluateApprovedFingerprintGate()).toMatchObject({
+      gate: "closed",
+      code: "downloaded_copy_not_original_source",
+    })
+    expect(
+      evaluateApprovedFingerprintGate({
+        packageOrUploadRecord: {
+          objectKey: DIRECTOR_R2_EVIDENCE.objectKey,
+          sha256: DIRECTOR_R2_EVIDENCE.retrievedSha256,
+          byteLength: DIRECTOR_R2_EVIDENCE.retrievedBytes,
+          source: "retrieved-from-r2",
+        },
+      }).gate,
+    ).toBe("closed")
   })
 
   it.each(["youtube-upload-long", "youtube-upload-shorts"] as const)("applies one contract to %s", (kind) => {

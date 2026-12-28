@@ -50,6 +50,102 @@ export const HISTORICAL_APPROVED_MASTERS: readonly ApprovedMediaBaseline[] = Obj
 ])
 
 /**
+ * Director confirmations received 29 December 2026. These are confirmations,
+ * not independently re-observed evidence, and they do not create an approved
+ * publication baseline.
+ */
+export const DIRECTOR_ACCEPTANCE_CONFIRMATIONS = Object.freeze({
+  credentialRotation: "director_confirmed",
+  localSourcePath: "C:\\Users\\David\\Downloads\\EV-R11\\EV-R11\\youtube-masters\\r11-test\\long.mp4",
+  localBytes: 127_926_272,
+  remoteBytes: 127_926_272,
+  localAndRemoteSha256: "f53d55831da449d56002bbf0bcd958b8581e36bf2276143421bf60aa7bf3348a",
+  authenticatedRetrieval: "PASS",
+  byteSizeComparison: "PASS",
+  sha256Comparison: "PASS",
+  temporaryFileCleanup: "PASS",
+})
+
+export type ProvenanceVerdict = {
+  gate: "closed" | "open"
+  code:
+    | "approved"
+    | "package_or_upload_record_missing"
+    | "downloaded_copy_not_original_source"
+    | "local_remote_mismatch"
+    | "historical_master_mismatch"
+  detail: string
+}
+
+/**
+ * Close the approved fingerprint gate only when an EV-R11 package or upload
+ * record independently established the same size and digest before retrieval.
+ * A Downloads copy, or a digest first observed from R2, is not that record.
+ */
+export function evaluateApprovedFingerprintGate(input?: {
+  packageOrUploadRecord?: {
+    objectKey: string
+    sha256: string
+    byteLength: number
+    source: string
+  } | null
+}): ProvenanceVerdict {
+  const c = DIRECTOR_ACCEPTANCE_CONFIRMATIONS
+  const e = DIRECTOR_R2_EVIDENCE
+  if (
+    c.localBytes !== e.retrievedBytes ||
+    c.remoteBytes !== e.retrievedBytes ||
+    c.localAndRemoteSha256 !== e.retrievedSha256
+  ) {
+    return {
+      gate: "closed",
+      code: "local_remote_mismatch",
+      detail: "Director-confirmed local and remote observations do not match the recorded R2 evidence.",
+    }
+  }
+  const historical = HISTORICAL_APPROVED_MASTERS.find((b) => b.approvedSha256 === c.localAndRemoteSha256)
+  if (historical) {
+    return {
+      gate: "closed",
+      code: "historical_master_mismatch",
+      detail: "The R11 digest unexpectedly matched a historical master; refuse automatic acceptance.",
+    }
+  }
+  if (HISTORICAL_APPROVED_MASTERS.some((b) => b.byteLength === c.localBytes)) {
+    return {
+      gate: "closed",
+      code: "historical_master_mismatch",
+      detail: "The R11 size unexpectedly matched a historical master; refuse automatic acceptance.",
+    }
+  }
+  const record = input?.packageOrUploadRecord
+  if (!record) {
+    const downloaded = /(?:^|[\\/])Downloads(?:[\\/]|$)/i.test(c.localSourcePath)
+    return {
+      gate: "closed",
+      code: downloaded ? "downloaded_copy_not_original_source" : "package_or_upload_record_missing",
+      detail: downloaded
+        ? "The Director local path is under Downloads. No EV-R11 package or upload record independently establishes this digest, so the retrieved and local hashes cannot close the approved fingerprint gate."
+        : "No EV-R11 package or upload record independently establishes this digest.",
+    }
+  }
+  if (
+    record.objectKey !== e.objectKey ||
+    record.sha256 !== c.localAndRemoteSha256 ||
+    record.byteLength !== c.localBytes ||
+    !record.source ||
+    /^(retrieved|download|r2)/i.test(record.source)
+  ) {
+    return {
+      gate: "closed",
+      code: "package_or_upload_record_missing",
+      detail: "The supplied record does not independently establish the approved fingerprint.",
+    }
+  }
+  return { gate: "open", code: "approved", detail: record.source }
+}
+
+/**
  * Evaluate the Director's test object. Only a baseline bound to that same
  * object key counts; no such baseline is on record.
  */
