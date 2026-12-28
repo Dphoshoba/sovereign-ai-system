@@ -274,7 +274,7 @@ Do not merge without separate authorisation.
 2. PR #29, `cursor/ev-ops-08e-r5-config-ad0f` into the 08A branch. Head `d8c61845`. Draft. Editorial check on that head still failed. Re-check before any merge.
 3. PR #30, `cursor/ev-ops-08k-auth-fail-closed-f259` into the 08E branch. Head `9abff466`. Draft, mergeable, editorial check successful.
 4. PR #38, `cursor/ev-r11-r2-youtube-19ea` into the 08K branch. This merge is clean.
-5. Reconcile `main` at `1fdf95b2`. The branch is 46 commits ahead and 80 commits behind `main`. The only merge conflict found is `.github/workflows/ev-ops-youtube-auth-verify.yml`, an add/add conflict between the disabled default-branch copy and the 08K verification workflow.
+5. Reconcile `main` at `1fdf95b2`. The previously verified head `a9e4118d` is 46 commits ahead and 80 commits behind `main`. Later documentation on this branch does not change the only merge conflict found: `.github/workflows/ev-ops-youtube-auth-verify.yml`, an add/add conflict between the disabled default-branch copy and the 08K verification workflow.
 
 Claim-column SQL is additive and compatible with the Preview schema already observed. Production schema was not inspected.
 
