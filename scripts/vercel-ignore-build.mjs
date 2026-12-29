@@ -29,6 +29,7 @@ const ALLOW_EXACT = new Set([
   "docs/operations/EV_OPS_01_PRODUCTION_MONITORING.md",
   "docs/operations/EV_OPS_02_CLOUD_MONITORING_AND_ALERTS.md",
   ".github/workflows/ev-ops-youtube-auth-verify.yml",
+  ".github/workflows/ev-r11-preview-staging.yml",
 ])
 
 function changedFiles() {

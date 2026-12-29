@@ -1,0 +1,23 @@
+# Disabled default-branch copy that only registers manual dispatch for
+# EV-R11 Preview staging. Dispatch cursor/ev-r11-preview-staging-19ea.
+# This copy maps no environment and no credentials.
+name: EV-R11 Preview staging
+
+on:
+  workflow_dispatch:
+    inputs:
+      reviewed_revision:
+        description: "Select cursor/ev-r11-preview-staging-19ea and enter its full commit SHA"
+        required: true
+        type: string
+
+permissions: {}
+
+jobs:
+  disabled:
+    name: Disabled on the default branch
+    if: ${{ false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 1
+    steps:
+      - run: exit 1
