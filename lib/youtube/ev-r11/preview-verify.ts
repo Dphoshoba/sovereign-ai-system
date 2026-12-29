@@ -12,7 +12,7 @@ import { Client } from "pg"
 import { SUPABASE_ROOT_CA_FINGERPRINT } from "../../../src/lib/preview-postgres"
 import { APPROVED_PREVIEW_PROJECT_REF, PRODUCTION_SUPABASE_PROJECT_REF } from "../cloud-staging/preview-isolation"
 import type { Query } from "../cloud-executor/queue-pass"
-import { checkR2Credential, parseDatabaseTarget, R11_DATABASE_ROLE, R11_SECRET_NAMES as N, type DatabaseTarget, type R2Credential } from "./credentials"
+import { checkR2Credential, parseDatabaseTarget, R11_DATABASE_ROLE, R11_SECRET_NAMES as N, trimPastedR2Value, type DatabaseTarget, type R2Credential } from "./credentials"
 import { assertExecutorDatabase } from "./database-guard"
 import { R11_PREVIEW_BUCKET, R11_PRODUCTION_BUCKET, R11_R2_ENDPOINT } from "./evidence"
 import { githubGet, inspectEnvironment, type GitHubGet } from "./github-environment"
@@ -162,13 +162,16 @@ function boundedR2(request: typeof fetch, allowed: (method: string, url: string)
 }
 
 async function checkR2(env: Env, deps: PreviewDeps, out: Recorder): Promise<void> {
-  const credentials = { accessKeyId: env[N.readAccessKeyId] ?? "", secretAccessKey: env[N.readSecretAccessKey] ?? "" }
+  const given = { accessKeyId: env[N.readAccessKeyId] ?? "", secretAccessKey: env[N.readSecretAccessKey] ?? "" }
+  const credentials = { accessKeyId: trimPastedR2Value(given.accessKeyId, "id"), secretAccessKey: trimPastedR2Value(given.secretAccessKey, "secret") }
   const expiry = resolveExpiry(env[N.readExpiresAt], env[`${N.readExpiresAt}_SECRET`], deps.now())
   if (expiry.state === "absent") out.block("r2_expiry", "expiry_absent_in_variable_and_secret")
   else if (expiry.state === "failed") out.block("r2_expiry", expiry.code, expiry.info)
   else out.pass("r2_expiry", "expiry_in_future", { source: expiry.source, expires_at: new Date(expiry.at).toISOString(), matches_director_cutoff: expiry.at === R11_PREVIEW_VERIFY_DEADLINE })
 
   if (!credentials.accessKeyId || !credentials.secretAccessKey) return out.block("r2_credential", "credential_missing")
+  const trimmed = [given.accessKeyId !== credentials.accessKeyId ? N.readAccessKeyId : "", given.secretAccessKey !== credentials.secretAccessKey ? N.readSecretAccessKey : ""].filter(Boolean)
+  if (trimmed.length) out.pass("r2_credential_normalised", "surrounding_whitespace_removed", { names: trimmed })
   if (expiry.state === "failed") return out.skip("r2_connectivity", "expiry_gate_closed")
   // Without a recorded expiry no R2Client is constructed. Only bounded probes run.
   const credential: R2Credential = { role: "executor-read", bucket: R11_PREVIEW_BUCKET, ...credentials, expiresAt: expiry.state === "valid" ? new Date(expiry.at).toISOString() : "" }

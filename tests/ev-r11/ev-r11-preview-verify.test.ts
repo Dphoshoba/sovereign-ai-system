@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process"
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs"
+import { mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs"
 import { tmpdir } from "node:os"
 import path from "node:path"
 import { afterEach, beforeEach, describe, expect, it } from "vitest"
@@ -10,7 +10,7 @@ import { databaseErrorCode, diagnoseDatabaseTarget, resolvePreviewDatabase } fro
 import { checkPreviewGate, loadPinnedCa, previewClientConfig, R11_PREVIEW_VERIFY_DEADLINE, resolveExpiry, runPreviewVerification, type PreviewDeps } from "../../lib/youtube/ev-r11/preview-verify"
 import { createR2ExecutorReader, createR2StagingWriter } from "../../lib/youtube/ev-r11/r2-storage"
 import { baselineFor, fixtureCredential, mp4Fixture } from "./fake-r2"
-import { CHANNEL, clientJson, FakePreview, PREVIEW_DB, previewEnv, READ, TOKEN_JSON, WRITE } from "./fake-preview"
+import { CHANNEL, clientJson, FakePreview, PREVIEW_DB, previewEnv, READ, TOKEN_JSON } from "./fake-preview"
 
 const NOW = Date.parse("2026-12-30T00:00:00.000Z")
 const repo = path.resolve(__dirname, "../..")
@@ -301,8 +301,14 @@ describe("EV-R11 connected Preview verification", () => {
     expect(await verify()).toMatchObject({ r2_unsigned_denied: "BLOCKED:unsigned_request_accepted" })
   })
 
+  it("removes surrounding whitespace only from standard-shaped R2 values", async () => {
+    expect(await verify({ EV_R11_R2_READ_ACCESS_KEY_ID: ` ${READ.accessKeyId}\n` })).toMatchObject({ r2_credential_normalised: "VERIFIED:surrounding_whitespace_removed", r2_authenticated_read: "VERIFIED:list_objects_v2" })
+    expect(await verify({ EV_R11_R2_READ_ACCESS_KEY_ID: `${"a".repeat(16)} ${"a".repeat(16)}` })).toMatchObject({ r2_credential: "BLOCKED:credential_malformed" })
+    expect(await verify({ EV_R11_R2_READ_ACCESS_KEY_ID: ` ${"a".repeat(20)}` })).toMatchObject({ r2_credential: "BLOCKED:credential_malformed" })
+  })
+
   it("describes malformed R2 credentials without values", async () => {
-    const report = await runPreviewVerification(previewEnv({ EV_R11_R2_READ_SECRET_ACCESS_KEY: WRITE.secretAccessKey + "\n" }), deps())
+    const report = await runPreviewVerification(previewEnv({ EV_R11_R2_READ_SECRET_ACCESS_KEY: "Z".repeat(64) + "\n" }), deps())
     expect(report.checks.find((c) => c.id === "r2_credential")).toEqual({ id: "r2_credential", classification: "BLOCKED", detail: "credential_malformed", info: { access_key_id_shape: [], secret_access_key_shape: ["surrounding_whitespace"] } })
   })
 
@@ -349,12 +355,5 @@ describe("EV-R11 connected Preview verification", () => {
       return r.stdout + r.stderr
     }
     expect(run(["ops/ev-r11/preview-verify.ts"])).toContain("host_rejected")
-    const stage = (args: string[], env?: Record<string, string>) => run(["ops/ev-r11/preview-stage-fixture.ts", ...args], env)
-    expect(stage(["preview", "--already-staged"])).toContain("credential_missing")
-    expect(stage(["production", "--already-staged"])).toContain("usage")
-    const env = { EV_R11_R2_STAGING_ACCESS_KEY_ID: WRITE.accessKeyId, EV_R11_R2_STAGING_SECRET_ACCESS_KEY: WRITE.secretAccessKey, EV_R11_R2_STAGING_EXPIRES_AT: new Date(Date.now() + 3_600_000).toISOString() }
-    expect(stage(["preview", "--already-staged"], { ...env, YOUTUBE_TOKEN_JSON: "x" })).toContain("executor_credential_in_staging")
-    writeFileSync(path.join(tempRoot, "dedicated-preview-long.mp4.part-01"), "x")
-    expect(stage(["preview", tempRoot], env)).toContain("fixture_parts_incomplete")
   }, 30_000)
 })

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "kind": "release-source-inventory",
-  "sourceDigest": "321b45098d6ad92728b822ece73b69d4b1dbae4eed7a901a5266fef708538a92",
-  "sourceFileCount": 2696,
+  "sourceDigest": "52ae2917cadd2c8199dca371770b70bd8c322b271d468348947457267357e3f2",
+  "sourceFileCount": 2698,
   "generatedArtifacts": [
     "src/lib/release/release-manifest.json",
     "release-source-inventory.json",
@@ -11576,8 +11576,8 @@
     },
     {
       "path": "lib/youtube/ev-r11/credentials.ts",
-      "sha256": "18bead7b1372f57cc460f5700fc17a05ea6700940be6e6c4d61f58e322650476",
-      "size": 9181
+      "sha256": "91875e324735e9d75a1da0c8e8eca9393f570143cc8409d37be394e10ca2f377",
+      "size": 9560
     },
     {
       "path": "lib/youtube/ev-r11/database-guard.ts",
@@ -11598,6 +11598,11 @@
       "path": "lib/youtube/ev-r11/executor.ts",
       "sha256": "48d1ade2af4fb0f744b83cf22fb1ce5b57c9dce3e2bdf400c3cefdf86dc9cca5",
       "size": 9261
+    },
+    {
+      "path": "lib/youtube/ev-r11/fixture-transfer.ts",
+      "sha256": "dd66e29602590caec7b9c5773b8146b368d71db344292a47fe2dac7e463834fd",
+      "size": 13152
     },
     {
       "path": "lib/youtube/ev-r11/github-environment.ts",
@@ -11625,9 +11630,14 @@
       "size": 17065
     },
     {
+      "path": "lib/youtube/ev-r11/preview-staging.ts",
+      "sha256": "10d813abdd8f036561c29747f680c0e50bb21a1a9e0d1f82408276d05fb8f84b",
+      "size": 9202
+    },
+    {
       "path": "lib/youtube/ev-r11/preview-verify.ts",
-      "sha256": "c652c9d7b9e10482d59e7ef70cadf12866c5a0c6a53c31ca9925e7b7b52b601c",
-      "size": 26399
+      "sha256": "017a7c43e40086d7c1b1c5d291c4c3cd9834a528a1a911950b000b9f73c73a9a",
+      "size": 26867
     },
     {
       "path": "lib/youtube/ev-r11/r2-storage.ts",

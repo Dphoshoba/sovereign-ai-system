@@ -90,6 +90,15 @@ export function checkR2Credential(
   return null
 }
 
+/**
+ * Preview remediation only: drop whitespace around a pasted value when what
+ * remains has the exact Cloudflare R2 shape. Anything else is returned unchanged.
+ */
+export function trimPastedR2Value(value: string, kind: "id" | "secret"): string {
+  const trimmed = value.trim()
+  return (kind === "id" ? /^[a-f0-9]{32}$/ : /^[a-f0-9]{64}$/).test(trimmed) ? trimmed : value
+}
+
 export function assertSeparateCredentials(read: R2Credential, write: R2Credential): void {
   if (read.accessKeyId === write.accessKeyId || read.secretAccessKey === write.secretAccessKey) {
     throw new Error("credential_reuse")
