@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 node_modules/.bin/tsc --strict --skipLibCheck --target es2022 --module commonjs --esModuleInterop \
-  --outDir build tests/ev-r11/rehearsal.ts
+  --outDir build tests/ev-r11/rehearsal.ts tests/ev-r11/preview-rehearsal.ts
 umask 077
 tmp=$(mktemp -d)
 embedded="$PWD/tests/ev09/pg/node_modules/@embedded-postgres/linux-x64"
@@ -21,3 +21,4 @@ openssl rand -hex 24 > "$tmp/pass"
 trap '"$pgbin/pg_ctl" -D "$tmp/db" -m fast stop >/dev/null; rm -rf "$tmp"' EXIT
 "$pgbin/pg_ctl" -D "$tmp/db" -o "-h 127.0.0.1 -k '' -p $port -c timezone=UTC" -l "$tmp/log" start >/dev/null
 node build/tests/ev-r11/rehearsal.js "$tmp" "$port"
+node build/tests/ev-r11/preview-rehearsal.js "$tmp" "$port"

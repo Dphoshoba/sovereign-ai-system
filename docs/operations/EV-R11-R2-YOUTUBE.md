@@ -4,7 +4,7 @@
 | --- | --- |
 | Authority | Director — David George |
 | Programme | Echoes & Visions |
-| Decision | GO for connected Preview verification |
+| Decision | GO for controlled Preview provisioning |
 | Production activation | **HOLD / NO-GO** |
 | PR | [#38](https://github.com/Dphoshoba/sovereign-ai-system/pull/38) |
 | Base | EV-OPS-08K `9abff466` plus the EV-OPS-09 R7 executor candidate from `codex-ev-ops-09-r3-review` (`ae40ff5d`) |
@@ -367,49 +367,6 @@ Prepared and not executed:
 ## 20. Final recommendation (M25)
 
 **NO-GO** for Production. HOLD remains in force.
-
-## 21. Connected Preview verification (M26–M32)
-
-Director authorisation covers connected Preview verification only. Production remains **HOLD / NO-GO**. Director provisioning statements are treated as confirmed inputs. They are not independent verification until the checks below pass.
-
-Observed on 29 December 2026. Times are ACDT.
-
-| Check | Result |
-| --- | --- |
-| PR #38 head | `9c05380e` remained the last published head before this verification branch. Draft, mergeable, clean. |
-| PR #39 head | `e3b98133`. Draft, mergeable, clean. PR #29 remains unmerged. |
-| `EV_R11_DATABASE_URL` contract | `parseDatabaseTarget` rejects query strings and fragments. The stored Preview owner URL has no query string. An executor URL must also omit parameters such as `sslmode`. TLS still uses the pinned Supabase CA. |
-| Preview project | Owner connection resolves to `emmzoeeaznhpwevqprkn` on port 5432. Production project `kqptdgbttfuqkzxzbazw` was not contacted. |
-| Executor role | `ev_r11_executor` exists on Preview. Login is enabled and a password is now set. The role is not a superuser and cannot bypass row-level security. Executor login itself was not performed from this runtime because `EV_R11_DATABASE_URL` is absent here. |
-| Executor grants | Reconfirmed by `SET ROLE`. DELETE remains absent. |
-| Preview fixture bytes | Local file re-hashed. SHA-256 `6101e9ae4b2e95c2c95f83c9a5e6577ec05a822df298a60ea2a78eaa74caea71`, 225894587 bytes. Not staged from this runtime. |
-| Historical object | `youtube-masters/r11-test/long.mp4` was not substituted. |
-| GitHub environment `ev-r11-youtube-preview` | Exists. Protection rules are empty. No deployment branch policy was observed. |
-| Environment secret and variable names | Listing returned HTTP 403. Values were not requested. Presence of the Director-named secrets is therefore not independently confirmed. |
-| Runtime secret names | This agent runtime still holds only `EV_PREVIEW_DATABASE_URL`, `EV_PREVIEW_SUPABASE_URL` and `EV_PREVIEW_SUPABASE_SERVICE_ROLE_KEY`. |
-| Production environment | `ev-r11-youtube-production` remains absent. |
-| Activation | `R11_LIVE_ACTIVATION` remains false for Preview and Production. The executor workflow remains `if: ${{ false }}`. |
-| Unsigned Preview bucket request | HTTP 400. Rejection observed. Production bucket was not requested. |
-
-Connected R2, YouTube and staging checks require the Preview environment secrets on a GitHub Actions runner. `.github/workflows/ev-r11-preview-verify.yml` performs read-only verification and refuses live upload. The existing publication provider still requires upload scope and the live OAuth client, so Preview verification uses the isolated read-only adapter in `lib/youtube/ev-r11/readonly-youtube.ts`.
-
-The dedicated Preview fixture cannot pass `validateApprovedBaseline`. Integrity staging and retrieval for that fixture use `stagePreviewFixture` and `retrievePreviewFixture`, and the object remains publication-prohibited.
-
-Staging cannot complete from this runtime: staging credential values are not available here, and the fixture bytes are not present on the GitHub runner. The recorded object key must not be replaced with `youtube-masters/r11-test/long.mp4`.
-
-### Credential lifecycle proposal
-
-Not activated.
-
-1. Keep Preview and Production credentials in separate GitHub environments.
-2. Restrict `ev-r11-youtube-preview` to the authorised Preview branches, and later restrict `ev-r11-youtube-production` to `main`.
-3. Record R2 token expiry in `EV_R11_R2_READ_EXPIRES_AT` and `EV_R11_R2_STAGING_EXPIRES_AT`. Rotate before expiry. Fail closed after expiry.
-4. Keep staging tokens out of the executor job. The Preview verification workflow does not map staging secrets into the executor job.
-5. Google OAuth apps in Testing mode issue refresh tokens that expire after seven days. Renew the Preview refresh token before that expiry, or move the dedicated Preview project out of Testing only under a separate Director decision. Do not expand scopes.
-6. Store `EV_R11_DATABASE_URL` without query parameters, using `ev_r11_executor` on project `emmzoeeaznhpwevqprkn` and port 5432.
-7. Revoke Preview tokens and disable the Preview role if compromise is suspected. Do not reuse Preview credentials in Production.
-
-Production recommendation remains **NO-GO / HOLD**.
 
 ## 13. Post-activation checklist
 
