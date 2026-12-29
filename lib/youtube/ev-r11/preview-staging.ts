@@ -59,7 +59,33 @@ export function stagingCredential(env: Env, now: number): R2Credential {
   if (failure) throw new Error(failure)
   if (at - now > R11_STAGING_MAX_TTL_MS) throw new Error("expiry_too_distant")
   if (at - now < R11_STAGING_MIN_TTL_MS) throw new Error("expiry_too_near")
+  // Cloudflare R2 issues a 32-hex Access Key ID and a 64-hex Secret Access Key.
+  if (!/^[a-f0-9]{32}$/.test(credential.accessKeyId)) throw new Error("access_key_id_shape")
+  if (credential.accessKeyId === new URL(R11_R2_ENDPOINT).hostname.split(".")[0]) throw new Error("access_key_id_is_account_id")
+  if (!/^[a-f0-9]{64}$/.test(credential.secretAccessKey)) throw new Error("secret_access_key_shape")
   return credential
+}
+
+const S3_CODES = new Set(["Unauthorized", "AccessDenied", "SignatureDoesNotMatch", "ExpiredRequest", "ExpiredToken", "InvalidAccessKeyId", "NotEntitled", "RequestTimeTooSkewed", "InvalidArgument", "NoSuchBucket", "NoSuchKey", "BadDigest", "MissingContentLength", "IncompleteBody", "MetadataTooLarge", "ObjectLockedByBucketPolicy", "PreconditionFailed"])
+const CAUSES: Record<string, string> = {
+  Unauthorized: "key_unknown_expired_revoked_or_ip_blocked",
+  InvalidAccessKeyId: "key_unknown_expired_revoked_or_ip_blocked",
+  ExpiredToken: "key_unknown_expired_revoked_or_ip_blocked",
+  SignatureDoesNotMatch: "secret_does_not_match_key",
+  AccessDenied: "token_lacks_permission",
+  ExpiredRequest: "request_clock_or_signature_age",
+  RequestTimeTooSkewed: "request_clock_or_signature_age",
+}
+
+export type StagingDiagnostic = { method: string; status: number; s3_code: string; likely_cause: string; clock_skew_seconds: number | null }
+
+async function s3Code(response: Response): Promise<string> {
+  if (response.status < 400) {
+    await response.body?.cancel().catch(() => undefined)
+    return "none"
+  }
+  const code = /<Code>([A-Za-z]+)<\/Code>/.exec((await response.text().catch(() => "")).slice(0, 4096))?.[1]
+  return !code ? "none" : S3_CODES.has(code) ? code : "unlisted"
 }
 
 export type StagingDeps = {
@@ -69,6 +95,7 @@ export type StagingDeps = {
   tempRoot: string
   now: () => number
   sleep: (ms: number) => Promise<void>
+  diagnose?: (diagnostic: StagingDiagnostic) => void
 }
 
 const BASE = `${R11_R2_ENDPOINT}/${R11_PREVIEW_BUCKET}`
@@ -116,14 +143,37 @@ export async function runStaging(env: Env, deps: StagingDeps) {
   const credential = stagingCredential(env, deps.now())
   const only = `${BASE}/${R11_PREVIEW_FIXTURE_OBJECT_KEY}`
   let transferFailure: string | null = null
+  let last: { method: string; status: number; code: string; date: string | null } | null = null
   const writer = createR2StagingWriter({
     environment: "preview", credential, now: deps.now, sleep: deps.sleep, tempRoot: deps.tempRoot, runtimeEnv: env,
     request: async (input, init) => {
       if (input !== only || init?.redirect !== "error" || !["HEAD", "GET", "PUT"].includes(init.method ?? "")) throw new Error("network_policy")
       if (deps.now() >= R11_STAGING_DEADLINE) throw new Error("staging_window_closed")
-      return deps.request(input, init)
+      const response = await deps.request(input, init)
+      if (deps.diagnose) {
+        const method = init.method ?? ""
+        const failed = response.status >= 400 && method !== "HEAD"
+        last = { method, status: response.status, code: failed ? await s3Code(response.clone()) : "none", date: response.headers.get("date") }
+      }
+      return response
     },
   })
+  const report = async () => {
+    const seen = last as { method: string; status: number; code: string; date: string | null } | null
+    if (!deps.diagnose || !seen || transferFailure) return
+    let code = seen.code
+    // A HEAD response has no body, so one GET on the same key supplies the S3 error code.
+    if (seen.method === "HEAD" && seen.status >= 400 && !checkR2Credential(credential, { role: "staging-write", bucket: R11_PREVIEW_BUCKET }, deps.now())) {
+      try {
+        const signed = signRequest({ method: "GET", url: new URL(only), payloadHash: EMPTY_SHA256, credentials: credential, region: "auto", now: deps.now() })
+        code = await s3Code(await deps.request(only, { method: "GET", headers: { ...signed, "accept-encoding": "identity" }, redirect: "error", credentials: "omit", signal: AbortSignal.timeout(15_000) }))
+      } catch {
+        code = "unavailable"
+      }
+    }
+    const served = Date.parse(seen.date ?? "")
+    deps.diagnose({ method: seen.method, status: seen.status, s3_code: code, likely_cause: CAUSES[code] ?? "unclassified", clock_skew_seconds: Number.isFinite(served) ? Math.round((deps.now() - served) / 1000) : null })
+  }
   const { head, reused } = await writer
     .ensurePreviewFixture(async () => {
       try {
@@ -133,7 +183,8 @@ export async function runStaging(env: Env, deps: StagingDeps) {
         throw error
       }
     })
-    .catch((error) => {
+    .catch(async (error) => {
+      await report()
       throw transferFailure ? new Error(transferFailure) : error
     })
   // Cleanup follows a verified fixture. Its failure is reported without undoing staging.

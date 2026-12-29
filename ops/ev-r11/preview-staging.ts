@@ -26,6 +26,7 @@ async function main() {
   } else {
     const result = await runStaging(env, {
       request, github, tempRoot: root, now: Date.now, sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
+      diagnose: (diagnostic) => console.error(JSON.stringify({ diagnostic })),
       receive: () => {
         console.log(JSON.stringify({ transfer: "waiting_for_sender" }))
         return receiveTransfer({ root, runId, waitMs: R11_TRANSFER_WAIT_MS, poll: () => readReply(process.cwd(), runId), request })

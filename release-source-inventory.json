@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "kind": "release-source-inventory",
-  "sourceDigest": "52ae2917cadd2c8199dca371770b70bd8c322b271d468348947457267357e3f2",
+  "sourceDigest": "f7a73339dfe670896646fbd0158bb215a9471671e6dd30b46cd5f7241f916867",
   "sourceFileCount": 2698,
   "generatedArtifacts": [
     "src/lib/release/release-manifest.json",
@@ -11631,8 +11631,8 @@
     },
     {
       "path": "lib/youtube/ev-r11/preview-staging.ts",
-      "sha256": "10d813abdd8f036561c29747f680c0e50bb21a1a9e0d1f82408276d05fb8f84b",
-      "size": 9202
+      "sha256": "21c462ab2087652c357c5918f8996efbe6da0a9beaa29ef4938cfcc5a939228f",
+      "size": 12560
     },
     {
       "path": "lib/youtube/ev-r11/preview-verify.ts",

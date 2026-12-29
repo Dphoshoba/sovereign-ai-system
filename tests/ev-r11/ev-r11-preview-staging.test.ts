@@ -8,8 +8,9 @@ import { R11_PREVIEW_BUCKET, R11_R2_ENDPOINT } from "../../lib/youtube/ev-r11/ev
 import { createTransferRequest, git, openTransfer, prepareReceiver, publishReply, R11_TRANSFER_ORIGIN, readReply, receiveTransfer, sealTransfer, transferStore } from "../../lib/youtube/ev-r11/fixture-transfer"
 import { R11_DIRECTOR_ID, type GitHubGet } from "../../lib/youtube/ev-r11/github-environment"
 import { checkStagingGate, R11_PROBE_PREFIX, R11_STAGING_BRANCH, R11_STAGING_DEADLINE, R11_STAGING_ENVIRONMENT, R11_STAGING_FORBIDDEN, removeWriteProbes, runStaging, stagingCredential, stagingPreflight } from "../../lib/youtube/ev-r11/preview-staging"
+import { runPreviewVerification } from "../../lib/youtube/ev-r11/preview-verify"
 import { signRequest } from "../../lib/youtube/ev-r11/sigv4"
-import { WRITE } from "./fake-preview"
+import { FakePreview, previewEnv, WRITE } from "./fake-preview"
 import { FakeR2, mp4Fixture } from "./fake-r2"
 
 vi.mock("../../lib/youtube/ev-r11/integrity", async (original) => {
@@ -168,6 +169,73 @@ describe("EV-R11 isolated staging", () => {
     expect(await run()).toMatchObject({ reused: true, probeCleanup: { removed: 0 } })
     expect(received).toBe(1)
     expect(deleted).toEqual([PROBE])
+  })
+
+  it("sends the same signed HEAD as the verifier", async () => {
+    const capture = (into: unknown[]): typeof fetch => async (input, init = {}) => {
+      const rest = { ...init }; delete rest.signal
+      into.push([input, rest])
+      return new Response(null, { status: 403 })
+    }
+    const staged: unknown[] = []
+    const verified: unknown[] = []
+    await expect(runStaging(env(), { request: capture(staged), github, tempRoot, now: () => NOW, sleep: async () => undefined, receive: async () => bytes })).rejects.toThrow("credential_rejected")
+    const fake = new FakePreview()
+    const grab = capture(verified)
+    const routed: typeof fetch = async (input, init = {}) => {
+      const url = String(input)
+      if (url.endsWith("/r11-preview-fixture/long.mp4")) return grab(input, init)
+      if (!url.startsWith(R11_R2_ENDPOINT)) return fake.request(input, init)
+      if (!new Headers(init.headers).has("authorization")) return new Response("", { status: 400 })
+      return url.includes("list-type") ? new Response(`<ListBucketResult><Name>${R11_PREVIEW_BUCKET}</Name>`) : new Response(null, { status: 403 })
+    }
+    await runPreviewVerification(previewEnv({ EV_R11_R2_READ_ACCESS_KEY_ID: WRITE.accessKeyId, EV_R11_R2_READ_SECRET_ACCESS_KEY: WRITE.secretAccessKey }), {
+      request: routed, github: fake.github, tempRoot, now: () => NOW, sleep: async () => undefined,
+      loadCa: async () => "", connect: async () => { throw new Error("offline") },
+    })
+    expect(staged).toHaveLength(1)
+    expect(staged).toEqual(verified)
+  })
+
+  it.each([
+    [{ EV_R11_R2_STAGING_ACCESS_KEY_ID: WRITE.secretAccessKey }, "access_key_id_shape"],
+    [{ EV_R11_R2_STAGING_ACCESS_KEY_ID: new URL(R11_R2_ENDPOINT).hostname.split(".")[0] }, "access_key_id_is_account_id"],
+    [{ EV_R11_R2_STAGING_SECRET_ACCESS_KEY: `cfat_${"Ab1".repeat(16)}` }, "secret_access_key_shape"],
+    [{ EV_R11_R2_STAGING_SECRET_ACCESS_KEY: `"${WRITE.secretAccessKey}"` }, "secret_access_key_shape"],
+    [{ EV_R11_R2_STAGING_SECRET_ACCESS_KEY: WRITE.accessKeyId }, "secret_access_key_shape"],
+  ])("refuses a non-R2 key shape before any request %#", async (extra, code) => {
+    await expect(run(extra)).rejects.toThrow(code)
+    expect(r2.calls).toHaveLength(0)
+  })
+
+  it.each([
+    [401, "Unauthorized", "Unauthorized", "key_unknown_expired_revoked_or_ip_blocked"],
+    [403, "SignatureDoesNotMatch", "SignatureDoesNotMatch", "secret_does_not_match_key"],
+    [403, "AccessDenied", "AccessDenied", "token_lacks_permission"],
+    [403, "Surprise", "unlisted", "unclassified"],
+  ])("explains a %i %s rejection without exposing secrets", async (status, code, shown, cause) => {
+    const seen: unknown[] = []
+    const calls: string[] = []
+    const refuse: typeof fetch = async (input, init = {}) => {
+      calls.push(`${init.method} ${input}`)
+      const headers = { date: new Date(NOW - 5000).toUTCString() }
+      return new Response(init.method === "HEAD" ? null : `<Error><Code>${code}</Code><Message>${WRITE.accessKeyId}</Message></Error>`, { status, headers })
+    }
+    await expect(runStaging(env(), { request: refuse, github, tempRoot, now: () => NOW, sleep: async () => undefined, receive: async () => (received++, bytes), diagnose: (d) => seen.push(d) })).rejects.toThrow("credential_rejected")
+    const only = `${R11_R2_ENDPOINT}/${R11_PREVIEW_BUCKET}/youtube-masters/r11-preview-fixture/long.mp4`
+    expect(calls).toEqual([`HEAD ${only}`, `GET ${only}`])
+    expect(received).toBe(0)
+    expect(seen).toEqual([{ method: "HEAD", status, s3_code: shown, likely_cause: cause, clock_skew_seconds: 5 }])
+  })
+
+  it("reports a refused write and stays silent on success", async () => {
+    const seen: unknown[] = []
+    const deps = { github, tempRoot, now: () => NOW, sleep: async () => undefined, receive: async () => bytes, diagnose: (d: unknown) => seen.push(d) }
+    const readOnly: typeof fetch = async (input, init = {}) => (init.method === "PUT" ? new Response("<Error><Code>AccessDenied</Code></Error>", { status: 403 }) : request(input, init))
+    await expect(runStaging(env(), { ...deps, request: readOnly })).rejects.toThrow("credential_rejected")
+    expect(seen).toEqual([{ method: "PUT", status: 403, s3_code: "AccessDenied", likely_cause: "token_lacks_permission", clock_skew_seconds: null }])
+    expect(await runStaging(env(), { ...deps, request })).toMatchObject({ reused: false })
+    expect(seen).toHaveLength(1)
   })
 
   it("keeps the probe when staging fails", async () => {
