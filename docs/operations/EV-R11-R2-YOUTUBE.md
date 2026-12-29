@@ -4,7 +4,7 @@
 | --- | --- |
 | Authority | Director — David George |
 | Programme | Echoes & Visions |
-| Decision | Authorised for connected Preview verification (M26–M32) |
+| Decision | Authorised for connected Preview verification (M26–M32) and Preview remediation R2 |
 | Production activation | **HOLD / NO-GO** |
 | PR | [#38](https://github.com/Dphoshoba/sovereign-ai-system/pull/38) |
 | Base | EV-OPS-08K `9abff466` plus the EV-OPS-09 R7 executor candidate from `codex-ev-ops-09-r3-review` (`ae40ff5d`) |
@@ -63,7 +63,7 @@ Those records remain in place. EV-R11 adds R2 as a further provider and keeps ev
 | M20 Preview provisioning | M16 name-only re-check | Preview role created; remaining consent listed in section 17 |
 | M21 Fixture classification | M15 `TEST_ONLY` object | Dedicated Preview fixture fingerprint recorded before staging |
 | M22 Integration blockers | M17 sequence | PR #29 successor restores the disabled verification workflow |
-| M23 Connected certification | Offline rehearsal | Connected checks remain blocked on Preview credentials |
+| M23 Connected certification | Offline rehearsal | Connected credential checks passed. See section 22. |
 | M24 Production preparation | M18 package | Prepared and not executed |
 | M25 Director report | M09 store reports | Consolidated acceptance report; Production remains NO-GO |
 
@@ -113,7 +113,7 @@ A separate Preview fixture was generated locally for connected rehearsal. Its SH
 | Independently recorded SHA-256 | `6101e9ae4b2e95c2c95f83c9a5e6577ec05a822df298a60ea2a78eaa74caea71` |
 | MP4 signature | PASS |
 | Fingerprint recorded before staging | Yes |
-| Staging | Blocked. See section 21 and `docs/ev-r11/m26-m32-director-acceptance.md`. |
+| Staging | Blocked. See section 22 and `docs/ev-r11/m26-m32-director-acceptance.md`. |
 | Approved publication fingerprint | Not applicable |
 | Production bucket | Not used |
 
@@ -151,9 +151,11 @@ Executor environment values:
 - Secrets: `EV_R11_R2_READ_ACCESS_KEY_ID`, `EV_R11_R2_READ_SECRET_ACCESS_KEY`, `EV_R11_DATABASE_URL`, `YOUTUBE_OAUTH_CLIENT_JSON`, `YOUTUBE_TOKEN_JSON`
 - Variables: `EV_R11_R2_READ_EXPIRES_AT` (ISO-8601 token expiry), `EV_R11_EXECUTOR_ENABLED`
 
-Staging worker values: `EV_R11_R2_STAGING_ACCESS_KEY_ID`, `EV_R11_R2_STAGING_SECRET_ACCESS_KEY`, `EV_R11_R2_STAGING_EXPIRES_AT`.
+Staging worker values: secrets `EV_R11_R2_STAGING_ACCESS_KEY_ID` and `EV_R11_R2_STAGING_SECRET_ACCESS_KEY`, and variable `EV_R11_R2_STAGING_EXPIRES_AT` (`YYYY-MM-DDTHH:MM:SSZ`). For Preview these live only in GitHub environment `ev-r11-youtube-staging` (section 22).
 
-The executor refuses to start if staging credentials are present in its environment. Tokens are checked for role, bucket scope and expiry before every request. R2's Object Read & Write permission also allows deletion at the provider level; the adapter exposes no delete operation. An R2 bucket lock rule on `youtube-masters/` is recommended to enforce retention at the provider.
+`EV_R11_DATABASE_URL` has the form `postgresql://ev_r11_executor.<project ref>:<percent-encoded password>@<session pooler host>:5432/postgres`, with no query parameters or fragment. Every connection uses the pinned Supabase CA with certificate verification. `resolveExecutorDatabase` in `lib/youtube/ev-r11/credentials.ts` is the single contract. For Preview only, it drops one trailing `?sslmode=require`, `verify-ca` or `verify-full` and requires host `aws-0-ap-southeast-2.pooler.supabase.com`. Production accepts no query parameters.
+
+The executor refuses to start if staging credentials are present in its environment. Tokens are checked for role, bucket scope and expiry before every request. R2's Object Read & Write permission also allows deletion at the provider level; the adapter exposes no delete operation. The separate Preview staging cleanup in section 22 can delete only 1-byte write-probe objects. An R2 bucket lock rule on `youtube-masters/` is recommended to enforce retention at the provider.
 
 No credentials were created, read or rotated by EV-R11.
 
@@ -205,7 +207,7 @@ Review records live in `AiJob` rows of type `ev-r11-review`. Revocation uses `op
 
 Website, newsletter and social publication run in the Vercel cron `publish-scheduled`, which does not reference the YouTube executor. The executor runs in a separate GitHub Actions job, so its failures cannot block those destinations. The generic `/api/ai/jobs/run` worker now skips YouTube upload jobs.
 
-Preview and Production use separate buckets, databases and GitHub environments. Signed media attestations name their environment and bucket. The database URL must use the dedicated `ev_r11_executor` role on the bound project and port 5432.
+Preview and Production use separate buckets, databases and GitHub environments. Signed media attestations name their environment and bucket. The database URL must use the dedicated `ev_r11_executor` role on the bound project and port 5432, in the form given in section 5.
 
 ## 9. Verification (M07)
 
@@ -312,7 +314,7 @@ No credential is created here. Manual actions, when separately authorised:
 1. Create GitHub environment `ev-r11-youtube-production`, restricted to `main`, and Preview environment `ev-r11-youtube-preview` if a connected Preview rehearsal is authorised.
 2. Create an R2 Account API Token with Object Read only, scoped to `ev-youtube-masters-prod`. Store the access key ID and secret as `EV_R11_R2_READ_ACCESS_KEY_ID` and `EV_R11_R2_READ_SECRET_ACCESS_KEY`. Store expiry as variable `EV_R11_R2_READ_EXPIRES_AT`.
 3. Create a separate R2 Account API Token with Object Read & Write, scoped to the same bucket. Name that staging worker before issuing the token. Store it only in the staging worker as `EV_R11_R2_STAGING_ACCESS_KEY_ID`, `EV_R11_R2_STAGING_SECRET_ACCESS_KEY` and `EV_R11_R2_STAGING_EXPIRES_AT`. Never place staging credentials in the executor environment.
-4. Store `EV_R11_DATABASE_URL`, `YOUTUBE_OAUTH_CLIENT_JSON` and `YOUTUBE_TOKEN_JSON` in the executor environment. The database URL must use `ev_r11_executor` on the bound project and port 5432, with no query parameters or fragment.
+4. Store `EV_R11_DATABASE_URL`, `YOUTUBE_OAUTH_CLIENT_JSON` and `YOUTUBE_TOKEN_JSON` in the executor environment. The database URL must use `ev_r11_executor` on the bound project and port 5432, with no query parameters or fragment (section 5).
 5. After a separate migration authorisation, apply the additive claim-column SQL if the target database lacks those columns, then apply `R11_DATABASE_ROLE_SQL`. Confirm first that existing non-owner roles still work with row-level security.
 6. Leave `R11_LIVE_ACTIVATION` false and the executor workflow disabled until a separate activation decision.
 
@@ -328,7 +330,7 @@ Complete these Preview-only actions together. Do not paste secret values into ch
 4. GitHub account owner: create environment `ev-r11-youtube-preview`. Do not create or modify `ev-r11-youtube-production` in this step.
 5. GitHub account owner: store Preview secrets `EV_R11_R2_READ_ACCESS_KEY_ID`, `EV_R11_R2_READ_SECRET_ACCESS_KEY`, `EV_R11_DATABASE_URL`, `YOUTUBE_OAUTH_CLIENT_JSON` and `YOUTUBE_TOKEN_JSON`, plus variables `EV_R11_R2_READ_EXPIRES_AT` and `EV_R11_EXECUTOR_ENABLED=0`. Keep staging credentials out of the executor environment.
 6. YouTube account owner: complete Preview OAuth consent for read-only channel verification against The Automation Architect (`UCmbd1bGgHpnV7RNXd6qG5hg`). Do not upload or publish.
-7. Preview database owner: set a login password for `ev_r11_executor` on project `emmzoeeaznhpwevqprkn` only, then store `EV_R11_DATABASE_URL` with that role, the Preview project ref and port 5432. Do not set a password on Production.
+7. Preview database owner: set a login password for `ev_r11_executor` on project `emmzoeeaznhpwevqprkn` only, then store `EV_R11_DATABASE_URL` with that role, the Preview project ref, host `aws-0-ap-southeast-2.pooler.supabase.com` and port 5432, preferably with no query parameters (section 5). Do not set a password on Production.
 
 ## 18. Connected Preview certification (M23)
 
@@ -370,6 +372,8 @@ Prepared and not executed:
 
 ## 21. Connected Preview verification (M26–M32)
 
+Section 22 supersedes the blocked findings, the staging worker and the deadline recorded here.
+
 Full evidence, security tests, the credential lifecycle proposal and remaining Director decisions are in [`docs/ev-r11/m26-m32-director-acceptance.md`](../ev-r11/m26-m32-director-acceptance.md). This section supersedes the observations in sections 14, 17 and 18.
 
 Outcome of [run 52480837155](https://github.com/Dphoshoba/sovereign-ai-system/actions/runs/52480837155) on 29 December 2026, 6:53 pm ACDT:
@@ -386,6 +390,28 @@ Components:
 - `lib/youtube/ev-r11/preview-rehearsal.ts` runs the real dispatch path in rolled-back transactions.
 - `ops/ev-r11/preview-stage-fixture.ts` stages or re-verifies the fixture with staging credentials only. The one-time staging worker for this fixture is a Cursor cloud agent reading the private Project store.
 - `.github/workflows/ev-r11-preview-verify.yml` runs only on `cursor/ev-r11-preview-verify-19ea` when `ops/ev-r11/preview-verify.trigger` changes, up to run 8 and until 6 January 2027, 10:30 am ACDT. The environment branch policy should allow only that branch.
+
+Preview remains NOT READY. Production remains **NO-GO / HOLD**.
+
+## 22. Preview remediation R2
+
+The Director authorised Preview remediation on 29 December 2026. Details and the provisioning request are in [`docs/ev-r11/m26-m32-director-acceptance.md`](../ev-r11/m26-m32-director-acceptance.md).
+
+Outcome of [run 52501277265](https://github.com/Dphoshoba/sovereign-ai-system/actions/runs/52501277265) at 8:59 pm ACDT:
+
+- VERIFIED: the replacement executor credential reads `ev-preview-youtube-masters`. A write was refused with 403. One HEAD on a nonexistent key in `ev-youtube-masters-prod` was refused with 403. Unsigned access was refused. YouTube and database checks passed. `ev-r11-youtube-preview` allows only `cursor/ev-r11-preview-verify-19ea`.
+- VERIFIED: `EV_R11_R2_READ_EXPIRES_AT` is `2027-01-04T00:00:00Z` (10:30 am ACDT, 4 January 2027). This is a deliberately conservative operational cutoff and the binding deadline for verification and staging. Cloudflare displayed 5 January 2027 (Director-confirmed).
+- SIMULATED: the reader refuses to operate at that cutoff. Long and Shorts dispatch to a simulated upload.
+- BLOCKED: the fixture is not staged.
+- NOT TESTED, Director-confirmed: no custom domains, Public Development URL disabled, "Basin Catalog" disabled, default multipart abort rule enabled, no paid Workers plan.
+
+Staging:
+
+- `.github/workflows/ev-r11-preview-staging.yml` runs only by manual dispatch from `cursor/ev-r11-preview-staging-19ea` in environment `ev-r11-youtube-staging`, with Director approval. It holds no executor, YouTube or database credentials.
+- `lib/youtube/ev-r11/fixture-transfer.ts` delivers the fixture encrypted to a one-time runner key through private Preview storage. `ops/ev-r11/send-fixture.ts` is the sender. [Run 52501310401](https://github.com/Dphoshoba/sovereign-ai-system/actions/runs/52501310401) proved delivery of the exact bytes. `ops/ev-r11/preview-stage-fixture.ts` is removed.
+- After a verified upload, staging deletes only 1-byte objects named `youtube-masters/r11-preview-write-probe-<12 hex>/shorts.mp4`.
+- Manual dispatch needs the disabled registration stub in [PR #40](https://github.com/Dphoshoba/sovereign-ai-system/pull/40) on `main`. Keep that stub disabled during later integration.
+- After success, delete the staging secrets and revoke the staging token.
 
 Preview remains NOT READY. Production remains **NO-GO / HOLD**.
 
