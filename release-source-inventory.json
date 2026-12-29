@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "kind": "release-source-inventory",
-  "sourceDigest": "1c71a480c41ddd373f2e2bee653f59c3e7aeab41c0ad2a7c981e7d483e5d90f5",
-  "sourceFileCount": 2691,
+  "sourceDigest": "419a5c1910330973b41b50c1f0d22a967ae470f7408bf8af7fd29d9ada700db9",
+  "sourceFileCount": 2693,
   "generatedArtifacts": [
     "src/lib/release/release-manifest.json",
     "release-source-inventory.json",
@@ -11610,9 +11610,19 @@
       "size": 5062
     },
     {
+      "path": "lib/youtube/ev-r11/preview-verify.ts",
+      "sha256": "b76232eb612b7383830548c071612b39ae88196470973e392635ac8ebbe530bf",
+      "size": 7571
+    },
+    {
       "path": "lib/youtube/ev-r11/r2-storage.ts",
-      "sha256": "6185848972498f02688b6cc97010b7b42332c41cb85fd0b5e60703b6816b6f4c",
-      "size": 17410
+      "sha256": "488b4a0b9d43f9292c2c1f37f585caf08ff111314fd5285a1363b9b3a1a750a5",
+      "size": 21893
+    },
+    {
+      "path": "lib/youtube/ev-r11/readonly-youtube.ts",
+      "sha256": "74342859c204e57e32258fc5027a68a9908df6a1ce038d501a12fa9d5b469da0",
+      "size": 3585
     },
     {
       "path": "lib/youtube/ev-r11/review-store.ts",

@@ -19,9 +19,13 @@ import type {
 import { checkR2Credential, resolveBinding, type R11Environment, type R2Credential, type R2Role } from "./credentials"
 import {
   hasMp4Signature,
+  isPublicationProhibitedMedia,
   isR11ObjectKey,
   R11_CONTENT_TYPE,
   R11_MAX_MEDIA_BYTES,
+  R11_PREVIEW_FIXTURE_BYTES,
+  R11_PREVIEW_FIXTURE_OBJECT_KEY,
+  R11_PREVIEW_FIXTURE_SHA256,
   r11ObjectKey,
   sha256Of,
   validateApprovedBaseline,
@@ -29,6 +33,7 @@ import {
   type ApprovedMediaBaseline,
   type IntegrityFailureCode,
 } from "./integrity"
+import { R11_PREVIEW_BUCKET } from "./evidence"
 import { EMPTY_SHA256, presignUrl, signRequest } from "./sigv4"
 
 export type R2FailureCode =
@@ -294,6 +299,114 @@ export class R2Client {
       "if-none-match": "*",
       "x-amz-meta-sha256": b.approvedSha256,
       "x-amz-meta-object-key": b.objectKey,
+    }
+  }
+
+  private previewFixtureBaseline(): ApprovedMediaBaseline {
+    if (this.bucket !== R11_PREVIEW_BUCKET) throw new R2Error("operation_forbidden", 0)
+    return {
+      kind: "youtube-upload-long",
+      articleId: "r11-preview-fixture",
+      objectKey: R11_PREVIEW_FIXTURE_OBJECT_KEY,
+      approvedSha256: R11_PREVIEW_FIXTURE_SHA256,
+      byteLength: R11_PREVIEW_FIXTURE_BYTES,
+      contentType: R11_CONTENT_TYPE,
+      baselineSource: "preview-fixture-integrity-record",
+    }
+  }
+
+  /**
+   * Integrity retrieval for the dedicated Preview fixture only.
+   * The fixture remains publication-prohibited and is never an approved baseline.
+   */
+  async retrievePreviewFixture(): Promise<{ bytes: Buffer; head: R2ObjectHead }> {
+    const fixture = this.previewFixtureBaseline()
+    if (!isPublicationProhibitedMedia(fixture.objectKey, fixture.approvedSha256)) {
+      throw new R2Error("operation_forbidden", 0)
+    }
+    const url = this.objectUrl(fixture.objectKey)
+    return this.bounded(async () => {
+      const dir = await mkdtemp(path.join(this.tempRoot, "ev-r11-"))
+      try {
+        const file = path.join(dir, "media.mp4")
+        const response = await this.send("GET", url)
+        const head = await this.inspect(fixture.objectKey, response, fixture)
+        if (!response.body) throw new R2Error("invalid_response")
+        const handle = await open(file, "wx", 0o600).catch(async (error) => {
+          await discard(response)
+          throw error
+        })
+        const hash = createHash("sha256")
+        let received = 0
+        const reader = response.body.getReader()
+        try {
+          for (;;) {
+            let part: ReadableStreamReadResult<Uint8Array>
+            try {
+              part = await reader.read()
+            } catch {
+              throw new Transient("stream_interrupted")
+            }
+            if (part.done) break
+            received += part.value.byteLength
+            if (received > fixture.byteLength) throw new R2Error("byte_length_mismatch")
+            hash.update(part.value)
+            await handle.writeFile(part.value)
+          }
+        } finally {
+          await reader.cancel().catch(() => undefined)
+          await handle.close()
+        }
+        if (received !== fixture.byteLength) throw new Transient("truncated")
+        const streamed = hash.digest("hex")
+        if (streamed !== fixture.approvedSha256 || head.sha256 !== fixture.approvedSha256) {
+          throw new R2Error("sha256_mismatch")
+        }
+        const bytes = await readFile(file)
+        if (bytes.byteLength !== fixture.byteLength || sha256Of(bytes) !== fixture.approvedSha256) {
+          throw new R2Error("sha256_mismatch")
+        }
+        if (!hasMp4Signature(bytes)) throw new R2Error("not_mp4")
+        return { bytes, head }
+      } finally {
+        await rm(dir, { recursive: true, force: true })
+      }
+    })
+  }
+
+  /**
+   * Create-only staging of the dedicated Preview fixture.
+   * Publication staging continues to refuse this object through validateApprovedBaseline.
+   */
+  async stagePreviewFixture(bytes: Uint8Array): Promise<{ head: R2ObjectHead; reused: boolean }> {
+    if (this.role !== "staging-write") throw new R2Error("operation_forbidden", 0)
+    const fixture = this.previewFixtureBaseline()
+    if (bytes.byteLength !== fixture.byteLength || sha256Of(bytes) !== fixture.approvedSha256) {
+      throw new R2Error("sha256_mismatch", 0)
+    }
+    if (!hasMp4Signature(bytes)) throw new R2Error("not_mp4", 0)
+    const url = this.objectUrl(fixture.objectKey)
+    let reused = false
+    await this.bounded(async () => {
+      try {
+        const response = await this.send("PUT", url, this.stagingHeaders(fixture), bytes, fixture.approvedSha256)
+        await discard(response)
+      } catch (error) {
+        if (error instanceof R2Error && error.code === "object_conflict") {
+          reused = true
+          return
+        }
+        throw error
+      }
+    })
+    try {
+      const { head } = await this.retrievePreviewFixture()
+      return { head, reused }
+    } catch (error) {
+      if (reused && error instanceof R2Error && ["metadata_mismatch", "byte_length_mismatch", "sha256_mismatch", "content_type_mismatch"].includes(error.code)) {
+        throw new R2Error("object_conflict")
+      }
+      throw error
     }
   }
 

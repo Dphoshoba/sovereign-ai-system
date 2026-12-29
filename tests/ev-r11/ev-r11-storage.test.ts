@@ -324,6 +324,7 @@ describe("EV-R11 credentials and isolation", () => {
     expect(() => parseDatabaseTarget(db(R11_BINDINGS.preview.databaseProjectRef), "production")).toThrow("database_binding_rejected")
     expect(() => parseDatabaseTarget(db(R11_BINDINGS.preview.databaseProjectRef).replace(":5432", ":6543"), "preview")).toThrow()
     expect(() => parseDatabaseTarget(db(R11_BINDINGS.preview.databaseProjectRef).replace("ev_r11_executor", "postgres"), "preview")).toThrow()
+    expect(() => parseDatabaseTarget(`${db(R11_BINDINGS.preview.databaseProjectRef)}?sslmode=require`, "preview")).toThrow("database_binding_rejected")
     expect(R11_BINDINGS.preview.bucket).not.toBe(R11_BINDINGS.production.bucket)
     expect(() =>
       createR2ExecutorReader({
@@ -389,6 +390,12 @@ describe("EV-R11 scheduling, audit and activation", () => {
     expect(workflow).toContain("if: ${{ false }}")
     expect(workflow).not.toMatch(/^\s*(schedule|push|pull_request|pull_request_target):/m)
     expect(workflow).not.toContain("STAGING")
+    const previewWorkflow = readFileSync(path.join(repo, ".github/workflows/ev-r11-preview-verify.yml"), "utf8")
+    expect(previewWorkflow).toContain("ev-r11-youtube-preview")
+    expect(previewWorkflow).not.toContain("videos.insert")
+    expect(previewWorkflow).not.toContain("ev-r11-youtube-production")
+    const executorJob = previewWorkflow.split("staging-fixture:")[0]
+    expect(executorJob).not.toContain("EV_R11_R2_STAGING_ACCESS_KEY_ID")
     const run = spawnSync(path.join(repo, "node_modules/.bin/tsx"), ["ops/ev-r11/run-executor.ts", "production"], { cwd: repo, encoding: "utf8", env: { ...process.env, ...env } })
     expect(run.status).toBe(1)
     expect(run.stderr).toContain("activation_on_hold")

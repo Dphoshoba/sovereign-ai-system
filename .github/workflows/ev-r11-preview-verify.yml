@@ -1,0 +1,86 @@
+# EV-R11 connected Preview verification.
+# Does not upload to YouTube, does not enable Production, and does not place
+# staging credentials in the executor job.
+name: EV-R11 Preview verification
+
+on:
+  push:
+    branches:
+      - cursor/ev-r11-r2-youtube-19ea
+      - cursor/ev-r11-preview-verify-19ea
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ev-r11-preview-verify
+  cancel-in-progress: false
+
+jobs:
+  executor-verify:
+    name: EV-R11 Preview executor verification
+    if: ${{ github.run_attempt == 1 && (github.ref == 'refs/heads/cursor/ev-r11-r2-youtube-19ea' || github.ref == 'refs/heads/cursor/ev-r11-preview-verify-19ea') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: ev-r11-youtube-preview
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.x"
+
+      - name: Install dependencies without credentials
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Verify Preview credentials and read-only boundaries
+        env:
+          EV_R11_R2_READ_ACCESS_KEY_ID: ${{ secrets.EV_R11_R2_READ_ACCESS_KEY_ID }}
+          EV_R11_R2_READ_SECRET_ACCESS_KEY: ${{ secrets.EV_R11_R2_READ_SECRET_ACCESS_KEY }}
+          EV_R11_R2_READ_EXPIRES_AT: ${{ vars.EV_R11_R2_READ_EXPIRES_AT }}
+          EV_R11_DATABASE_URL: ${{ secrets.EV_R11_DATABASE_URL }}
+          YOUTUBE_OAUTH_CLIENT_JSON: ${{ secrets.YOUTUBE_OAUTH_CLIENT_JSON }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+        run: node_modules/.bin/tsx ops/ev-r11/preview-verify.ts
+
+      - name: Remove temporary media
+        if: always()
+        run: find "$RUNNER_TEMP" -maxdepth 1 -name 'ev-r11-*' -exec rm -rf {} +
+
+  staging-fixture:
+    name: EV-R11 Preview fixture staging
+    if: ${{ github.run_attempt == 1 && (github.ref == 'refs/heads/cursor/ev-r11-r2-youtube-19ea' || github.ref == 'refs/heads/cursor/ev-r11-preview-verify-19ea') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: ev-r11-youtube-preview
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.x"
+
+      - name: Install dependencies without credentials
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Stage dedicated Preview fixture
+        env:
+          EV_R11_R2_STAGING_ACCESS_KEY_ID: ${{ secrets.EV_R11_R2_STAGING_ACCESS_KEY_ID }}
+          EV_R11_R2_STAGING_SECRET_ACCESS_KEY: ${{ secrets.EV_R11_R2_STAGING_SECRET_ACCESS_KEY }}
+          EV_R11_R2_STAGING_EXPIRES_AT: ${{ vars.EV_R11_R2_STAGING_EXPIRES_AT }}
+        run: |
+          fixture="${RUNNER_TEMP}/dedicated-preview-long.mp4"
+          if [ ! -f "$fixture" ]; then
+            echo '{"classification":"BLOCKED","hold":"preview_fixture_absent"}'
+            exit 1
+          fi
+          node_modules/.bin/tsx ops/ev-r11/preview-stage-fixture.ts preview "$fixture"
