@@ -31,7 +31,7 @@ async function main() {
   const tempRoot = mkdtempSync(path.join(tmp, "preview-"))
   const verify = async () => {
     const report = await runPreviewVerification(previewEnv({ EV_R11_DATABASE_URL: `${PREVIEW_DB}?sslmode=require` }), {
-      request: cloud.request, tempRoot, now: () => NOW, sleep: async () => undefined, loadCa: async () => "ca",
+      request: cloud.request, github: cloud.github, tempRoot, now: () => NOW, sleep: async () => undefined, loadCa: async () => "ca",
       connect: async (target) => {
         assert.equal(target.user, "ev_r11_executor.emmzoeeaznhpwevqprkn")
         return connect("ev_r11_executor")

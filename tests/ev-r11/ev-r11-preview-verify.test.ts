@@ -3,7 +3,8 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os"
 import path from "node:path"
 import { afterEach, beforeEach, describe, expect, it } from "vitest"
-import { parseDatabaseTarget, R11_BINDINGS } from "../../lib/youtube/ev-r11/credentials"
+import { APPROVED_PREVIEW_HOST } from "../../src/lib/preview-postgres"
+import { loadExecutorSecrets, parseDatabaseTarget, R11_BINDINGS, R11_PREVIEW_DATABASE_HOST, resolveExecutorDatabase, resolveOperatorDatabase } from "../../lib/youtube/ev-r11/credentials"
 import { R11_DESTINATION_CHANNEL_ID, loadPreviewOAuth, R11_CHANNELS_URL, R11_LIVE_OAUTH_CLIENT_ID, R11_READONLY_SCOPE, R11_TOKEN_URL, ReadonlyYouTubeError, readonlyYouTubeRequest, verifyReadonlyYouTube } from "../../lib/youtube/ev-r11/readonly-youtube"
 import { databaseErrorCode, diagnoseDatabaseTarget, resolvePreviewDatabase } from "../../lib/youtube/ev-r11/preview-database"
 import { checkPreviewGate, loadPinnedCa, previewClientConfig, R11_PREVIEW_VERIFY_DEADLINE, resolveExpiry, runPreviewVerification, type PreviewDeps } from "../../lib/youtube/ev-r11/preview-verify"
@@ -26,8 +27,24 @@ const failure = async (p: Promise<unknown>) => {
 }
 
 describe("EV-R11 Preview database contract", () => {
-  it("keeps the live parser strict", () => {
-    for (const mode of ["require", "verify-ca", "verify-full"]) expect(() => parseDatabaseTarget(`${PREVIEW_DB}?sslmode=${mode}`, "preview")).toThrow("database_binding_rejected")
+  it("keeps the strict parser and the Production contract free of query parameters", () => {
+    for (const mode of ["require", "verify-ca", "verify-full"]) {
+      expect(() => parseDatabaseTarget(`${PREVIEW_DB}?sslmode=${mode}`, "preview")).toThrow("database_binding_rejected")
+      expect(() => resolveExecutorDatabase(`${PREVIEW_DB.replace("emmzoeeaznhpwevqprkn", prod)}?sslmode=${mode}`, "production")).toThrow("database_binding_rejected")
+    }
+    for (const bad of [`${PREVIEW_DB}?`, `${PREVIEW_DB}#`, ` ${PREVIEW_DB}`, PREVIEW_DB.replace("fixturepass", "%zz")]) expect(() => parseDatabaseTarget(bad, "preview")).toThrow("database_binding_rejected")
+  })
+
+  it("applies one contract to the Preview verifier, executor and operator paths", () => {
+    expect(R11_PREVIEW_DATABASE_HOST).toBe(APPROVED_PREVIEW_HOST)
+    const env = previewEnv({ EV_R11_DATABASE_URL: `${PREVIEW_DB}?sslmode=require` })
+    expect(loadExecutorSecrets(env, "preview").database).toEqual(parseDatabaseTarget(PREVIEW_DB, "preview"))
+    const operator = PREVIEW_DB.replace("ev_r11_executor", "postgres")
+    expect(resolveOperatorDatabase(`${operator}?sslmode=require`, "preview")).toEqual(resolveOperatorDatabase(operator, "preview"))
+    for (const bad of [`${operator}?sslmode=disable`, `${operator}#x`, operator.replace(":5432/postgres", ":5432/other"), operator.replace(":5432", ":6543"), operator.replace("aws-0", "aws-1"), operator.replace("emmzoeeaznhpwevqprkn", prod)]) {
+      expect(() => resolveOperatorDatabase(bad, "preview")).toThrow("database_binding_rejected")
+    }
+    expect(() => resolveExecutorDatabase(PREVIEW_DB.replace("aws-0", "aws-1"), "preview")).toThrow("database_binding_rejected")
   })
 
   it("accepts one safe sslmode and passes no URL parameters to pg", () => {
@@ -48,6 +65,8 @@ describe("EV-R11 Preview database contract", () => {
 
   it.each([
     [PREVIEW_DB.replace(":5432", ":6543"), "port_rejected"],
+    [PREVIEW_DB.replace("aws-0", "aws-1"), "preview_host_not_approved_pooler"],
+    ["postgresql://ev_r11_executor:fixturepass@db.emmzoeeaznhpwevqprkn.supabase.co:5432/postgres", "preview_host_not_approved_pooler"],
     [PREVIEW_DB.replace(":5432", ""), "port_rejected"],
     [PREVIEW_DB.replace("ev_r11_executor", "postgres"), "role_rejected"],
     [PREVIEW_DB.replace("emmzoeeaznhpwevqprkn", prod), "production_ref_present"],
@@ -179,7 +198,7 @@ describe("EV-R11 connected Preview verification", () => {
   let tempRoot: string
   let connections: number
   const deps = (extra: Partial<PreviewDeps> = {}): PreviewDeps => ({
-    request: cloud.request, tempRoot, now: () => NOW, sleep: noSleep, loadCa: () => loadPinnedCa(repo),
+    request: cloud.request, github: cloud.github, tempRoot, now: () => NOW, sleep: noSleep, loadCa: () => loadPinnedCa(repo),
     connect: async () => {
       connections++
       throw Object.assign(new Error("fixturepass"), { code: "28P01" })
@@ -233,6 +252,31 @@ describe("EV-R11 connected Preview verification", () => {
       expect(await verify(extra)).toMatchObject({ r2_expiry: "BLOCKED:credential_expired", r2_connectivity: "NOT TESTED:expiry_gate_closed" })
     }
     expect(cloud.r2.calls).toHaveLength(0)
+  })
+
+  it("enforces the recorded expiry and the environment branch policy", async () => {
+    expect(new Date(R11_PREVIEW_VERIFY_DEADLINE).toISOString()).toBe("2027-01-04T00:00:00.000Z")
+    expect(await verify()).toMatchObject({ r2_expiry_enforced: "SIMULATED:reader_refuses_at_recorded_expiry_without_request", environment_branch_policy: "VERIFIED:single_exact_branch_allowed" })
+    cloud.branch = "cursor/*"
+    expect(await verify()).toMatchObject({ ok: false, environment_branch_policy: "BLOCKED:environment_branch_policy_mismatch", r2_write_denied: "VERIFIED:write_forbidden" })
+  })
+
+  it("sends one HEAD to Production and accepts only 403", async () => {
+    const production = () => cloud.r2.calls.filter((c) => c.path.startsWith(`/${R11_BINDINGS.production.bucket}`))
+    expect(await verify()).toMatchObject({ r2_production_bucket_denial: "VERIFIED:production_access_forbidden" })
+    expect(production()).toEqual([{ method: "HEAD", path: expect.stringMatching(/\/youtube-masters\/r11-denial-probe-[a-f0-9]{32}\/long\.mp4$/) }])
+    for (const status of [200, 400, 401, 404, 500]) {
+      cloud.productionStatus = status
+      cloud.r2.calls.length = 0
+      expect(await verify()).toMatchObject({ r2_production_bucket_denial: "BLOCKED:production_access_not_denied" })
+      expect(production()).toHaveLength(1)
+    }
+    cloud.r2.calls.length = 0
+    expect(await verify({ EV_R11_R2_READ_EXPIRES_AT: "" })).toMatchObject({ r2_production_bucket_denial: "NOT TESTED:requires_expiry" })
+    expect(await verify({ EV_R11_R2_READ_EXPIRES_AT: "2026-12-01" })).toMatchObject({ r2_production_bucket_denial: "NOT TESTED:requires_usable_credential" })
+    cloud.r2.revoked.add(READ.accessKeyId)
+    expect(await verify()).toMatchObject({ r2_production_bucket_denial: "NOT TESTED:requires_authenticated_read" })
+    expect(production()).toHaveLength(0)
   })
 
   it("limits missing expiry to labelled probes and stays blocked", async () => {

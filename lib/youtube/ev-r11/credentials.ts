@@ -52,7 +52,7 @@ export const R11_CREDENTIAL_ARCHITECTURE = Object.freeze([
     permission: "Object Read & Write",
     scope: "single bucket",
     operations: ["HEAD", "GET", "PUT (If-None-Match: *)"],
-    store: "separate staging worker secret store, never the executor environment",
+    store: "separate staging secret store (Preview: GitHub environment ev-r11-youtube-staging), never the executor environment",
   }),
 ])
 
@@ -104,11 +104,22 @@ export function resolveBinding(environment: string) {
 export type DatabaseTarget = { host: string; port: 5432; database: string; user: string; password: string }
 
 export const R11_DATABASE_ROLE = "ev_r11_executor"
+/** The session pooler approved for the Preview project in src/lib/preview-postgres.ts. */
+export const R11_PREVIEW_DATABASE_HOST = "aws-0-ap-southeast-2.pooler.supabase.com"
+
+function decodePart(value: string): string {
+  try {
+    return decodeURIComponent(value)
+  } catch {
+    throw new Error("database_binding_rejected")
+  }
+}
 
 /** Accept only the dedicated executor role on the bound project's session endpoint. */
 export function parseDatabaseTarget(raw: string | undefined, environment: R11Environment): DatabaseTarget {
   const binding = resolveBinding(environment)
   if (!raw) throw new Error("database_missing")
+  if (/[\s\u0000-\u001f]/.test(raw)) throw new Error("database_binding_rejected")
   let url: URL
   try {
     url = new URL(raw)
@@ -117,7 +128,7 @@ export function parseDatabaseTarget(raw: string | undefined, environment: R11Env
   }
   const ref = binding.databaseProjectRef
   const other = environment === "production" ? APPROVED_PREVIEW_PROJECT_REF : PRODUCTION_SUPABASE_PROJECT_REF
-  const user = decodeURIComponent(url.username)
+  const user = decodePart(url.username)
   const host = url.hostname
   const direct = host === `db.${ref}.supabase.co` && user === R11_DATABASE_ROLE
   const pooled = /^aws-\d+-[a-z0-9-]+\.pooler\.supabase\.com$/.test(host) && user === `${R11_DATABASE_ROLE}.${ref}`
@@ -128,13 +139,50 @@ export function parseDatabaseTarget(raw: string | undefined, environment: R11Env
     !(direct || pooled) ||
     url.port !== "5432" ||
     url.pathname !== "/postgres" ||
-    url.search ||
-    url.hash ||
+    /[?#]/.test(raw) ||
     !url.password
   ) {
     throw new Error("database_binding_rejected")
   }
-  return { host, port: 5432, database: "postgres", user, password: decodeURIComponent(url.password) }
+  return { host, port: 5432, database: "postgres", user, password: decodePart(url.password) }
+}
+
+const SAFE_SSLMODE = /^([^?#]+)\?sslmode=(require|verify-ca|verify-full)$/
+
+/**
+ * The one contract every EV-R11 executor path applies to EV_R11_DATABASE_URL.
+ * Production accepts only the strict form. For Preview, a single exact trailing
+ * `?sslmode=require|verify-ca|verify-full` is dropped before the strict parser
+ * and the host is pinned to the approved session pooler. Callers receive
+ * discrete fields and must connect with the pinned CA and rejectUnauthorized.
+ */
+export function resolveExecutorDatabase(raw: string | undefined, environment: R11Environment): { target: DatabaseTarget; droppedSslmode: string | null } {
+  const match = environment === "preview" ? SAFE_SSLMODE.exec(raw ?? "") : null
+  const target = parseDatabaseTarget(match ? match[1] : raw, environment)
+  if (environment === "preview" && target.host !== R11_PREVIEW_DATABASE_HOST) throw new Error("database_binding_rejected")
+  return { target, droppedSslmode: match ? match[2] : null }
+}
+
+/** The same transport contract for the operator URL used to queue packages. */
+export function resolveOperatorDatabase(given: string | undefined, environment: R11Environment): DatabaseTarget {
+  const ref = resolveBinding(environment).databaseProjectRef
+  if (!given) throw new Error("database_missing")
+  const raw = (environment === "preview" ? SAFE_SSLMODE.exec(given)?.[1] : undefined) ?? given
+  if (/[?#\s\u0000-\u001f]/.test(raw)) throw new Error("database_binding_rejected")
+  let url: URL
+  try {
+    url = new URL(raw)
+  } catch {
+    throw new Error("database_malformed")
+  }
+  const user = decodePart(url.username)
+  const host = url.hostname
+  const pooled = /^aws-\d+-[a-z0-9-]+\.pooler\.supabase\.com$/.test(host) && user.endsWith(`.${ref}`)
+  const bound = environment === "preview" ? pooled && host === R11_PREVIEW_DATABASE_HOST : pooled || host === `db.${ref}.supabase.co`
+  if (!bound || !user || (url.protocol !== "postgresql:" && url.protocol !== "postgres:") || url.port !== "5432" || url.pathname !== "/postgres" || !url.password) {
+    throw new Error("database_binding_rejected")
+  }
+  return { host, port: 5432, database: "postgres", user, password: decodePart(url.password) }
 }
 
 export type OAuthCredential = { client_id: string; client_secret: string; refresh_token: string }
@@ -166,7 +214,7 @@ export function loadExecutorSecrets(env: Record<string, string | undefined>, env
   return {
     binding,
     r2,
-    database: parseDatabaseTarget(env[n.databaseUrl], environment),
+    database: resolveExecutorDatabase(env[n.databaseUrl], environment).target,
     oauth: parseOAuthCredential(env[n.oauthClient], env[n.oauthToken]),
   }
 }

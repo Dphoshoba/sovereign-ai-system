@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "kind": "release-source-inventory",
-  "sourceDigest": "8286869b87c556dc631afdf6236eef0ddc9cf6e9d58bb6b00d8684ec86d1bf84",
-  "sourceFileCount": 2695,
+  "sourceDigest": "321b45098d6ad92728b822ece73b69d4b1dbae4eed7a901a5266fef708538a92",
+  "sourceFileCount": 2696,
   "generatedArtifacts": [
     "src/lib/release/release-manifest.json",
     "release-source-inventory.json",
@@ -11576,8 +11576,8 @@
     },
     {
       "path": "lib/youtube/ev-r11/credentials.ts",
-      "sha256": "d73280846fe1e6bb9cab2f9c0b6a133e0066b28cbdf79d5618dcc48f7eada376",
-      "size": 6555
+      "sha256": "18bead7b1372f57cc460f5700fc17a05ea6700940be6e6c4d61f58e322650476",
+      "size": 9181
     },
     {
       "path": "lib/youtube/ev-r11/database-guard.ts",
@@ -11600,9 +11600,14 @@
       "size": 9261
     },
     {
+      "path": "lib/youtube/ev-r11/github-environment.ts",
+      "sha256": "2d4d621017bb80ce07916b32f42f5973fb283368fc329daa0a3bbdb2e4bb5837",
+      "size": 4210
+    },
+    {
       "path": "lib/youtube/ev-r11/host.ts",
-      "sha256": "a8dcfee70adfa8b704cfd26cb0564931572ce414e391b69eb4b810944eeacf4b",
-      "size": 2967
+      "sha256": "c25f665d1a0888a7838dc51a0d92aa9ccfadf51eec2816a833eb2ea01b17b681",
+      "size": 3203
     },
     {
       "path": "lib/youtube/ev-r11/integrity.ts",
@@ -11611,8 +11616,8 @@
     },
     {
       "path": "lib/youtube/ev-r11/preview-database.ts",
-      "sha256": "13483c4118ad088a1b668a70aeaaf73719882ee70cae54e76aae604bda47e875",
-      "size": 8328
+      "sha256": "39385e0605e6db78594d8e1f2ba9382077e67d0c2a5a5baa2306bebb06483f8c",
+      "size": 8259
     },
     {
       "path": "lib/youtube/ev-r11/preview-rehearsal.ts",
@@ -11621,8 +11626,8 @@
     },
     {
       "path": "lib/youtube/ev-r11/preview-verify.ts",
-      "sha256": "ba073a658ab27cc4f9867488d1c52da68c2d6165a3e0e0c904c446f6c5a161ab",
-      "size": 23273
+      "sha256": "c652c9d7b9e10482d59e7ef70cadf12866c5a0c6a53c31ca9925e7b7b52b601c",
+      "size": 26399
     },
     {
       "path": "lib/youtube/ev-r11/r2-storage.ts",

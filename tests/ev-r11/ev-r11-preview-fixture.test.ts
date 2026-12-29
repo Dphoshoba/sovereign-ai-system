@@ -31,7 +31,7 @@ describe("EV-R11 Preview fixture transfer", () => {
   const options = (credential = WRITE) => ({ environment: "preview" as const, credential: { ...credential, expiresAt: "2027-01-20T00:00:00.000Z" }, request: cloud.request, now: () => NOW, sleep: async () => undefined, tempRoot, runtimeEnv: {} })
   const puts = () => cloud.r2.calls.filter((c) => c.method === "PUT")
   const verify = async (env = previewEnv()) => {
-    const report = await runPreviewVerification(env, { request: cloud.request, tempRoot, now: () => NOW, sleep: async () => undefined, loadCa: async () => "ca", connect: async () => { throw new Error("database_down") } })
+    const report = await runPreviewVerification(env, { request: cloud.request, github: cloud.github, tempRoot, now: () => NOW, sleep: async () => undefined, loadCa: async () => "ca", connect: async () => { throw new Error("database_down") } })
     return Object.fromEntries(report.checks.map((c) => [c.id, c]))
   }
   beforeEach(() => {

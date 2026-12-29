@@ -1,7 +1,8 @@
 /** In-process providers for the connected Preview verification tests. */
 
 import type { R2Credential } from "../../lib/youtube/ev-r11/credentials"
-import { R11_PREVIEW_BUCKET, R11_R2_ENDPOINT } from "../../lib/youtube/ev-r11/evidence"
+import type { GitHubGet } from "../../lib/youtube/ev-r11/github-environment"
+import { R11_PREVIEW_BUCKET, R11_PRODUCTION_BUCKET, R11_R2_ENDPOINT } from "../../lib/youtube/ev-r11/evidence"
 import { R11_PREVIEW_VERIFY_REF } from "../../lib/youtube/ev-r11/preview-verify"
 import { R11_CHANNELS_URL, R11_READONLY_SCOPE, R11_TOKEN_URL } from "../../lib/youtube/ev-r11/readonly-youtube"
 import { signRequest } from "../../lib/youtube/ev-r11/sigv4"
@@ -24,7 +25,7 @@ export const previewEnv = (extra: Record<string, string | undefined> = {}): Reco
   EV_R11_STAGING_PRESENT: "false",
   EV_R11_R2_READ_ACCESS_KEY_ID: READ.accessKeyId,
   EV_R11_R2_READ_SECRET_ACCESS_KEY: READ.secretAccessKey,
-  EV_R11_R2_READ_EXPIRES_AT: "2027-01-20T00:00:00Z",
+  EV_R11_R2_READ_EXPIRES_AT: "2027-01-04T00:00:00Z",
   EV_R11_DATABASE_URL: PREVIEW_DB,
   YOUTUBE_OAUTH_CLIENT_JSON: clientJson(),
   YOUTUBE_TOKEN_JSON: TOKEN_JSON,
@@ -41,6 +42,15 @@ export class FakePreview {
   writeStatus?: Response
   listDenied = false
   publicBucket = false
+  productionStatus?: number
+  branch = "cursor/ev-r11-preview-verify-19ea"
+
+  readonly github: GitHubGet = async (path) => ({
+    status: 200,
+    body: path.endsWith("policies")
+      ? { total_count: 1, branch_policies: [{ name: this.branch, type: "branch" }] }
+      : { name: "ev-r11-youtube-preview", deployment_branch_policy: { protected_branches: false, custom_branch_policies: true } },
+  })
 
   readonly request: typeof fetch = async (input, init = {}) => {
     const href = String(input)
@@ -59,6 +69,10 @@ export class FakePreview {
     const auth = headers.get("authorization")
     if (!auth && this.publicBucket) return new Response("<ListBucketResult/>")
     if (auth && method === "PUT" && this.writeStatus) return this.writeStatus
+    if (this.productionStatus && url.pathname.startsWith(`/${R11_PRODUCTION_BUCKET}/`)) {
+      this.r2.calls.push({ method, path: url.pathname })
+      return new Response(null, { status: this.productionStatus })
+    }
     if (url.pathname !== `/${R11_PREVIEW_BUCKET}`) return this.r2.request(input, init)
     this.r2.calls.push({ method, path: url.pathname })
     if (!auth) return xml(400, "InvalidArgument")

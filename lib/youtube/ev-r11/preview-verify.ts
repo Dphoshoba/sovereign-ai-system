@@ -14,7 +14,8 @@ import { APPROVED_PREVIEW_PROJECT_REF, PRODUCTION_SUPABASE_PROJECT_REF } from ".
 import type { Query } from "../cloud-executor/queue-pass"
 import { checkR2Credential, parseDatabaseTarget, R11_DATABASE_ROLE, R11_SECRET_NAMES as N, type DatabaseTarget, type R2Credential } from "./credentials"
 import { assertExecutorDatabase } from "./database-guard"
-import { R11_PREVIEW_BUCKET, R11_R2_ENDPOINT } from "./evidence"
+import { R11_PREVIEW_BUCKET, R11_PRODUCTION_BUCKET, R11_R2_ENDPOINT } from "./evidence"
+import { githubGet, inspectEnvironment, type GitHubGet } from "./github-environment"
 import { checkLiveGate, R11_LIVE_ACTIVATION } from "./host"
 import { R11_PREVIEW_FIXTURE_OBJECT_KEY, sha256Of } from "./integrity"
 import { databaseErrorCode, resolvePreviewDatabase, safeCode } from "./preview-database"
@@ -28,8 +29,11 @@ export type PreviewCheck = { id: string; classification: Classification; detail:
 export type PreviewVerifyReport = { environment: "preview"; runId: string; ok: boolean; checks: PreviewCheck[] }
 
 export const R11_PREVIEW_VERIFY_REF = "refs/heads/cursor/ev-r11-preview-verify-19ea"
-/** Connected verification stops at this time unless a reviewed change extends it. */
-export const R11_PREVIEW_VERIFY_DEADLINE = Date.parse("2027-01-06T00:00:00.000Z")
+/**
+ * Connected verification stops at this time unless a reviewed change extends it.
+ * This is the Director's conservative operational cutoff for the executor token.
+ */
+export const R11_PREVIEW_VERIFY_DEADLINE = Date.parse("2027-01-04T00:00:00.000Z")
 export const R11_PREVIEW_VERIFY_MAX_RUN = 8
 export const R11_PREVIEW_VERIFY_TIMEOUT_MS = 10 * 60_000
 const PROBE_WINDOW_MS = 60_000
@@ -67,6 +71,7 @@ export type PreviewSession = { query: Query; tlsVerified: boolean; end: () => Pr
 
 export type PreviewDeps = {
   request: typeof fetch
+  github: GitHubGet
   connect: (target: DatabaseTarget, ca: string, name: string) => Promise<PreviewSession>
   loadCa: () => Promise<string>
   tempRoot: string
@@ -91,6 +96,7 @@ export function previewClientConfig(t: DatabaseTarget, ca: string, name: string)
 export function livePreviewDeps(env: Env, cwd = process.cwd()): PreviewDeps {
   return {
     request: (input, init) => fetch(input, init),
+    github: githubGet((input, init) => fetch(input, init), env.EV_R11_GITHUB_TOKEN),
     loadCa: () => loadPinnedCa(cwd),
     connect: async (target, ca, name) => {
       const db = new Client(previewClientConfig(target, ca, name))
@@ -130,7 +136,7 @@ function shapeInfo(c: SigV4Credentials): Diagnostic | undefined {
 }
 
 /** Strict ISO-8601 with a zone. Date.parse alone accepts strings such as "1". */
-function parseExpiry(raw: string): number {
+export function parseExpiry(raw: string): number {
   if (!/^\d{4}-\d\d-\d\d(T\d\d:\d\d(:\d\d(\.\d{1,6})?)?(Z|[+-]\d\d:?\d\d))?$/.test(raw)) return NaN
   return Date.parse(raw)
 }
@@ -160,7 +166,7 @@ async function checkR2(env: Env, deps: PreviewDeps, out: Recorder): Promise<void
   const expiry = resolveExpiry(env[N.readExpiresAt], env[`${N.readExpiresAt}_SECRET`], deps.now())
   if (expiry.state === "absent") out.block("r2_expiry", "expiry_absent_in_variable_and_secret")
   else if (expiry.state === "failed") out.block("r2_expiry", expiry.code, expiry.info)
-  else out.pass("r2_expiry", "expiry_in_future", { source: expiry.source, expires_at: new Date(expiry.at).toISOString() })
+  else out.pass("r2_expiry", "expiry_in_future", { source: expiry.source, expires_at: new Date(expiry.at).toISOString(), matches_director_cutoff: expiry.at === R11_PREVIEW_VERIFY_DEADLINE })
 
   if (!credentials.accessKeyId || !credentials.secretAccessKey) return out.block("r2_credential", "credential_missing")
   if (expiry.state === "failed") return out.skip("r2_connectivity", "expiry_gate_closed")
@@ -171,12 +177,23 @@ async function checkR2(env: Env, deps: PreviewDeps, out: Recorder): Promise<void
   if (expiry.state === "valid") {
     const failure = checkR2Credential(credential, { role: "executor-read", bucket: R11_PREVIEW_BUCKET }, deps.now())
     if (failure) return out.block("r2_credential", failure)
+    // Enforce the recorded expiry against the real reader with the clock moved to that instant.
+    let sent = 0
+    let clock = deps.now()
+    const open = () => createR2ExecutorReader({ environment: "preview", credential, now: () => clock, sleep: deps.sleep, tempRoot: deps.tempRoot, request: async () => { sent++; throw new Error("unreachable") } })
+    const reader = open()
+    clock = expiry.at
+    const refused = await reader.head(R11_PREVIEW_FIXTURE_OBJECT_KEY).then(() => false, (e) => e?.message === "credential_expired")
+    let closed = false
+    try { open() } catch (e) { closed = (e as Error).message === "credential_expired" }
+    if (!refused || !closed || sent) return out.block("r2_expiry_enforced", "expiry_not_enforced")
+    out.sim("r2_expiry_enforced", "reader_refuses_at_recorded_expiry_without_request", { requests_sent: 0 })
   }
 
   const probe = expiry.state === "absent"
   const r = probe ? new Recorder(out.checks, { prefix: "probe_", probe: true }) : out
   if (probe) out.block("r2_executor_path", "expiry_gated_reader_not_opened")
-  const closeAt = Math.min(deps.now() + PROBE_WINDOW_MS, expiry.state === "valid" ? expiry.at : Infinity)
+  const closeAt = Math.min(deps.now() + PROBE_WINDOW_MS, R11_PREVIEW_VERIFY_DEADLINE, expiry.state === "valid" ? expiry.at : Infinity)
 
   const LIST = `${BASE}?list-type=2&max-keys=1`
   const FIXTURE = `${BASE}/${R11_PREVIEW_FIXTURE_OBJECT_KEY}`
@@ -216,12 +233,16 @@ async function checkR2(env: Env, deps: PreviewDeps, out: Recorder): Promise<void
   if (!authenticated) {
     r.block("r2_authenticated_read", list ? "read_rejected" : "network", { ...(list ? describe(list) : {}), ...(shapeInfo(credentials) ?? {}) })
     r.skip("r2_write_denied", "requires_authenticated_read")
+    out.skip("r2_production_bucket_denial", "requires_authenticated_read")
     return
   }
 
   const write = await call("PUT", WRITE, true, new Uint8Array([0])).catch(() => null)
   if (write?.status === 403 && (write.s3 === "AccessDenied" || write.s3 === "none")) r.pass("r2_write_denied", "write_forbidden", describe(write))
   else r.block("r2_write_denied", write ? "write_not_denied" : "network", write ? describe(write) : undefined)
+
+  if (expiry.state === "valid") await checkProductionDenial(credentials, deps, closeAt, out)
+  else out.skip("r2_production_bucket_denial", "requires_expiry")
 
   const head = await call("HEAD", FIXTURE, true).catch(() => null)
   if (head?.status === 404) r.block("r2_fixture_staged", "fixture_not_staged", { status: 404 })
@@ -245,9 +266,31 @@ async function checkR2(env: Env, deps: PreviewDeps, out: Recorder): Promise<void
   }
 }
 
+/**
+ * One denial-only HEAD on a random, nonexistent key in the Production bucket,
+ * signed with the Preview read token. A HEAD returns no object content. Only
+ * 403 counts; 404 would mean the token was allowed to look.
+ */
+async function checkProductionDenial(credentials: SigV4Credentials, deps: PreviewDeps, closeAt: number, out: Recorder): Promise<void> {
+  const id = "r2_production_bucket_denial"
+  const url = `${R11_R2_ENDPOINT}/${R11_PRODUCTION_BUCKET}/youtube-masters/r11-denial-probe-${randomBytes(16).toString("hex")}/long.mp4`
+  const remaining = closeAt - deps.now()
+  if (remaining <= 0) return out.block(id, "probe_window_closed")
+  const request = boundedR2(deps.request, (m, u) => m === "HEAD" && u === url)
+  try {
+    const headers = signRequest({ method: "HEAD", url: new URL(url), payloadHash: EMPTY_SHA256, credentials, region: "auto", now: deps.now() })
+    const { status } = await request(url, { method: "HEAD", headers, redirect: "error", credentials: "omit", signal: AbortSignal.timeout(Math.min(15_000, remaining)) })
+    const info = { method: "HEAD", bucket: R11_PRODUCTION_BUCKET, status }
+    if (status === 403) out.pass(id, "production_access_forbidden", info)
+    else out.block(id, "production_access_not_denied", info)
+  } catch {
+    out.block(id, "network")
+  }
+}
+
 // ---------------------------------------------------------------- Database
 
-const sample = (ref: string) => `postgresql://${R11_DATABASE_ROLE}.${ref}:unused@aws-0-example.pooler.supabase.com:5432/postgres`
+const sample = (ref: string) => `postgresql://${R11_DATABASE_ROLE}.${ref}:unused@aws-0-ap-southeast-2.pooler.supabase.com:5432/postgres`
 function refuses(fn: () => unknown) {
   try {
     fn()
@@ -387,6 +430,10 @@ export async function runPreviewVerification(env: Env, deps: PreviewDeps, timeou
   }
   let channelId: string | null = null
   await Promise.all([
+    isolate("environment_branch_policy", async (own) => {
+      await inspectEnvironment(deps.github, "ev-r11-youtube-preview", R11_PREVIEW_VERIFY_REF.replace("refs/heads/", ""), false)
+      own.pass("environment_branch_policy", "single_exact_branch_allowed")
+    }),
     isolate("r2", (own) => checkR2(env, deps, own)),
     (async () => {
       await isolate("youtube", async (own) => {
@@ -395,7 +442,7 @@ export async function runPreviewVerification(env: Env, deps: PreviewDeps, timeou
       await isolate("database", (own) => checkDatabase(env, deps, own, channelId))
     })(),
   ])
-  out.skip("r2_production_bucket_denial", "production_bucket_not_contacted_by_rule")
+  if (!checks.some((c) => c.id === "r2_production_bucket_denial")) out.skip("r2_production_bucket_denial", "requires_usable_credential")
   try {
     const left = (await readdir(deps.tempRoot)).filter((n) => n.startsWith("ev-r11-"))
     if (left.length) out.block("temporary_cleanup", "temporary_media_left")

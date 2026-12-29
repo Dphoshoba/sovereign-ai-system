@@ -49,6 +49,8 @@ export async function runLiveExecutor(env: Record<string, string | undefined>, e
   })
   await db.connect()
   try {
+    const stream = (db as unknown as { connection: { stream: { authorized?: boolean; encrypted?: boolean } } }).connection.stream
+    if (stream.encrypted !== true || stream.authorized !== true) throw new Error("database_tls_rejected")
     const query = (sql: string, params: unknown[]) => db.query(sql, params)
     await assertExecutorDatabase(query)
     return await runExecutorTick({

@@ -6,10 +6,11 @@
 
 import { readFile } from "node:fs/promises"
 import { Client } from "pg"
-import { resolveBinding } from "../../lib/youtube/ev-r11/credentials"
+import { resolveOperatorDatabase } from "../../lib/youtube/ev-r11/credentials"
 import { enqueueApprovedPackage, revokeApproval } from "../../lib/youtube/ev-r11/enqueue"
 import { R11_LIVE_ACTIVATION } from "../../lib/youtube/ev-r11/host"
-import { supabaseRootCaPath } from "../../src/lib/preview-postgres"
+import { X509Certificate } from "node:crypto"
+import { SUPABASE_ROOT_CA_FINGERPRINT, supabaseRootCaPath } from "../../src/lib/preview-postgres"
 
 async function main() {
   const [environment, action, target] = process.argv.slice(2)
@@ -17,18 +18,12 @@ async function main() {
     throw new Error("usage")
   }
   if (R11_LIVE_ACTIVATION[environment] !== true) throw new Error("activation_on_hold")
-  const ref = resolveBinding(environment).databaseProjectRef
-  const url = new URL(process.env.EV_R11_OPERATOR_DATABASE_URL ?? "")
-  const user = decodeURIComponent(url.username)
-  const bound = url.hostname === `db.${ref}.supabase.co` || (url.hostname.endsWith(".pooler.supabase.com") && user.endsWith(`.${ref}`))
-  if (!bound || url.port !== "5432" || url.search) throw new Error("database_binding_rejected")
+  const database = resolveOperatorDatabase(process.env.EV_R11_OPERATOR_DATABASE_URL, environment)
+  const ca = await readFile(supabaseRootCaPath(), "utf8")
+  if (new X509Certificate(ca).fingerprint256.replace(/:/g, "") !== SUPABASE_ROOT_CA_FINGERPRINT) throw new Error("database_ca_rejected")
   const db = new Client({
-    host: url.hostname,
-    port: 5432,
-    database: url.pathname.slice(1),
-    user,
-    password: decodeURIComponent(url.password),
-    ssl: { ca: await readFile(supabaseRootCaPath(), "utf8"), rejectUnauthorized: true },
+    ...database,
+    ssl: { ca, rejectUnauthorized: true },
     connectionTimeoutMillis: 10_000,
   })
   await db.connect()

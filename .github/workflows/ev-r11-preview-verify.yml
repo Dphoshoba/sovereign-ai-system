@@ -1,5 +1,5 @@
-# EV-R11 connected Preview verification. No live YouTube upload and no
-# Production access. A run starts only when the trigger file changes on the
+# EV-R11 connected Preview verification. No live YouTube upload. The only
+# Production contact is one denial-only HEAD on a nonexistent R2 key. A run starts only when the trigger file changes on the
 # dedicated verification branch, so other commits spend no credentials.
 name: EV-R11 Preview verification
 
@@ -12,6 +12,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: ev-r11-preview-verify
@@ -71,6 +72,7 @@ jobs:
 
       - name: Verify R2, database and YouTube independently
         env:
+          EV_R11_GITHUB_TOKEN: ${{ github.token }}
           EV_R11_EXECUTOR_ENABLED: ${{ vars.EV_R11_EXECUTOR_ENABLED }}
           EV_R11_R2_READ_ACCESS_KEY_ID: ${{ secrets.EV_R11_R2_READ_ACCESS_KEY_ID }}
           EV_R11_R2_READ_SECRET_ACCESS_KEY: ${{ secrets.EV_R11_R2_READ_SECRET_ACCESS_KEY }}

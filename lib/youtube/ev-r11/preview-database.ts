@@ -1,12 +1,12 @@
 /**
  * Preview-only diagnostics for EV_R11_DATABASE_URL.
  *
- * `parseDatabaseTarget` remains the single authority and is unchanged for the
- * live executor. Diagnostics contain only fixed codes and allowlisted names.
+ * `resolveExecutorDatabase` is the single authority for every executor path.
+ * Diagnostics contain only fixed codes and allowlisted names.
  */
 
 import { APPROVED_PREVIEW_PROJECT_REF as PREVIEW, PRODUCTION_SUPABASE_PROJECT_REF as PRODUCTION } from "../cloud-staging/preview-isolation"
-import { parseDatabaseTarget, R11_DATABASE_ROLE as ROLE, type DatabaseTarget } from "./credentials"
+import { R11_PREVIEW_DATABASE_HOST, resolveExecutorDatabase, R11_DATABASE_ROLE as ROLE, type DatabaseTarget } from "./credentials"
 
 const QUERY_NAMES = new Set([
   "sslmode", "ssl", "sslrootcert", "sslcert", "sslkey", "sslaccept", "uselibpqcompat", "pgbouncer", "supa",
@@ -91,6 +91,7 @@ export function diagnoseDatabaseTarget(raw: string | undefined): DatabaseDiagnos
           ? "other"
           : "absent"
   if (d.hostClass !== "direct" && d.hostClass !== "pooler") add("host_class_rejected")
+  else if (host !== R11_PREVIEW_DATABASE_HOST) add("preview_host_not_approved_pooler")
 
   const user = decode(url.username)
   if (user === null) add("user_encoding_invalid")
@@ -108,7 +109,8 @@ export function diagnoseDatabaseTarget(raw: string | undefined): DatabaseDiagnos
   d.portClass = url.port === "5432" ? "session_5432" : url.port === "6543" ? "transaction_pooler_6543" : url.port ? "other" : "absent"
   if (url.port !== "5432") add("port_rejected")
   if (url.pathname !== "/postgres") add(url.pathname === "" || url.pathname === "/" ? "database_path_absent" : "database_path_rejected")
-  if (url.hash) add("fragment_present")
+  if (text.includes("#")) add("fragment_present")
+  if (!url.search && text.includes("?")) add("query_present")
   if (!url.password) add("password_empty")
   else if (decode(url.password) === null) add("password_encoding_invalid")
 
@@ -125,22 +127,19 @@ export function diagnoseDatabaseTarget(raw: string | undefined): DatabaseDiagnos
 }
 
 /**
- * Resolve the Preview executor target. The only tolerated deviation is one
- * exact trailing `?sslmode=require|verify-ca|verify-full`. It is removed before
- * the strict parser runs, so pg receives discrete fields and the caller still
- * applies the pinned CA with rejectUnauthorized.
+ * Resolve the Preview executor target with the shared executor contract and
+ * attach a diagnosis when it is refused.
  */
 export function resolvePreviewDatabase(raw: string | undefined): PreviewDatabaseResolution {
   const reject = (code: string): PreviewDatabaseResolution => ({ ok: false, code, diagnosis: diagnoseDatabaseTarget(raw) })
   if (!raw) return reject("database_missing")
   if (/\s/.test(raw) || /^["'`]|["'`]$/.test(raw)) return reject("database_binding_rejected")
   if (raw.toLowerCase().includes(PRODUCTION)) return reject("database_binding_rejected")
-  const match = /^([^?#]+)\?sslmode=(require|verify-ca|verify-full)$/.exec(raw)
   try {
-    const t = parseDatabaseTarget(match ? match[1] : raw, "preview")
+    const { target: t, droppedSslmode } = resolveExecutorDatabase(raw, "preview")
     return {
       ok: true,
-      acceptedSslmode: match ? match[2] : null,
+      acceptedSslmode: droppedSslmode,
       target: { host: t.host, port: 5432, database: t.database, user: t.user, password: t.password },
     }
   } catch (error) {
