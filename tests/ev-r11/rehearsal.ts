@@ -87,7 +87,7 @@ class FakeYouTube {
 }
 
 function signedRecord(jobId: string, b: Baseline, publishAt: string, environment = "production") {
-  const approval = { jobId, postId: `post-${b.articleId}`, articleId: b.articleId, kind: b.kind, channelId: CHANNEL, packageFingerprint: "fp", objectKey: b.objectKey, approvedSha256: b.approvedSha256, title: "Fixture", description: "Fixture", publishAt }
+  const approval = { jobId, postId: `post-${b.articleId}`, articleId: b.articleId, kind: b.kind, channelId: CHANNEL, packageFingerprint: "fp", objectKey: b.objectKey, approvedSha256: b.approvedSha256, title: "Fixture", description: "Fixture https://www.echoesandvisions.com", publishAt }
   const validFrom = iso(-HOUR)
   const validUntil = publishAt
   const signWith = (domain: string, fields: unknown[]) => sign(null, Buffer.from(domain + "\n" + JSON.stringify(fields)), keypair.privateKey).toString("base64")

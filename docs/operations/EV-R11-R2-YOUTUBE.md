@@ -4,7 +4,7 @@
 | --- | --- |
 | Authority | Director — David George |
 | Programme | Echoes & Visions |
-| Decision | Connected Preview verification completed for the scope in `docs/ev-r11/m37-m38-director-acceptance.md`. Production remains HOLD. |
+| Decision | Preview GO for the verified scope accepted on 30 December 2026. Integration candidate prepared. Production remains HOLD. |
 | Production activation | **HOLD / NO-GO** |
 | PR | [#38](https://github.com/Dphoshoba/sovereign-ai-system/pull/38) |
 | Base | EV-OPS-08K `9abff466` plus the EV-OPS-09 R7 executor candidate from `codex-ev-ops-09-r3-review` (`ae40ff5d`) |
@@ -423,9 +423,44 @@ The current acceptance record is [`docs/ev-r11/m37-m38-director-acceptance.md`](
 - VERIFIED: [verification run 52695684684](https://github.com/Dphoshoba/sovereign-ai-system/actions/runs/52695684684) retrieved that object with the read-only executor credential and matched the digest. A write was refused with 403. One HEAD on `ev-youtube-masters-prod` was refused with 403. Database grants, locking and concurrency passed. The Production database was not contacted.
 - SIMULATED: expiry enforcement, and Long and Shorts dispatch to a simulated upload. Live upload calls: 0.
 - VERIFIED: transfer ciphertext, the reply branch and Preview `video-masters` were cleaned up. One staging attempt and one verification run remain unused.
-- Director cleanup of the staging secrets and staging tokens is still required. Keep `EV-R11-Preview-Executor-RO-V2`.
+- Director cleanup of the staging secrets and staging tokens was required at that record. The later Director confirmation is in section 24.
 
 Preview is **READY** for that connected scope. Production remains **NO-GO / HOLD**. Do not merge this pull request without a separate Director decision.
+
+## 24. Integration candidate and Production hold (M39–M44)
+
+The Director accepted M33–M38 within the verified Preview scope on 30 December 2026. PREVIEW is GO for that verified scope. PRODUCTION remains **NO-GO / HOLD**.
+
+Director-confirmed cleanup, not independently re-observed because this integration cannot read GitHub environment secrets or Cloudflare tokens:
+
+- `EV-R11-Preview-Staging-RW-V3`, `EV-R11-Preview-Staging-RW-V2` and the original Preview staging token were revoked.
+- The GitHub staging environment contains zero secrets and zero variables.
+- Staging environment protection rules were retained.
+- Preview executor read-only credentials, the Preview environment and the verified fixture were preserved.
+
+Independently rechecked on 30 December 2026:
+
+- Staging environment `ev-r11-youtube-staging` still requires reviewer `Dphoshoba`, disallows admin bypass, and allows only `cursor/ev-r11-preview-staging-19ea`.
+- Preview environment `ev-r11-youtube-preview` still allows only `cursor/ev-r11-preview-verify-19ea`.
+- `ev-r11-youtube-production` does not exist.
+- Staging remains at run 3 of 4. Verification remains at run 7 of 8. Neither unused run was started.
+- PR #38 CI on `aab7f2bc` passed.
+
+Integration candidate: branch `cursor/ev-r11-integration-19ea`, based on `main` `7b81249c`, merging PR #38 head `aab7f2bc`. Conflicts were limited to two workflow files. The candidate keeps the disabled EV-OPS-08K fail-closed authentication workflow and the reviewed Preview staging workflow, which refuses every branch except `cursor/ev-r11-preview-staging-19ea`. PR #39 changes only the older disabled authentication workflow. That change is superseded by the 08K workflow already on PR #38 and was not merged into the candidate. A later merge to `main` must restore the disabled default-branch staging stub from PR #40, because the candidate retains the reviewed staging workflow so its tests can run. Current `main` `vercel.json` adds `ignoreCommand` to the same two crons. The sealed release contract on this lineage still authorises only the cron-only bytes. This candidate keeps those authorised bytes so the historical configuration tests stay valid. A later merge to `main` must reconcile `vercel.json` without dropping either cron, and that reconciliation needs its own review. This candidate is not merged.
+
+Production assessment used repository schema, migrations and configuration only. No Production database credential was available, and Preview credentials were not used against Production. `kqptdgbttfuqkzxzbazw` was not contacted. Production claim columns, executor role, R2 tokens, YouTube upload consent and `ev-r11-youtube-production` remain unprovisioned.
+
+Operational gates added on the candidate, with live activation still false:
+
+- A signed review is refused unless the description contains `https://www.echoesandvisions.com`.
+- `assessPublicationCandidate` refuses the Preview fixture, a missing Director signature, missing independent re-verification, a missing site direction and an invalid `publishAt`.
+- `ops/ev-r11/credential-expiry.ts` classifies named expiry timestamps and contacts no provider.
+
+The first genuine publication candidate is blocked. Historical Price of Purpose digests remain on record, but this programme did not re-verify those bytes, and no Director-signed EV-R11 manifest was supplied. The Preview fixture remains publication-prohibited.
+
+Unattended media staging is designed and not activated. The verified transfer still needs an attending sender. A later design can keep the staging job free of Supabase credentials only if a separately authorised delivery path replaces that attendance. Credential creation is not authorised now.
+
+No merge, Production migration, deployment, credential creation, paid resource, live activation or live YouTube upload is authorised by this section.
 
 ## 13. Post-activation checklist
 

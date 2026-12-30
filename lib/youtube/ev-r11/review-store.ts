@@ -9,6 +9,7 @@
 import type { Approved, Query } from "../cloud-executor/queue-pass"
 import { signedReview, verifyDirectorMediaAttestation, type Envelope } from "../cloud-executor/signed-review"
 import { validateApprovedBaseline, type ApprovedMediaBaseline } from "./integrity"
+import { publicationDescriptionIncludesDirection } from "./publication-direction"
 
 export const R11_REVIEW_TYPE = "ev-r11-review"
 
@@ -53,6 +54,7 @@ export async function verifyReviewRecord(
   if (!record) return null
   const approval = await signedReview(async () => record.envelope, now)(jobId)
   if (!approval) return null
+  if (!publicationDescriptionIncludesDirection(approval.description)) return null
   const m = record.media
   const valid = validateApprovedBaseline(m.baseline)
   if (!valid.ok) return null

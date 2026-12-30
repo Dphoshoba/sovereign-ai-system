@@ -162,7 +162,7 @@ export async function rehearseDispatch(outer: Query, options: RehearsalOptions):
     }
     expect(validateApprovedBaseline(baseline).ok, "manifest_rejected")
     expect(!validateApprovedBaseline({ ...baseline, approvedSha256: "" }).ok, "unapproved_manifest_accepted")
-    const a: Approved = { jobId: `${articleId}-${name}`, postId: `${postId}-${name}`, articleId: article, kind, channelId: R11_DESTINATION_CHANNEL_ID, packageFingerprint: nonce, objectKey: baseline.objectKey, approvedSha256: baseline.approvedSha256, title: "SIMULATED", description: "SIMULATED", publishAt }
+    const a: Approved = { jobId: `${articleId}-${name}`, postId: `${postId}-${name}`, articleId: article, kind, channelId: R11_DESTINATION_CHANNEL_ID, packageFingerprint: nonce, objectKey: baseline.objectKey, approvedSha256: baseline.approvedSha256, title: "SIMULATED", description: "SIMULATED https://www.echoesandvisions.com", publishAt }
     const unsigned = { envelope: { approval: a, validFrom: at(-60_000), validUntil: publishAt, signature: Buffer.alloc(64).toString("base64") }, media: { jobId: a.jobId, environment: "preview", bucket: R11_PREVIEW_BUCKET, baseline, signature: Buffer.alloc(64).toString("base64") } }
     forged.push({ id: a.jobId, record: unsigned })
     approvals.set(a.jobId, a)

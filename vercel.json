@@ -8,6 +8,5 @@
       "path": "/api/cron/publish-scheduled",
       "schedule": "*/15 * * * *"
     }
-  ],
-  "ignoreCommand": "node scripts/vercel-ignore-build.mjs"
+  ]
 }

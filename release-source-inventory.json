@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "kind": "release-source-inventory",
-  "sourceDigest": "f7a73339dfe670896646fbd0158bb215a9471671e6dd30b46cd5f7241f916867",
-  "sourceFileCount": 2698,
+  "sourceDigest": "024a7e2217ca51268cc1c2bde28b8bb603d5099836d014d7376a5595fa28a2be",
+  "sourceFileCount": 2722,
   "generatedArtifacts": [
     "src/lib/release/release-manifest.json",
     "release-source-inventory.json",
@@ -576,8 +576,8 @@
     },
     {
       "path": "app/admin/layout.tsx",
-      "sha256": "b882bee0ec41fced85ff2660dc2e5c4c07ec47ccb5e6d91cf306aeb48272f02b",
-      "size": 8648
+      "sha256": "17b87ab697965a507932a1ddf27ea8b208e817a0d31ad8d84e7e736f48bf4aa6",
+      "size": 8757
     },
     {
       "path": "app/admin/lead-magnets/page.tsx",
@@ -1883,6 +1883,16 @@
       "path": "app/api/autonomous-missions/route.ts",
       "sha256": "bdbdb41a5bc2787ec1dfc9e41258ec763f381adc24bb38ffb057de3d4d85d6b7",
       "size": 5000
+    },
+    {
+      "path": "app/api/biblical-atlas/artwork/[file]/route.ts",
+      "sha256": "13f7c64467bbdf0f11ff70771815dbf33f1c7e2028a18ca182ab4fe088b4ee97",
+      "size": 2640
+    },
+    {
+      "path": "app/api/biblical-atlas/resources/[id]/route.ts",
+      "sha256": "b4851b8cdbfd9536370f38ed7dce8769ecd398c6b5fb735fe06c508cdd674ea9",
+      "size": 1906
     },
     {
       "path": "app/api/billing-runtime/meter/route.ts",
@@ -4010,6 +4020,61 @@
       "size": 3145
     },
     {
+      "path": "app/biblical-atlas/[slug]/page.tsx",
+      "sha256": "6daf2fbbeb254814b30fe0b5fb0d575f1c0bedff175220da4daf014b7ae8fede",
+      "size": 6314
+    },
+    {
+      "path": "app/biblical-atlas/atlas.css",
+      "sha256": "c540be2459be689fdb8b904708948f27a3c6a4980a66df8afa78ee232c7328ab",
+      "size": 25147
+    },
+    {
+      "path": "app/biblical-atlas/covenants/page.tsx",
+      "sha256": "a9574c9c72e368367e2c09bc2ed39060a5efaf6585dd8ec3b1bd0d6a3ef8fd1c",
+      "size": 5661
+    },
+    {
+      "path": "app/biblical-atlas/explore/[theme]/page.tsx",
+      "sha256": "ecbf2a1f7fdf6223c2b5f7359760b1503a2305a0fc48c74e059eaa6ea23bf800",
+      "size": 2189
+    },
+    {
+      "path": "app/biblical-atlas/explore/page.tsx",
+      "sha256": "76f8320bc676b9e6d4e3ff341939f85edd35f7154d52baba27141451c584fb7f",
+      "size": 3538
+    },
+    {
+      "path": "app/biblical-atlas/gallery/page.tsx",
+      "sha256": "64260accba04213ce759c5cfc2cacaf7ea219cee0256a96251ac2aad0b096280",
+      "size": 1616
+    },
+    {
+      "path": "app/biblical-atlas/genealogies/page.tsx",
+      "sha256": "de7247a5960fc00cfacad546d0773829fe759a786bff9f51d3036c6ef6c17c79",
+      "size": 2265
+    },
+    {
+      "path": "app/biblical-atlas/layout.tsx",
+      "sha256": "0499e556de2f4c5872df1f1139592acd083182df2c6789798ab4a1e3b2f0c1cd",
+      "size": 1164
+    },
+    {
+      "path": "app/biblical-atlas/page.tsx",
+      "sha256": "792dde371dc7c7dcc504b909c566a084589a076359e89cdb6528f576bf70e6a9",
+      "size": 5248
+    },
+    {
+      "path": "app/biblical-atlas/resources/page.tsx",
+      "sha256": "15d625f83f2834f6b2e86f51ced339e0605d61393cdd35cabb47e720defa921c",
+      "size": 1999
+    },
+    {
+      "path": "app/biblical-atlas/timeline/page.tsx",
+      "sha256": "397fad39e586ba4efade027fe9a74d4a46084fdb3d82fa79df8d8f7b1eb018f3",
+      "size": 1620
+    },
+    {
       "path": "app/blog/[slug]/page.tsx",
       "sha256": "930016d89282bcb575e8b8e4c8f6fe5827b4b45d6caff96bfefcf79c214c263d",
       "size": 2566
@@ -4131,8 +4196,8 @@
     },
     {
       "path": "app/data-deletion/page.tsx",
-      "sha256": "88a7373fb50c0729b299c401752cff72d9872df9478afaaf727079e01b624a8b",
-      "size": 5838
+      "sha256": "cc09c2a2dd4ce166a4777c6c3f8264833222f8810f70529d0d58576efdf6577e",
+      "size": 9173
     },
     {
       "path": "app/decisions/[id]/page.tsx",
@@ -5001,8 +5066,8 @@
     },
     {
       "path": "app/privacy/page.tsx",
-      "sha256": "596c4425ead08d7700f313f66fe03bdb58934f4dd66f5f6af226e549db19397e",
-      "size": 8152
+      "sha256": "ac86ca5666283e3810462003ab9b18f8bae1ed0e926b5bf4eab8e225eba83880",
+      "size": 16510
     },
     {
       "path": "app/query/[id]/page.tsx",
@@ -5226,8 +5291,8 @@
     },
     {
       "path": "app/sovereign-ai/page.tsx",
-      "sha256": "338663b9325e72d08ef1cd5c0ce208d870c0e2a414965e0c451a310e63ffd8c4",
-      "size": 9815
+      "sha256": "413b6e009e93296dce1b7e3d986d9c76092caa79d7ba8ba934134f245f064f46",
+      "size": 12321
     },
     {
       "path": "app/sovereign-core/[id]/page.tsx",
@@ -5351,8 +5416,8 @@
     },
     {
       "path": "app/terms/page.tsx",
-      "sha256": "821e293d89dd69dbf29d484481b4335a4d23dca84196317ad81d087c2a6674c7",
-      "size": 5692
+      "sha256": "216c1675c6deedd91e4d9a58de9910dcf978a9700962a9c76dbaade27a8c3031",
+      "size": 6177
     },
     {
       "path": "app/workflow-engine/[id]/page.tsx",
@@ -6098,6 +6163,46 @@
       "path": "lib/autonomy/types.ts",
       "sha256": "e6a3f73711169f86aabe4054c86daa7a5ce8f7d689d35c9cfc173092561fc33f",
       "size": 905
+    },
+    {
+      "path": "lib/biblical-atlas/explorer.ts",
+      "sha256": "ac6675b58e129e482ddd54e997740fdce0331ae1f3a3521a290be04ba6a03d58",
+      "size": 9775
+    },
+    {
+      "path": "lib/biblical-atlas/gallery.ts",
+      "sha256": "d15b7e19b59a9014a8ceac7c7a24a1d26ff3bfeb100e19266fae24b49ceae477",
+      "size": 8029
+    },
+    {
+      "path": "lib/biblical-atlas/publication-guard.ts",
+      "sha256": "c61787e5f3d068b3267591ca369cf43dbe4e4c375f74388c59012d19f5a99054",
+      "size": 3000
+    },
+    {
+      "path": "lib/biblical-atlas/registry.ts",
+      "sha256": "e03030ea25dc3577d3f859183394fdf4eebfb74920db07971a864614e632beb6",
+      "size": 9238
+    },
+    {
+      "path": "lib/biblical-atlas/resource-delivery.ts",
+      "sha256": "88e5ba7831294fe260006d38492c854d9eda6a0db20be3a887b9ce362c89fe27",
+      "size": 3240
+    },
+    {
+      "path": "lib/biblical-atlas/theme.ts",
+      "sha256": "259c408bdfbfead765c65f7a8a914252ce33758d4c667ebac1d452406e9f8bf2",
+      "size": 2174
+    },
+    {
+      "path": "lib/biblical-atlas/types.ts",
+      "sha256": "12721584d396b21a704adf06b601ee832ec346354095aa22698e7a9ed2b0d03c",
+      "size": 16781
+    },
+    {
+      "path": "lib/biblical-atlas/validation.ts",
+      "sha256": "5a1b39683e78f76c5595664dd84b475d04135f9b6ffd7f1a091bfff8d2305fee",
+      "size": 5096
     },
     {
       "path": "lib/blog/published-article-display.ts",
@@ -11575,6 +11680,11 @@
       "size": 3176
     },
     {
+      "path": "lib/youtube/ev-r11/credential-expiry.ts",
+      "sha256": "c95feb84d7d1743529a84d724df8d234bc0587a797795de90e3a0be849452354",
+      "size": 1420
+    },
+    {
       "path": "lib/youtube/ev-r11/credentials.ts",
       "sha256": "91875e324735e9d75a1da0c8e8eca9393f570143cc8409d37be394e10ca2f377",
       "size": 9560
@@ -11626,8 +11736,8 @@
     },
     {
       "path": "lib/youtube/ev-r11/preview-rehearsal.ts",
-      "sha256": "6706f91d65ca3cf087b15909017426206282d71139710fc65dbcb4a7a16af7d3",
-      "size": 17065
+      "sha256": "c11d0ee36d469e48007a6d17d7f107d9b4c32d74a0decb520a1dd85800987773",
+      "size": 17098
     },
     {
       "path": "lib/youtube/ev-r11/preview-staging.ts",
@@ -11638,6 +11748,16 @@
       "path": "lib/youtube/ev-r11/preview-verify.ts",
       "sha256": "017a7c43e40086d7c1b1c5d291c4c3cd9834a528a1a911950b000b9f73c73a9a",
       "size": 26867
+    },
+    {
+      "path": "lib/youtube/ev-r11/publication-candidate.ts",
+      "sha256": "6027cb3872040c7a1d3ca49295eba0105d1953893fb9e951fb8c898c65920f41",
+      "size": 2050
+    },
+    {
+      "path": "lib/youtube/ev-r11/publication-direction.ts",
+      "sha256": "44f36fe40e0f3380dac5aee4bff170100cd5133259452eef3a942755f048f880",
+      "size": 357
     },
     {
       "path": "lib/youtube/ev-r11/r2-storage.ts",
@@ -11651,8 +11771,8 @@
     },
     {
       "path": "lib/youtube/ev-r11/review-store.ts",
-      "sha256": "aa266624bf878924b343eaa2527bb769a537b486b5f2456a07e87fd90f1fbf61",
-      "size": 2643
+      "sha256": "8253c834fd9f6ae13c3255cfdc94bfc8c9f494a5ae9318dfc2216b99ab74deac",
+      "size": 2807
     },
     {
       "path": "lib/youtube/ev-r11/sigv4.ts",
@@ -11716,8 +11836,8 @@
     },
     {
       "path": "next.config.ts",
-      "sha256": "e4eeddd173b9e03eed4ae9532418f17e6b6ed2b58a11932d265f26b29cc66bec",
-      "size": 1753
+      "sha256": "a4ebbc9bb080bc95965813d5ae7a555204e1292afffad494a41e4f4cf40125f4",
+      "size": 2236
     },
     {
       "path": "package-lock.json",
@@ -11726,8 +11846,8 @@
     },
     {
       "path": "package.json",
-      "sha256": "f43c215011c09ab4d80c9c706eca7bad662d350998189e69f6934073a9c35e2b",
-      "size": 3928
+      "sha256": "5658b7cbd98cb4969f795fcd64975c0e3642541ae6d01742c2ecb8fbbe4e1ee8",
+      "size": 4048
     },
     {
       "path": "prisma/schema.prisma",
