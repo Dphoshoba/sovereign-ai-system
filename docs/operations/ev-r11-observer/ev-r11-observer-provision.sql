@@ -115,7 +115,10 @@ GRANT SELECT (
 
 -- claimedBy / claimedAt exist on candidate Prisma (model AiJob) and in
 -- lib/youtube/cloud-staging/aijob-claim-migration-sql.ts. They are NOT in
--- tracked prisma/migrations. Production presence is unobserved (M46).
+-- tracked prisma/migrations. Director-accepted Production inspection
+-- observed both columns and AiJob_claimedBy_idx present. A claim-column
+-- migration is not required. The grant remains conditional so a partial
+-- pair is not granted.
 -- Grant only if both columns exist (pg_attribute nested IF; same catalog as
 -- section 6c). A partial pair is not granted. The function HOLDs unless both
 -- exist and are selectable. The plain AiJob status arm is evidence only and
@@ -701,8 +704,9 @@ BEGIN
              CAST(s."updatedAt" AS timestamp(3))
       FROM "SocialPost" s
       WHERE s.status = 'publishing'
+         OR s.status = 'approved'
          OR (
-           s.status IN ('approved', 'scheduled')
+           s.status = 'scheduled'
            AND s."scheduledFor" IS NOT NULL
            AND s."scheduledFor" <= (now() + interval '15 minutes')
          )
@@ -732,9 +736,8 @@ BEGIN
       FROM "Newsletter" n
       WHERE n.status = 'partially-sent'
          OR (
-           n."sentAt" IS NULL
-           AND n."scheduledFor" IS NOT NULL
-           AND n."scheduledFor" <= (now() + interval '15 minutes')
+           n.status = 'approved'
+           AND n."sentAt" IS NULL
          )
     $news$;
   END IF;

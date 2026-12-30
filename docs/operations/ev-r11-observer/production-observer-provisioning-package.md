@@ -3,6 +3,7 @@
 Authority: David George, Director
 Recorded: 30 December 2026, 19:29 ACDT.
 Revised: 30 December 2026, 19:52 ACDT (remove hardcoded HOLD; pg_locks SELECT check; scoped restrictive RLS).
+Revised: 30 December 2026, 20:53 ACDT (align SocialPost and Newsletter predicates with the accepted owner inspection). PR #43 remains the reviewed baseline at `0c9ef3e9`. This revision is separately reviewable and is not executed.
 Candidate: `49d9095b1ace8e6ce35619d4f3a84b2b2b137327` on `cursor/ev-r11-final-19ea`.
 `main`: `7b81249cdc0e4b30766669c0818684415fc557d6`.
 PR [#42](https://github.com/Dphoshoba/sovereign-ai-system/pull/42): open **draft**, unmerged (`merged: false`). Head SHA reconfirmed `49d9095b1ace8e6ce35619d4f3a84b2b2b137327`. This package does not modify PR #42 or that branch.
@@ -92,8 +93,8 @@ Any of the following makes a Production cutover **unsafe**. These remain the evi
 | `AiJob.status IN ('reserved','reconcile_required')` | Executor reservation (`database-guard.ts`) / reconcile (`cloud-executor/queue-pass.ts`, `executor.ts`). |
 | `AiJob.claimedBy` or `claimedAt` not null | Live claim. Observable only when **both** columns exist and are selectable. Otherwise HOLD, not a clear. |
 | `SocialPost.status = 'publishing'` | In-flight social send (`lib/publishing/director-checklist.ts`). |
-| `SocialPost.status IN ('approved','scheduled')` with `scheduledFor` in the window | Due social row. Resting `review-required` / `published` are not flagged. |
-| `Newsletter` `sentAt` IS NULL with `scheduledFor` in the window, or `status = 'partially-sent'` | Due send, or leftover in-flight (`lib/newsletter/send-newsletter.ts`). Resting `review-required` is not flagged. |
+| `SocialPost.status = 'approved'`, or `status = 'scheduled'` with `scheduledFor` in the window | Matches the accepted owner-inspection predicate. `approved` is flagged even when `scheduledFor` is null or outside the window. The send path requires `approved` and does not read `scheduledFor`. Resting `review-required` / `published` are not flagged. |
+| `Newsletter.status = 'partially-sent'`, or `status = 'approved'` with `sentAt` null | Matches the accepted owner-inspection predicate. An approved unsent newsletter is flagged even when `scheduledFor` is null or outside the window. Resting `review-required` is not flagged merely because `scheduledFor` is due. `partially-sent` must not be resent from this review. |
 | `PublishingQueue.status IN ('pending','scheduled')` and `scheduledAt` in the window | Queue row the publish transaction updates. Pending without `scheduledAt` is not flagged. |
 | `YouTubePost.uploadStatus = 'scheduled'` and `scheduledFor` due or within the next 15 minutes | Due scheduled upload (`app/api/youtube/schedule-upload/route.ts`). Candidate code does not clear `scheduledFor` after completion, so past `scheduledFor` with `uploadStatus = 'uploaded'` is **not** flagged (`src/lib/youtube/upload.local.ts`). Completed `shortsStatus`/`renderStatus` `rendered`/`uploaded` are **not** flagged. Resting `status = 'review-required'` is not flagged. |
 | Open `channel_execution_claim` without a later `channel_execution_outcome` for the same `entityId` | Channel claim in progress (`claim_in_progress`). No age cutoff. `payload.claimedAt` is not granted. |

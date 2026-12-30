@@ -46,11 +46,14 @@
 --     and live claimedBy/claimedAt when those columns exist AND are
 --     selectable. Do not flag queued rows with scheduledAt after the
 --     15-minute window.
---   SocialPost in-flight: status='publishing'
---     (lib/publishing/director-checklist.ts). Due: status IN
---     ('approved','scheduled') AND scheduledFor in the window.
---   Newsletter due: sentAt IS NULL AND scheduledFor in the window.
---     In-flight leftover: status='partially-sent' (lib/newsletter/send-newsletter.ts).
+--   SocialPost: status='publishing', or status='approved', or
+--     status='scheduled' with scheduledFor in the window. This matches the
+--     accepted owner-inspection predicate. approved does not require
+--     scheduledFor. Resting review-required / published are not flagged.
+--   Newsletter: status='partially-sent', or status='approved' with sentAt
+--     null. This matches the accepted owner-inspection predicate. approved
+--     unsent does not require scheduledFor. Resting review-required is not
+--     flagged merely because scheduledFor is due.
 --   YouTubePost due/in-flight: uploadStatus='scheduled' AND scheduledFor
 --     due or within 15 minutes (app/api/youtube/schedule-upload/route.ts).
 --     Candidate code does not clear scheduledFor after completion, so past
