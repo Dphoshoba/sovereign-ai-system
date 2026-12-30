@@ -18,6 +18,10 @@ import {
   guardShortsReupload,
 } from "../recovery/duplicate-guards"
 import {
+  isYoutubeUploadRetired,
+  YOUTUBE_RETIRED_ERROR,
+} from "../retirement"
+import {
   buildChannelClaimId,
   classifyProviderTimeoutAsAmbiguous,
   shouldBlockRetry,
@@ -428,6 +432,14 @@ export async function executeAuthorisedYoutubeUpload(input: {
     articleId: input.articleId,
     payloadId: input.youtubePostId,
   })
+
+  if (isYoutubeUploadRetired(input.post.uploadStatus)) {
+    return {
+      ok: false,
+      code: "retired",
+      reason: YOUTUBE_RETIRED_ERROR,
+    }
+  }
 
   const existingExternalId =
     input.kind === "long-form"

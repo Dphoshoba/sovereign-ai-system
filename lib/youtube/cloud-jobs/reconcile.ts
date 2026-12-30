@@ -21,6 +21,10 @@ import {
   channelIdForUploadJob,
   type YoutubeUploadJobKind,
 } from "./kinds"
+import {
+  isYoutubeUploadRetired,
+  YOUTUBE_RETIRED_ERROR,
+} from "../retirement"
 
 export type UploadAttemptReceipt = {
   jobId: string
@@ -72,6 +76,13 @@ export function reconcileInterruptedYoutubeUpload(input: {
   openClaim?: ChannelExecutionClaim | null
 }): ReconcileDecision {
   const channel = channelIdForUploadJob(input.kind)
+  if (isYoutubeUploadRetired(input.post.uploadStatus)) {
+    return {
+      action: "blocked",
+      reason: YOUTUBE_RETIRED_ERROR,
+      code: "retired",
+    }
+  }
   const dup =
     input.kind === "youtube-upload-long"
       ? guardLongFormReupload(input.post)

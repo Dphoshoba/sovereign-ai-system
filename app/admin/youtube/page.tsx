@@ -76,11 +76,13 @@ export default async function AdminYouTubePage() {
               </div>
 
               <div className="mt-4 flex flex-wrap items-center gap-3">
-                {post.uploadStatus !== "uploaded" && (
+                {post.uploadStatus !== "uploaded" && post.uploadStatus !== "retired" && (
                   <UploadButton youtubePostId={post.id} />
                 )}
 
-                <ScheduleUploadButton youtubePostId={post.id} />
+                {post.uploadStatus !== "retired" && (
+                  <ScheduleUploadButton youtubePostId={post.id} />
+                )}
 
                 <ActionButton
                   youtubePostId={post.id}

@@ -1,4 +1,5 @@
 import { dispatch, type Approval, type Ports } from "./approved-dispatch";
+import { isYoutubeUploadRetired } from "../retirement";
 import { permanentReservation } from "./reservation";
 import type { YoutubeWorkerJob, YoutubeWorkerStore } from "../worker/media-worker";
 // Use a dedicated PostgreSQL connection per pass. Never use pool.query across BEGIN/COMMIT.
@@ -108,13 +109,15 @@ export async function queuePass(h: Host) {
                 if (!current || current.postId !== postId)
                     return null;
                 const r = await q(`SELECT j.payload,p."youtubeVideoId",p."shortsVideoId",p."youtubeUrl",
-                    p."shortsVideoUrl",p."shortsUploadUrl" FROM "AiJob" j JOIN "YouTubePost" p ON p.id=$1
+                    p."shortsVideoUrl",p."shortsUploadUrl",p."uploadStatus" FROM "AiJob" j JOIN "YouTubePost" p ON p.id=$1
                     WHERE j.id=$2 AND j.status='running' AND j."claimedBy"=$3 AND j.type=$4
                     AND j.result IS NULL AND j."scheduledAt"<=$5 AND p."articleId"=$6
                     AND p."scheduledFor"=$7 FOR UPDATE`, [postId, id, owner, current.kind, stamp(), current.articleId, current.publishAt]);
                 const x = r.rows[0], data = json(x?.payload);
                 if (!x || data?.executor !== "EV-OPS-09" || data?.authorised !== true || data.articleId !== current.articleId ||
                     data.packageFingerprint !== current.packageFingerprint || data.youtubePostId !== postId)
+                    return null;
+                if (isYoutubeUploadRetired(typeof x.uploadStatus === "string" ? x.uploadStatus : null))
                     return null;
                 const prior = current.kind === "youtube-upload-long" ? [x.youtubeVideoId, x.youtubeUrl] :
                     [x.shortsVideoId, x.shortsVideoUrl, x.shortsUploadUrl];

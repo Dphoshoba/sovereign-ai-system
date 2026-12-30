@@ -14,6 +14,7 @@ import {
   guardShortsReupload,
   type YouTubeUploadIdentity,
 } from "../recovery/duplicate-guards"
+import { isYoutubeUploadRetired } from "../retirement"
 import { toVideosInsertStatusWithPublishAt } from "../publish-at-strategy"
 import {
   gateApprovedMediaFingerprint,
@@ -69,6 +70,7 @@ export type PublicationRecord = {
     | "scheduled_pending_public"
     | "confirmed_public"
     | "blocked_duplicate"
+    | "blocked_retired"
     | "not_started"
   videoId: string | null
 }
@@ -231,6 +233,21 @@ export async function dispatchPreviewYoutubeKind(input: {
     return emptyKindResult(input.kind, objectKey, {
       laptopPathRejected: true,
       cloudRelative: false,
+    })
+  }
+
+  if (isYoutubeUploadRetired(input.post.uploadStatus)) {
+    return emptyKindResult(input.kind, objectKey, {
+      cloudRelative: true,
+      publication: {
+        status: "blocked_retired",
+        videoId: null,
+      },
+      schedule: {
+        status: "not_scheduled",
+        approvedPublishAt: null,
+        requestedPublishAt: null,
+      },
     })
   }
 

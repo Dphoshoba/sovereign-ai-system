@@ -8,6 +8,7 @@ import type { Query } from "../cloud-executor/queue-pass"
 import { resolveBinding, type R11Environment } from "./credentials"
 import { R11_MAX_ADVANCE_MS } from "./executor"
 import { R11_REVIEW_TYPE, reviewRowId, verifyReviewRecord, type ReviewRecord } from "./review-store"
+import { isYoutubeUploadRetired } from "../retirement"
 
 /** Upload window opens this long before publishAt, leaving room for scheduler delay. */
 export const R11_UPLOAD_ADVANCE_MS = 6 * 60 * 60_000
@@ -30,8 +31,10 @@ export async function enqueueApprovedPackage(q: Query, environment: R11Environme
   await q("BEGIN ISOLATION LEVEL SERIALIZABLE", [])
   try {
     await q("SET LOCAL TIME ZONE 'UTC'", [])
-    const post = await q(`SELECT id FROM "YouTubePost" WHERE id=$1 AND "articleId"=$2 AND "scheduledFor"=$3 FOR UPDATE`, [a.postId, a.articleId, a.publishAt])
+    const post = await q(`SELECT id, "uploadStatus" FROM "YouTubePost" WHERE id=$1 AND "articleId"=$2 AND "scheduledFor"=$3 FOR UPDATE`, [a.postId, a.articleId, a.publishAt])
     if (post.rowCount !== 1) throw new Error("post_schedule_mismatch")
+    const uploadStatus = post.rows[0]?.uploadStatus
+    if (isYoutubeUploadRetired(typeof uploadStatus === "string" ? uploadStatus : null)) throw new Error("post_retired")
     await q(
       `INSERT INTO "AiJob"(id,type,status,payload,"scheduledAt","createdAt","updatedAt") VALUES ($1,$2,'approved',$3,$4,$4,$4)`,
       [reviewRowId(jobId), R11_REVIEW_TYPE, JSON.stringify(record), at],
@@ -44,7 +47,7 @@ export async function enqueueApprovedPackage(q: Query, environment: R11Environme
     return jobId
   } catch (error) {
     await q("ROLLBACK", [])
-    throw error instanceof Error && error.message === "post_schedule_mismatch" ? error : new Error("enqueue_rejected")
+    throw error instanceof Error && (error.message === "post_schedule_mismatch" || error.message === "post_retired") ? error : new Error("enqueue_rejected")
   }
 }
 
