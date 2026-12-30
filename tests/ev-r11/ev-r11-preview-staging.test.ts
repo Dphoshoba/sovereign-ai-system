@@ -7,7 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { R11_PREVIEW_BUCKET, R11_R2_ENDPOINT } from "../../lib/youtube/ev-r11/evidence"
 import { createTransferRequest, git, openTransfer, prepareReceiver, publishReply, R11_TRANSFER_ORIGIN, readReply, receiveTransfer, sealTransfer, transferStore } from "../../lib/youtube/ev-r11/fixture-transfer"
 import { R11_DIRECTOR_ID, type GitHubGet } from "../../lib/youtube/ev-r11/github-environment"
-import { checkStagingGate, R11_PROBE_PREFIX, R11_STAGING_BRANCH, R11_STAGING_DEADLINE, R11_STAGING_ENVIRONMENT, R11_STAGING_FORBIDDEN, removeWriteProbes, runStaging, stagingCredential, stagingPreflight } from "../../lib/youtube/ev-r11/preview-staging"
+import { checkStagingGate, R11_PROBE_PREFIX, R11_STAGING_BRANCH, R11_STAGING_DEADLINE, R11_STAGING_ENVIRONMENT, removeWriteProbes, runStaging, stagingCredential, stagingPreflight } from "../../lib/youtube/ev-r11/preview-staging"
 import { runPreviewVerification } from "../../lib/youtube/ev-r11/preview-verify"
 import { signRequest } from "../../lib/youtube/ev-r11/sigv4"
 import { FakePreview, previewEnv, WRITE } from "./fake-preview"
@@ -316,17 +316,13 @@ describe("EV-R11 isolated staging", () => {
     expect(r2.calls).toHaveLength(0)
   })
 
-  it("is manual, isolated and publishes only the public key", () => {
+  it("keeps the default-branch staging registration disabled and maps no credentials", () => {
     const w = readFileSync(path.join(repo, ".github/workflows/ev-r11-preview-staging.yml"), "utf8")
-    expect(w.match(/^ {2}[a-z_]+:/gm)?.slice(0, 2)).toEqual(["  workflow_dispatch:", "  contents:"])
+    expect(w).toContain("permissions: {}")
+    expect(w).toContain("if: ${{ false }}")
+    expect(w).toContain("Disabled on the default branch")
     expect(w).not.toMatch(/^\s*(push|pull_request|pull_request_target|schedule|workflow_run|repository_dispatch):/m)
-    expect(w).not.toMatch(/: write|continue-on-error|ev-r11-youtube-(preview|production)|ev-youtube-masters-prod|actions\/cache/)
-    expect(w.match(/environment: .*/g)).toEqual([`environment: ${R11_STAGING_ENVIRONMENT}`])
-    expect(w.indexOf("preview-staging.ts preflight")).toBeLessThan(w.indexOf("environment:"))
-    expect(w).toContain("needs: preflight")
-    expect(w.match(/\$\{\{ (secrets|vars)\.\w+ \}\}/g)).toEqual(["${{ secrets.EV_R11_R2_STAGING_ACCESS_KEY_ID }}", "${{ secrets.EV_R11_R2_STAGING_SECRET_ACCESS_KEY }}", "${{ vars.EV_R11_R2_STAGING_EXPIRES_AT }}"])
-    for (const name of R11_STAGING_FORBIDDEN) expect(w).toContain(`secrets.${name} != ''`)
-    expect(w.match(/path: .*/g)).toEqual(["path: ${{ runner.temp }}/ev-r11-transfer-request/request.json"])
+    expect(w).not.toMatch(/environment:|secrets\.|vars\.|ev-r11-youtube-|ev-youtube-masters|ev-preview-youtube/)
     const r = spawnSync(path.join(repo, "node_modules/.bin/tsx"), ["ops/ev-r11/preview-staging.ts", "stage"], { cwd: repo, encoding: "utf8", env: { PATH: process.env.PATH! } })
     expect(r.status).toBe(1)
     expect(r.stderr).toContain("host_rejected")

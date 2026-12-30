@@ -22,6 +22,7 @@ import {
 import {
   AUTHORISED_VERCEL_CONFIG,
   AUTHORISED_VERCEL_JSON_SHA256,
+  HISTORICAL_CRON_ONLY_VERCEL_JSON_BYTES,
   HISTORICAL_FAILED_BUILD_VERCEL_JSON_BYTES,
   HISTORICAL_FAILED_BUILD_VERCEL_JSON_SHA256,
   HISTORICAL_FAILED_BUILD_VERCEL_JSON_SIZE,
@@ -111,7 +112,7 @@ function sha256(bytes: Buffer): string {
 
 describe("EV-OPS-08E-R7 configuration provenance", () => {
   it("reproduces the historical bytes with the compact append serializer and keeps the approved digest", () => {
-    const reconstructed = reconstructCompactAppendNameVersion(authorisedVercelJson)
+    const reconstructed = reconstructCompactAppendNameVersion(HISTORICAL_CRON_ONLY_VERCEL_JSON_BYTES)
     expect(reconstructed).not.toBeNull()
     expect(sha256(reconstructed as Buffer)).toBe(HISTORICAL_FAILED_BUILD_VERCEL_JSON_SHA256)
     expect((reconstructed as Buffer).length).toBe(HISTORICAL_FAILED_BUILD_VERCEL_JSON_SIZE)

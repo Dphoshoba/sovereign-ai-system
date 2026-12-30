@@ -1,0 +1,17 @@
+# Disabled unattended staging registration. Live activation stays false.
+# A later Director GO is required before this workflow may map credentials.
+name: EV-R11 unattended staging (disabled)
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  disabled:
+    name: Disabled until a separate Director GO
+    if: ${{ false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 1
+    steps:
+      - run: exit 1

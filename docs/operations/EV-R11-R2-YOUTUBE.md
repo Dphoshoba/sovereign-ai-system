@@ -4,7 +4,7 @@
 | --- | --- |
 | Authority | Director — David George |
 | Programme | Echoes & Visions |
-| Decision | Preview GO for the verified scope accepted on 30 December 2026. Integration candidate prepared. Production remains HOLD. |
+| Decision | Preview GO for the verified scope accepted on 30 December 2026. Final integration candidate prepared. Production remains HOLD. |
 | Production activation | **HOLD / NO-GO** |
 | PR | [#38](https://github.com/Dphoshoba/sovereign-ai-system/pull/38) |
 | Base | EV-OPS-08K `9abff466` plus the EV-OPS-09 R7 executor candidate from `codex-ev-ops-09-r3-review` (`ae40ff5d`) |
@@ -461,6 +461,21 @@ The first genuine publication candidate is blocked. Historical Price of Purpose 
 Unattended media staging is designed and not activated. The verified transfer still needs an attending sender. A later design can keep the staging job free of Supabase credentials only if a separately authorised delivery path replaces that attendance. Credential creation is not authorised now.
 
 No merge, Production migration, deployment, credential creation, paid resource, live activation or live YouTube upload is authorised by this section.
+
+## 25. Final integration candidate (M45–M53 preparation)
+
+The Director accepted M33–M44 within their verified scope on 30 December 2026 and authorised preparatory work for M45–M53. Production activation remains **HOLD**. This section does not authorise a merge, migration, deployment, credential creation, paid resource, live activation or upload.
+
+The final candidate is branch `cursor/ev-r11-final-19ea`, started from PR #41 head `2a9c02a57c3ea6280022fde18a1ec9c26308a4b4`.
+
+- `vercel.json` is restored to the Production document on `main`: both existing crons and `ignoreCommand` `node scripts/vercel-ignore-build.mjs`. The authorised byte identity is SHA-256 `7f52e34c114b7d70586e3f7b297698e07566b80b2a999e58f7dd6a114f22f01f`, 253 bytes. The earlier cron-only bytes remain historical evidence only.
+- The default-branch Preview staging workflow is restored to the disabled registration stub. It maps no environment and no credentials. The reviewed staging workflow remains only on `cursor/ev-r11-preview-staging-19ea`.
+- The EV-OPS-08K authentication workflow remains disabled and fail-closed. The EV-R11 executor workflow remains `if: ${{ false }}`. `R11_LIVE_ACTIVATION` remains false for preview and production.
+- Unattended staging is implemented as `stageApprovedMasterUnattended`. It reads a private object with an executor-read source, refuses laptop paths, staging-write sources and publication-prohibited media, verifies SHA-256, writes once with a separate staging-write credential, retries a transient source read at most three times, and wipes the retrieved bytes afterwards. The entry point `ops/ev-r11/unattended-stage.ts` returns `activation_on_hold`. The workflow `.github/workflows/ev-r11-unattended-staging.yml` stays `if: ${{ false }}` and maps no credentials. Isolated tests use mocked providers. Preview storage was not contacted. Production unattended operation remains undemonstrated until Production provisioning.
+- Production database `kqptdgbttfuqkzxzbazw` was not inspected. No Production connection exists in this environment. Preview credentials were not used.
+- Historical Price of Purpose digests remain unverified. No independently readable master bytes, Director-signed manifest or approved `publishAt` were available. The Preview fixture and the TEST_ONLY object remain publication-prohibited.
+
+PR #38, PR #39 and PR #41 stay open and unmerged. PR #39 remains superseded by the disabled 08K workflow. Gate A is the integration and controlled deployment decision. Gates B and C remain separate.
 
 ## 13. Post-activation checklist
 

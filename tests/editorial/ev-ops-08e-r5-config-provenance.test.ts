@@ -201,6 +201,7 @@ describe("EV-OPS-08E-R5 configuration provenance", () => {
     const root = writeFixtureTree()
     writeCommittedIdentity(root)
     const reordered = `${JSON.stringify({
+      ignoreCommand: AUTHORISED_VERCEL_CONFIG.ignoreCommand,
       crons: [
         { schedule: "0 0 * * *", path: "/api/cron/run-pipeline" },
         { schedule: "*/15 * * * *", path: "/api/cron/publish-scheduled" },

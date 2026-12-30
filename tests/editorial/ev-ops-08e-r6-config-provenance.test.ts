@@ -154,7 +154,7 @@ describe("EV-OPS-08E-R6 configuration provenance", () => {
     expect(diagnostic.jsonParseSuccess).toBe(true)
     expect(diagnostic.semanticEquality).toBe(false)
     expect(diagnostic.addedPropertyPaths).toEqual(["name", "version"])
-    expect(diagnostic.removedPropertyPaths).toEqual([])
+    expect(diagnostic.removedPropertyPaths).toEqual(["ignoreCommand"])
     expect(diagnostic.modifiedPropertyPaths).toEqual([])
     expect(diagnostic.cronIntegrity.ok).toBe(true)
     expect(diagnostic.observedByteClass).toBe("HISTORICAL_FAILED_BUILD_BYTES")
@@ -318,7 +318,7 @@ describe("EV-OPS-08E-R6 configuration provenance", () => {
     expect(invalid.stderr).not.toContain("{not-json")
 
     const duplicateBytes = Buffer.from(
-      '{"crons":[{"path":"/api/cron/run-pipeline","schedule":"0 0 * * *"},{"path":"/api/cron/publish-scheduled","schedule":"*/15 * * * *"}],"crons":[{"path":"/api/cron/run-pipeline","schedule":"0 0 * * *"},{"path":"/api/cron/publish-scheduled","schedule":"*/15 * * * *"}]}\n',
+      '{"crons":[{"path":"/api/cron/run-pipeline","schedule":"0 0 * * *"},{"path":"/api/cron/publish-scheduled","schedule":"*/15 * * * *"}],"ignoreCommand":"node scripts/vercel-ignore-build.mjs","crons":[{"path":"/api/cron/run-pipeline","schedule":"0 0 * * *"},{"path":"/api/cron/publish-scheduled","schedule":"*/15 * * * *"}]}\n',
     )
     const scan = findDuplicateJsonPropertyPaths(duplicateBytes)
     expect(scan.ok).toBe(true)

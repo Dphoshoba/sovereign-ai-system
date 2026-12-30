@@ -50,6 +50,7 @@ jobs:
         run: |
           if node_modules/.bin/tsx ops/ev-r11/run-executor.ts production; then exit 1; fi
           if node_modules/.bin/tsx ops/ev-r11/stage-media.ts production none none; then exit 1; fi
+          if node_modules/.bin/tsx ops/ev-r11/unattended-stage.ts production; then exit 1; fi
 
   build:
     name: EV-R11 production build

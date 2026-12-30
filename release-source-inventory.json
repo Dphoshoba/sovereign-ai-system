@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "kind": "release-source-inventory",
-  "sourceDigest": "024a7e2217ca51268cc1c2bde28b8bb603d5099836d014d7376a5595fa28a2be",
-  "sourceFileCount": 2722,
+  "sourceDigest": "29a5ca1f7b3484f88a3f6263ff407f5d4f66dcb3ebc5bc8ab8ab8d33801040d2",
+  "sourceFileCount": 2723,
   "generatedArtifacts": [
     "src/lib/release/release-manifest.json",
     "release-source-inventory.json",
@@ -11785,6 +11785,11 @@
       "size": 1570
     },
     {
+      "path": "lib/youtube/ev-r11/unattended-staging.ts",
+      "sha256": "6bb70f9dbd43d0d39b4efe4926cc3b4e95934fd9d949e7d62f170fd4e6b9eb34",
+      "size": 4828
+    },
+    {
       "path": "lib/youtube/publish-at-strategy.ts",
       "sha256": "de4cf402661cac43bb1514597e20ae3d0629d168f9655b46e3a03f5075b56737",
       "size": 3691
@@ -13616,8 +13621,8 @@
     },
     {
       "path": "vercel.json",
-      "sha256": "aa42decb050d83c68e5df4a61b2b3ea84935b558c7f69a00d1487540429a4696",
-      "size": 194
+      "sha256": "7f52e34c114b7d70586e3f7b297698e07566b80b2a999e58f7dd6a114f22f01f",
+      "size": 253
     }
   ]
 }

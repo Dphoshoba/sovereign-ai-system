@@ -9,8 +9,16 @@ import { existsSync, readFileSync } from "node:fs"
 import path from "node:path"
 
 export const AUTHORISED_VERCEL_JSON_SHA256 =
+  "7f52e34c114b7d70586e3f7b297698e07566b80b2a999e58f7dd6a114f22f01f"
+export const AUTHORISED_VERCEL_JSON_SIZE = 253
+
+/** Cron-only bytes authorised before the Production ignoreCommand reconciliation. Historical evidence only. */
+export const HISTORICAL_CRON_ONLY_VERCEL_JSON_SHA256 =
   "aa42decb050d83c68e5df4a61b2b3ea84935b558c7f69a00d1487540429a4696"
-export const AUTHORISED_VERCEL_JSON_SIZE = 194
+export const HISTORICAL_CRON_ONLY_VERCEL_JSON_SIZE = 194
+export const HISTORICAL_CRON_ONLY_VERCEL_JSON_BYTES = Buffer.from(
+  '{\n  "crons": [\n    {\n      "path": "/api/cron/run-pipeline",\n      "schedule": "0 0 * * *"\n    },\n    {\n      "path": "/api/cron/publish-scheduled",\n      "schedule": "*/15 * * * *"\n    }\n  ]\n}\n',
+)
 
 /** Observed R4 and R5.2 Vercel build bytes. Exact representation required by the Preview exception. */
 export const HISTORICAL_FAILED_BUILD_VERCEL_JSON_SHA256 =
@@ -44,11 +52,14 @@ export const AUTHORISED_CRONS = [
   { path: "/api/cron/publish-scheduled", schedule: "*/15 * * * *" },
 ]
 
+export const AUTHORISED_IGNORE_COMMAND = "node scripts/vercel-ignore-build.mjs"
+
 export const AUTHORISED_VERCEL_CONFIG = {
   crons: AUTHORISED_CRONS.map((entry) => ({ path: entry.path, schedule: entry.schedule })),
+  ignoreCommand: AUTHORISED_IGNORE_COMMAND,
 }
 
-const ALLOWED_TOP_LEVEL = new Set(["crons"])
+const ALLOWED_TOP_LEVEL = new Set(["crons", "ignoreCommand"])
 const ALLOWED_CRON_KEYS = new Set(["path", "schedule"])
 
 export function sha256Bytes(bytes) {
@@ -562,6 +573,7 @@ export function validateAuthorisedVercelConfig(config) {
   for (const key of Object.keys(config)) {
     if (!ALLOWED_TOP_LEVEL.has(key)) issues.push(`UNEXPECTED_PROPERTY:${key}`)
   }
+  if (config.ignoreCommand !== AUTHORISED_IGNORE_COMMAND) issues.push("IGNORE_COMMAND_MISMATCH")
   if (!Array.isArray(config.crons)) issues.push("CRONS_MISSING")
   else {
     config.crons.forEach((entry, index) => {

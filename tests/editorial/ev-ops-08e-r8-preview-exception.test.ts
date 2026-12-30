@@ -27,6 +27,7 @@ import {
   AUTHORISED_PREVIEW_PROJECT_NAME,
   AUTHORISED_VERCEL_CONFIG,
   AUTHORISED_VERCEL_JSON_SHA256,
+  AUTHORISED_VERCEL_JSON_SIZE,
   HISTORICAL_FAILED_BUILD_VERCEL_JSON_BYTES,
   HISTORICAL_FAILED_BUILD_VERCEL_JSON_SHA256,
   OBSERVED_HOSTED_SOURCE_DIGEST,
@@ -104,7 +105,7 @@ function sha256(bytes: Buffer): string {
 describe("EV-OPS-08E-R8 Preview-only configuration exception", () => {
   it("keeps the clean checkout on the historical approved source identity", () => {
     expect(sha256(authorisedVercelJson)).toBe(AUTHORISED_VERCEL_JSON_SHA256)
-    expect(authorisedVercelJson.length).toBe(194)
+    expect(authorisedVercelJson.length).toBe(AUTHORISED_VERCEL_JSON_SIZE)
     expect(sha256(historicalVercelJson)).toBe(HISTORICAL_FAILED_BUILD_VERCEL_JSON_SHA256)
     expect(APPROVED_CHECKOUT_SOURCE_DIGEST).toBe(
       "e997e2b101423caaf5754c5ba2c5b853d3ba73d5ce6b96170113c4ecba7bd441",
