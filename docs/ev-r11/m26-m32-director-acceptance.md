@@ -1,5 +1,7 @@
 # EV-R11: M26 to M32 Director acceptance report
 
+**Superseded for the current Preview decision.** This file is kept as the history of the blocked state. The current acceptance record is [`m37-m38-director-acceptance.md`](./m37-m38-director-acceptance.md).
+
 Authority: David George, Director, Echoes & Visions
 Status authorised: connected Preview verification and Director Remediation Directive R2
 Recorded: 29 December 2026. All times are ACDT (Adelaide).

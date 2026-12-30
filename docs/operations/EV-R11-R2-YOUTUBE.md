@@ -4,7 +4,7 @@
 | --- | --- |
 | Authority | Director — David George |
 | Programme | Echoes & Visions |
-| Decision | Authorised for connected Preview verification (M26–M32) and Preview remediation R2 |
+| Decision | Connected Preview verification completed for the scope in `docs/ev-r11/m37-m38-director-acceptance.md`. Production remains HOLD. |
 | Production activation | **HOLD / NO-GO** |
 | PR | [#38](https://github.com/Dphoshoba/sovereign-ai-system/pull/38) |
 | Base | EV-OPS-08K `9abff466` plus the EV-OPS-09 R7 executor candidate from `codex-ev-ops-09-r3-review` (`ae40ff5d`) |
@@ -113,7 +113,7 @@ A separate Preview fixture was generated locally for connected rehearsal. Its SH
 | Independently recorded SHA-256 | `6101e9ae4b2e95c2c95f83c9a5e6577ec05a822df298a60ea2a78eaa74caea71` |
 | MP4 signature | PASS |
 | Fingerprint recorded before staging | Yes |
-| Staging | Blocked. See section 22 and `docs/ev-r11/m26-m32-director-acceptance.md`. |
+| Staging | Staged. See section 23 and `docs/ev-r11/m37-m38-director-acceptance.md`. |
 | Approved publication fingerprint | Not applicable |
 | Production bucket | Not used |
 
@@ -413,7 +413,19 @@ Staging:
 - Manual dispatch needs the disabled registration stub in [PR #40](https://github.com/Dphoshoba/sovereign-ai-system/pull/40) on `main`. Keep that stub disabled during later integration.
 - After success, delete the staging secrets and revoke the staging token.
 
-Preview remains NOT READY. Production remains **NO-GO / HOLD**.
+Section 23 records the later successful staging and connected verification. Production remains **NO-GO / HOLD**.
+
+## 23. Connected staging and final Preview verification (M36–M38)
+
+The current acceptance record is [`docs/ev-r11/m37-m38-director-acceptance.md`](../ev-r11/m37-m38-director-acceptance.md). Sections 21 and 22 remain the history of the earlier blocked runs.
+
+- VERIFIED: [staging run 52695060274](https://github.com/Dphoshoba/sovereign-ai-system/actions/runs/52695060274) on `d18a07b0` staged `youtube-masters/r11-preview-fixture/long.mp4` as a new object: 225894587 bytes, SHA-256 `6101e9ae4b2e95c2c95f83c9a5e6577ec05a822df298a60ea2a78eaa74caea71`. Probe cleanup removed 1 object. Publication remains prohibited.
+- VERIFIED: [verification run 52695684684](https://github.com/Dphoshoba/sovereign-ai-system/actions/runs/52695684684) retrieved that object with the read-only executor credential and matched the digest. A write was refused with 403. One HEAD on `ev-youtube-masters-prod` was refused with 403. Database grants, locking and concurrency passed. The Production database was not contacted.
+- SIMULATED: expiry enforcement, and Long and Shorts dispatch to a simulated upload. Live upload calls: 0.
+- VERIFIED: transfer ciphertext, the reply branch and Preview `video-masters` were cleaned up. One staging attempt and one verification run remain unused.
+- Director cleanup of the staging secrets and staging tokens is still required. Keep `EV-R11-Preview-Executor-RO-V2`.
+
+Preview is **READY** for that connected scope. Production remains **NO-GO / HOLD**. Do not merge this pull request without a separate Director decision.
 
 ## 13. Post-activation checklist
 
