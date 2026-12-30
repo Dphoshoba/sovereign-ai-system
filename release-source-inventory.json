@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "kind": "release-source-inventory",
-  "sourceDigest": "7bb64b594dfd9738ba37b14a13a6552c09bbee00dd7056b0c20630ae5cf36af5",
-  "sourceFileCount": 2671,
+  "sourceDigest": "f7a73339dfe670896646fbd0158bb215a9471671e6dd30b46cd5f7241f916867",
+  "sourceFileCount": 2698,
   "generatedArtifacts": [
     "src/lib/release/release-manifest.json",
     "release-source-inventory.json",
@@ -1646,8 +1646,8 @@
     },
     {
       "path": "app/api/ai/jobs/run/route.ts",
-      "sha256": "0498a1ecc2301ba82cbd21a65f7886b6742a170c4c9281cc4ad44822821bf4dc",
-      "size": 4637
+      "sha256": "b5165cb651310ca47a0139d8605edafa52d1a645dfa025b28024175c60657505",
+      "size": 4785
     },
     {
       "path": "app/api/ai/kernel/route.ts",
@@ -11350,9 +11350,49 @@
       "size": 1931
     },
     {
+      "path": "lib/youtube/cloud-executor/approved-dispatch.ts",
+      "sha256": "0317ea7e468d17ce5be31164d98255839d9c609ae5f75df0f9224d3dae58f598",
+      "size": 5560
+    },
+    {
       "path": "lib/youtube/cloud-executor/index.ts",
       "sha256": "5c382cd1afd0901e801f96120bec5a0b956bc51be9b9c8e85be08d70b316c9d0",
       "size": 310
+    },
+    {
+      "path": "lib/youtube/cloud-executor/isolated-runner.ts",
+      "sha256": "ea20697221f9b3ba36cb12bb2a6ebe67a2c3cbdb5dbc71d55deb83dd13ad9ae9",
+      "size": 2234
+    },
+    {
+      "path": "lib/youtube/cloud-executor/monitor.ts",
+      "sha256": "6726c7488b7c163706cfcb055e450fa5e7ab9c3b6e12d9c81ad3cb5519ccea4b",
+      "size": 2840
+    },
+    {
+      "path": "lib/youtube/cloud-executor/queue-pass.ts",
+      "sha256": "a305140828c1156223d04267da639857bcc387fcd175a16aa507f77a576d2da8",
+      "size": 8021
+    },
+    {
+      "path": "lib/youtube/cloud-executor/reservation.ts",
+      "sha256": "aef5bf182b4d6577bae73aec302a7cca66021d94f01a507a6c55bc60d3b95041",
+      "size": 1636
+    },
+    {
+      "path": "lib/youtube/cloud-executor/scheduled-provider.ts",
+      "sha256": "0277a62d3ed7cd107bdc00e42b56e50932b802b16e5f13d09b0f55a9d0d82617",
+      "size": 4706
+    },
+    {
+      "path": "lib/youtube/cloud-executor/signed-review.ts",
+      "sha256": "496633a9551afcdf2b421391186e19562dee936a1b55cd1acd9c65ee1adde3af",
+      "size": 2215
+    },
+    {
+      "path": "lib/youtube/cloud-executor/staged-reader.ts",
+      "sha256": "46553c3efe22bbd0957c6504b91292e87e9401122d08714bd292d53912fdab17",
+      "size": 2107
     },
     {
       "path": "lib/youtube/cloud-executor/unarmed-youtube-executor.ts",
@@ -11530,6 +11570,101 @@
       "size": 3532
     },
     {
+      "path": "lib/youtube/ev-r11/audit.ts",
+      "sha256": "2b72920f193f831cd970c6a9cbee399d1845a4345bf029707baaf2a58855dbf2",
+      "size": 3176
+    },
+    {
+      "path": "lib/youtube/ev-r11/credentials.ts",
+      "sha256": "91875e324735e9d75a1da0c8e8eca9393f570143cc8409d37be394e10ca2f377",
+      "size": 9560
+    },
+    {
+      "path": "lib/youtube/ev-r11/database-guard.ts",
+      "sha256": "8d703c99f317f3702b1755f51d1fa31e58c868e6522e6449f9b0781cd5096f4f",
+      "size": 3322
+    },
+    {
+      "path": "lib/youtube/ev-r11/enqueue.ts",
+      "sha256": "f703b9fca50654f5e2ea125e30cb194bb4613a4088352ef01e0da3693221a5d2",
+      "size": 3038
+    },
+    {
+      "path": "lib/youtube/ev-r11/evidence.ts",
+      "sha256": "6971b55bc09549d47c3c293b545f98535950175e26de5ca0f47c13730414e7de",
+      "size": 6882
+    },
+    {
+      "path": "lib/youtube/ev-r11/executor.ts",
+      "sha256": "48d1ade2af4fb0f744b83cf22fb1ce5b57c9dce3e2bdf400c3cefdf86dc9cca5",
+      "size": 9261
+    },
+    {
+      "path": "lib/youtube/ev-r11/fixture-transfer.ts",
+      "sha256": "dd66e29602590caec7b9c5773b8146b368d71db344292a47fe2dac7e463834fd",
+      "size": 13152
+    },
+    {
+      "path": "lib/youtube/ev-r11/github-environment.ts",
+      "sha256": "2d4d621017bb80ce07916b32f42f5973fb283368fc329daa0a3bbdb2e4bb5837",
+      "size": 4210
+    },
+    {
+      "path": "lib/youtube/ev-r11/host.ts",
+      "sha256": "c25f665d1a0888a7838dc51a0d92aa9ccfadf51eec2816a833eb2ea01b17b681",
+      "size": 3203
+    },
+    {
+      "path": "lib/youtube/ev-r11/integrity.ts",
+      "sha256": "f739b8e14d18a8d316e818c3fff60dcf5f661751fb70ee6074408d1a983b06d7",
+      "size": 5062
+    },
+    {
+      "path": "lib/youtube/ev-r11/preview-database.ts",
+      "sha256": "39385e0605e6db78594d8e1f2ba9382077e67d0c2a5a5baa2306bebb06483f8c",
+      "size": 8259
+    },
+    {
+      "path": "lib/youtube/ev-r11/preview-rehearsal.ts",
+      "sha256": "6706f91d65ca3cf087b15909017426206282d71139710fc65dbcb4a7a16af7d3",
+      "size": 17065
+    },
+    {
+      "path": "lib/youtube/ev-r11/preview-staging.ts",
+      "sha256": "21c462ab2087652c357c5918f8996efbe6da0a9beaa29ef4938cfcc5a939228f",
+      "size": 12560
+    },
+    {
+      "path": "lib/youtube/ev-r11/preview-verify.ts",
+      "sha256": "017a7c43e40086d7c1b1c5d291c4c3cd9834a528a1a911950b000b9f73c73a9a",
+      "size": 26867
+    },
+    {
+      "path": "lib/youtube/ev-r11/r2-storage.ts",
+      "sha256": "1dd36ada0198caacd402b6123eae55b6cd9f32065b8b20d67e0102fd669bd23a",
+      "size": 21236
+    },
+    {
+      "path": "lib/youtube/ev-r11/readonly-youtube.ts",
+      "sha256": "805adeeb4dbc6fca4ad2cf14a1a0bc1368de1b19857cfa5e207f7a7f8ed582fb",
+      "size": 9756
+    },
+    {
+      "path": "lib/youtube/ev-r11/review-store.ts",
+      "sha256": "aa266624bf878924b343eaa2527bb769a537b486b5f2456a07e87fd90f1fbf61",
+      "size": 2643
+    },
+    {
+      "path": "lib/youtube/ev-r11/sigv4.ts",
+      "sha256": "d6265931eb1eb44d7b2f8028b418a2df53571f7440a15fe1521ce07a0eeb1127",
+      "size": 4268
+    },
+    {
+      "path": "lib/youtube/ev-r11/storage-providers.ts",
+      "sha256": "c82fbd1eadec449125cdffbeeaf6f8e81c9f282bf6dc38b5ac67d36f4cfafbdf",
+      "size": 1570
+    },
+    {
       "path": "lib/youtube/publish-at-strategy.ts",
       "sha256": "de4cf402661cac43bb1514597e20ae3d0629d168f9655b46e3a03f5075b56737",
       "size": 3691
@@ -11571,8 +11706,8 @@
     },
     {
       "path": "lib/youtube/worker/media-worker.ts",
-      "sha256": "b75785d02f17e12c1da821e11e840d98b4c6813b77f5635d27c5e3464a771371",
-      "size": 21385
+      "sha256": "7d46e8661b460a0fce203109cad8ae8a302a75192720932e78efccb44c09cfaa",
+      "size": 21359
     },
     {
       "path": "middleware.ts",

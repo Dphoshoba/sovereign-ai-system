@@ -86,6 +86,8 @@ export async function POST(request: NextRequest) {
     const job = await prisma.aiJob.findFirst({
       where: {
         status: "queued",
+        // YouTube upload jobs belong to the dedicated YouTube executor.
+        type: { notIn: ["youtube-upload-long", "youtube-upload-shorts"] },
         scheduledAt: {
           lte: now,
         },

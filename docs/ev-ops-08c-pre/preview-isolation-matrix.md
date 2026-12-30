@@ -28,3 +28,7 @@
 1. Live Preview schema confirmation that `AiJob.claimedBy` / `claimedAt` are absent (READ ONLY) — not done this run.  
 2. GitHub Actions unit vitest workflow for this branch — **absent** (only `gamma-ci.yml` targets `gamma`).  
 3. Authorised Preview deploy — **not started**.
+
+## EV-R11 follow-on
+
+The Cloudflare R2 adapter and GitHub Actions YouTube executor are described in `docs/operations/EV-R11-R2-YOUTUBE.md`. The R11 test object is `TEST_ONLY` and prohibited from publication. The dedicated Preview fixture is `PREVIEW_TEST_ONLY` and also prohibited from publication. The decisions recorded above are unchanged.
