@@ -717,14 +717,23 @@ describe("article-grounded-v6 lifecycle", () => {
   });
 
   it("adds only the nullable audit columns relative to 547cb1b", () => {
+    // Bound this historical assertion to the original audit change.
+    // Later worker claims have their own schema and migration contract.
+    const auditCommit = execFileSync("git", [
+      "log", "--reverse", "--format=%H", "-S", "specificationVersion String?",
+      "547cb1b2abd6a3e7f94892d6aca9ca5c080c6f95..9abff4669d9bb8644ea72d8e4c22cf09166ade4c", "--", "prisma/schema.prisma",
+    ], { encoding: "utf8" }).trim().split(/\r?\n/)[0]
+    expect(auditCommit).toMatch(/^[a-f0-9]{40}$/)
+    const current = execFileSync("git", ["diff", "9abff4669d9bb8644ea72d8e4c22cf09166ade4c", "--", "prisma/schema.prisma", "prisma/migrations"], { encoding: "utf8" })
+    expect(current).toBe("")
     const schema = execFileSync(
       "git",
-      ["diff", "547cb1b2abd6a3e7f94892d6aca9ca5c080c6f95", "--", "prisma/schema.prisma"],
+      ["diff", "547cb1b2abd6a3e7f94892d6aca9ca5c080c6f95", auditCommit, "--", "prisma/schema.prisma"],
       { encoding: "utf8" },
     );
     const migrations = execFileSync(
       "git",
-      ["diff", "547cb1b2abd6a3e7f94892d6aca9ca5c080c6f95", "--", "prisma/migrations"],
+      ["diff", "547cb1b2abd6a3e7f94892d6aca9ca5c080c6f95", auditCommit, "--", "prisma/migrations"],
       { encoding: "utf8" },
     );
     const added = schema

@@ -39,6 +39,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# release configuration diagnostics are generated on fail-closed builds
+/release-config-diagnostic.json
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

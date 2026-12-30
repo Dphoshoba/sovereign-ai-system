@@ -1,6 +1,6 @@
 import { PrismaClient } from "@prisma/client"
 import { PrismaPg } from "@prisma/adapter-pg"
-import { databaseUrlForRuntime } from "./preview-postgres"
+import { consumedRuntimeDatabaseUrl } from "./preview-postgres"
 
 const globalForPrisma = globalThis as unknown as {
   prisma: PrismaClient | undefined
@@ -9,7 +9,7 @@ const globalForPrisma = globalThis as unknown as {
 // Keep the per-process pool small and recycle idle connections quickly so we
 // never exhaust the Supabase pooler's client limit (EMAXCONNSESSION).
 const adapter = new PrismaPg({
-  connectionString: databaseUrlForRuntime(process.env.DATABASE_URL)!,
+  connectionString: consumedRuntimeDatabaseUrl()!,
   max: 5,
   idleTimeoutMillis: 30_000,
   connectionTimeoutMillis: 10_000,

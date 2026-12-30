@@ -3,6 +3,7 @@ import {
   isThematicEditorialHeading,
 } from "./biblical-editorial-evidence-profile";
 import { isChromePassage, isOutlineOrIndexPassage } from "./evidence-chrome";
+import { isWebsiteInvitationPassage } from "../editorial/website-invitation";
 import { namedProductFeatures } from "./product-identity";
 
 export const CREATOR_TEMPLATE_CLAIMS = [
@@ -409,6 +410,7 @@ export function isScriptureTextualClaim(sentence: string): boolean {
 
 export function isExternallyVerifiableClaim(sentence: string): boolean {
   if (isChromePassage(sentence)) return false;
+  if (isWebsiteInvitationPassage(sentence)) return false;
   if (isHardAuthorialFraming(sentence)) return false;
   if (isThematicEditorialHeading(sentence)) return false;
   // Stewardship pastoral applications are not externally verifiable publisher facts.
@@ -630,6 +632,7 @@ export function extractArticleClaims(input: {
         const sentence = sentences[index] ?? "";
         if (sentence.length > 400) continue;
         if (isChromePassage(sentence)) continue;
+        if (isWebsiteInvitationPassage(sentence)) continue;
         if (isThematicEditorialHeading(sentence)) {
           continue;
         }

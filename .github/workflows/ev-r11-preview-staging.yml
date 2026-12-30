@@ -1,23 +1,138 @@
-# Disabled default-branch copy that only registers manual dispatch for
-# EV-R11 Preview staging. Dispatch cursor/ev-r11-preview-staging-19ea.
-# This copy maps no environment and no credentials.
+# EV-R11 Preview fixture staging. Manual dispatch by the Director only.
+# Uses the isolated staging environment and the Preview R2 bucket only.
 name: EV-R11 Preview staging
 
 on:
   workflow_dispatch:
     inputs:
       reviewed_revision:
-        description: "Select cursor/ev-r11-preview-staging-19ea and enter its full commit SHA"
+        description: "Full 40-character commit SHA of the reviewed staging branch"
         required: true
         type: string
 
-permissions: {}
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: ev-r11-preview-staging
+  cancel-in-progress: false
+
+env:
+  EV_R11_REVIEWED_REVISION: ${{ inputs.reviewed_revision }}
 
 jobs:
-  disabled:
-    name: Disabled on the default branch
-    if: ${{ false }}
+  preflight:
+    name: Check staging environment protection
     runs-on: ubuntu-24.04
-    timeout-minutes: 1
+    timeout-minutes: 10
     steps:
-      - run: exit 1
+      - name: Require a first manual run on the staging branch
+        run: |
+          if [ "$GITHUB_REPOSITORY" != "Dphoshoba/sovereign-ai-system" ] || [ "$GITHUB_REF" != "refs/heads/cursor/ev-r11-preview-staging-19ea" ]; then
+            echo '{"hold":"host_rejected"}'
+            exit 1
+          fi
+          if [ "$GITHUB_RUN_ATTEMPT" != "1" ]; then
+            echo '{"hold":"rerun_rejected"}'
+            exit 1
+          fi
+
+      - name: Refuse repository-level staging configuration
+        env:
+          REPOSITORY_LEVEL: ${{ secrets.EV_R11_R2_STAGING_ACCESS_KEY_ID != '' || secrets.EV_R11_R2_STAGING_SECRET_ACCESS_KEY != '' || secrets.EV_R11_R2_STAGING_EXPIRES_AT != '' || vars.EV_R11_R2_STAGING_ACCESS_KEY_ID != '' || vars.EV_R11_R2_STAGING_SECRET_ACCESS_KEY != '' || vars.EV_R11_R2_STAGING_EXPIRES_AT != '' }}
+        run: |
+          if [ "$REPOSITORY_LEVEL" != "false" ]; then
+            echo '{"hold":"staging_configuration_at_repository_level"}'
+            exit 1
+          fi
+          echo "EV_R11_FOREIGN_PRESENT=false" >> "$GITHUB_ENV"
+
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.x"
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      # Runs before any job references the environment, so GitHub cannot
+      # create an unprotected one.
+      - name: Inspect environment protection
+        env:
+          EV_R11_GITHUB_TOKEN: ${{ github.token }}
+        run: node_modules/.bin/tsx ops/ev-r11/preview-staging.ts preflight
+
+  stage:
+    name: Stage the Preview fixture
+    needs: preflight
+    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/cursor/ev-r11-preview-staging-19ea' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    environment: ev-r11-youtube-staging
+    steps:
+      - name: Confirm configuration presence by name
+        env:
+          HAS_ID: ${{ secrets.EV_R11_R2_STAGING_ACCESS_KEY_ID != '' }}
+          HAS_SECRET: ${{ secrets.EV_R11_R2_STAGING_SECRET_ACCESS_KEY != '' }}
+          HAS_EXPIRY: ${{ vars.EV_R11_R2_STAGING_EXPIRES_AT != '' }}
+          MISPLACED: ${{ secrets.EV_R11_R2_STAGING_EXPIRES_AT != '' || vars.EV_R11_R2_STAGING_ACCESS_KEY_ID != '' || vars.EV_R11_R2_STAGING_SECRET_ACCESS_KEY != '' }}
+          FOREIGN: ${{ secrets.EV_R11_R2_READ_ACCESS_KEY_ID != '' || secrets.EV_R11_R2_READ_SECRET_ACCESS_KEY != '' || secrets.EV_R11_R2_READ_EXPIRES_AT != '' || secrets.EV_R11_DATABASE_URL != '' || secrets.YOUTUBE_OAUTH_CLIENT_JSON != '' || secrets.YOUTUBE_TOKEN_JSON != '' || secrets.EV_R11_OPERATOR_DATABASE_URL != '' || secrets.DATABASE_URL != '' || secrets.EV_PREVIEW_DATABASE_URL != '' || secrets.EV_PREVIEW_SUPABASE_SERVICE_ROLE_KEY != '' || secrets.SUPABASE_SERVICE_ROLE_KEY != '' || vars.EV_R11_R2_READ_EXPIRES_AT != '' }}
+        run: |
+          echo "secret EV_R11_R2_STAGING_ACCESS_KEY_ID present=$HAS_ID"
+          echo "secret EV_R11_R2_STAGING_SECRET_ACCESS_KEY present=$HAS_SECRET"
+          echo "variable EV_R11_R2_STAGING_EXPIRES_AT present=$HAS_EXPIRY"
+          if [ "$FOREIGN" != "false" ]; then
+            echo '{"hold":"foreign_credential_in_staging"}'
+            exit 1
+          fi
+          if [ "$MISPLACED" != "false" ]; then
+            echo '{"hold":"staging_configuration_misplaced"}'
+            exit 1
+          fi
+          if [ "$HAS_ID" != "true" ] || [ "$HAS_SECRET" != "true" ] || [ "$HAS_EXPIRY" != "true" ]; then
+            echo '{"hold":"staging_configuration_missing"}'
+            exit 1
+          fi
+          echo "EV_R11_FOREIGN_PRESENT=false" >> "$GITHUB_ENV"
+
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.x"
+
+      - name: Install dependencies without credentials
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Create a one-time transfer key
+        run: node_modules/.bin/tsx ops/ev-r11/preview-staging.ts prepare
+
+      - name: Publish the public transfer key
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ev-r11-transfer-request
+          path: ${{ runner.temp }}/ev-r11-transfer-request/request.json
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Receive and stage the fixture
+        env:
+          EV_R11_GITHUB_TOKEN: ${{ github.token }}
+          EV_R11_R2_STAGING_ACCESS_KEY_ID: ${{ secrets.EV_R11_R2_STAGING_ACCESS_KEY_ID }}
+          EV_R11_R2_STAGING_SECRET_ACCESS_KEY: ${{ secrets.EV_R11_R2_STAGING_SECRET_ACCESS_KEY }}
+          EV_R11_R2_STAGING_EXPIRES_AT: ${{ vars.EV_R11_R2_STAGING_EXPIRES_AT }}
+        run: node_modules/.bin/tsx ops/ev-r11/preview-staging.ts stage
+
+      - name: Remove temporary key and media
+        if: always()
+        run: find "$RUNNER_TEMP" -maxdepth 1 -name 'ev-r11-*' -exec rm -rf {} +
