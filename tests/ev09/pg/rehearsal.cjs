@@ -45,7 +45,7 @@ async function main(){
     await db.query(`CREATE TABLE "AiJob"(id TEXT PRIMARY KEY,type TEXT,status TEXT,payload JSONB,result JSONB,
       "scheduledAt" TIMESTAMP(3),"claimedBy" TEXT,"claimedAt" TIMESTAMP(3),"createdAt" TIMESTAMP(3),"updatedAt" TIMESTAMP(3),"completedAt" TIMESTAMP(3));
       CREATE TABLE "YouTubePost"(id TEXT PRIMARY KEY,"articleId" TEXT,"scheduledFor" TIMESTAMP(3),"youtubeVideoId" TEXT,
-      "shortsVideoId" TEXT,"youtubeUrl" TEXT,"shortsVideoUrl" TEXT,"shortsUploadUrl" TEXT,"updatedAt" TIMESTAMP(3))`)
+      "shortsVideoId" TEXT,"youtubeUrl" TEXT,"shortsVideoUrl" TEXT,"shortsUploadUrl" TEXT,"uploadStatus" TEXT,"updatedAt" TIMESTAMP(3))`)
     const origin='https://127.0.0.1:'+server.address().port
     let sends=0,refreshes=0,mode,record
     const mock=async(url,opts)=>{

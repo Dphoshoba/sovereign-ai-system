@@ -105,7 +105,7 @@ async function main() {
       "scheduledAt" TIMESTAMP(3) NOT NULL DEFAULT now(),"startedAt" TIMESTAMP(3),"completedAt" TIMESTAMP(3),"claimedBy" TEXT,"claimedAt" TIMESTAMP(3),
       "createdAt" TIMESTAMP(3) NOT NULL DEFAULT now(),"updatedAt" TIMESTAMP(3) NOT NULL);
     CREATE TABLE "YouTubePost"(id TEXT PRIMARY KEY,"articleId" TEXT,"scheduledFor" TIMESTAMP(3),"youtubeVideoId" TEXT,"shortsVideoId" TEXT,"youtubeUrl" TEXT,
-      "shortsVideoUrl" TEXT,"shortsUploadUrl" TEXT,"updatedAt" TIMESTAMP(3) NOT NULL);
+      "shortsVideoUrl" TEXT,"shortsUploadUrl" TEXT,"uploadStatus" TEXT,"updatedAt" TIMESTAMP(3) NOT NULL);
     CREATE TABLE "OperationalEvent"(id TEXT PRIMARY KEY,type TEXT NOT NULL,source TEXT NOT NULL,title TEXT NOT NULL,message TEXT,severity TEXT NOT NULL DEFAULT 'info',
       status TEXT NOT NULL DEFAULT 'new',"entityType" TEXT,"entityId" TEXT,payload JSONB,"createdAt" TIMESTAMP(3) NOT NULL DEFAULT now(),"updatedAt" TIMESTAMP(3) NOT NULL);`)
   await assert.rejects(assertExecutorDatabase(q(admin)), /database_role_rejected/)
