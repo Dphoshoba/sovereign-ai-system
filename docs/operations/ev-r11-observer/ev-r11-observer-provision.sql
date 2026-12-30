@@ -71,6 +71,9 @@ ALTER ROLE ev_r11_observer SET default_transaction_read_only = on;
 ALTER ROLE ev_r11_observer SET statement_timeout = '15s';
 ALTER ROLE ev_r11_observer SET lock_timeout = '5s';
 ALTER ROLE ev_r11_observer SET idle_in_transaction_session_timeout = '15s';
+-- Production timestamp columns are timestamp without time zone storing UTC.
+-- Pin the observer session so a non-UTC client cannot shift due windows.
+ALTER ROLE ev_r11_observer SET timezone = 'UTC';
 
 -- -----------------------------------------------------------------------------
 -- 2. CONNECT and schema USAGE only
@@ -381,6 +384,7 @@ LANGUAGE plpgsql
 VOLATILE
 SECURITY INVOKER
 SET search_path = pg_catalog, public
+SET timezone = 'UTC'
 AS $func$
 DECLARE
   sql text;
@@ -576,9 +580,11 @@ BEGIN
              CAST(j."updatedAt" AS timestamp(3))
       FROM "AiJob" j
       WHERE j.status IN ('running', 'reserved', 'reconcile_required')
-         OR (j.status = 'queued' AND j."scheduledAt" <= (now() + interval '15 minutes'))
-         OR j."claimedBy" IS NOT NULL
-         OR j."claimedAt" IS NOT NULL
+         OR (j.status = 'queued' AND j."scheduledAt" <= ((now() AT TIME ZONE 'UTC') + interval '15 minutes'))
+         OR (
+           (j."claimedBy" IS NOT NULL OR j."claimedAt" IS NOT NULL)
+           AND j.status NOT IN ('completed', 'failed', 'revoked', 'cancelled', 'canceled')
+         )
     $aijob_claim$;
   ELSE
     -- Status-based evidence only. HOLD claim_columns is already in the
@@ -593,7 +599,7 @@ BEGIN
              CAST(j."updatedAt" AS timestamp(3))
       FROM "AiJob" j
       WHERE j.status IN ('running', 'reserved', 'reconcile_required')
-         OR (j.status = 'queued' AND j."scheduledAt" <= (now() + interval '15 minutes'))
+         OR (j.status = 'queued' AND j."scheduledAt" <= ((now() AT TIME ZONE 'UTC') + interval '15 minutes'))
     $aijob_status$;
   END IF;
 
@@ -620,7 +626,7 @@ BEGIN
     FROM "Article" a
     WHERE a.status IN ('approved', 'scheduled')
       AND a."scheduledFor" IS NOT NULL
-      AND a."scheduledFor" <= (now() + interval '15 minutes')
+      AND a."scheduledFor" <= ((now() AT TIME ZONE 'UTC') + interval '15 minutes')
   $article$;
 
   rel := to_regclass('public."AiScheduledOperation"');
@@ -648,7 +654,7 @@ BEGIN
            CAST(o."updatedAt" AS timestamp(3))
     FROM "AiScheduledOperation" o
     WHERE o.status = 'active'
-      AND o."nextRunAt" <= (now() + interval '15 minutes')
+      AND o."nextRunAt" <= ((now() AT TIME ZONE 'UTC') + interval '15 minutes')
   $sched$;
 
   rel := to_regclass('public."OperationalEvent"');
@@ -708,7 +714,7 @@ BEGIN
          OR (
            s.status = 'scheduled'
            AND s."scheduledFor" IS NOT NULL
-           AND s."scheduledFor" <= (now() + interval '15 minutes')
+           AND s."scheduledFor" <= ((now() AT TIME ZONE 'UTC') + interval '15 minutes')
          )
     $social$;
   END IF;
@@ -770,7 +776,7 @@ BEGIN
       FROM "YouTubePost" y
       WHERE y."uploadStatus" = 'scheduled'
         AND y."scheduledFor" IS NOT NULL
-        AND y."scheduledFor" <= (now() + interval '15 minutes')
+        AND y."scheduledFor" <= ((now() AT TIME ZONE 'UTC') + interval '15 minutes')
     $yt$;
   END IF;
 
@@ -798,7 +804,7 @@ BEGIN
       FROM "PublishingQueue" q
       WHERE q.status IN ('pending', 'scheduled')
         AND q."scheduledAt" IS NOT NULL
-        AND q."scheduledAt" <= (now() + interval '15 minutes')
+        AND q."scheduledAt" <= ((now() AT TIME ZONE 'UTC') + interval '15 minutes')
     $queue$;
   END IF;
 

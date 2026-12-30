@@ -91,7 +91,7 @@ Any of the following makes a Production cutover **unsafe**. These remain the evi
 | `AiJob.status = 'running'` | Job runner or executor holds the row. |
 | `AiJob.status = 'queued'` and `scheduledAt` due or within the next 15 minutes | Matches `app/api/ai/jobs/run/route.ts` (`queued`, `scheduledAt <= now`, youtube upload types excluded there) and the YouTube worker/executor queued claim (`scheduledAt <= now`). Future queued rows outside the window are not flagged. |
 | `AiJob.status IN ('reserved','reconcile_required')` | Executor reservation (`database-guard.ts`) / reconcile (`cloud-executor/queue-pass.ts`, `executor.ts`). |
-| `AiJob.claimedBy` or `claimedAt` not null | Live claim. Observable only when **both** columns exist and are selectable. Otherwise HOLD, not a clear. |
+| `AiJob.claimedBy` or `claimedAt` not null, and status not in `completed`, `failed`, `revoked`, `cancelled`, `canceled` | Live claim, matching the accepted owner inspection. A terminal status with leftover claim fields is not flagged. An unknown non-terminal status with a claim remains flagged. Observable only when **both** columns exist and are selectable. Otherwise HOLD, not a clear. |
 | `SocialPost.status = 'publishing'` | In-flight social send (`lib/publishing/director-checklist.ts`). |
 | `SocialPost.status = 'approved'`, or `status = 'scheduled'` with `scheduledFor` in the window | Matches the accepted owner-inspection predicate. `approved` is flagged even when `scheduledFor` is null or outside the window. The send path requires `approved` and does not read `scheduledFor`. Resting `review-required` / `published` are not flagged. |
 | `Newsletter.status = 'partially-sent'`, or `status = 'approved'` with `sentAt` null | Matches the accepted owner-inspection predicate. An approved unsent newsletter is flagged even when `scheduledFor` is null or outside the window. Resting `review-required` is not flagged merely because `scheduledFor` is due. `partially-sent` must not be resent from this review. |
@@ -138,6 +138,7 @@ Dedicated Production LOGIN role. Not `ev_r11_executor`. Not database owner. Not 
 | `statement_timeout` | `15s` |
 | `lock_timeout` | `5s` |
 | `idle_in_transaction_session_timeout` | `15s` |
+| `timezone` | `UTC` |
 | CONNECTION LIMIT | 2 |
 | Password | Director sets out of band. Not in this package. |
 
@@ -181,13 +182,13 @@ The following is read from the review SQL only. Nothing was executed.
 
 `CREATE ROLE ev_r11_observer LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS CONNECTION LIMIT 2;`
 
-`ALTER ROLE` sets `default_transaction_read_only = on`, `statement_timeout = '15s'`, `lock_timeout = '5s'`, `idle_in_transaction_session_timeout = '15s'`.
+`ALTER ROLE` sets `default_transaction_read_only = on`, `statement_timeout = '15s'`, `lock_timeout = '5s'`, `idle_in_transaction_session_timeout = '15s'`, and `timezone = 'UTC'`. Due-window predicates compare timestamp without time zone against `(now() AT TIME ZONE 'UTC') + interval '15 minutes'`, matching the accepted owner inspection. The function also sets `timezone = 'UTC'`. The review wrapper runs `SET LOCAL TIME ZONE 'UTC'`. A reported TimeZone other than UTC is HOLD. `timezone` is USERSET; the UTC comparison remains the predicate even if a session later changes the GUC.
 
 No `PASSWORD` clause. Residual: a later `ALTER ROLE … PASSWORD` is out of band and must never land in git, chat, logs, or argv.
 
 ### 7.2 Function ownership, SECURITY INVOKER, search_path
 
-`CREATE OR REPLACE FUNCTION public.ev_r11_observer_active_jobs() … LANGUAGE plpgsql VOLATILE SECURITY INVOKER SET search_path = pg_catalog, public`.
+`CREATE OR REPLACE FUNCTION public.ev_r11_observer_active_jobs() … LANGUAGE plpgsql VOLATILE SECURITY INVOKER SET search_path = pg_catalog, public SET timezone = 'UTC'`.
 
 | Property | From SQL text | Residual risk |
 | --- | --- | --- |
@@ -311,7 +312,7 @@ This matches `lib/youtube/ev-r11/github-environment.ts`: Director both starts an
 2. Build a URL. Do not paste it into chat. Suggested shape from existing Production observations: session pooler port **5432**, database **`postgres`**, **no query parameters**. Host class previously observed for Production: `aws-1-ap-southeast-2.pooler.supabase.com` (Preview used `aws-0-…`). Re-verify the host from the URL without printing it.
 3. Username must identify role `ev_r11_observer` and project `kqptdgbttfuqkzxzbazw`. **Reject** any URL containing `emmzoeeaznhpwevqprkn`. **Reject** Preview env `EV_PREVIEW_DATABASE_URL`.
 4. Store the URL only as environment secret `EV_R11_OBSERVER_DATABASE_URL` on `ev-r11-production-observer`.
-5. On use: pinned CA (`certs/supabase-root-2021.crt` / skill TLS path). `SET default_transaction_read_only = on` (or `BEGIN READ ONLY`) **before** queries. **Always `ROLLBACK`.** Never `COMMIT` application work.
+5. On use: pinned CA (`certs/supabase-root-2021.crt` / skill TLS path). `SET default_transaction_read_only = on` (or `BEGIN READ ONLY`) **before** queries. The wrapper pins `TimeZone` to UTC. **Always `ROLLBACK`.** Never `COMMIT` application work. Confirm the wrapper reports `timezone = UTC`.
 6. Confirm `current_user = ev_r11_observer` and run the verification query in the provision SQL, including `SELECT COUNT(*) FROM pg_locks` (must succeed; exception is HOLD), then the wrapper in `ev-r11-observer-active-jobs.sql`. Paste the section 6c owner-session booleans into that block; do not re-query `information_schema` for claim-column existence.
 
 ## 12. Gate B read-only schema assessment (not complete)
