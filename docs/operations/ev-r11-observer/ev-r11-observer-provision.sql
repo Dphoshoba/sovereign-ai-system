@@ -343,12 +343,18 @@ END $$;
 --
 -- RLS: for every table this function reads, if relrowsecurity then require a
 -- SELECT/ALL policy TO ev_r11_observer. PUBLIC-only policies are not enough.
--- Restrictive policies => HOLD. If RLS is off, visibility is by grant;
--- PUBLIC grants remain unobserved until provisioning.
+-- Restrictive SELECT/ALL policies HOLD only when they apply to ev_r11_observer
+-- or PUBLIC. A restrictive policy for another role does not force HOLD.
+-- If RLS is off, visibility is by grant; PUBLIC grants remain unobserved
+-- until provisioning.
 --
--- pg_locks: non-superuser visibility is privilege-filtered and unverified.
--- Always emit HOLD pg_locks_visibility_unverified. Best-effort lock unions
--- still run; empty lock arms are not proof of inactivity.
+-- pg_locks: readable by ordinary roles. Do not hardcode lock visibility as
+-- unverified. At runtime, SELECT from pg_locks as the invoker. If that
+-- SELECT fails, emit HOLD pg_locks_unreadable and skip lock unions. If it
+-- succeeds, evaluate advisory 357062661911 and FOR UPDATE row locks.
+-- Non-superuser cannot see other sessions' query text; that is acceptable
+-- when lock rows themselves are visible. Execution HOLD is a Director
+-- decision, not a permanent SQL row.
 --
 -- RETURN QUERY columns are timestamp(3). Optional publication tables are
 -- included only when present; if a table exists but a required column is
@@ -383,6 +389,7 @@ DECLARE
   has_observer_select boolean;
   has_restrictive boolean;
   hold_reason text;
+  locks_readable boolean := false;
 BEGIN
   sql := $empty$
     SELECT
@@ -400,16 +407,16 @@ BEGIN
     WHERE false
   $empty$;
 
-  -- Lock visibility is unverified for this non-superuser, NOBYPASSRLS role.
-  -- This HOLD row means the function cannot produce a cutover-clear.
-  sql := sql || $hold_locks$
-    UNION ALL
-    SELECT 'HOLD'::text, 'pg_locks_visibility_unverified'::text, 'UNKNOWN'::text,
-           'HOLD'::text,
-           'pg_locks is privilege-filtered; advisory 357062661911 and FOR UPDATE are HOLD until a privileged comparison'::text,
-           NULL::timestamp(3), NULL::timestamp(3), NULL::timestamp(3),
-           NULL::timestamp(3), NULL::timestamp(3), NULL::timestamp(3)
-  $hold_locks$;
+  -- pg_locks is readable by ordinary roles. HOLD only if this SELECT fails.
+  BEGIN
+    PERFORM 1 FROM pg_catalog.pg_locks LIMIT 1;
+    locks_readable := true;
+  EXCEPTION
+    WHEN insufficient_privilege THEN
+      locks_readable := false;
+    WHEN OTHERS THEN
+      locks_readable := false;
+  END;
 
   rel := to_regclass('public."AiJob"');
   IF rel IS NULL
@@ -514,14 +521,19 @@ BEGIN
         AND p.cmd IN ('SELECT', 'ALL')
         AND 'ev_r11_observer' = ANY (p.roles)
     ) INTO has_observer_select;
+    -- Restrictive HOLD only when the policy applies to ev_r11_observer or
+    -- PUBLIC. A restrictive policy for another role does not force HOLD.
     SELECT EXISTS (
       SELECT 1
-      FROM pg_policy pol
-      JOIN pg_class c2 ON c2.oid = pol.polrelid
-      JOIN pg_namespace n2 ON n2.oid = c2.relnamespace
-      WHERE n2.nspname = 'public'
-        AND c2.relname = r.relname
-        AND NOT pol.polpermissive
+      FROM pg_policies p
+      WHERE p.schemaname = 'public'
+        AND p.tablename = r.relname
+        AND p.permissive = 'RESTRICTIVE'
+        AND p.cmd IN ('SELECT', 'ALL')
+        AND (
+          'ev_r11_observer' = ANY (p.roles)
+          OR 'public' = ANY (p.roles)
+        )
     ) INTO has_restrictive;
     IF NOT has_observer_select THEN
       sql := sql || format($hold_rls$
@@ -544,7 +556,7 @@ BEGIN
                NULL::timestamp(3), NULL::timestamp(3), NULL::timestamp(3)
       $hold_rls_r$,
         'rls_restrictive_' || r.relname,
-        'restrictive RLS policy on ' || r.relname || ' can hide rows from ev_r11_observer'
+        'restrictive SELECT/ALL RLS policy on ' || r.relname || ' applies to ev_r11_observer or PUBLIC'
       );
     END IF;
   END LOOP;
@@ -787,32 +799,43 @@ BEGIN
     $queue$;
   END IF;
 
-  sql := sql || $locks$
-    UNION ALL
-    SELECT 'pg_locks_advisory'::text, NULL::text, 'R11_LOCK_ID'::text,
-           CASE WHEN l.granted THEN 'held' ELSE 'waiting' END, l.pid::text,
-           NULL::timestamp(3), NULL::timestamp(3), NULL::timestamp(3), NULL::timestamp(3),
-           NULL::timestamp(3), NULL::timestamp(3)
-    FROM pg_locks l
-    WHERE l.locktype = 'advisory'
-      AND l.objsubid = 1
-      AND ((l.classid::bigint << 32) + l.objid::bigint) = 357062661911::bigint
-    UNION ALL
-    SELECT 'pg_locks_row'::text, NULL::text, c.relname, l.mode, l.pid::text,
-           NULL::timestamp(3), NULL::timestamp(3), NULL::timestamp(3), NULL::timestamp(3),
-           NULL::timestamp(3), NULL::timestamp(3)
-    FROM pg_locks l
-    JOIN pg_class c ON c.oid = l.relation
-    JOIN pg_namespace n ON n.oid = c.relnamespace
-    WHERE n.nspname = 'public'
-      AND c.relname IN (
-        'Article', 'AiJob', 'SocialPost', 'YouTubePost', 'PublishingQueue', 'Newsletter'
-      )
-      AND l.mode IN (
-        'RowShareLock', 'RowExclusiveLock', 'ShareRowExclusiveLock',
-        'ExclusiveLock', 'AccessExclusiveLock'
-      )
-  $locks$;
+  IF NOT locks_readable THEN
+    sql := sql || $hold_locks$
+      UNION ALL
+      SELECT 'HOLD'::text, 'pg_locks_unreadable'::text, 'UNKNOWN'::text,
+             'HOLD'::text,
+             'SELECT from pg_locks failed for ev_r11_observer; advisory 357062661911 and FOR UPDATE not evaluated'::text,
+             NULL::timestamp(3), NULL::timestamp(3), NULL::timestamp(3),
+             NULL::timestamp(3), NULL::timestamp(3), NULL::timestamp(3)
+    $hold_locks$;
+  ELSE
+    sql := sql || $locks$
+      UNION ALL
+      SELECT 'pg_locks_advisory'::text, NULL::text, 'R11_LOCK_ID'::text,
+             CASE WHEN l.granted THEN 'held' ELSE 'waiting' END, l.pid::text,
+             NULL::timestamp(3), NULL::timestamp(3), NULL::timestamp(3), NULL::timestamp(3),
+             NULL::timestamp(3), NULL::timestamp(3)
+      FROM pg_locks l
+      WHERE l.locktype = 'advisory'
+        AND l.objsubid = 1
+        AND ((l.classid::bigint << 32) + l.objid::bigint) = 357062661911::bigint
+      UNION ALL
+      SELECT 'pg_locks_row'::text, NULL::text, c.relname, l.mode, l.pid::text,
+             NULL::timestamp(3), NULL::timestamp(3), NULL::timestamp(3), NULL::timestamp(3),
+             NULL::timestamp(3), NULL::timestamp(3)
+      FROM pg_locks l
+      JOIN pg_class c ON c.oid = l.relation
+      JOIN pg_namespace n ON n.oid = c.relnamespace
+      WHERE n.nspname = 'public'
+        AND c.relname IN (
+          'Article', 'AiJob', 'SocialPost', 'YouTubePost', 'PublishingQueue', 'Newsletter'
+        )
+        AND l.mode IN (
+          'RowShareLock', 'RowExclusiveLock', 'ShareRowExclusiveLock',
+          'ExclusiveLock', 'AccessExclusiveLock'
+        )
+    $locks$;
+  END IF;
 
   RETURN QUERY EXECUTE sql;
 END;
@@ -906,7 +929,11 @@ COMMIT;
 -- =============================================================================
 -- NOT EXECUTED by this agent. Connect as ev_r11_observer to
 -- kqptdgbttfuqkzxzbazw only. Always ROLLBACK.
--- Any RAISE is HOLD. The active-jobs wrapper never prints a deploy-clear.
+-- Any RAISE is HOLD. After later authorised verification the wrapper may
+-- return CLEAR only when hold_rows = 0 and evidence_rows = 0. Until that
+-- verification, operational procedure stays HOLD; the SQL does not hardcode
+-- an unconditional HOLD. Post-provision: SELECT from pg_locks must succeed
+-- as ev_r11_observer (see ev-r11-observer-active-jobs.sql).
 --
 -- Column-level SELECT grants do not imply has_table_privilege(..., 'SELECT').
 -- Verify granted columns with has_column_privilege. Expect true on granted
@@ -1033,6 +1060,11 @@ COMMIT;
 --          'public.ev_r11_observer_active_jobs()',
 --          'EXECUTE'
 --        ) AS public_execute_must_be_false;
+--
+-- -- Post-provision as ev_r11_observer: SELECT from pg_locks must succeed.
+-- -- Exception is HOLD. If it succeeds, the function evaluates advisory
+-- -- 357062661911 and FOR UPDATE. Query text of other sessions is not required.
+-- SELECT COUNT(*) AS pg_locks_select_ok FROM pg_locks;
 --
 -- -- Then run ev-r11-observer-active-jobs.sql wrapper (always ROLLBACK).
 -- -- Prove writes fail even if the session GUC is flipped (USERSET):

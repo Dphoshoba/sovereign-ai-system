@@ -2,7 +2,7 @@
 
 Authority: David George, Director
 Recorded: 30 December 2026, 19:29 ACDT.
-Revised: 30 December 2026, 19:50 ACDT (architecture approved in principle; execution HOLD).
+Revised: 30 December 2026, 19:52 ACDT (remove hardcoded HOLD; pg_locks SELECT check; scoped restrictive RLS).
 Candidate: `49d9095b1ace8e6ce35619d4f3a84b2b2b137327` on `cursor/ev-r11-final-19ea`.
 `main`: `7b81249cdc0e4b30766669c0818684415fc557d6`.
 PR [#42](https://github.com/Dphoshoba/sovereign-ai-system/pull/42): open **draft**, unmerged (`merged: false`). Head SHA reconfirmed `49d9095b1ace8e6ce35619d4f3a84b2b2b137327`. This package does not modify PR #42 or that branch.
@@ -25,14 +25,13 @@ Each later action keeps its own approval. Approval of this package is not approv
 
 ## What changed in this revision
 
-Relative to the 19:39 ACDT package:
+Relative to the 19:50 ACDT package (commit `4f59a282`):
 
-1. **Claim columns.** Missing, partial (only one of `claimedBy` / `claimedAt` present), or unreadable claim columns now emit a visible `source = 'HOLD'` row. The plain AiJob status arm is no longer a substitute that can return a clear. A function `RAISE` is HOLD; the review wrapper never prints a deploy-clear.
-2. **RLS.** The function must not report zero jobs because RLS hid rows. For every table it reads, if `relrowsecurity` is true, it requires a `SELECT`/`ALL` policy **to `ev_r11_observer`**. Missing policy or any restrictive policy → HOLD. RLS off → visibility is by grant. Review SQL does **not** `ENABLE` or `FORCE` RLS.
-3. **SQL-text verification.** Role attributes, function ownership, `SECURITY INVOKER`, `search_path`, `EXECUTE` grants, column grants, RLS policy conditions, and revoke order are documented from the SQL text only. No Production connection.
-4. **Coverage.** Publication mechanisms that cannot be observed with the proposed grants are marked **HOLD**, not clear. Includes `pg_locks` visibility for advisory lock `357062661911` and `FOR UPDATE`.
-5. **Cutover.** Bounded interval only: rechecked next `*/15`, observer query, unmeasured Vercel duration. Raise, HOLD, or non-zero evidence blocks cutover. No cron invoke. No Production cron pause in this package.
-6. **Director actions.** Minimum sequence, all still on hold: review exact SQL → approve SQL → create role → store secret → create environment → verify read-only → later Gate A resume.
+1. **No hardcoded HOLD.** `ev_r11_observer_active_jobs()` no longer always emits `pg_locks_visibility_unverified`. The wrapper no longer always emits `observer_gate HOLD/NOT_CLEAR`. After later authorised verification, the wrapper returns **CLEAR** only when `hold_rows = 0` and `evidence_rows = 0`. Execution HOLD remains a Director procedure until that verification — not a permanent SQL result.
+2. **pg_locks.** Ordinary roles can `SELECT` `pg_locks`. Post-provision check as `ev_r11_observer`: `SELECT COUNT(*) FROM pg_locks` must succeed. Failure → HOLD `pg_locks_unreadable` and lock arms are not evaluated. Success → advisory `357062661911` and `FOR UPDATE` rows are evaluated. Other sessions’ query text is not required.
+3. **Restrictive RLS.** HOLD only when a restrictive `SELECT`/`ALL` policy applies to `ev_r11_observer` or `PUBLIC`. A restrictive policy for another role does not force HOLD.
+4. **Fail-closed kept.** Missing, partial, or unreadable claim columns → HOLD. RLS on without an observer `SELECT`/`ALL` policy → HOLD. RAISE → HOLD. Evidence rows block. Zero function rows with no HOLD is the only future SQL clear. No ENABLE/FORCE RLS. No `BYPASSRLS`.
+5. **Cutover.** Safe interval can complete after verification when the wrapper is CLEAR, the rechecked `*/15` and unmeasured Vercel rule hold, and editor-auth plus daily pipeline are rechecked (or remain HOLD if those paths cannot be observed).
 
 ## 1. Publication job models (candidate `49d9095b`)
 
@@ -61,23 +60,25 @@ Scheduling path:
 
 ## 2. HOLD rules (cutover gate)
 
-These rules replace “zero rows from the function = safe to deploy”.
+These rules replace “zero rows from the function = safe to deploy”. Execution HOLD is a **Director decision**. The SQL does not hardcode an unconditional HOLD.
 
-| Result | Meaning | Cutover |
+| Result | Meaning | After later authorised verification |
 | --- | --- | --- |
-| Function `RAISE EXCEPTION` | Missing required grants, missing required tables/columns, or other execution failure | **HOLD** (never a clear) |
-| Any row with `source = 'HOLD'` | Claim columns, RLS, or lock-visibility unverified | **HOLD** |
-| Any other function row | Unsafe publication / lock evidence | **Block** (not clear) |
-| Wrapper `observer_gate` row | Dedicated status a reviewer can see | This package: always `HOLD` / `NOT_CLEAR` |
-| Zero job rows after a successful call | Table-backed predicates empty | **Not a cutover-clear** while HOLD rows exist, locks are unverified, or this decision remains execution HOLD |
+| Function `RAISE EXCEPTION` | Missing required grants, missing required tables/columns, `pg_locks` SELECT failure that is not caught, or other execution failure | **HOLD** (never a clear) |
+| Any function row with `source = 'HOLD'` | Claim columns missing/partial/unreadable; RLS on without observer SELECT/ALL; restrictive SELECT/ALL applying to observer or PUBLIC; `pg_locks` SELECT failed | **HOLD** |
+| Any other function row | Unsafe publication / lock evidence | **Block** (`observer_gate` = `UNSAFE`) |
+| Wrapper `observer_gate` | Dedicated status a reviewer can see | `CLEAR` only when `hold_rows = 0` and `evidence_rows = 0`; else `HOLD` or `UNSAFE` |
+| Zero function rows and no HOLD | Table-backed predicates empty and pg_locks SELECT succeeded | The **only** future SQL clear (`observer_gate` = `CLEAR`) |
+
+Until that later verification, **operational procedure stays HOLD**. A SQL `CLEAR` is not authority to cut over.
 
 **Claim columns (AiJob).** If `claimedBy` or `claimedAt` is missing, only one of the two is present, or either exists but is not `SELECT`-able by `ev_r11_observer`, the function appends a HOLD row (`id = 'claim_columns'`, `status = 'HOLD'`). It still lists `running` / `queued`-due / `reserved` / `reconcile_required` as evidence. That status listing is **not** a substitute that can return a clear. Nested `has_column_privilege` runs only after `pg_attribute` shows the named column exists (AND is not assumed to short-circuit; `has_column_privilege` raises if the column is absent).
 
 **RLS.** See §4.
 
-**Locks.** Non-superuser `pg_locks` is privilege-filtered. This package has not verified that `ev_r11_observer` can see other sessions’ advisory or row locks. The function therefore always emits HOLD `pg_locks_visibility_unverified`. Best-effort `pg_locks` unions still run; empty lock arms are not proof of inactivity.
+**Locks.** `pg_locks` is readable by ordinary roles. Post-provision, as `ev_r11_observer`: `SELECT COUNT(*) FROM pg_locks` must succeed. If it fails, the function/wrapper HOLDs (`pg_locks_unreadable`) and does not evaluate lock arms. If it succeeds, advisory `357062661911` and `FOR UPDATE` row locks are evaluated. A non-superuser still cannot see other sessions’ query text; that is acceptable when lock rows themselves are visible.
 
-**Review query.** Use only the wrapper in `ev-r11-observer-active-jobs.sql`. It always returns a dedicated `observer_gate` row. A raise, a HOLD row, or a non-zero evidence row blocks cutover. This package never emits a clear-to-deploy result.
+**Review query.** Use the wrapper in `ev-r11-observer-active-jobs.sql`, including the `pg_locks` SELECT. A raise, a HOLD row, or a non-zero evidence row blocks cutover. `observer_gate` = `CLEAR` is the only SQL clear, and only after later authorised verification.
 
 ## 3. Unsafe Production cutover states
 
@@ -96,8 +97,8 @@ Any of the following makes a Production cutover **unsafe**. These remain the evi
 | `PublishingQueue.status IN ('pending','scheduled')` and `scheduledAt` in the window | Queue row the publish transaction updates. Pending without `scheduledAt` is not flagged. |
 | `YouTubePost.uploadStatus = 'scheduled'` and `scheduledFor` due or within the next 15 minutes | Due scheduled upload (`app/api/youtube/schedule-upload/route.ts`). Candidate code does not clear `scheduledFor` after completion, so past `scheduledFor` with `uploadStatus = 'uploaded'` is **not** flagged (`src/lib/youtube/upload.local.ts`). Completed `shortsStatus`/`renderStatus` `rendered`/`uploaded` are **not** flagged. Resting `status = 'review-required'` is not flagged. |
 | Open `channel_execution_claim` without a later `channel_execution_outcome` for the same `entityId` | Channel claim in progress (`claim_in_progress`). No age cutoff. `payload.claimedAt` is not granted. |
-| Advisory lock key `357062661911` held or waiting (`locktype = advisory` AND `objsubid = 1`) | Bigint form of `pg_try_advisory_lock(357062661911)` (`R11_LOCK_ID` in `lib/youtube/ev-r11/executor.ts`). **Coverage HOLD** until `pg_locks` visibility is verified. |
-| `pg_locks` RowShare/Exclusive on `Article`, `AiJob`, `SocialPost`, `YouTubePost`, `Newsletter`, `PublishingQueue` | `FOR UPDATE` in flight. **Coverage HOLD** until `pg_locks` visibility is verified. |
+| Advisory lock key `357062661911` held or waiting (`locktype = advisory` AND `objsubid = 1`) | Bigint form of `pg_try_advisory_lock(357062661911)` (`R11_LOCK_ID` in `lib/youtube/ev-r11/executor.ts`). Evaluated when `SELECT` from `pg_locks` succeeds; otherwise HOLD `pg_locks_unreadable`. |
+| `pg_locks` RowShare/Exclusive on `Article`, `AiJob`, `SocialPost`, `YouTubePost`, `Newsletter`, `PublishingQueue` | `FOR UPDATE` in flight. Same `pg_locks` SELECT rule. |
 | `AiScheduledOperation.status = 'active'` and `nextRunAt` within 15 minutes | DB-scheduled op overlapping cutover. |
 
 Identity and schema-presence SELECTs in `ev-r11-observer-active-jobs.sql` are metadata, not the gate. If an optional publication table is absent, that arm is omitted (nothing to observe). If such a table **exists** but a granted column is not selectable, the function raises — **HOLD**, not a clear. A `RETURN QUERY` type mismatch would also raise — **HOLD**. Every arm casts to `timestamp(3)`.
@@ -114,8 +115,8 @@ For every table the function reads (`Article`, `AiJob`, `AiScheduledOperation`, 
 | --- | --- |
 | `relrowsecurity = false` | Visibility is by **GRANT**. PUBLIC grants remain **unobserved until provisioning**. No ENABLE/FORCE. |
 | `relrowsecurity = true` and no `SELECT`/`ALL` policy whose `roles` include `ev_r11_observer` | HOLD `rls_<table>` (PostgreSQL default-deny would otherwise return zero rows — a false clear). |
-| `relrowsecurity = true` and any `pg_policy.polpermissive = false` on that table | HOLD `rls_restrictive_<table>` (restrictive policies can hide rows even with `USING (true)`). |
-| `relrowsecurity = true` and a `SELECT`/`ALL` policy `TO ev_r11_observer` with `qual = 'true'` and no restrictive policy | Observer can see granted columns. Provision script creates `USING (true)` **only if RLS is already on**. |
+| `relrowsecurity = true` and a restrictive `SELECT`/`ALL` policy whose `roles` include `ev_r11_observer` or `public` | HOLD `rls_restrictive_<table>`. A restrictive policy for **another role** does not force HOLD. |
+| `relrowsecurity = true` and a `SELECT`/`ALL` policy `TO ev_r11_observer` with `qual = 'true'` and no observer/PUBLIC restrictive SELECT/ALL | Observer can see granted columns. Provision script creates `USING (true)` **only if RLS is already on**. |
 
 A `PUBLIC` policy is **not** accepted as the observer policy. Residual: a later `SECURITY DEFINER` change would reintroduce owner bypass risk; this SQL keeps `SECURITY INVOKER`.
 
@@ -206,7 +207,7 @@ Listed in §6. Required tables are granted unconditionally (they exist in tracke
 
 ### 7.5 RLS policy conditions
 
-`CREATE POLICY … FOR SELECT TO ev_r11_observer USING (true)` only inside `IF c.relrowsecurity`. No `ENABLE ROW LEVEL SECURITY`. No `FORCE ROW LEVEL SECURITY`. Policy names `ev_r11_observer_select_<relname>`. Residual: pre-existing restrictive policies are not dropped; the function HOLDs if any exist.
+`CREATE POLICY … FOR SELECT TO ev_r11_observer USING (true)` only inside `IF c.relrowsecurity`. No `ENABLE ROW LEVEL SECURITY`. No `FORCE ROW LEVEL SECURITY`. Policy names `ev_r11_observer_select_<relname>`. Residual: pre-existing restrictive policies are not dropped; the function HOLDs only when a restrictive `SELECT`/`ALL` applies to `ev_r11_observer` or `PUBLIC`.
 
 ### 7.6 Revoke order (`ev-r11-observer-revoke.sql`)
 
@@ -226,7 +227,7 @@ Reconfirmed on `49d9095b`. If a mechanism cannot be observed with the proposed g
 | Mechanism | Observable with proposed grants? | Gate |
 | --- | --- | --- |
 | Due / scheduled articles (`approved`/`scheduled` + `scheduledFor` in window) | Yes, if `Article` grants hold and RLS HOLD rule is satisfied | Evidence row, or HOLD on grant/RLS failure |
-| `Article` `FOR UPDATE` (`lockArticleForGovernance`) | Only via `pg_locks` | **HOLD** until lock visibility verified |
+| `Article` `FOR UPDATE` (`lockArticleForGovernance`) | Via `pg_locks` after post-provision `SELECT` succeeds | Evidence row, or HOLD `pg_locks_unreadable` if that SELECT fails |
 | AiJob `running` / `queued` due / `reserved` / `reconcile_required` | Yes (status columns) | Evidence row |
 | AiJob live `claimedBy` / `claimedAt` | Only if **both** columns exist and are selectable | **HOLD** if missing, partial, or unreadable — never a clear |
 | AiScheduledOperation due (`active` + `nextRunAt` in window) | Yes | Evidence row, or HOLD on grant/RLS |
@@ -235,10 +236,11 @@ Reconfirmed on `49d9095b`. If a mechanism cannot be observed with the proposed g
 | Newsletter sends (`partially-sent` / due unsent) | Same as SocialPost for `Newsletter` | Same |
 | Publishing queue due (`pending`/`scheduled` + `scheduledAt`) | Same for `PublishingQueue` | Same |
 | YouTube scheduled uploads (`uploadStatus = 'scheduled'` + `scheduledFor`) | Same for `YouTubePost`. Resting uploaded/rendered not flagged | Same |
-| YouTube `FOR UPDATE` on enqueue | Only via `pg_locks` | **HOLD** until lock visibility verified |
-| Advisory lock `357062661911` | Only via `pg_locks` (`locktype = advisory`, `objsubid = 1`) | **HOLD** until lock visibility verified |
-| Vercel `*/15` `publish-scheduled` and daily `run-pipeline` | Not a database object; observed by rechecking schedule + due rows | Interval rule in §10; do not invoke cron |
-| Editor-auth `POST /api/ai/jobs/run` | Can start `publish-scheduled` at any time; not frozen by this observer | Residual of the interval approach; not a freeze |
+| YouTube `FOR UPDATE` on enqueue | Via `pg_locks` after post-provision `SELECT` succeeds | Evidence row, or HOLD `pg_locks_unreadable` |
+| Advisory lock `357062661911` | Via `pg_locks` (`locktype = advisory`, `objsubid = 1`) after that SELECT succeeds | Evidence row, or HOLD `pg_locks_unreadable` |
+| Vercel `*/15` `publish-scheduled` | Observed by rechecking schedule + due Article/AiJob rows | Interval rule in §10; do not invoke cron |
+| Daily `0 0 * * *` `run-pipeline` | Not frozen. Recheck whether `00:00` UTC falls in the remaining window | **HOLD** if that path cannot be observed or falls inside the interval |
+| Editor-auth `POST /api/ai/jobs/run` | Observed only as queued/running `AiJob` and `FOR UPDATE` locks. A POST after the query is not frozen | Recheck observer immediately before start; **HOLD** if AiJob/lock arms cannot be observed |
 
 ## 9. Repo gaps (not invented)
 
@@ -249,25 +251,28 @@ Reconfirmed on `49d9095b`. If a mechanism cannot be observed with the proposed g
 | Tracked migrations do not create `claimedBy` / `claimedAt`. Candidate Prisma does. | Same as M46: do not migrate in this package. Absent or partial columns are HOLD, not a clear. |
 | No executed Production RLS in repo SQL. Proposed ENABLE RLS was not run. Executor RLS SQL is review-only in code. | Observer policies only if RLS is already on. Function HOLDs if RLS is on without an observer SELECT policy. |
 | `payload.claimedAt` for channel claims is not granted (JSON). | Open claims detected via `type` + `entityId` + missing outcome. |
-| `pg_locks` visibility for a non-superuser, non-BYPASSRLS role is unproven from SQL text. | Function always HOLD `pg_locks_visibility_unverified`. Best-effort lock unions still run. |
+| Other sessions’ `pg_stat_activity.query` is not visible to this role. | Acceptable. Lock rows themselves are used after `SELECT FROM pg_locks` succeeds. |
 | Database owner / pooler username for this new role is not in the repo (owner pattern is `postgres.kqptdgbttfuqkzxzbazw`). | Connection procedure requires username to identify `ev_r11_observer` and project `kqptdgbttfuqkzxzbazw`. |
 
 ## 10. Bounded cutover procedure (not executed; not authorised)
 
-Gate A merge and Production deploy remain unexecuted. Resume later, separately, only after observer verification **and** a new Director decision. This decision does not authorise that resume.
+Gate A merge and Production deploy remain unexecuted. Resume later, separately, only after observer verification **and** a new Director decision. This decision does not authorise that resume. Operational procedure stays HOLD until that later verification. The SQL can then return `CLEAR`; that is not by itself a cutover authorisation.
 
 This package **does not prevent new publication work from starting**. There is no freeze switch in the proposed grants. Pausing Production crons is a **separate Director approval that is not granted now** and is **not proposed** here. Do **not** invoke cron. Do **not** enable YouTube.
 
-The chosen alternative is a **verified safe interval**, all of which must hold at resume:
+The **verified safe interval** can complete after verification when **all** of the following hold at resume:
 
-1. **Recheck** the next `*/15 * * * *` UTC minute from live Vercel cron config. Do not reuse any snapshot in this document (including the obsolete 19:30 ACDT figure from the prior package). Also check whether `0 0 * * *` `run-pipeline` falls inside the remaining window.
-2. Run only the wrapper in `ev-r11-observer-active-jobs.sql` as `ev_r11_observer` (`BEGIN READ ONLY` … `ROLLBACK`). **A raise, a HOLD row, the wrapper `observer_gate` HOLD, or a non-zero evidence row blocks cutover.** Do not treat a raw `SELECT * FROM public.ev_r11_observer_active_jobs()` that happens to return zero job rows as a clear.
-3. **Unmeasured Vercel duration rule.** CI production-build for candidate `49d9095b` was **2 minutes 52 seconds** (`07:38:59Z`–`07:41:51Z`). That is a **lower bound only**. **Vercel Production duration is unmeasured.** Do not start unless remaining time until the rechecked next `*/15` is **greater than 10 minutes**. If a later measured Production deploy duration exceeds 7 minutes, raise this floor to `measured + 3 minutes` before the next cron.
-4. **Abort / rollback:** if the new Production deployment is not Ready by **T_cron − 3 minutes**, stop. If public aliases have not moved, leave the current Production pin. If aliases have moved, Director-approved rollback to the previously recorded Ready Production deployment (re-read at resume; historical preflight named GitHub deployment `8836980675` at `07a0faa0…` — re-verify, do not assume). Rollback does not undo database writes.
-5. **Finish:** deployment Ready, observer wrapper still without evidence rows **and** without new HOLDs beyond documented residual HOLDs that still block cutover, and the next `*/15` has not started. Then stop. Do not invoke cron.
-6. YouTube executor stays disabled. `R11_LIVE_ACTIVATION.production` stays false. Unattended staging stays off.
+1. **Recheck** the next `*/15 * * * *` UTC minute from live Vercel cron config. Do not reuse any snapshot in this document (including the obsolete 19:30 ACDT figure from the prior package).
+2. **Recheck editor-auth and daily pipeline, or remain HOLD** if those paths cannot be observed:
+   - Editor-auth `POST /api/ai/jobs/run` is observed only as queued/running `AiJob` (including `publish-scheduled`) and `FOR UPDATE` locks. A POST after the query is not frozen. Re-run the wrapper immediately before start. If claim columns, RLS, or `pg_locks` make those arms unobservable, remain **HOLD**.
+   - Daily `0 0 * * *` `run-pipeline` also calls `publishDueArticles`. If `00:00` UTC falls inside the remaining window, remain **HOLD** (or wait until the remaining window excludes it). Do not invoke that cron.
+3. Run the wrapper in `ev-r11-observer-active-jobs.sql` as `ev_r11_observer` (`BEGIN READ ONLY` … `ROLLBACK`), including the `pg_locks` SELECT. **A raise, a HOLD row, `observer_gate` ≠ `CLEAR`, or a non-zero evidence row blocks cutover.** `observer_gate` = `CLEAR` only when the function returned zero rows and no HOLD. Do not treat a raw function call as the gate.
+4. **Unmeasured Vercel duration rule.** CI production-build for candidate `49d9095b` was **2 minutes 52 seconds** (`07:38:59Z`–`07:41:51Z`). That is a **lower bound only**. **Vercel Production duration is unmeasured.** Do not start unless remaining time until the rechecked next `*/15` is **greater than 10 minutes**. If a later measured Production deploy duration exceeds 7 minutes, raise this floor to `measured + 3 minutes` before the next cron.
+5. **Abort / rollback:** if the new Production deployment is not Ready by **T_cron − 3 minutes**, stop. If public aliases have not moved, leave the current Production pin. If aliases have moved, Director-approved rollback to the previously recorded Ready Production deployment (re-read at resume; historical preflight named GitHub deployment `8836980675` at `07a0faa0…` — re-verify, do not assume). Rollback does not undo database writes.
+6. **Finish:** deployment Ready, wrapper still `CLEAR`, editor-auth/daily-pipeline recheck still satisfied, and the next `*/15` has not started. Then stop. Do not invoke cron.
+7. YouTube executor stays disabled. `R11_LIVE_ACTIVATION.production` stays false. Unattended staging stays off.
 
-Residual of the interval: editor-auth `POST /api/ai/jobs/run` and the daily pipeline can still start work. The interval does not freeze them.
+**Residual:** editor-auth job runs and the daily pipeline are **not frozen**. The interval must recheck those paths as in step 2 or remain HOLD.
 
 ## 11. GitHub environment (proposed, not created)
 
@@ -306,7 +311,7 @@ This matches `lib/youtube/ev-r11/github-environment.ts`: Director both starts an
 3. Username must identify role `ev_r11_observer` and project `kqptdgbttfuqkzxzbazw`. **Reject** any URL containing `emmzoeeaznhpwevqprkn`. **Reject** Preview env `EV_PREVIEW_DATABASE_URL`.
 4. Store the URL only as environment secret `EV_R11_OBSERVER_DATABASE_URL` on `ev-r11-production-observer`.
 5. On use: pinned CA (`certs/supabase-root-2021.crt` / skill TLS path). `SET default_transaction_read_only = on` (or `BEGIN READ ONLY`) **before** queries. **Always `ROLLBACK`.** Never `COMMIT` application work.
-6. Confirm `current_user = ev_r11_observer` and run the verification query in the provision SQL, then the wrapper in `ev-r11-observer-active-jobs.sql`. Paste the section 6c owner-session booleans into that block; do not re-query `information_schema` for claim-column existence.
+6. Confirm `current_user = ev_r11_observer` and run the verification query in the provision SQL, including `SELECT COUNT(*) FROM pg_locks` (must succeed; exception is HOLD), then the wrapper in `ev-r11-observer-active-jobs.sql`. Paste the section 6c owner-session booleans into that block; do not re-query `information_schema` for claim-column existence.
 
 ## 12. Gate B read-only schema assessment (not complete)
 
@@ -325,8 +330,8 @@ This is **not** Gate B completion. It does not inspect executor grants, `ev_r11_
 
 - PUBLIC grants unobserved until provisioning.
 - `default_transaction_read_only` is USERSET.
-- `pg_locks` filtered for this role; advisory and `FOR UPDATE` coverage is HOLD.
-- Interval is not a freeze (editor-auth job runner; daily pipeline).
+- Other sessions’ query text is not visible; lock rows are used after `pg_locks` SELECT succeeds.
+- Interval is not a freeze: editor-auth job runner and daily pipeline must be rechecked or the interval remains HOLD.
 - Channel claim age lives in ungranted `payload` JSON.
 - Production schema, RLS, and optional tables unobserved.
 - Default privileges could restore PUBLIC EXECUTE.
@@ -345,8 +350,8 @@ Execute in this order **only after independent review and a later explicit appro
 | 3 | **Create role** `ev_r11_observer` on `kqptdgbttfuqkzxzbazw` only; set password out of band | Not executed |
 | 4 | **Store secret** `EV_R11_OBSERVER_DATABASE_URL` as an environment secret | Not stored |
 | 5 | **Create environment** `ev-r11-production-observer` with the protection table in §11 | Not created |
-| 6 | **Verify read-only** using the provision SQL verification block and the active-jobs wrapper, then `ROLLBACK` | Not run |
-| 7 | **Later Gate A resume** — new decision; recheck next `*/15`; wrapper must not raise, must not HOLD for claim/RLS failures, must not show evidence rows; lock visibility still HOLD until a later SQL revision after privileged comparison | **Unexecuted.** PR #42 stays draft at `49d9095b`. |
+| 6 | **Verify read-only** using the provision SQL verification block (`has_column_privilege`; `SELECT COUNT(*) FROM pg_locks` must succeed) and the active-jobs wrapper, then `ROLLBACK` | Not run |
+| 7 | **Later Gate A resume** — new decision after verification. Safe interval may complete when: wrapper `observer_gate` = `CLEAR` (no HOLD rows, no evidence rows), rechecked next `*/15` and unmeasured Vercel rule hold, and editor-auth plus daily pipeline are rechecked (or remain HOLD if those paths cannot be observed). PR #42 stays draft at `49d9095b` until that resume. | **Unexecuted.** |
 
 Revoke path: `ev-r11-observer-revoke.sql` (drops function before the role), then delete the environment secret or the environment.
 
