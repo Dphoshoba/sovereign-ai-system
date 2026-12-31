@@ -4,6 +4,7 @@ Authority: David George, Director
 Recorded: 30 December 2026, 19:29 ACDT.
 Revised: 30 December 2026, 19:52 ACDT (remove hardcoded HOLD; pg_locks SELECT check; scoped restrictive RLS).
 Revised: 30 December 2026, 20:53 ACDT (align SocialPost and Newsletter predicates with the accepted owner inspection). PR #43 remains the reviewed baseline at `0c9ef3e9`. This revision is separately reviewable and is not executed.
+Revised: 30 December 2026, 21:40 ACDT (documentation only: align section 8 social and newsletter coverage with the corrected observer predicates, and record that the accepted Production inspection verified the claim columns and `AiJob_claimedBy_idx`). SQL files are unchanged. PR #44 remains the reviewed SQL baseline at `7029a7ec`. This revision is separately reviewable and is not executed.
 Candidate: `49d9095b1ace8e6ce35619d4f3a84b2b2b137327` on `cursor/ev-r11-final-19ea`.
 `main`: `7b81249cdc0e4b30766669c0818684415fc557d6`.
 PR [#42](https://github.com/Dphoshoba/sovereign-ai-system/pull/42): open **draft**, unmerged (`merged: false`). Head SHA reconfirmed `49d9095b1ace8e6ce35619d4f3a84b2b2b137327`. This package does not modify PR #42 or that branch.
@@ -234,8 +235,8 @@ Reconfirmed on `49d9095b`. If a mechanism cannot be observed with the proposed g
 | AiJob live `claimedBy` / `claimedAt` | Only if **both** columns exist and are selectable | **HOLD** if missing, partial, or unreadable — never a clear |
 | AiScheduledOperation due (`active` + `nextRunAt` in window) | Yes | Evidence row, or HOLD on grant/RLS |
 | Open channel claims (`channel_execution_claim` without later outcome, same `entityId`) | Yes via `type` + `entityId` + timestamps. `payload.claimedAt` not granted | Evidence row; residual: no claim age from JSON |
-| Social publishing (`publishing` / due `approved`/`scheduled`) | Yes if `SocialPost` exists and grants hold; omitted if table absent | Evidence, RAISE/HOLD if table exists without grants, or RLS HOLD |
-| Newsletter sends (`partially-sent` / due unsent) | Same as SocialPost for `Newsletter` | Same |
+| Social publishing (`publishing`; every `approved` row; `scheduled` with `scheduledFor` in the window) | Yes if `SocialPost` exists and grants hold; omitted if table absent. Matches section 3 and the corrected observer SQL. `approved` is flagged even when `scheduledFor` is null or outside the window. Resting `review-required` / `published` are not flagged. | Evidence, RAISE/HOLD if table exists without grants, or RLS HOLD |
+| Newsletter sends (`partially-sent`; every `approved` row with `sentAt` null) | Same as SocialPost for `Newsletter`. An approved unsent newsletter is flagged even when `scheduledFor` is null or outside the window. Resting `review-required` is not flagged merely because `scheduledFor` is due. `partially-sent` remains flagged and must not be resent. | Same |
 | Publishing queue due (`pending`/`scheduled` + `scheduledAt`) | Same for `PublishingQueue` | Same |
 | YouTube scheduled uploads (`uploadStatus = 'scheduled'` + `scheduledFor`) | Same for `YouTubePost`. Resting uploaded/rendered not flagged | Same |
 | YouTube `FOR UPDATE` on enqueue | Via `pg_locks` after post-provision `SELECT` succeeds | Evidence row, or HOLD `pg_locks_unreadable` |
@@ -248,9 +249,9 @@ Reconfirmed on `49d9095b`. If a mechanism cannot be observed with the proposed g
 
 | Gap | Handling |
 | --- | --- |
-| Production schema unobserved. `claimedBy`, `claimedAt`, `AiJob_claimedBy_idx` unknown on `kqptdgbttfuqkzxzbazw`. | Grant is conditional. Owner records presence via `pg_attribute` (section 6c). Function HOLDs unless both columns exist and are selectable. Observer verification must not re-decide existence from `information_schema`. |
+| Production claim columns verified. The Director-accepted inspection of `kqptdgbttfuqkzxzbazw` observed `AiJob.claimedBy`, `AiJob.claimedAt`, and `AiJob_claimedBy_idx`. | A claim-column migration is not required. The grant remains conditional so a partial pair is not granted. The function still HOLDs if either column is later missing, partial, or unreadable. Observer verification must not re-decide existence from `information_schema`. |
 | Tracked migrations do not `CREATE` `SocialPost`, `Newsletter`, `YouTubePost`, `PublishingQueue`. Prisma and publication code name them. | `IF to_regclass(...)` grants. Function includes those arms when the table exists. If the table exists without selectable granted columns, RAISE (HOLD). |
-| Tracked migrations do not create `claimedBy` / `claimedAt`. Candidate Prisma does. | Same as M46: do not migrate in this package. Absent or partial columns are HOLD, not a clear. |
+| Tracked migrations do not create `claimedBy` / `claimedAt`. Candidate Prisma does. The accepted Production inspection observed both columns and `AiJob_claimedBy_idx`. | Do not migrate in this package. A later absence or partial pair remains HOLD, not a clear. |
 | No executed Production RLS in repo SQL. Proposed ENABLE RLS was not run. Executor RLS SQL is review-only in code. | Observer policies only if RLS is already on. Function HOLDs if RLS is on without an observer SELECT policy. |
 | `payload.claimedAt` for channel claims is not granted (JSON). | Open claims detected via `type` + `entityId` + missing outcome. |
 | Other sessions’ `pg_stat_activity.query` is not visible to this role. | Acceptable. Lock rows themselves are used after `SELECT FROM pg_locks` succeeds. |
