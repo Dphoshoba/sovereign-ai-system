@@ -1,0 +1,20 @@
+{
+  "milestone": "EV-OPS-OAUTH-02",
+  "approvalId": null,
+  "approved": false,
+  "approvedBy": null,
+  "approvedAt": null,
+  "expiresAt": null,
+  "directorSignature": null,
+  "approvalDigest": null,
+  "title": "EV-OAUTH-02 private upload test",
+  "description": "Sample media for the Echoes & Visions operator demonstration.",
+  "privacyStatus": "private",
+  "publishAt": null,
+  "schedule": null,
+  "fileName": "EV-private-test.mp4",
+  "sha256": "364839f1fea5cfd1d8891e30d40b8e65ad180a2ab557ff4d8c1be98ecce249bd",
+  "intendedChannelTitle": "The Automation Architect",
+  "intendedChannelId": "UCmbd1bGgHpnV7RNXd6qG5hg",
+  "notes": "Unsigned template for dry-run only. Echoes & Visions remains the OAuth application name. The publishing destination is The Automation Architect (@AutomationArchitectLab), channel id UCmbd1bGgHpnV7RNXd6qG5hg. A later signed record must bind approvalId, expiresAt, intendedChannelId, media SHA-256, approvalDigest and directorSignature. The hash alone does not grant approval."
+}

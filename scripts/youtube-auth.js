@@ -7,12 +7,29 @@
 //   node scripts/youtube-auth.js --code <code> -> exchange a manually copied code
 //   node scripts/youtube-auth.js --no-open     -> print URL only (don't launch browser)
 //   node scripts/youtube-auth.js --verify      -> check saved token without re-consenting
+//   node scripts/youtube-auth.js --verify --expected-channel-title "The Automation Architect"
+//   node scripts/youtube-auth.js --verify --expected-channel-id UCmbd1bGgHpnV7RNXd6qG5hg
+//   node scripts/youtube-auth.js --verify --expected-channel-handle @AutomationArchitectLab
+// OAuth application name remains Echoes & Visions.
 
 const fs = require("fs")
 const path = require("path")
 const http = require("http")
 const { exec } = require("child_process")
 const { google } = require("googleapis")
+const {
+  missingRequiredScopes,
+  readChannelIdentity,
+  channelIdentityMismatches,
+} = require("./youtube-auth-identity")
+
+function argValue(flag) {
+  const index = process.argv.indexOf(flag)
+  if (index !== -1 && process.argv[index + 1] && !process.argv[index + 1].startsWith("--")) {
+    return process.argv[index + 1]
+  }
+  return null
+}
 
 const LOOPBACK_PORT = 53682
 
@@ -116,27 +133,56 @@ async function verifyToken() {
     })
 
     const channel = response.data.items?.[0]
+    const identity = readChannelIdentity(channel)
 
-    if (!channel) {
+    if (!identity || !identity.title) {
       throw new Error("No channel found for this account")
     }
 
-    console.log(`✓ YouTube channel connected: ${channel.snippet.title}`)
+    console.log(`✓ YouTube channel connected: ${identity.title}`)
+    if (identity.id) {
+      console.log(`✓ Channel id: ${identity.id}`)
+    } else {
+      console.error("✗ Channel id missing from channels.list response")
+      process.exit(1)
+    }
+    if (identity.customUrl) {
+      console.log(`✓ Channel custom URL: ${identity.customUrl}`)
+    }
+
+    const expectedTitle =
+      argValue("--expected-channel-title") || "The Automation Architect"
+    const expectedId =
+      argValue("--expected-channel-id") || "UCmbd1bGgHpnV7RNXd6qG5hg"
+    const expectedHandle =
+      argValue("--expected-channel-handle") || "@AutomationArchitectLab"
+    const mismatches = channelIdentityMismatches(identity, {
+      title: expectedTitle,
+      id: expectedId,
+      handle: expectedHandle,
+    })
+    if (mismatches.length > 0) {
+      console.error(
+        `✗ Channel identity mismatch (${mismatches.join(", ")}). Upload is blocked.`
+      )
+      process.exit(1)
+    }
+    console.log("✓ Channel identity matches the expected destination")
   } catch (error) {
     console.error(`✗ YouTube API call failed: ${error.message}`)
     console.error("\nToken is invalid. Run: node scripts/youtube-auth.js")
     process.exit(1)
   }
 
-  const grantedScopes = (oauth2Client.credentials.scope ?? tokens.scope ?? "")
-    .split(/\s+/)
-    .filter(Boolean)
+  const grantedScopeString = oauth2Client.credentials.scope ?? tokens.scope ?? ""
+  const missingScopes = missingRequiredScopes(grantedScopeString)
 
-  if (grantedScopes.includes("https://www.googleapis.com/auth/youtube.upload")) {
-    console.log("✓ Upload scope/token usable")
+  if (missingScopes.length === 0) {
+    console.log("✓ youtube.readonly granted")
+    console.log("✓ youtube.upload granted")
   } else {
     console.error(
-      `✗ Upload scope missing. Granted scopes: ${grantedScopes.join(" ") || "(none recorded)"}`
+      `✗ Required YouTube scopes missing: ${missingScopes.join(" ")}`
     )
     console.error("\nRun: node scripts/youtube-auth.js")
     process.exit(1)
