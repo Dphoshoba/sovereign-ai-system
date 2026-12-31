@@ -1,13 +1,13 @@
 import { PrismaClient } from "@prisma/client"
 import { PrismaPg } from "@prisma/adapter-pg"
-import { databaseUrlForRuntime } from "../src/lib/preview-postgres"
+import { consumedRuntimeDatabaseUrl } from "../src/lib/preview-postgres"
 
 const globalForPrisma = globalThis as unknown as {
   prisma: PrismaClient | undefined
 }
 
 const adapter = new PrismaPg({
-  connectionString: databaseUrlForRuntime(process.env.DATABASE_URL)!,
+  connectionString: consumedRuntimeDatabaseUrl()!,
 })
 
 export const prisma =

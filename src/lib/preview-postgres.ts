@@ -10,8 +10,10 @@ export const SUPABASE_ROOT_CA_RELATIVE_PATH = path.join(
   "supabase-root-2021.crt",
 )
 
-const PRODUCTION_SUPABASE_PROJECT_REF = "kqptdgbttfuqkzxzbazw"
-const APPROVED_PREVIEW_HOST = "aws-0-ap-southeast-2.pooler.supabase.com"
+export const PRODUCTION_SUPABASE_PROJECT_REF = "kqptdgbttfuqkzxzbazw"
+export const APPROVED_PREVIEW_PROJECT_REF = "emmzoeeaznhpwevqprkn"
+export const APPROVED_PREVIEW_HOST = "aws-0-ap-southeast-2.pooler.supabase.com"
+export const APPROVED_PREVIEW_HOST_CLASS = "approved-preview-session-pooler"
 const APPROVED_PREVIEW_PORT = "5432"
 const APPROVED_PREVIEW_DATABASE = "postgres"
 const APPROVED_PREVIEW_USERNAME = "postgres.emmzoeeaznhpwevqprkn"
@@ -107,4 +109,15 @@ export function previewDatabaseUrl(databaseUrl: string, cwd = process.cwd()) {
   url.searchParams.set("sslmode", "verify-full")
   url.searchParams.set("sslrootcert", caPath)
   return url.toString()
+}
+
+/**
+ * The connection string Prisma actually consumes after the Preview runtime guard.
+ * Identity evidence must be derived from this value, not from a separate env read.
+ */
+export function consumedRuntimeDatabaseUrl(
+  env: NodeJS.ProcessEnv = process.env,
+  cwd = process.cwd(),
+) {
+  return databaseUrlForRuntime(env.DATABASE_URL, env, cwd)
 }

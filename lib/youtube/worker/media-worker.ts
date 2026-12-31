@@ -205,16 +205,18 @@ export async function claimNextYoutubeWorkerJob(input: {
   const candidate = await input.store.aiJob.findFirst({
     where: {
       status: "queued",
-      type: { in: [...YOUTUBE_WORKER_JOB_TYPES] },
+      type: { in: ["youtube-health", "youtube-prepare"] },
       scheduledAt: { lte: now },
     },
     orderBy: { createdAt: "asc" },
   })
-  if (!candidate) return null
+  if (!candidate || !["youtube-health", "youtube-prepare"].includes(candidate.type)) return null
 
   const claimed = await input.store.aiJob.updateMany({
     where: {
       id: candidate.id,
+      type: candidate.type,
+      scheduledAt: { lte: now },
       status: "queued",
     },
     data: {
@@ -734,12 +736,7 @@ export async function runYoutubeWorkerOnce(input: {
         cwd,
       })
     } else {
-      result = {
-        ok: false,
-        code: "handler_requires_binding",
-        reason:
-          "Upload jobs require an injected binding + mock/live uploader via executeAuthorisedYoutubeUpload.",
-      }
+      throw new Error("handler_requires_binding")
     }
 
     await input.store.aiJob.update({

@@ -64,6 +64,7 @@ export type PublishedContentRevisionFailure = {
     | "revision_approval_invalid"
     | "fingerprint_mismatch"
     | "public_body_leak"
+    | "website_invitation"
     | "no_effective_change"
     | "revision_conflict"
     | "revision_failed";

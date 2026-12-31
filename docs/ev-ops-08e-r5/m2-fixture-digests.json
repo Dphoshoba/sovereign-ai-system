@@ -1,0 +1,224 @@
+{
+  "approved": "e997e2b101423caaf5754c5ba2c5b853d3ba73d5ce6b96170113c4ecba7bd441",
+  "observed": "1e498bc2e3156f4924c0c77ddf9cee03eb9df971962b85a1c6af7daef5bda265",
+  "tested": 27,
+  "observedMatches": [],
+  "rows": [
+    {
+      "name": "identical",
+      "digest": "e997e2b101423caaf5754c5ba2c5b853d3ba73d5ce6b96170113c4ecba7bd441",
+      "vercelSha256": "aa42decb050d83c68e5df4a61b2b3ea84935b558c7f69a00d1487540429a4696",
+      "size": 194,
+      "matchesObserved": false,
+      "matchesApproved": true
+    },
+    {
+      "name": "no_trailing_nl",
+      "digest": "e318df454093e2f83e922c167225123e83adeba0f9c8f5e61e5341bd8d554212",
+      "vercelSha256": "e2c02d95546aa6a536a9d3c5230a58ad752b012e9a20d9ea5f6d74f83c74ad46",
+      "size": 193,
+      "matchesObserved": false,
+      "matchesApproved": false
+    },
+    {
+      "name": "crlf",
+      "digest": "934d4656203915fcc00371f15b435b489fe663d9338f7c57055fe163f953d55c",
+      "vercelSha256": "5370beb634e5ff6a843f6f87e2f669b546a85a18c59125c4b23d2eb9fe93bf2e",
+      "size": 206,
+      "matchesObserved": false,
+      "matchesApproved": false
+    },
+    {
+      "name": "crlf_no_final",
+      "digest": "7a8165f14877afdc34ceed37e1f360f67267e5f28daca0ba1e353f9d0ffd0044",
+      "vercelSha256": "731660c54b7ddaf9d4b9d62a81c8d68337a8423a8295d52c1ed8b3ea1922dbd4",
+      "size": 204,
+      "matchesObserved": false,
+      "matchesApproved": false
+    },
+    {
+      "name": "compact",
+      "digest": "555c667eab736895aaddc68601f2e81d6f166846d10d753dd01f6beac70016bb",
+      "vercelSha256": "b37ef37673c9e0660eca98ef679d6b6ca5fcaa45fe73342761244f7f43377adc",
+      "size": 133,
+      "matchesObserved": false,
+      "matchesApproved": false
+    },
+    {
+      "name": "compact_nl",
+      "digest": "ef0a5522ed1f07d348aef99ad2bb28225687c99855e5a19b54e0fa2aae0b8612",
+      "vercelSha256": "985d912f3671dbaca8fabb1e431e8c2b404fc2df56561e42edfe310d46d0d5bf",
+      "size": 134,
+      "matchesObserved": false,
+      "matchesApproved": false
+    },
+    {
+      "name": "pretty2",
+      "digest": "e997e2b101423caaf5754c5ba2c5b853d3ba73d5ce6b96170113c4ecba7bd441",
+      "vercelSha256": "aa42decb050d83c68e5df4a61b2b3ea84935b558c7f69a00d1487540429a4696",
+      "size": 194,
+      "matchesObserved": false,
+      "matchesApproved": true
+    },
+    {
+      "name": "pretty2_no_nl",
+      "digest": "e318df454093e2f83e922c167225123e83adeba0f9c8f5e61e5341bd8d554212",
+      "vercelSha256": "e2c02d95546aa6a536a9d3c5230a58ad752b012e9a20d9ea5f6d74f83c74ad46",
+      "size": 193,
+      "matchesObserved": false,
+      "matchesApproved": false
+    },
+    {
+      "name": "pretty4",
+      "digest": "b3846da53a4d57d63af854405307d36fba1f210fa25ee3c291fa3bbda64a16a6",
+      "vercelSha256": "ae088f2b015db8aac4e0594a0496fa3f2763ef528ac8cf78fc0f3808458b3642",
+      "size": 238,
+      "matchesObserved": false,
+      "matchesApproved": false
+    },
+    {
+      "name": "pretty2_crlf",
+      "digest": "934d4656203915fcc00371f15b435b489fe663d9338f7c57055fe163f953d55c",
+      "vercelSha256": "5370beb634e5ff6a843f6f87e2f669b546a85a18c59125c4b23d2eb9fe93bf2e",
+      "size": 206,
+      "matchesObserved": false,
+      "matchesApproved": false
+    },
+    {
+      "name": "tabs",
+      "digest": "04aa061c337c09fc3527f78a7b9b3e580d02ce5e414215328480d29f067ca03c",
+      "vercelSha256": "078c7ce487a46f1e4bca08279f4ff094449d7b469293b27b57da5b6401ff4688",
+      "size": 172,
+      "matchesObserved": false,
+      "matchesApproved": false
+    },
+    {
+      "name": "sorted_pretty2",
+      "digest": "e997e2b101423caaf5754c5ba2c5b853d3ba73d5ce6b96170113c4ecba7bd441",
+      "vercelSha256": "aa42decb050d83c68e5df4a61b2b3ea84935b558c7f69a00d1487540429a4696",
+      "size": 194,
+      "matchesObserved": false,
+      "matchesApproved": true
+    },
+    {
+      "name": "utf8_bom",
+      "digest": "798bbe3efd1b5bd2312e92b3e731d7a6ce60f6273916b3b273c0e9e810aaf2fa",
+      "vercelSha256": "a000faff6d7e30a68ae7c728fad148031a86bfe613aef18900e165b12cb4641e",
+      "size": 197,
+      "matchesObserved": false,
+      "matchesApproved": false
+    },
+    {
+      "name": "schema_first",
+      "digest": "2bc92b667712b30ea14c73502afdc93406ba50c277beca1d67b2a3393d181862",
+      "vercelSha256": "c69b8d7f0cc2de3a64c5676ade48b405db1ad737921348e5836aeea64d08a2b3",
+      "size": 248,
+      "matchesObserved": false,
+      "matchesApproved": false
+    },
+    {
+      "name": "schema_last",
+      "digest": "92f4ae90ac3364d16fd9af85f53162075c903754be99a07dbc6db47cb42ced94",
+      "vercelSha256": "83a11aa4b44350f6dfe2a305a486b826bc16a7e4aef26e7378ad3acf00ec28f9",
+      "size": 248,
+      "matchesObserved": false,
+      "matchesApproved": false
+    },
+    {
+      "name": "reversed_crons",
+      "digest": "7b2eb256de410b055e70b54ffc47e4de63a73f59ad4d23731c539688bffb86c9",
+      "vercelSha256": "0d87d84bb16c12e5ef8b832b7da16fba7fad3f7d61bf032e8fd362400bead335",
+      "size": 194,
+      "matchesObserved": false,
+      "matchesApproved": false
+    },
+    {
+      "name": "swapped_keys",
+      "digest": "7d78affee78a4d66cc68d1b3b710cd23275eca45283901d39828d9d7e59f2201",
+      "vercelSha256": "f2f76d1885b457555cec4176e934560871c0264d230ba6a215ba3daf93b2d916",
+      "size": 194,
+      "matchesObserved": false,
+      "matchesApproved": false
+    },
+    {
+      "name": "extra_framework_nextjs",
+      "digest": "00ef4a44a7968613a7bc662bb0632801bd4c60c90d6ceee7b479078a3771aaf1",
+      "vercelSha256": "6264b8f4e2c0ef8f3a96a2bc3b6f45bccaf9cd6d954f4369ddffefb2083ee0a0",
+      "size": 219,
+      "matchesObserved": false,
+      "matchesApproved": false
+    },
+    {
+      "name": "extra_framework_None",
+      "digest": "95738d1ecd9f3449d86ee60cf0d634527ccd3f0650912ff3dcc10e89b202ba48",
+      "vercelSha256": "19d9a3483d0730d5cdffd56d86d37aca49cc9bd1d9916ffe8b0009d8a973b630",
+      "size": 215,
+      "matchesObserved": false,
+      "matchesApproved": false
+    },
+    {
+      "name": "extra_installCommand_npm install",
+      "digest": "e37158ba1c6a42d8830302eb2ce939dfdece44f31417dc9574134f88b2e34348",
+      "vercelSha256": "d63266d0278800930692b71e10a6103997e5314122ef5a121fd007f4059081eb",
+      "size": 229,
+      "matchesObserved": false,
+      "matchesApproved": false
+    },
+    {
+      "name": "extra_buildCommand_npm run build",
+      "digest": "b932b878118b721f0820ab1f65d768572e07b963ba4d3c15c0190b611d049039",
+      "vercelSha256": "e7c8b484613836cbe9d97e21f7e675d072bec389fbf7eb3938b4e143b7e0a83e",
+      "size": 229,
+      "matchesObserved": false,
+      "matchesApproved": false
+    },
+    {
+      "name": "extra_outputDirectory_.next",
+      "digest": "8845d7d34b96178dd0c5744c980eaf8520f45779db935129014db5294543c97a",
+      "vercelSha256": "bb657685c058d5d35141758020a8c13c0a1256289f655fb510730fc27840c0f0",
+      "size": 224,
+      "matchesObserved": false,
+      "matchesApproved": false
+    },
+    {
+      "name": "extra_ignoreCommand_None",
+      "digest": "ba3baf016c3ec252e6858ce4b228c62b61f242fdfc044ccdab9a98e42a7671ea",
+      "vercelSha256": "ddbad240026e76a6b4689967bfd5ba929c987d4c41dda3d4e8401be06cba4f91",
+      "size": 219,
+      "matchesObserved": false,
+      "matchesApproved": false
+    },
+    {
+      "name": "extra_regions_['iad1']",
+      "digest": "53282305b45401515cc2aa3820a18616fe3aad86bf08c35a7d3a4cc2861aec42",
+      "vercelSha256": "b5cd145c9d840f74fd144211e422c3deb322659ca9f1e142c14bec5007ded699",
+      "size": 225,
+      "matchesObserved": false,
+      "matchesApproved": false
+    },
+    {
+      "name": "empty_object",
+      "digest": "6deb09c37f109424cfee00519d16b53af39e74d461476df072904eaeff723e53",
+      "vercelSha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "size": 3,
+      "matchesObserved": false,
+      "matchesApproved": false
+    },
+    {
+      "name": "schema_and_crons",
+      "digest": "2bc92b667712b30ea14c73502afdc93406ba50c277beca1d67b2a3393d181862",
+      "vercelSha256": "c69b8d7f0cc2de3a64c5676ade48b405db1ad737921348e5836aeea64d08a2b3",
+      "size": 248,
+      "matchesObserved": false,
+      "matchesApproved": false
+    },
+    {
+      "name": "schedules_key",
+      "digest": "d40c4621063ee828faf0ab23417095a967d46c3e18b195ec377524d35510153e",
+      "vercelSha256": "ef316683b4950125f05b3203f231a4fa8f0f06739b8413f44eda1c6728a7c999",
+      "size": 198,
+      "matchesObserved": false,
+      "matchesApproved": false
+    }
+  ]
+}

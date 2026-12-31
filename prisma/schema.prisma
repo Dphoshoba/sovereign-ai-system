@@ -200,12 +200,17 @@ model AiJob {
   scheduledAt DateTime  @default(now())
   startedAt   DateTime?
   completedAt DateTime?
+  /// Worker id that owns a running claim (EV-OPS-08B). Nullable additive.
+  claimedBy   String?
+  /// When the running claim was taken (EV-OPS-08B). Nullable additive.
+  claimedAt   DateTime?
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
 
   @@index([status])
   @@index([type])
   @@index([scheduledAt])
+  @@index([claimedBy])
 }
 
 model ClientProfile {

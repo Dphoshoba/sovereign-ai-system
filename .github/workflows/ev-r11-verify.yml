@@ -1,0 +1,89 @@
+# EV-R11 offline verification. No secrets, no deployment, no live providers.
+name: EV-R11 verification
+
+on:
+  pull_request:
+    paths:
+      - lib/youtube/ev-r11/**
+      - lib/youtube/cloud-executor/**
+      - ops/ev-r11/**
+      - tests/ev-r11/**
+      - .github/workflows/ev-r11-*.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ev-r11-verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rehearsal:
+    name: EV-R11 tests and rehearsal
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.x"
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm ci --prefix tests/ev09/pg --ignore-scripts --no-audit --no-fund
+      - run: node_modules/.bin/prisma generate
+      - name: Release manifest
+        run: node scripts/generate-release-manifest.mjs --require-committed-match
+      - name: Lint EV-R11
+        run: node_modules/.bin/eslint lib/youtube/ev-r11 ops/ev-r11 tests/ev-r11 app/api/ai/jobs/run/route.ts lib/youtube/cloud-executor/signed-review.ts
+      - name: EV-R11 unit tests
+        run: node_modules/.bin/vitest run tests/ev-r11
+      - name: EV-R11 PostgreSQL rehearsal
+        run: bash tests/ev-r11/run-rehearsal.sh
+      - name: EV-OPS-09 executor regression
+        run: |
+          node_modules/.bin/tsc --strict --skipLibCheck --target es2022 --module commonjs --esModuleInterop --outDir build lib/youtube/cloud-executor/approved-dispatch.ts tests/ev09/*.ts
+          node --test build/tests/ev09/*.js
+          bash tests/ev09/pg/run.sh
+      - name: Live entry points stay on hold
+        run: |
+          if node_modules/.bin/tsx ops/ev-r11/run-executor.ts production; then exit 1; fi
+          if node_modules/.bin/tsx ops/ev-r11/stage-media.ts production none none; then exit 1; fi
+          if node_modules/.bin/tsx ops/ev-r11/unattended-stage.ts production; then exit 1; fi
+
+  build:
+    name: EV-R11 production build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: fixture
+          POSTGRES_PASSWORD: fixture
+          POSTGRES_DB: unused
+        ports:
+          - 127.0.0.1:55432:5432
+        options: >-
+          --health-cmd "pg_isready -U fixture -d unused"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: offline-build-placeholder
+      DATABASE_URL: postgresql://fixture:fixture@127.0.0.1:55432/unused
+      NEXT_PUBLIC_APP_URL: http://127.0.0.1:3100
+      SUPABASE_SERVICE_ROLE_KEY: offline-build-placeholder
+      BASE_URL: http://127.0.0.1:3100
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.x"
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run governance:executive-data
+      - run: npm run build
+      - run: git diff --exit-code -- lib app src scripts .github vercel.json release-source-inventory.json
