@@ -43,14 +43,23 @@
 --     scheduledAt <= now, then writes status='running'. Executor/worker
 --     claim queued youtube types the same way with scheduledAt <= now.
 --     Also flag status IN ('running','reserved','reconcile_required')
---     and live claimedBy/claimedAt when those columns exist AND are
---     selectable. Do not flag queued rows with scheduledAt after the
---     15-minute window.
---   SocialPost in-flight: status='publishing'
---     (lib/publishing/director-checklist.ts). Due: status IN
---     ('approved','scheduled') AND scheduledFor in the window.
---   Newsletter due: sentAt IS NULL AND scheduledFor in the window.
---     In-flight leftover: status='partially-sent' (lib/newsletter/send-newsletter.ts).
+--     and a live claim: claimedBy or claimedAt set, except terminal
+--     statuses completed, failed, revoked, cancelled, canceled.
+--     This matches the accepted owner inspection. An unknown
+--     non-terminal status with a claim remains flagged. Claim columns
+--     must exist AND be selectable. Do not flag queued rows with
+--     scheduledAt after the 15-minute window.
+--   Timestamp windows compare timestamp without time zone against
+--     (now() AT TIME ZONE 'UTC') + 15 minutes, matching the accepted
+--     inspection. Role, function, and this wrapper pin TimeZone to UTC.
+--   SocialPost: status='publishing', or status='approved', or
+--     status='scheduled' with scheduledFor in the window. This matches the
+--     accepted owner-inspection predicate. approved does not require
+--     scheduledFor. Resting review-required / published are not flagged.
+--   Newsletter: status='partially-sent', or status='approved' with sentAt
+--     null. This matches the accepted owner-inspection predicate. approved
+--     unsent does not require scheduledFor. Resting review-required is not
+--     flagged merely because scheduledFor is due.
 --   YouTubePost due/in-flight: uploadStatus='scheduled' AND scheduledFor
 --     due or within 15 minutes (app/api/youtube/schedule-upload/route.ts).
 --     Candidate code does not clear scheduledFor after completion, so past
@@ -70,15 +79,18 @@
 -- =============================================================================
 
 BEGIN READ ONLY;
+-- Pin this review transaction even if a client overrode the role default.
+SET LOCAL TIME ZONE 'UTC';
 
 -- Identity. Do not continue if current_user is not ev_r11_observer or if
--- transaction_read_only is not on.
+-- transaction_read_only is not on. TimeZone other than UTC is HOLD.
 SELECT
   current_user AS current_user,
   session_user AS session_user,
   current_database() AS current_database,
   current_setting('transaction_read_only') AS transaction_read_only,
   current_setting('statement_timeout') AS statement_timeout,
+  current_setting('TimeZone') AS timezone,
   now() AT TIME ZONE 'UTC' AS now_utc;
 
 -- Function catalog (SQL-text expectations): prosecdef false, owner is not
