@@ -43,7 +43,7 @@ for (const mode of ["long", "shorts", "crash", "prior", "late", "revoke", "colli
         db.exec(`CREATE TABLE AiJob(id TEXT PRIMARY KEY,type TEXT,status TEXT,payload TEXT,result TEXT,
       scheduledAt TEXT,claimedBy TEXT,claimedAt TEXT,createdAt TEXT,updatedAt TEXT,completedAt TEXT);
       CREATE TABLE YouTubePost(id TEXT PRIMARY KEY,articleId TEXT,scheduledFor TEXT,youtubeVideoId TEXT,
-      shortsVideoId TEXT,youtubeUrl TEXT,shortsVideoUrl TEXT,shortsUploadUrl TEXT,updatedAt TEXT)`);
+      shortsVideoId TEXT,youtubeUrl TEXT,shortsVideoUrl TEXT,shortsUploadUrl TEXT,uploadStatus TEXT,updatedAt TEXT)`);
         let clock = Date.parse("2030-01-01T10:00:00Z"), calls = 0, reviews = 0;
         const a: Approved = { kind: mode === "shorts" || mode === "cross-kind" ? "youtube-upload-shorts" : "youtube-upload-long", postId: "p",
             jobId: "j", articleId: "article", packageFingerprint: "fp", channelId, objectKey: mode === "shorts" ? key.replace("long","shorts") : key,

@@ -1,6 +1,10 @@
 import { NextRequest, NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
 import { requireEditorAuth } from "../../../../lib/publishing/require-editor-auth"
+import {
+  isYoutubeUploadRetired,
+  YOUTUBE_RETIRED_ERROR,
+} from "@/lib/youtube/retirement"
 
 function getNextBestPublishTime() {
   const now = new Date()
@@ -36,6 +40,25 @@ export async function POST(req: NextRequest) {
         {
           status: 400,
         }
+      )
+    }
+
+    const existing = await prisma.youTubePost.findUnique({
+      where: { id: youtubePostId },
+      select: { id: true, uploadStatus: true },
+    })
+
+    if (!existing) {
+      return NextResponse.json(
+        { ok: false, error: "YouTube post not found" },
+        { status: 404 }
+      )
+    }
+
+    if (isYoutubeUploadRetired(existing.uploadStatus)) {
+      return NextResponse.json(
+        { ok: false, error: YOUTUBE_RETIRED_ERROR, retired: true },
+        { status: 409 }
       )
     }
 

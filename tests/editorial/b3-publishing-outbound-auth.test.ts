@@ -656,6 +656,7 @@ describe("B3 publishing and outbound authorisation", () => {
 
   it("lets an editor schedule a YouTube post", async () => {
     session(user("editor"))
+    youtubeFindUnique.mockResolvedValue({ id: "post-1", uploadStatus: "draft" })
     youtubeUpdate.mockResolvedValue({ id: "post-1", scheduledFor: "2026-12-01T08:00:00.000Z" })
 
     const { POST } = await import("../../app/api/youtube/schedule/route")
@@ -688,6 +689,7 @@ describe("B3 publishing and outbound authorisation", () => {
 
   it("lets an editor schedule an upload", async () => {
     session(user("editor"))
+    youtubeFindUnique.mockResolvedValue({ id: "post-1", uploadStatus: "draft" })
     youtubeUpdate.mockImplementation(async ({ data }: { data: { uploadStatus: string } }) => ({
       id: "post-1",
       uploadStatus: data.uploadStatus,

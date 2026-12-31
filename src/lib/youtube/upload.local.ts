@@ -8,20 +8,14 @@ import {
   getYouTubeClient,
   isYouTubeOAuthConfigured,
 } from "@/lib/youtube"
+import {
+  isYoutubeUploadRetired,
+  YOUTUBE_RETIRED_ERROR,
+} from "@/lib/youtube/retirement"
 
 /** Local/self-hosted only — do not import from Vercel API routes. */
 export async function uploadLocalPost(req: Request) {
   try {
-    if (!isYouTubeOAuthConfigured()) {
-      return NextResponse.json(
-        {
-          ok: false,
-          error: "YouTube OAuth credentials are not configured",
-        },
-        { status: 500 }
-      )
-    }
-
     const { youtubePostId } = await req.json()
 
     if (!youtubePostId) {
@@ -47,6 +41,27 @@ export async function uploadLocalPost(req: Request) {
           error: "Post not found",
         },
         { status: 404 }
+      )
+    }
+
+    if (isYoutubeUploadRetired(post.uploadStatus)) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error: YOUTUBE_RETIRED_ERROR,
+          retired: true,
+        },
+        { status: 409 }
+      )
+    }
+
+    if (!isYouTubeOAuthConfigured()) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error: "YouTube OAuth credentials are not configured",
+        },
+        { status: 500 }
       )
     }
 
